@@ -586,6 +586,7 @@ pub fn strip_scroll<R>(ui: &mut Ui, id: &str, add_contents: impl FnOnce(&mut Ui)
             bar_outer_margin: 1.0,
             ..egui::style::ScrollStyle::floating()
         };
+        ui.spacing_mut().scroll.kinetic.rubber_band = false;
         egui::ScrollArea::vertical().id_salt(id).auto_shrink([false, true]).show(ui, add_contents).inner
     })
     .inner
