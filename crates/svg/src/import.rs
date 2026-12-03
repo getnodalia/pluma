@@ -66,6 +66,16 @@ fn parse(svg: &str) -> Result<roxmltree::Document<'_>, SvgError> {
 
 const SVG_NS: &str = "http://www.w3.org/2000/svg";
 
+/// Refuse what usvg's parser can't read without running away: [`convolve_matrices_ok`] and
+/// [`depth::reference_loop`].
+fn usvg_input_ok(xml: &roxmltree::Document) -> Result<(), SvgError> {
+    convolve_matrices_ok(xml)?;
+    match depth::reference_loop(xml) {
+        Some(why) => Err(SvgError::Parse(why)),
+        None => Ok(()),
+    }
+}
+
 /// Refuse the one `feConvolveMatrix` usvg cannot handle: an `order` whose two sides overflow the
 /// `order_x * order_y` u32 multiply its parser makes (`usvg-0.48.1/src/parser/filter.rs:673`, and
 /// `tree/filter.rs:458` through `ConvolveMatrixData::new`). usvg parses `order` through f64 and
@@ -155,7 +165,7 @@ pub(crate) fn import_finding(
     };
     // Before usvg sees the XML: its parser overflows a hostile feConvolveMatrix's order
     // (`convolve_matrices_ok` below), and there is no panic guard to fall back on.
-    convolve_matrices_ok(&xml)?;
+    usvg_input_ok(&xml)?;
     let svg = svg.as_ref();
     let units = RootUnits::of(xml.root_element());
     let root_name = root_layer_name(xml.root_element());

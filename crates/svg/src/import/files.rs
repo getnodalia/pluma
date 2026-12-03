@@ -819,7 +819,7 @@ impl Files {
         };
         let Some(height) = depth::height(&xml, left) else { return leave_out(&self.too_deep, true) };
         // usvg's parser would overflow on it, as on the SVG holding it (`import`).
-        super::convolve_matrices_ok(&xml).ok()?;
+        super::usvg_input_ok(&xml).ok()?;
         self.set_spent(spent.add(cost));
         let mut edits = Edits::default();
         self.take_data_urls(&xml, &mut edits);

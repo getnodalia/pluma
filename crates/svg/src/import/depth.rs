@@ -56,13 +56,22 @@ fn urls(value: &str) -> impl Iterator<Item = &str> {
 
 /// The elements `n` refers to, each with whether `n`'s descendants use it too.
 fn references<'a, 'i>(n: XNode<'a, 'i>, ids: &HashMap<&str, XNode<'a, 'i>>, css: &Styles, out: &mut Vec<(XNode<'a, 'i>, bool)>) {
-    let add = |out: &mut Vec<(XNode<'a, 'i>, bool)>, name: &str, value: &str| {
+    named_references(n, ids, css, &mut |_, target, inherited| out.push((target, inherited)));
+}
+
+/// [`references`], giving each one with the name of the property (or `href`) that makes it.
+fn named_references<'a, 'i>(n: XNode<'a, 'i>, ids: &HashMap<&str, XNode<'a, 'i>>, css: &Styles, out: &mut dyn FnMut(&str, XNode<'a, 'i>, bool)) {
+    let add = |out: &mut dyn FnMut(&str, XNode<'a, 'i>, bool), name: &str, value: &str| {
         let inherited = INHERITED.contains(&name);
-        out.extend(urls(value).filter_map(|id| ids.get(id)).map(|t| (*t, inherited)));
+        urls(value).filter_map(|id| ids.get(id)).for_each(|t| out(name, *t, inherited));
     };
     for a in n.attributes() {
         match a.name() {
-            "href" => out.extend(a.value().trim().strip_prefix('#').and_then(|id| ids.get(id)).map(|t| (*t, false))),
+            "href" => {
+                if let Some(t) = a.value().trim().strip_prefix('#').and_then(|id| ids.get(id)) {
+                    out("href", *t, false);
+                }
+            }
             // Read with the style sheets' rules below.
             "style" if css.has_rules() => {}
             "style" => parse_decls(a.value()).iter().for_each(|(k, v, _)| add(out, k, v)),
@@ -214,6 +223,128 @@ fn prescan_with(svg: &str, most: usize) -> Prescan<'_> {
         Cow::Owned(text)
     };
     Prescan { too_deep: false, markers }
+}
+
+/// The links usvg follows by recursion that a loop of its own makes it run away on: all but the
+/// `<use>`s and markers ([`reference_loop`]).
+fn is_followed(name: &str) -> bool {
+    !(name.starts_with("marker") || name == "use")
+}
+
+/// Why usvg could not read the references in `xml`, when it can't: they come back to where they
+/// started through three or more clip paths, masks, filters or patterns (or a chain of `href`s
+/// leads into a loop that does not hold its start), and usvg 0.48 follows such a loop for ever (a
+/// stack overflow, or a hang): it checks one link back only, leaving out a link to its own element
+/// and a loop of two. Likewise a pattern inside the group that paints with it, when its shapes
+/// take that paint from the group. The loops of `<use>` and markers, which usvg leaves out, and
+/// any that go through one, are not refused. Without recursion.
+pub(super) fn reference_loop(xml: &roxmltree::Document) -> Option<String> {
+    let elements = || xml.descendants().filter(|n| n.is_element());
+    let mut ids: HashMap<&str, XNode> = HashMap::new();
+    for n in elements() {
+        if let Some(id) = n.attribute("id") {
+            ids.entry(id).or_insert(n);
+        }
+    }
+    let css = Styles::new(xml);
+    type Edge<'a, 'i> = (Option<String>, XNode<'a, 'i>);
+    fn edges_of<'a, 'i>(n: XNode<'a, 'i>, ids: &HashMap<&str, XNode<'a, 'i>>, css: &Styles) -> Vec<Edge<'a, 'i>> {
+        let mut edges: Vec<Edge> = n.children().filter(|c| c.is_element()).map(|c| (None, c)).collect();
+        named_references(n, ids, css, &mut |name, t, _| {
+            let name = if name == "href" && n.tag_name().name() == "use" { "use" } else { name };
+            edges.push((Some(name.to_string()), t));
+        });
+        edges
+    }
+    // The inherited paint a pattern inside its own user gives its shapes.
+    for n in elements() {
+        let mut found = None;
+        named_references(n, &ids, &css, &mut |name, t, inherited| {
+            if inherited && (name == "fill" || name == "stroke") && t.tag_name().name() == "pattern" && t.ancestors().skip(1).any(|a| a == n) {
+                let bare = t
+                    .descendants()
+                    .skip(1)
+                    .any(|d| d.is_element() && d.attribute(name).is_none() && d.attribute("style").is_none_or(|v| !v.contains(name)));
+                if bare {
+                    found = Some((name.to_string(), t.attribute("id").unwrap_or_default().to_string()));
+                }
+            }
+        });
+        if let Some((name, id)) = found {
+            return Some(format!("the pattern `{id}` takes its `{name}` from the element around it, which paints with the pattern"));
+        }
+    }
+    // A chain of `href`s that runs into a loop not holding where it started. Each element is
+    // worked out once: its chain ends (`false`) or is a loop of its own (`true`).
+    let mut chains: HashMap<roxmltree::NodeId, bool> = HashMap::new();
+    for n in elements() {
+        if chains.contains_key(&n.id()) {
+            continue;
+        }
+        let mut walked = vec![n];
+        let mut loops = false;
+        let mut at = n;
+        loop {
+            let link = if at.tag_name().name() == "use" { None } else { at.attribute("href") };
+            let Some(next) = link.and_then(|h| h.trim().strip_prefix('#')).and_then(|id| ids.get(id)) else { break };
+            match chains.get(&next.id()) {
+                Some(true) => {
+                    let id = n.attribute("id").unwrap_or_default();
+                    return Some(format!("`{id}` links to a chain of links that loops, which the reader can't follow"));
+                }
+                Some(false) => break,
+                None => {}
+            }
+            if *next == n {
+                loops = true;
+                break;
+            }
+            if walked.contains(next) {
+                let id = n.attribute("id").unwrap_or_default();
+                return Some(format!("`{id}` links to a chain of links that loops, which the reader can't follow"));
+            }
+            walked.push(*next);
+            at = *next;
+        }
+        for w in walked {
+            chains.insert(w.id(), loops);
+        }
+    }
+    // 1: on the path, 2: done; absent: not seen.
+    let mut seen: HashMap<roxmltree::NodeId, u8> = HashMap::new();
+    for root in elements() {
+        if seen.contains_key(&root.id()) {
+            continue;
+        }
+        // The path: each element with the edges left to follow from it and the link it was reached by.
+        let mut path: Vec<(XNode, std::vec::IntoIter<Edge>, Option<String>)> = vec![(root, edges_of(root, &ids, &css).into_iter(), None)];
+        seen.insert(root.id(), 1);
+        while let Some((_, rest, _)) = path.last_mut() {
+            let Some((kind, t)) = rest.next() else {
+                if let Some((done, _, _)) = path.pop() {
+                    seen.insert(done.id(), 2);
+                }
+                continue;
+            };
+            match seen.get(&t.id()) {
+                Some(2) => {}
+                Some(1) => {
+                    let start = path.iter().position(|(p, _, _)| p.id() == t.id()).unwrap_or(0);
+                    let links: Vec<&str> = path.iter().skip(start + 1).filter_map(|(_, _, via)| via.as_deref()).chain(kind.as_deref()).collect();
+                    if links.len() >= 3 && links.iter().all(|l| is_followed(l)) && !links.iter().all(|l| *l == "href") {
+                        let id = t.attribute("id").unwrap_or_default();
+                        return Some(format!("`{id}` links back to itself through {} others, which the reader can't follow", links.len() - 1));
+                    }
+                }
+                _ => {
+                    seen.insert(t.id(), 1);
+                    let edges = edges_of(t, &ids, &css).into_iter();
+                    path.push((t, edges, kind));
+                }
+            }
+        }
+    }
+    None
 }
 
 /// How deep the elements of `xml` nest, references followed (the root alone is 1); `None` past
@@ -423,5 +554,66 @@ mod tests {
         let pattern = format!("<pattern id='p' width='1' height='1'>{}</pattern>", groups(half));
         assert!(!deep(&svg(&format!("<defs>{pattern}</defs><g fill='url(#p)'>{}</g>", groups(half / 2)))));
         assert!(deep(&svg(&format!("<defs>{pattern}</defs><g fill='url(#p)'>{}</g>", groups(half)))));
+    }
+
+    fn loops(body: &str) -> bool {
+        reference_loop(&roxmltree::Document::parse(&svg(body)).unwrap()).is_some()
+    }
+
+    #[test]
+    fn clip_paths_masks_filters_and_gradients_in_a_loop_are_refused() {
+        let clips = "<clipPath id='a' clip-path='url(#b)'><rect width='1' height='1'/></clipPath>\
+                     <clipPath id='b' clip-path='url(#c)'><rect width='1' height='1'/></clipPath>\
+                     <clipPath id='c' clip-path='url(#a)'><rect width='1' height='1'/></clipPath>\
+                     <rect width='5' height='5' clip-path='url(#a)'/>";
+        assert!(loops(clips));
+        // The same, through the clip paths' shapes.
+        let on_child = "<clipPath id='a'><rect width='1' height='1' clip-path='url(#b)'/></clipPath>\
+                        <clipPath id='b'><rect width='1' height='1' clip-path='url(#c)'/></clipPath>\
+                        <clipPath id='c'><rect width='1' height='1' clip-path='url(#a)'/></clipPath>\
+                        <rect width='5' height='5' clip-path='url(#a)'/>";
+        assert!(loops(on_child));
+        let masks = "<mask id='a'><rect width='1' height='1' mask='url(#b)'/></mask><mask id='b'><rect width='1' height='1' mask='url(#c)'/></mask>\
+                     <mask id='c'><rect width='1' height='1' mask='url(#a)'/></mask><rect width='5' height='5' mask='url(#a)'/>";
+        assert!(loops(masks));
+        let gradients = "<linearGradient id='a' xlink:href='#b'/><linearGradient id='b' xlink:href='#a'/>\
+                         <linearGradient id='c' xlink:href='#a'><stop offset='0'/></linearGradient><rect width='5' height='5' fill='url(#c)'/>";
+        assert!(loops(gradients));
+        let filters = "<filter id='f1'><feImage xlink:href='#g1'/></filter><g id='g1' filter='url(#f2)'><rect width='1' height='1'/></g>\
+                       <filter id='f2'><feImage xlink:href='#g2'/></filter><g id='g2' filter='url(#f1)'><rect width='1' height='1'/></g>\
+                       <rect width='5' height='5' filter='url(#f1)'/>";
+        assert!(loops(filters));
+    }
+
+    #[test]
+    fn a_pattern_painting_its_own_shapes_through_the_group_around_it_is_refused() {
+        let group = "<g fill='url(#p)'><pattern id='p' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='2' height='2'/></pattern>\
+                     <rect width='5' height='5'/></g>";
+        assert!(loops(group));
+        // Its shapes paint themselves.
+        assert!(!loops(&group.replace("<rect width='2' height='2'/>", "<rect width='2' height='2' fill='green'/>")));
+    }
+
+    #[test]
+    fn what_usvg_leaves_out_or_follows_is_not_refused() {
+        // A link to its own element, a `<use>` of its own group, markers and a chain that ends.
+        assert!(!loops(
+            "<clipPath id='a' clip-path='url(#a)'><rect width='1' height='1'/></clipPath><rect width='5' height='5' clip-path='url(#a)'/>"
+        ));
+        assert!(!loops("<linearGradient id='a' xlink:href='#a'/>"));
+        // Two clip paths, two gradients (or three) that refer to each other only.
+        assert!(!loops(
+            "<clipPath id='a' clip-path='url(#b)'><rect width='1' height='1'/></clipPath><clipPath id='b' clip-path='url(#a)'><rect width='1' height='1'/></clipPath><rect width='5' height='5' clip-path='url(#a)'/>"
+        ));
+        assert!(!loops(
+            "<linearGradient id='a' xlink:href='#b'/><linearGradient id='b' xlink:href='#c'/><linearGradient id='c' xlink:href='#a'/><rect width='5' height='5' fill='url(#a)'/>"
+        ));
+        assert!(!loops("<g id='a'><use xlink:href='#b'/></g><g id='b'><use xlink:href='#a'/></g>"));
+        assert!(!loops(
+            "<linearGradient id='a' xlink:href='#b'/><linearGradient id='b'><stop offset='0'/></linearGradient><rect width='5' height='5' fill='url(#a)'/>"
+        ));
+        assert!(!loops(
+            "<clipPath id='a'><rect width='1' height='1'/></clipPath><clipPath id='b' clip-path='url(#a)'><rect width='1' height='1'/></clipPath><rect width='5' height='5' clip-path='url(#b)'/>"
+        ));
     }
 }
