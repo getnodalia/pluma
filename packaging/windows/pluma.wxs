@@ -93,6 +93,50 @@
 
         <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\pluma.exe" Value="[#PlumaExe]" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Pluma" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+
+        <!-- ProgIds: how Explorer opens a file with Pluma. Nothing here sets HKCR\.<ext>'s default
+             value, so the user's current default app is left alone. `.vectorcraft` and `.drawcraft`
+             are the extensions documents had before Pluma had its own; they still open. -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Document" Value="Pluma Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Document\DefaultIcon" Value="&quot;[#PlumaExe]&quot;,0" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Document\shell\open\command" Value="&quot;[#PlumaExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Graphic" Value="Pluma Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Graphic\DefaultIcon" Value="&quot;[#PlumaExe]&quot;,0" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Pluma.Graphic\shell\open\command" Value="&quot;[#PlumaExe]&quot; &quot;%1&quot;" Type="string" />
+
+        <!-- "Open with": Windows reads only the value names under OpenWithProgids; the data is
+             ignored (WiX rejects an empty Value, so it repeats the ProgId). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pluma\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.vectorcraft\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.drawcraft\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.vctemplate\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.svg\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.svgz\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ai\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ait\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.eps\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.dxf\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.emf\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.wmf\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.afdesign\OpenWithProgids" Name="Pluma.Graphic" Value="Pluma.Graphic" Type="string" />
+
+        <!-- Settings > Default apps: lets the user pick Pluma for these types. -->
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities" Name="ApplicationName" Value="Pluma" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities" Name="ApplicationDescription" Value="Open-source vector illustration app for .pluma documents and SVG files" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".pluma" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".vectorcraft" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".drawcraft" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".vctemplate" Value="Pluma.Document" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".svg" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".svgz" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".ai" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".ait" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".eps" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".dxf" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".emf" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".wmf" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".afdesign" Value="Pluma.Graphic" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\RegisteredApplications" Name="Pluma" Value="Software\Pluma\Capabilities" Type="string" />
       </Component>
 
       <Component Id="PlumaCli">
