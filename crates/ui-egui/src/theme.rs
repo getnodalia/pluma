@@ -820,8 +820,6 @@ pub fn apply_with(ctx: &egui::Context, b: Brightness, accent: Accent, scheme: Sc
     w.hovered.bg_stroke = Stroke::new(1.0, t.input_border);
     w.active.bg_stroke = Stroke::new(1.0, t.accent);
     ctx.set_visuals(v);
-    // Lists and side bars stop at their ends: no stretching past the top or bottom on a trackpad.
-    ctx.all_styles_mut(|s| s.spacing.scroll.kinetic.rubber_band = false);
     ctx.global_style_mut(|s| {
         s.spacing.item_spacing = egui::vec2(6.0, 5.0);
         s.spacing.button_padding = egui::vec2(6.0, 2.0);
