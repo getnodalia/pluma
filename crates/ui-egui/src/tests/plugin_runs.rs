@@ -360,12 +360,12 @@ fn a_light_filter_that_does_not_report_progress_runs_at_once() {
     assert_eq!(app.session.doc().unwrap().selection.objects.len(), 1, "the triangle, added at once");
 }
 
-/// `CRAFT_UI_HEAVY_FILTER_WASM=<folder>` writes a heavy test filter to install in the app
+/// `NODALIA_UI_HEAVY_FILTER_WASM=<folder>` writes a heavy test filter to install in the app
 /// (`order-paths-test-filter.wasm`): it computes until it is cancelled or its budget runs out, so
 /// its progress window stays up for a picture.
 #[test]
 fn heavy_test_filter_for_pictures() {
-    let Some(dir) = std::env::var_os("CRAFT_UI_HEAVY_FILTER_WASM") else { return };
+    let Some(dir) = std::env::var_os("NODALIA_UI_HEAVY_FILTER_WASM") else { return };
     let manifest = r#"{"id":"org.example.order","name":"Order Paths for Plotting (test plug-in)","version":"1","kind":"filter",
         "budget":"heavy","description":"Orders the selected paths so the pen travels as little as possible between them.",
         "params":{"passes":{"type":"int","min":1,"max":100,"default":20,"label":"Improvement passes"},

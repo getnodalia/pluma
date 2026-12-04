@@ -15,7 +15,7 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/getnodalia/pluma/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="CraftSuiteFolder" Name="Nodalia">
+      <Directory Id="NodaliaSuiteFolder" Name="Nodalia">
         <Directory Id="INSTALLFOLDER" Name="Pluma" />
       </Directory>
     </StandardDirectory>
