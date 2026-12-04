@@ -3363,6 +3363,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-global-menu"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
+dependencies = [
+ "serde",
+ "zbus",
+]
+
+[[package]]
 name = "nodalia-gzip"
 version = "0.1.0"
 source = "git+https://github.com/getnodalia/foundation?rev=91ab24c9fe626e44641f8ba42b2557728b114446#91ab24c9fe626e44641f8ba42b2557728b114446"
@@ -4357,6 +4366,7 @@ dependencies = [
  "image",
  "log",
  "muda",
+ "nodalia-global-menu",
  "nodalia-print",
  "nodalia-window",
  "objc2 0.6.5",
