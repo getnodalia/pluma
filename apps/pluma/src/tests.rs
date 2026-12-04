@@ -407,6 +407,24 @@ fn the_macos_bundle_opens_every_readable_format() {
     assert_eq!(plist.matches("<string>Owner</string>").count(), 2, "only Pluma documents and templates are owned");
 }
 
+/// The Windows installer offers the app under "Open with" and in Settings > Default apps for every
+/// file File › Open reads but those with an extension in `UNASSOCIATED_EXTS`, and takes no
+/// extension's default over (it sets no `HKCR\.<ext>` default value).
+#[test]
+fn the_windows_installer_registers_every_associated_format() {
+    let wix = include_str!("../../../packaging/windows/pluma.wxs");
+    for e in fileio::OPEN_EXTS.iter().filter(|e| !fileio::UNASSOCIATED_EXTS.contains(e)) {
+        let key = format!("Key=\"Software\\Classes\\.{e}\\OpenWithProgids\"");
+        assert!(wix.contains(&key), "pluma.wxs doesn't offer the app for .{e}");
+        let capability = format!("Name=\".{e}\" Value=");
+        assert!(wix.contains(&capability), "pluma.wxs has no Default apps capability for .{e}");
+    }
+    let registered = wix.matches("OpenWithProgids\"").count();
+    let associated = fileio::OPEN_EXTS.iter().filter(|e| !fileio::UNASSOCIATED_EXTS.contains(e)).count();
+    assert_eq!(registered, associated, "pluma.wxs registers an extension the app doesn't open");
+    assert!(!wix.contains("Key=\"Software\\Classes\\.pdf\" Value="), "a default value would take PDF over from the user's app");
+}
+
 /// The MIME types a Linux desktop gives each extension in `OPEN_EXTS` but `UNASSOCIATED_EXTS`
 /// (one row per type): shared-mime-info's, or one that `dev.danielmiguelt.Pluma.mime.xml`
 /// declares.
