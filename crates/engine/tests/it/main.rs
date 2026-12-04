@@ -17,6 +17,7 @@ mod copy_direct_selection;
 mod delete_path_pieces;
 mod dimensions;
 mod eyedropper_sources;
+mod file_associations;
 mod find_replace_paras;
 mod inline_text;
 mod js_lexer_vs_scriptcheck;
