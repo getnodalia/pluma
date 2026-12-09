@@ -2829,7 +2829,7 @@ digits	Malayalam	المالايالامية
 	Denominator	المقام
 	Proportional Oldstyle	أرقام قديمة متناسبة
 	Pucker & Bloat…	تجعيد وانتفاخ…
-	Pucker Tool	أداة التجعيد
+	Pucker Tool	أداة التقليص
 	Punctuation	علامات الترقيم
 	Punctuation Space	مسافة علامة الترقيم
 	Puppet Warp	التواء الدمية
@@ -2990,7 +2990,7 @@ digits	Malayalam	المالايالامية
 	Release	إطلاق
 	Release Compound Shape	تحرير الشكل المركّب
 	Release Guides	تحرير الأدلة
-	Release Opacity Mask	تحرير قناع التعتيم
+	Release Opacity Mask	فك قناع التعتيم
 	Release Selection	تحرير التحديد
 	Release to Layers (Build)	تحرير إلى طبقات (بناء)
 	Release to Layers (Sequence)	تحرير إلى طبقات (تسلسل)
