@@ -7482,3 +7482,966 @@ swatch	Yellow	Жълт
 swatch	Yellow Green	Жълто-зелен
 swatch	[None]	[Няма]
 swatch	[Registration]	[Регистрация]
+	Blur Mode	Режим на размазване
+	Edge Only	Само ръб
+	Overlay Edge	Наслагване на ръб
+@msg	no path painted with a brush is selected	не е избран път, нарисуван с четка
+@msg	the selected paths are painted with brushes of different types	избраните пътища са нарисувани с четки от различни типове
+@msg	give `params` or `reset`, not both	задайте `params` или `reset`, не и двете
+@msg	a bristle brush has no options of its own on a path	четка с власинки няма собствени опции върху път
+@msg	the template name can't be empty	името на шаблона не може да бъде празно
+@msg	the template name isn't usable as a file name	името на шаблона не става за име на файл
+@msg	no metadata templates folder here	тук няма папка с шаблони за метаданни
+@msg	give `name` or `path`, not both	задайте `name` или `path`, не и двете
+@msg	give one of `path`, `name` and `data`	задайте едно от `path`, `name` и `data`
+@msg	mode must be replace, keep or append	режимът трябва да е replace, keep или append
+@msg	the file is not an XMP metadata template	файлът не е шаблон за XMP метаданни
+@msg	{what} can't be exported in 3D: {e}	{what} не може да се експортира в 3D: {e}
+@msg	asset {id} isn't a 3D asset	ресурсът {id} не е 3D ресурс
+@msg	asset {id} is a 3D asset: assets.export3D writes it	ресурсът {id} е 3D ресурс: записва го assets.export3D
+@msg	no 3D assets yet: collect an object with a 3D effect first (assets.add3D)	все още няма 3D ресурси: първо съберете обект с 3D ефект (assets.add3D)
+@msg	select an object with a 3D effect (or give its ids)	изберете обект с 3D ефект (или задайте неговите идентификатори)
+@msg	select point type or type on a path	изберете точков текст или текст върху път
+@msg	type on a path in a thread cannot use Dynamic Text: {frames}	текст върху път във верига не може да използва динамичен текст: {frames}
+@msg	type on an open or compound path cannot be centered on its top or bottom: {open}	текст върху отворен или съставен път не може да се центрира по горния или долния му ръб: {open}
+@msg	type on a path with no length or no height cannot be centered: {flat}	текст върху път без дължина или без височина не може да се центрира: {flat}
+@msg	type on a path in a thread cannot be centered on its top or bottom: {frames}	текст върху път във верига не може да се центрира по горния или долния му ръб: {frames}
+@msg	select type on a closed path	изберете текст върху затворен път
+@msg	turn on Use Monitor Profile for Canvas first	първо включете „Използване на профила на монитора за платното“
+@msg	this build doesn't read display profiles	тази версия не чете профили на дисплея
+@msg	`Custom` stands for changed settings: save the preset under another name	`Custom` означава променени настройки: запазете предварителната настройка под друго име
+@msg	`{key}` must be an array of these names: {_1}	`{key}` трябва да е масив от тези имена: {_1}
+@msg	each font must be {{name, parts}}	всеки шрифт трябва да е {{name, parts}}
+@msg	unknown key `{k}`; a font takes name and parts	непознат ключ `{k}`; шрифтът приема name и parts
+@msg	each font needs a name	всеки шрифт се нуждае от име
+@msg	`{raw}` can't name a composite font (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` не може да е име на съставен шрифт (от 1 до {COMPOSITE_NAME_MAX} знака, без управляващи знаци)
+@msg	`{name}`: parts must be an object	`{name}`: parts трябва да е обект
+@msg	`{name}`: unknown class `{k}`; the classes are kanji, kana, punctuation, symbols, roman and numerals	`{name}`: непознат клас `{k}`; класовете са kanji, kana, punctuation, symbols, roman и numerals
+@msg	`{name}`: {_1} must be an object	`{name}`: {_1} трябва да е обект
+@msg	`{name}`: unknown key `{k}` in {_1}	`{name}`: непознат ключ `{k}` в {_1}
+@msg	`{name}`: give the kanji part	`{name}`: задайте частта kanji
+@msg	a document keeps at most {COMPOSITE_FONTS_MAX} composite fonts	документът съдържа най-много {COMPOSITE_FONTS_MAX} съставни шрифта
+@msg	two composite fonts are named `{_1}`	два съставни шрифта се казват `{_1}`
+@msg	`{_1}` is the name of an installed font	`{_1}` е името на инсталиран шрифт
+@msg	`{_1}`: {_2} is set in `{font}`, a composite font	`{_1}`: {_2} е зададен с `{font}`, който е съставен шрифт
+@msg	give fonts: [{{name, parts}}…]	задайте fonts: [{{name, parts}}…]
+@msg	`scope` must be "document", {{artboards: [index, …]}} or {{layers: [id, …]}}	`scope` трябва да е "document", {{artboards: [index, …]}} или {{layers: [id, …]}}
+@msg	numbers out of order in {{}} quantifier	числата са в неправилен ред в квантификатор {{}}
+@msg	the paint is not a freeform gradient (apply one with paint.editGradient {{kind: "freeform"}})	запълването не е свободен градиент (приложете такъв с paint.editGradient {{kind: "freeform"}})
+@msg	path is empty	path е празен
+@msg	fonts must be a list of composite fonts	fonts трябва да е списък от съставни шрифтове
+@msg	names must be strings	names трябва да са низове
+@msg	no composite font named `{n}`	няма съставен шрифт с име `{n}`
+@msg	names must be a list of names	names трябва да е списък от имена
+@msg	no composite fonts to export	няма съставни шрифтове за експортиране
+@msg	not a composite fonts file: {e}	не е файл със съставни шрифтове: {e}
+@msg	not a composite fonts file: no compositeFonts list	не е файл със съставни шрифтове: няма списък compositeFonts
+@msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	файлът съдържа повече от {COMPOSITE_FONTS_MAX} съставни шрифта
+@msg	the file is larger than 4 MB	файлът е по-голям от 4 MB
+@msg	dataBase64 is not base64	dataBase64 не е в base64
+@msg	give one of path, data or dataBase64	задайте едно от path, data или dataBase64
+@msg	the file holds no composite fonts	файлът не съдържа съставни шрифтове
+@msg	the file holds two composite fonts named `{_1}`	файлът съдържа два съставни шрифта с име `{_1}`
+@msg	`{_1}` can't name a composite font	`{_1}` не може да е име на съставен шрифт
+@msg	{k}: give a font	{k}: задайте шрифт
+@msg	`{name}`: {k}: give a font	`{name}`: {k}: задайте шрифт
+@msg	{k}: size must be {_1} to {_2}%	{k}: size трябва да е от {_1} до {_2}%
+@msg	`{name}`: {k}: size must be {_1} to {_2}%	`{name}`: {k}: size трябва да е от {_1} до {_2}%
+@msg	{k}: baseline must be {_1} to {_2}%	{k}: baseline трябва да е от {_1} до {_2}%
+@msg	`{name}`: {k}: baseline must be {_1} to {_2}%	`{name}`: {k}: baseline трябва да е от {_1} до {_2}%
+@msg	{k}: scale must be {_1} to {_2}%	{k}: мащабът трябва да е от {_1} до {_2}%
+@msg	`{name}`: {k}: scale must be {_1} to {_2}%	`{name}`: {k}: мащабът трябва да е от {_1} до {_2}%
+@msg	{k}: only kana, roman and numerals can be scaled	{k}: могат да се мащабират само kana, roman и numerals
+@msg	`{name}`: {k}: only kana, roman and numerals can be scaled	`{name}`: {k}: могат да се мащабират само kana, roman и numerals
+@msg	{k}: only kana can be scaled at the center	{k}: само kana може да се мащабира по центъра
+@msg	`{name}`: {k}: only kana can be scaled at the center	`{name}`: {k}: само kana може да се мащабира по центъра
+@msg	no composite font	няма съставен шрифт
+	Version {version}	Версия {version}
+	Open-source vector illustration in pure Rust.	Векторна илюстрация с отворен код, изцяло на Rust.
+	Part of the Nodalia suite of open creative tools.	Част от пакета Nodalia от отворени творчески инструменти.
+	Open source. No telemetry.	Отворен код. Без телеметрия.
+	Includes work by other open-source authors (see NOTICE).	Включва работа на други автори с отворен код (вижте NOTICE).
+@msg	the selection has no gradient fill	селекцията няма градиентно запълване
+@msg	the selection has no gradient stroke	селекцията няма градиентен контур
+@msg	the selection has no pattern fill	селекцията няма запълване с шарка
+@msg	the selection has no pattern stroke	селекцията няма контур с шарка
+@msg	no gradient swatch `{name}`	няма градиентен образец `{name}`
+@msg	no pattern swatch `{name}`	няма образец с шарка `{name}`
+@msg	the library item is damaged	елементът от библиотеката е повреден
+@msg	its zlib compression is damaged	компресията му zlib е повредена
+@msg	its Zstandard compression is damaged	компресията му Zstandard е повредена
+@msg	it decompresses to more than {_1} MB	след декомпресиране заема повече от {_1} MB
+@msg	its editing data is for a different page	данните му за редактиране са за друга страница
+@msg	the file's layers weren't read ({_1}): it comes in as its page, in one layer	слоевете на файла не бяха прочетени ({_1}): той се зарежда като своята страница в един слой
+@msg	the file's layers weren't read from its editing data ({_1}): they come from its PDF part	слоевете на файла не бяха прочетени от данните му за редактиране ({_1}): те идват от PDF частта му
+@msg	`fontHeightReference` must be "emBox", "capHeight", "xHeight" or "icfBox"	`fontHeightReference` трябва да е "emBox", "capHeight", "xHeight" или "icfBox"
+@msg	Choose a .js or .jsx script	Изберете скрипт .js или .jsx
+@msg	Ran {name}	Изпълнен: {name}
+@msg	The script was stopped and its changes were undone	Скриптът беше спрян и промените му бяха отменени
+@msg	a script is running: stop it or wait for it to finish	изпълнява се скрипт: спрете го или изчакайте да приключи
+@msg	this is a compiled script, which cannot be run; use its source text	това е компилиран скрипт, който не може да се изпълни; използвайте изходния му текст
+@msg	the script is not UTF-8 text	скриптът не е текст в UTF-8
+@msg	the script is too large to run	скриптът е твърде голям за изпълнение
+@msg	a drag or an undo group is open; finish it before running a script	има отворено плъзгане или група за отмяна; завършете я, преди да изпълните скрипт
+@msg	the script left a document that cannot be kept	скриптът остави документ, който не може да се запази
+@msg	the script is no longer in the Scripts folder	скриптът вече не е в папката със скриптове
+@msg	the script's run is no longer available	изпълнението на скрипта вече не е налично
+@msg	a failed command changed undo steps that could not be put back, so the script was stopped	неуспешна команда промени стъпки за отмяна, които не можаха да бъдат възстановени, затова скриптът беше спрян
+@msg	a recovery copy could not be written, so the script was not run	не можа да се запише копие за възстановяване, затова скриптът не беше изпълнен
+@msg	Script file access denied	Достъпът до файла на скрипта е отказан
+@msg	Script file exceeds 8 MiB	Файлът на скрипта надвишава 8 MiB
+@msg	Script file is not open	Файлът на скрипта не е отворен
+@msg	Script file cannot be decoded	Файлът на скрипта не може да се декодира
+@msg	Script file is not a regular file	Файлът на скрипта не е обикновен файл
+@msg	Script file does not exist	Файлът на скрипта не съществува
+@msg	Script file could not be read	Файлът на скрипта не можа да се прочете
+@msg	Script folder has more than 2,048 entries	Папката със скриптове съдържа повече от 2 048 записа
+@msg	Script file open mode must be r, w, e or a	Режимът на отваряне на файл на скрипт трябва да е r, w, e или a
+@msg	Script files cannot be opened in another application	Файловете на скриптове не могат да се отварят в друго приложение
+@msg	Script file access is unavailable on the web	Достъпът до файлове на скриптове не е наличен в мрежата
+@msg	Script has 256 files open	Скриптът има 256 отворени файла
+@msg	Script file path exceeds 32,767 characters	Пътят до файла на скрипта надвишава 32 767 знака
+@msg	Script folder mask takes too many steps to match	Маската на папката на скрипта изисква твърде много стъпки за съпоставяне
+@msg	the script opened more file data than one run may open (32 MiB)	скриптът отвори повече файлови данни, отколкото е позволено при едно изпълнение (32 MiB)
+@msg	File.seek: takes a position and a mode	File.seek: приема позиция и режим
+@msg	vc.run: give a command id, as a string	vc.run: задайте идентификатор на команда като низ
+@msg	vc.run: takes a command id and an object of parameters	vc.run: приема идентификатор на команда и обект с параметри
+@msg	vc.run: the parameters must be an object	vc.run: параметрите трябва да са обект
+@msg	vc.run: the result{place} is too large for a script	vc.run: резултатът{place} е твърде голям за скрипт
+@msg	$.evalFile requires a file path	$.evalFile изисква път до файл
+@msg	$.evalFile: the timeout must be a finite number of milliseconds, 0 or more	$.evalFile: времето за изчакване трябва да е крайно число милисекунди, 0 или повече
+@msg	$.evalFile: takes a file path and a timeout	$.evalFile: приема път до файл и време за изчакване
+@msg	assignment to a constant binding	присвояване към константна връзка
+@msg	invalid array length	невалидна дължина на масив
+@msg	array literal too long	литералът на масива е твърде дълъг
+@msg	the value is not a function	стойността не е функция
+@msg	apply was called on a value that is not a function	apply е извикан върху стойност, която не е функция
+@msg	the argument list is not an object	списъкът с аргументи не е обект
+@msg	too many arguments	твърде много аргументи
+@msg	the value is not a constructor	стойността не е конструктор
+@msg	cannot convert the object to a primitive value	обектът не може да бъде преобразуван в примитивна стойност
+@msg	cannot convert undefined or null to an object	undefined или null не могат да бъдат преобразувани в обект
+@msg	the right side of 'in' is not an object	дясната страна на „in“ не е обект
+@msg	the right side of 'instanceof' is not a function	дясната страна на „instanceof“ не е функция
+@msg	the function's prototype is not an object	прототипът на функцията не е обект
+@msg	Error: {e}	Error: {e}
+@msg	TypeError: {e}	TypeError: {e}
+@msg	ReferenceError: {e}	ReferenceError: {e}
+@msg	RangeError: {e}	RangeError: {e}
+@msg	SyntaxError: {e}	SyntaxError: {e}
+@msg	EvalError: {e}	EvalError: {e}
+@msg	URIError: {e}	URIError: {e}
+@msg	{ident} is not defined	{ident} не е дефиниран
+@msg	cannot read property '{key}' of {base}	не може да се прочете свойството „{key}“ на {base}
+@msg	cannot set property '{key}' of {base}	не може да се зададе свойството „{key}“ на {base}
+@msg	cannot read a property of {base}	не може да се прочете свойство на {base}
+@msg	cannot set a property of {base}	не може да се зададе свойство на {base}
+@msg	cannot define property '{key}': {why}	свойството „{key}“ не може да бъде дефинирано: {why}
+@msg	cannot assign to property '{key}': {why}	на свойството „{key}“ не може да се присвои стойност: {why}
+@msg	cannot delete property '{key}'	свойството „{key}“ не може да бъде изтрито
+@msg	cannot declare function {ident}	функцията {ident} не може да бъде декларирана
+@msg	invalid assignment target	невалидна цел на присвояване
+@msg	the array's length is read-only	дължината на масива е само за четене
+@msg	the property cannot be redefined	свойството не може да бъде предефинирано
+@msg	the object is not extensible	обектът не може да се разширява
+@msg	the length cannot be redefined	дължината не може да бъде предефинирана
+@msg	it is read-only	то е само за четене
+@msg	an element cannot be deleted	елемент не може да бъде изтрит
+@msg	it has only a getter	има само getter
+@msg	the value is a primitive	стойността е примитивна
+@msg	{name}: line {line}, column {column} of {file}: {e} (thrown)	{name}: ред {line}, колона {column} на {file}: {e} (хвърлена)
+@msg	{name}: line {line}, column {column}: {e} (thrown)	{name}: ред {line}, колона {column}: {e} (хвърлена)
+@msg	{name}: {e} (thrown)	{name}: {e} (хвърлена)
+@msg	{name}: line {line}, column {column} of {file}: {e} (limit)	{name}: ред {line}, колона {column} на {file}: {e} (ограничение)
+@msg	{name}: line {line}, column {column}: {e} (limit)	{name}: ред {line}, колона {column}: {e} (ограничение)
+@msg	{name}: {e} (limit)	{name}: {e} (ограничение)
+@msg	{name}: line {line}, column {column} of {file}: {e} (syntax)	{name}: ред {line}, колона {column} на {file}: {e} (синтаксис)
+@msg	{name}: line {line}, column {column}: {e} (syntax)	{name}: ред {line}, колона {column}: {e} (синтаксис)
+@msg	{name}: {e} (syntax)	{name}: {e} (синтаксис)
+@msg	{name}: line {line}, column {column} of {file}: {e} (stopped)	{name}: ред {line}, колона {column} на {file}: {e} (спряно)
+@msg	{name}: line {line}, column {column}: {e} (stopped)	{name}: ред {line}, колона {column}: {e} (спряно)
+@msg	{name}: {e} (stopped)	{name}: {e} (спряно)
+@msg	{name}: line {line}, column {column} of {file}: {e} (internal)	{name}: ред {line}, колона {column} на {file}: {e} (вътрешна)
+@msg	{name}: line {line}, column {column}: {e} (internal)	{name}: ред {line}, колона {column}: {e} (вътрешна)
+@msg	{name}: {e} (internal)	{name}: {e} (вътрешна)
+@msg	{e} (these files stay written: {paths})	{e} (тези файлове остават записани: {paths})
+@msg	$.{name}: give a name, as a string	$.{name}: задайте име като низ
+@msg	$.locale: give a locale such as "en" or "de_DE", or null for the interface's	$.locale: задайте локал като „en“ или „de_DE“, или null за този на интерфейса
+@msg	$.localize: give true or false	$.localize: задайте true или false
+@msg	$.flags: only 512, which turns localization on, or 0 can be set	$.flags: може да се зададе само 512, който включва локализацията, или 0
+@msg	$.flags: give a number	$.flags: задайте число
+@msg	$.appEncoding: scripts here read and write UTF-8 only	$.appEncoding: тук скриптовете четат и пишат само UTF-8
+@msg	$.appEncoding: give an encoding's name, as a string	$.appEncoding: задайте името на кодиране като низ
+@msg	$.memCache: the memory cache size cannot be set	$.memCache: размерът на кеш паметта не може да се задава
+@msg	$.setenv: give a value, as a string	$.setenv: задайте стойност като низ
+@msg	$.setenv: only {_1} can be set	$.setenv: може да се зададе само {_1}
+@msg	$.setenv: a value has at most {MAX_ENV_BYTES} letters, digits and _ . - @	$.setenv: стойността има най-много {MAX_ENV_BYTES} букви, цифри и знаци _ . - @
+@msg	$.sleep: give a number of milliseconds from 0 to {MAX_SLEEP_MS}	$.sleep: задайте брой милисекунди от 0 до {MAX_SLEEP_MS}
+@msg	$.sleep: give a number of milliseconds	$.sleep: задайте брой милисекунди
+@msg	$.sleep: a run cannot wait inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	$.sleep: изпълнението не може да чака във функция за обратно извикване на вградена функция, getter, преобразуване или файл, който $.evalFile изпълнява; извикайте го от собствения код на скрипта
+@msg	$.bp: scripts here have no debugger	$.bp: тук скриптовете нямат дебъгер
+@msg	$.colorPicker: scripts cannot show a dialog yet	$.colorPicker: скриптовете все още не могат да показват диалогов прозорец
+@msg	{name}: give a message	{name}: задайте съобщение
+@msg	{name}: give the text the field starts with	{name}: задайте текста, с който започва полето
+@msg	{name}: the message is longer than 16 KiB	{name}: съобщението е по-дълго от 16 KiB
+@msg	{name}: the title is longer than 256 bytes	{name}: заглавието е по-дълго от 256 байта
+@msg	{name}: the text the field starts with is longer than 16 KiB	{name}: текстът, с който започва полето, е по-дълъг от 16 KiB
+@msg	{name}: a dialog cannot open inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	{name}: диалогов прозорец не може да се отвори във функция за обратно извикване на вградена функция, getter, преобразуване или файл, който $.evalFile изпълнява; извикайте го от собствения код на скрипта
+@msg	{name}: the next answer in `answers` is for {_1}, not {name}	{name}: следващият отговор в `answers` е за {_1}, а не за {name}
+@msg	{name}: `answers` has no answer left for this dialog	{name}: в `answers` не е останал отговор за този диалогов прозорец
+@msgplural	`answers` has {n} answer the script did not use|`answers` has {n} answers the script did not use	`answers` съдържа {n} отговор, който скриптът не е използвал|`answers` съдържа {n} отговора, които скриптът не е използвал
+@msgplural	{_1} left {n} object under the brush as it was ({_2}): it reshapes paths only|{_1} left {n} objects under the brush as they were ({_2}): it reshapes paths only	{_1} остави {n} обект под четката такъв, какъвто беше ({_2}): променя формата само на контури|{_1} остави {n} обекта под четката такива, каквито бяха ({_2}): променя формата само на контури
+liquify-tool	Warp	Изкривяване
+liquify-tool	Twirl	Завъртане
+liquify-tool	Pucker	Свиване
+liquify-tool	Bloat	Подуване
+liquify-tool	Scallop	Назъбване
+liquify-tool	Crystallize	Кристализиране
+liquify-tool	Wrinkle	Набръчкване
+liquify-kind	graphs	графики
+liquify-kind	type	текст
+liquify-kind	symbols	символи
+liquify-kind	images	изображения
+liquify-kind	meshes	мрежи
+liquify-kind	envelopes	обвивки
+liquify-kind	repeats	повторения
+liquify-kind	placed documents	поставени документи
+liquify-kind	blends	преливания
+liquify-list-two	{0}, {1}	{0}, {1}
+liquify-list-middle	{0}, {1}	{0}, {1}
+liquify-list-end	{0}, {1}	{0}, {1}
+@msg	vc.document{place} is too large for a script	vc.document{place} е твърде голям за скрипт
+@msg	vc.log: the log of this run is full	vc.log: дневникът на това изпълнение е пълен
+@msg	this function's script run has ended	изпълнението на скрипта на тази функция е приключило
+@msg	the script made more host calls than one run may make	скриптът направи повече извиквания към хоста, отколкото едно изпълнение може да прави
+@msg	the script passed more data to and from commands than one run may pass	скриптът предаде повече данни към и от командите, отколкото едно изпълнение може да предава
+@msg	the script added more objects and data to the documents than one run may add	скриптът добави към документите повече обекти и данни, отколкото едно изпълнение може да добавя
+@msg	{what}: the object is not a File or a Folder	{what}: обектът не е File или Folder
+@msg	{what}: the count must be a finite number, 0 or more	{what}: броят трябва да е крайно число, 0 или повече
+@msg	File.seek: the position must be a finite number	File.seek: позицията трябва да е крайно число
+@msg	File.seek: the mode must be 0, 1 or 2	File.seek: режимът трябва да е 0, 1 или 2
+@msg	script file is compiled: {value}	файлът на скрипта е компилиран: {value}
+@msg	`name` must be the name of a script engine	`name` трябва да е името на скриптов енджин
+@msg	the main script engine is new for each run and is never kept, so it cannot be dropped	основният скриптов енджин е нов за всяко изпълнение и никога не се запазва, затова не може да бъде премахнат
+@msg	there is no script engine named {name}	няма скриптов енджин с име {name}
+@msg	`answers` must be a list of answers	`answers` трябва да е списък с отговори
+@msg	`answers` has more than {MAX_ANSWERS} answers	`answers` съдържа повече от {MAX_ANSWERS} отговора
+@msg	`answers` is larger than 1 MiB	`answers` е по-голям от 1 MiB
+@msg	must be an object with `kind` and `value`	трябва да е обект с `kind` и `value`
+@msg	must have exactly `kind` and `value`	трябва да има точно `kind` и `value`
+@msg	is an alert's answer, whose `value` must be "ok"	е отговор на alert, чиято `value` трябва да е "ok"
+@msg	is a confirm's answer, whose `value` must be true or false	е отговор на confirm, чиято `value` трябва да е true или false
+@msg	is longer than 16 KiB	е по-дълъг от 16 KiB
+@msg	is a prompt's answer, whose `value` must be a string or null	е отговор на prompt, чиято `value` трябва да е низ или null
+@msg	must have `kind` alert, confirm or prompt	трябва да има `kind` alert, confirm или prompt
+@msg	`answers` is only for a run with nobody to ask: in the app, the person answers each dialog	`answers` е само за изпълнение, при което няма кого да се попита: в приложението човекът отговаря на всеки диалогов прозорец
+@msg	`maxFuel` must be a whole number from 1 to {_1}	`maxFuel` трябва да е цяло число от 1 до {_1}
+@msg	`args{place}` is nested more than 64 levels deep	`args{place}` е вложен на повече от 64 нива
+@msg	`args` must be an object	`args` трябва да е обект
+@msg	`args` is larger than 1 MiB	`args` е по-голям от 1 MiB
+@msg	`path` is empty	`path` е празен
+@msg	`installed` takes a `path`, not a `source`	`installed` приема `path`, а не `source`
+@msg	`path` must name a .js or .jsx file	`path` трябва да сочи към .js или .jsx файл
+@msg	give exactly one of `path` and `source`	задайте точно едно от `path` и `source`
+@msg	Running a script	Изпълнение на скрипт
+@msg	Script file access denied: {path}	Достъпът на скриптовия файл е отказан: {path}
+@msg	Script file access to the app's own folders is not allowed	Достъпът на скриптов файл до собствените папки на приложението не е разрешен
+@msg	Script file cannot encode the text	Скриптовият файл не може да кодира текста
+@msg	Script file could not be written	Скриптовият файл не можа да бъде записан
+@msg	Script file dialogs need a person to answer them	Диалоговите прозорци за скриптови файлове изискват човек, който да отговаря
+@msg	Script file is not open for writing	Скриптовият файл не е отворен за запис
+@msg	Script file name is already in use	Името на скриптовия файл вече се използва
+@msg	Script file name must be a name without a folder	Името на скриптовия файл трябва да е име без папка
+@msg	Script file permission can be kept only for a script run from a file	Разрешението за скриптов файл може да се запази само за скрипт, изпълнен от файл
+@msg	Script file permission could not be saved	Разрешението за скриптов файл не можа да бъде запазено
+@msg	Script folder is not empty	Папката на скрипта не е празна
+@msg	Script files cannot make aliases	Скриптовите файлове не могат да създават псевдоними
+@msg	Script file hidden setting cannot be changed	Настройката за скриване на скриптовия файл не може да бъде променена
+@msg	{name}: a file dialog cannot open inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	{name}: диалогов прозорец за файлове не може да се отвори във функция за обратно извикване на вградена функция, getter, преобразуване или файл, който $.evalFile изпълнява; извикайте го от собствения код на скрипта
+@msg	the script wrote more file data than one run may write (32 MiB)	скриптът записа повече файлови данни, отколкото едно изпълнение може да записва (32 MiB)
+@msg	`answer` for a script's file dialog must be one of: once, always, deny, stop	`answer` за диалоговия прозорец на файл на скрипт трябва да е един от: once, always, deny, stop
+@msg	choose a file or folder first, or deny	първо изберете файл или папка, или откажете
+@msg	the script file permissions could not be saved: {e}	разрешенията за скриптовите файлове не можаха да бъдат запазени: {e}
+@msg	this script's file access can be allowed only once	достъпът на този скрипт до файлове може да бъде разрешен само веднъж
+@msg	Only the person at the keyboard can allow a script's file access	Само човекът пред клавиатурата може да разреши достъпа на скрипт до файлове
+@msg	A script is given at most 2,048 files: the files picked after them were left out	На скрипт се дават най-много 2048 файла: файловете, избрани след тях, бяха пропуснати
+@msg	Data Recovery can't keep copies in {path}: {e}	Възстановяването на данни не може да пази копия в {path}: {e}
+@msg	Plug-ins can't be loaded from {path}: {e}	Добавките не могат да бъдат заредени от {path}: {e}
+@msg	select a path	изберете път
+@msg	some raster effects were not made into images: they would take more than 1,024 images or 256 megapixels in all	някои растерни ефекти не бяха превърнати в изображения: те щяха да отнемат повече от 1024 изображения или 256 мегапиксела общо
+@msg	aiVersion 7 writes legacy .ai files, not .ait templates	aiVersion 7 записва стари .ai файлове, а не .ait шаблони
+@msg	Shape Builder: select all paths you want to merge	Shape Builder: изберете всички контури, които искате да слеете
+@msg	`groupColors` must be an array	`groupColors` трябва да е масив
+@msg	`preserve` must be an object	`preserve` трябва да е обект
+@msg	`{key}` must be an array	`{key}` трябва да е масив
+@msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` трябва да е цвят във формат #rrggbb или име на цвят на слой
+@msg	unknown Live Paint option `{key}`	непозната опция на Live Paint `{key}`
+@msg	unknown Shape Builder option `{key}`	непозната опция на Shape Builder `{key}`
+@msg	`{key}` must be a profile name or null	`{key}` трябва да е име на профил или null
+@msg	`top` and `below` can't both be true	`top` и `below` не могат да са едновременно true
+@msg	`select` must be true or false	`select` трябва да е true или false
+@msg	`minAnchors` and `maxAnchors` must be whole numbers	`minAnchors` и `maxAnchors` трябва да са цели числа
+@msg	`{key}` must be a number not below 0	`{key}` трябва да е число не по-малко от 0
+@msg	`{key}` must be four numbers not below 0: [tl, tr, br, bl]	`{key}` трябва да са четири числа не по-малки от 0: [tl, tr, br, bl]
+@msg	`{key}` must be [x, y, width, height]: four finite numbers, width and height not negative	`{key}` трябва да е [x, y, width, height]: четири крайни числа, като width и height не са отрицателни
+@msg	`{min_key}` is greater than `{max_key}`	`{min_key}` е по-голямо от `{max_key}`
+@msg	give at least one of `name`, `kind`, `text`, `within`, `intersects`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `minThickness`, `maxThickness`, `minArea`, `maxArea`, `minAnchors`, `maxAnchors`	задайте поне едно от `name`, `kind`, `text`, `within`, `intersects`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `minThickness`, `maxThickness`, `minArea`, `maxArea`, `minAnchors`, `maxAnchors`
+@msg	`mode` must be grayscale, rgb, hsb, cmyk or websafe	`mode` трябва да е grayscale, rgb, hsb, cmyk или websafe
+@msg	`view` must be wheel or box	`view` трябва да е wheel или box
+@msg	`channel` must be hue, saturation, brightness, red, green or blue	`channel` трябва да е hue, saturation, brightness, red, green или blue
+@msg	a process color can't colorize a grayscale image with transparency: use a spot color, black or white	процесен цвят не може да оцвети изображение в сивата гама с прозрачност: използвайте специален цвят, черно или бяло
+@msg	`name` is empty	`name` е празно
+@msg	`newName` is empty	`newName` е празно
+@msg	`{name}` is a built-in preset and can't change: save it under another name	`{name}` е вградена предварителна настройка и не може да се променя: запазете я под друго име
+@msg	`{name}` is a built-in preset and stays	`{name}` е вградена предварителна настройка и остава
+@msg	`guideLabel` is null, a layer color's name or #rrggbb	`guideLabel` е null, име на цвят на слой или #rrggbb
+@msg	the Color Picker is not open	Изборът на цвят не е отворен
+@msg	the Simplify slider is not open	плъзгачът Simplify не е отворен
+@msg	the Smooth slider is not open	плъзгачът Smooth не е отворен
+@msg	the screen color sampler is already open	пипетата за цвят от екрана вече е отворена
+@msg	this system has no screen color sampler	тази система няма пипета за цвят от екрана
+@msg	the screen color sampler did not answer	пипетата за цвят от екрана не отговори
+@msg	the screen color sampler failed	пипетата за цвят от екрана не успя
+@msg	action step {_1} (`{id}`) failed: {reason}	стъпка {_1} от действието (`{id}`) не успя: {reason}
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): it is written with a UserUnit of {unit}, so apps that ignore UserUnit show it that many times smaller	страницата на работната област {n} е {size}, по-дълга от ограничението на PDF за страница от 14 400 pt (200 in): записва се с UserUnit {unit}, затова приложенията, които игнорират UserUnit, я показват толкова пъти по-малка
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): it is written with a UserUnit of {unit}, so apps that ignore UserUnit show it that many times smaller: turn on Write pages longer than 200 in at full size in points	страницата на работната област {n} е {size}, по-дълга от ограничението на PDF за страница от 14 400 pt (200 in): записва се с UserUnit {unit}, затова приложенията, които игнорират UserUnit, я показват толкова пъти по-малка: включете Записване на страници, по-дълги от 200 in, в пълен размер в точки
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): {label} pages are written without a UserUnit, in points, and apps that keep to the limit cut the page to 200 in	страницата на работната област {n} е {size}, по-дълга от ограничението на PDF за страница от 14 400 pt (200 in): страниците на {label} се записват без UserUnit, в точки, а приложенията, които спазват ограничението, отрязват страницата до 200 in
+@msg	PDF 1.5 has no UserUnit, which a page longer than 14,400 pt (200 in) needs to keep its size: the file is written as PDF 1.6	PDF 1.5 няма UserUnit, който е нужен на страница, по-дълга от 14 400 pt (200 in), за да запази размера си: файлът се записва като PDF 1.6
+@msg	PDF 1.4 has no UserUnit, which a page longer than 14,400 pt (200 in) needs to stay within PDF/A-2's page limit of 14,400 units: the file is written as PDF 1.6	PDF 1.4 няма UserUnit, който е нужен на страница, по-дълга от 14 400 pt (200 in), за да се побере в ограничението на PDF/A-2 от 14 400 единици за страница: файлът се записва като PDF 1.6
+@msg	the page of artboard {n} is {size}, too long and narrow for PDF's page sides of 3 to 14,400 units: it is written with a UserUnit of {unit}, which keeps the short side at 3 units or more, and apps that keep to the limit cut the long side to 14,400 units	страницата на работната област {n} е {size}, твърде дълга и тясна за страничните размери на PDF от 3 до 14 400 единици: записва се с UserUnit {unit}, който запазва късата страна на 3 единици или повече, а приложенията, които спазват ограничението, отрязват дългата страна до 14 400 единици
+@msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	файловете {label} съдържат реални числа до {max}, а страницата на работната област {n}, дълга {side} pt, се нуждае от по-големи: изберете PDF 1.6 или по-нов без стандарт PDF/X, или по-малка работна област
+@msg	line {line}: value for `{var}` must be true or false	ред {line}: стойността за `{var}` трябва да е true или false
+@msg	line {line}: value for `{var}` is longer than {MAX_GRAPH_CSV} bytes	ред {line}: стойността за `{var}` е по-дълга от {MAX_GRAPH_CSV} байта
+@msg	the perspective grid is hidden	перспективната мрежа е скрита
+@msg	Automatic Plane Positioning is off: turn on anchorPoint or gridlineIntersection (perspective.widget.options)	Автоматичното позициониране на равнината е изключено: включете anchorPoint или gridlineIntersection (perspective.widget.options)
+@msg	anchorPoint must be true or false	anchorPoint трябва да е true или false
+@msg	gridlineIntersection must be true or false	gridlineIntersection трябва да е true или false
+@msg	tolerance must be 0 or more	tolerance трябва да е 0 или повече
+@msg	give `at` or `clear`, not both	задайте `at` или `clear`, но не и двете
+@msg	`points` must be two or three [x, y] pairs of numbers	`points` трябва да са две или три двойки [x, y] от числа
+@msg	direct-select two or three anchor points, or give `points`	изберете с директен избор две или три опорни точки, или задайте `points`
+@msg	no circle passes through these points: two are the same or all three lie on one line	през тези точки не минава окръжност: две са еднакви или и трите лежат на една права
+@msg	`{file}` isn't a Pluma document, a PDF or a PDF-compatible .ai file	`{file}` не е документ на Pluma, PDF или PDF-съвместим .ai файл
+@msg	no saved preset named `{name}`	няма запазена предварителна настройка с име `{name}`
+@msg	no saved preset named `{name}` to rename	няма запазена предварителна настройка с име `{name}`, която да бъде преименувана
+@msgplural	Loaded “{name}”: {n} step has an unknown command and was kept: “{action}”, step {step}, `{command}`|Loaded “{name}”: {n} steps have unknown commands and were kept; the first: “{action}”, step {step}, `{command}`	Заредено „{name}“: {n} стъпка има непозната команда и беше запазена: „{action}“, стъпка {step}, `{command}`|Заредено „{name}“: {n} стъпки имат непознати команди и бяха запазени; първата: „{action}“, стъпка {step}, `{command}`
+@msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: справката би била по-голяма от {MAX_BYTES} байта
+@msg	`{file}` has no swatches of its own	`{file}` няма собствени образци
+@msg	`{_1}` has pattern swatches, which a .vcswatches file can't hold	`{_1}` има образци с шарка, които .vcswatches файл не може да съдържа
+@msg	node {_1} is on a locked artboard	възел {_1} е върху заключена работна област
+@msg	not a PICT file	не е PICT файл
+@msg	thumbnail: no page {n} (the file has 1)	миниатюра: няма страница {n} (файлът има 1)
+@msg	the SVG's style sheets take too long to match	таблиците със стилове на SVG се съпоставят твърде дълго
+@msg	the SVG's styles expand to more than {0} MB	стиловете на SVG се разгъват до повече от {0} MB
+@msg	select an Objects on Path group	изберете група Objects on Path
+@msg	choose the object to detach with its Select/Move widget	изберете обекта за откачане с неговия уиджет Select/Move
+@msg	a path inside a compound path, blend, envelope, repeat or Intertwine group can't take objects	контур в съставен контур, преливане, обвивка, повторение или група Intertwine не може да приема обекти
+@msg	a clipping path can't take objects	изрязващ контур не може да приема обекти
+@msg	objects inside a blend, envelope, repeat or Intertwine group can't be attached to a path	обекти в преливане, обвивка, повторение или група Intertwine не могат да бъдат прикачени към контур
+@msg	a clipping path can't be attached to a path	изрязващ контур не може да бъде прикачен към контур
+@msg	`background` must be edges, corners or colors	`background` трябва да е edges, corners или colors
+@msg	`match` must be distance or channels	`match` трябва да е distance или channels
+@msg	`{key}` must be from 0 to 100	`{key}` трябва да е от 0 до 100
+@msg	`colors` must list 1 to 16 colors, each hex (#rrggbb or #rgb) or black, white, red, green or blue	`colors` трябва да изброява от 1 до 16 цвята, всеки шестнадесетичен (#rrggbb или #rgb) или black, white, red, green или blue
+@msg	the linked image shows its preview: embed or relink it first	свързаното изображение показва своя преглед: първо го вградете или свържете отново
+@msg	a CMYK image has no transparency to set	CMYK изображение няма прозрачност, която да се задава
+@msg	every pixel matches the background: no image would be left	всеки пиксел съвпада с фона: не би останало изображение
+@msg	an image of {w} × {h} pixels is too large to change	изображение от {w} × {h} пиксела е твърде голямо, за да се променя
+@msg	select an image with a color mask	изберете изображение с цветна маска
+@msg	the color mask's settings are out of range	настройките на цветната маска са извън диапазона
+@msg	a CMYK image can't take a color mask	CMYK изображение не може да приема цветна маска
+@msg	the mask would hide every pixel	маската би скрила всеки пиксел
+@msg	Recolor completed; {locked} and {hidden} were left unchanged	Прецветяването приключи; {locked} и {hidden} бяха оставени непроменени
+@msg	Recolor completed; {objects} were left unchanged	Прецветяването приключи; {objects} бяха оставени непроменени
+@msg	Recolor completed; {objects} was left unchanged	Прецветяването приключи; {objects} беше оставен непроменен
+@msg	1 locked object	1 заключен обект
+@msg	{n} locked objects	{n} заключени обекта
+@msg	1 hidden object	1 скрит обект
+@msg	{n} hidden objects	{n} скрити обекта
+@msg	step {step} of “{action}” runs the unknown command `{command}`	стъпка {step} от „{action}“ изпълнява непознатата команда `{command}`
+@msg	`{panel}` has no display sizes to cycle	`{panel}` няма размери на показване, между които да се превключва
+@msg	the panels are not shown	панелите не са показани
+@msg	panels can't be shown in Presentation Mode	панелите не могат да се показват в режим на презентация
+@msg	unknown preset `{name}`: not a built-in or saved preset (see imageTrace.presets)	непозната предварителна настройка `{name}`: не е вградена или запазена предварителна настройка (вижте imageTrace.presets)
+@msg	more than {MAX_CSV_ROWS} data sets: Import Data Sets reads at most {MAX_CSV_ROWS}	повече от {MAX_CSV_ROWS} набора от данни: Импортирането на набори от данни чете най-много {MAX_CSV_ROWS}
+@msg	more than {MAX_CSV_COLS} variables: Import Data Sets reads at most {MAX_CSV_COLS}	повече от {MAX_CSV_COLS} променливи: Импортирането на набори от данни чете най-много {MAX_CSV_COLS}
+variable-kind	Visibility	Видимост
+variable-kind	Linked File	Свързан файл
+variable-kind	Graph Data	Данни на графика
+variable-kind	Unknown	Неизвестен
+variable-list-two	{0}, {1}	{0}, {1}
+variable-list-middle	{0}, {1}	{0}, {1}
+variable-list-end	{0}, {1}	{0}, {1}
+@msg	`{key}: {top}` and `options.{key}: {inner}` disagree: give the option once	`{key}: {top}` и `options.{key}: {inner}` си противоречат: задайте опцията само веднъж
+@msg	{_1} is an exporter (File › Export › Export As…)	{_1} е експортиращ модул (Файл › Експортиране › Експортиране като…)
+@msg	`documentData` is {size} bytes (limit {MAX_DOCUMENT_DATA})	`documentData` е {size} байта (ограничение {MAX_DOCUMENT_DATA})
+@msg	a line or other open path that encloses no area does not change the result's shape; to include it, apply Object › Path › Outline Stroke to it first	права или друг отворен контур, който не огражда площ, не променя формата на резултата; за да го включите, първо му приложете Обект › Контур › Контур на щриха
+@msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	{label} даде празен резултат: права или друг отворен контур не огражда площ; за да го включите, първо му приложете Обект › Контур › Контур на щриха
+@msgplural	Unembedded {n} image to {folder}|Unembedded {n} images to {folder}	Освободено е {n} изображение в {folder}|Освободени са {n} изображения в {folder}
+@msg	every numbered name for {name} is taken in that folder	всяко номерирано име за {name} е заето в тази папка
+@msg	Presentation Mode hides the toolbars: change the screen mode to show them	Режимът на презентация скрива лентите с инструменти: променете режима на екрана, за да ги покажете
+@msg	Tab has hidden the toolbars: press Tab to show them	Tab скри лентите с инструменти: натиснете Tab, за да ги покажете
+@msg	a mask that covers several layers comes in as a clipping group in each layer it covers	маска, която покрива няколко слоя, се зарежда като изрязваща група във всеки слой, който покрива
+@msg	a graph's records don't end where they should: its art was read as it is	записите на графиката не свършват където трябва: изображението ѝ беше прочетено такова, каквото е
+@msg	`{w}` takes no operands	`{w}` не приема операнди
+@msg	a wraparound group is inside a compound path	група за обвиване е вътре в съставен контур
+@msg	it ends inside a multi-layer mask	завършва вътре в многослойна маска
+@msg	a multi-layer mask's operators are out of order	операторите на многослойна маска са в неправилен ред
+@msg	a multi-layer mask needs one clipping path	многослойната маска се нуждае от един изрязващ контур
+@msg	a group crosses a multi-layer mask	група пресича многослойна маска
+@msg	graphs come in as plain art, without their data or settings	графиките се зареждат като обикновено изображение, без техните данни и настройки
+@msg	the active document changed while the question was open; nothing was deleted	активният документ се промени, докато въпросът беше отворен; нищо не беше изтрито
+@msg	The link is inside a symbol, graph design, pattern or opacity mask and has no place on the canvas	Връзката е вътре в символ, дизайн на графика, шарка или маска за прозрачност и няма място на платното
+@msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	изображението на дизайн на графика в серия на графика се прерисува от дизайна: редактирайте дизайна, за да го промените
+@msg	source must be the id of a Shaper Group's original shape	source трябва да е идентификаторът на оригиналната форма на Shaper Group
+@msg	group must be the id of a Shaper Group	group трябва да е идентификаторът на Shaper Group
+@msg	the shape is not an editable original shape of that Shaper Group	формата не е редактируема оригинална форма на тази Shaper Group
+@msg	id {value} is a layer, not an object	идентификатор {value} е слой, а не обект
+@msg	id {value} is a layer, not an object; move layers with layer.move	идентификатор {value} е слой, а не обект; преместването на слоеве става с layer.move
+@msg	a linked JavaScript file is outside the read roots	свързан JavaScript файл е извън коренните папки за четене
+@msg	a linked image file is outside the read roots	свързан файл с изображение е извън коренните папки за четене
+@msg	a linked file's export folder is outside the read roots	папката за експортиране на свързан файл е извън коренните папки за четене
+@msg	a linked file's editing data can't be read to check it against the read roots	данните за редактиране на свързан файл не могат да бъдат прочетени, за да се сверят с коренните папки за четене
+@msg	the PCX file is cut short	PCX файлът е отрязан
+@msg	the PCX file's header is damaged	заглавката на PCX файла е повредена
+@msg	PCX files with {bits}-bit pixels in {planes} planes can't be read	PCX файлове с {bits}-битови пиксели в {planes} равнини не могат да бъдат четени
+@msg	the Pixar file is cut short	Pixar файлът е отрязан
+@msg	the Pixar file's header is damaged	заглавката на Pixar файла е повредена
+@msg	the Pixar file's image data is damaged	данните за изображението на Pixar файла са повредени
+@msg	the JPEG 2000 file can't be read	JPEG 2000 файлът не може да бъде прочетен
+@msg	the JPEG 2000 file has an unsupported color space or JPX content	JPEG 2000 файлът има неподдържано цветово пространство или JPX съдържание
+@msg	the HEIC or HEIF file can't be read	HEIC или HEIF файлът не може да бъде прочетен
+@msg	the HEIC or HEIF file holds a kind of image that can't be read	HEIC или HEIF файлът съдържа вид изображение, който не може да бъде прочетен
+@msg	HEIC and HEIF images can't be opened in this build	HEIC и HEIF изображения не могат да се отварят в тази компилация
+@msg	the JPEG XL file is cut short	JPEG XL файлът е отрязан
+@msg	the JPEG XL container is too large to read	JPEG XL контейнерът е твърде голям, за да бъде прочетен
+@msg	CMYK JPEG XL images can't be read	CMYK JPEG XL изображения не могат да бъдат четени
+@msg	the JPEG XL file can't be read: {e}	JPEG XL файлът не може да бъде прочетен: {e}
+@msg	Extrude & Bevel	Екструдиране и скосяване
+@msg	Revolve	Въртене
+@msg	Inflate	Надуване
+@msg	Rotate	Завъртане
+@msg	Extrude & Bevel (Classic)	Екструдиране и скосяване (класическо)
+@msg	Revolve (Classic)	Въртене (класическо)
+@msg	Rotate (Classic)	Завъртане (класическо)
+@msg	This effect	Този ефект
+@msg	clipping paths	изрязващи контури
+@msg	other objects	други обекти
+@msg	{label} requires a group holding a shape with at least two anchors	{label} изисква група, съдържаща форма с поне две опорни точки
+@msg	Revolve requires a group holding a shape with at least two anchors	Въртенето изисква група, съдържаща форма с поне две опорни точки
+@msg	Revolve requires a shape with at least two anchors	Въртенето изисква форма с поне две опорни точки
+@msg	{label} on a group needs paths, compound paths, type, groups, clipping groups, blends and symbol instances: release or expand its {what} first.	{label} върху група изисква контури, съставни контури, текст, групи, изрязващи групи, преливания и екземпляри на символи: първо освободете или разширете нейните {what}.
+@msg	{label} on a group takes at most {MAX_MEMBERS} objects	{label} върху група приема най-много {MAX_MEMBERS} обекта
+@msg	A 3D effect on a group or layer goes on the group itself, not on its fill or stroke	3D ефект върху група или слой се прилага върху самата група, а не върху нейното запълване или щрих
+@msg	a 3D effect on a group's fill or stroke draws nothing	3D ефект върху запълването или щриха на група не рисува нищо
+@msg	a 3D effect on a group's fill or stroke draws nothing to export	3D ефект върху запълването или щриха на група не рисува нищо за експортиране
+@msg	The 3D object is too complex to export	3D обектът е твърде сложен за експортиране
+@msg	give one <filter> element	задайте един елемент <filter>
+@msg	the <filter> element needs an id, the filter's name	елементът <filter> се нуждае от id, името на филтъра
+@msg	an SVG filter's id is at most {MAX_NAME} characters	id на SVG филтър е най-много {MAX_NAME} знака
+@msg	<{_1}> isn't an element of an SVG filter	<{_1}> не е елемент на SVG филтър
+@msg	an SVG filter has no event attributes such as {_1}	SVG филтър няма атрибути за събития като {_1}
+@msg	an SVG filter's images are PNG, JPEG, GIF or WebP data: URLs	изображенията на SVG филтър са data: URL адреси на PNG, JPEG, GIF или WebP
+@msg	the SVG filter isn't valid XML: {e}	SVG филтърът не е валиден XML: {e}
+@msg	feTurbulence's numOctaves is at most {MAX_OCTAVES}	numOctaves на feTurbulence е най-много {MAX_OCTAVES}
+@msg	{what} is at most {max}	{what} е най-много {max}
+@msg	feConvolveMatrix's order	редът на feConvolveMatrix
+@msg	feMorphology's radius	радиусът на feMorphology
+@msg	a blur's stdDeviation	stdDeviation на размиването
+@msg	the SVG filter has no primitives	SVG филтърът няма примитиви
+@msg	an SVG filter has at most {MAX_PRIMITIVES} primitives	SVG филтър има най-много {MAX_PRIMITIVES} примитива
+@msg	the SVG filter is too large once its attributes are written out	SVG филтърът е твърде голям, след като атрибутите му бъдат записани
+@msg	an SVG filter's images have at most {MAX_IMAGE_PIXELS} pixels in all	изображенията на SVG филтър имат най-много {MAX_IMAGE_PIXELS} пиксела общо
+@msg	the SVG filter can't be drawn: check its primitives and their inputs	SVG филтърът не може да бъде нарисуван: проверете неговите примитиви и входове
+@msg	an SVG filter's elements nest at most {MAX_DEPTH} deep	елементите на SVG филтър са вложени най-много на {MAX_DEPTH} нива
+@msg	an SVG filter is at most {_1} KB	SVG филтър е най-много {_1} KB
+@msg	the object has no 3D effect (Extrude & Bevel, Revolve, Inflate or Rotate)	обектът няма 3D ефект (Екструдиране и скосяване, Въртене, Надуване или Завъртане)
+@msg	`render` must be an object holding only `mode`, set to shaded or wireframe	`render` трябва да е обект, съдържащ само `mode`, зададен на shaded или wireframe
+@msg	its 3D effect builds no solid	неговият 3D ефект не изгражда плътно тяло
+@msg	bevel must be none or one of {_1}	bevel трябва да е none или едно от {_1}
+@msg	{_1} can't build solids from this art: its symbol instances, blends and clipping groups hold too many objects	{_1} не може да изгражда плътни тела от това изображение: неговите екземпляри на символи, преливания и изрязващи групи съдържат твърде много обекти
+@msg	{label} can't build a solid from the instance of symbol "{symbol}": the symbol's art isn't available	{label} не може да изгради плътно тяло от екземпляра на символа „{symbol}“: изображението на символа не е налично
+@msg	{_1}: the clipping path is too complex to cut the art with	{_1}: изрязващият контур е твърде сложен, за да се изреже изображението с него
+@msg	{_1} takes at most {MAX_MEMBERS} objects	{_1} приема най-много {MAX_MEMBERS} обекта
+@msg	{_1} can't build solids from art nested more than {MAX_DEPTH} levels deep	{_1} не може да изгражда плътни тела от изображение, вложено на повече от {MAX_DEPTH} нива
+@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	Запълването на Въртене е твърде сложно за тази повърхност; намалете Сегментите или опростете градиента
+@msg	Revolve edge must be left or right	edge на Въртене трябва да е left или right
+@msg	Revolve cap must be a boolean	cap на Въртене трябва да е булева стойност
+@msg	the revolved object has no fill or stroke	завъртяният обект няма запълване или щрих
+@msg	lightColor must be an opaque RGB color in #rrggbb form	lightColor трябва да е непрозрачен RGB цвят във формат #rrggbb
+@msg	lights must contain one to ten lights	lights трябва да съдържа от една до десет светлини
+@msg	each light must be an object	всяка светлина трябва да е обект
+@msg	unknown light setting: use color, intensity, rotation, height, softness or behind	непозната настройка на светлина: използвайте color, intensity, rotation, height, softness или behind
+@msg	light {key} must be a number from {min} to {max}	{key} на светлината трябва да е число от {min} до {max}
+@msg	light color must use opaque #rrggbb	color на светлината трябва да е непрозрачен #rrggbb
+@msg	light behind must be true or false	behind на светлината трябва да е true или false
+@msg	shadow must be true or false	shadow трябва да е true или false
+@msg	shadowPosition must be behind or below	shadowPosition трябва да е behind или below
+@msg	{key} must be a number from {min} to {max}	{key} трябва да е число от {min} до {max}
+@msg	each of `{GRAPHICS}` must be an object	всеки от `{GRAPHICS}` трябва да е обект
+@msg	`{GRAPHICS}` entries take symbol, face, x, y, scale and rotation, not `{k}`	записите на `{GRAPHICS}` приемат symbol, face, x, y, scale и rotation, а не `{k}`
+@msg	each of `{GRAPHICS}` needs `symbol`, the name of a symbol	всеки от `{GRAPHICS}` се нуждае от `symbol`, името на символ
+@msg	`{GRAPHICS}` face must be front, back or side	face на `{GRAPHICS}` трябва да е front, back или side
+@msg	`{GRAPHICS}` {key} must be a number from {lo} to {hi}	{key} на `{GRAPHICS}` трябва да е число от {lo} до {hi}
+@msg	`{GRAPHICS}` must be an array	`{GRAPHICS}` трябва да е масив
+@msg	Graphics map onto the Plane, Extrude and Revolve object types	Графиките се налагат върху типовете обекти Равнина, Екструдиране и Въртене
+	Graphics map onto the Plane, Extrude and Revolve object types.	Графиките се налагат върху типовете обекти Равнина, Екструдиране и Въртене.
+@msg	Revolve maps graphics onto its side: map them onto the front	Въртенето налага графиките върху своята страна: наложете ги върху предната
+@msg	The graphics are too complex for this surface: simplify the symbols' art or reduce Segments	Графиките са твърде сложни за тази повърхност: опростете изображението на символите или намалете Сегментите
+@msg	`{GRAPHICS}` takes at most {MAX_GRAPHICS} graphics	`{GRAPHICS}` приема най-много {MAX_GRAPHICS} графики
+@msg	A plane has one face: map its graphics onto the front	Равнината има една страна: наложете нейните графики върху предната
+@msg	The graphics are too complex: simplify the symbols' art	Графиките са твърде сложни: опростете изображението на символите
+@msg	A graphic's art may be nested at most {MAX_LEVELS} levels deep: simplify the symbol's art	Изображението на графика може да е вложено най-много на {MAX_LEVELS} нива: опростете изображението на символа
+@msg	A graphic's art may nest symbols at most {MAX_NESTING} levels deep: simplify the symbol's art	Изображението на графика може да влага символи най-много на {MAX_NESTING} нива: опростете изображението на символа
+@msg	A graphic's art holds too many objects: simplify the symbol's art	Изображението на графика съдържа твърде много обекти: опростете изображението на символа
+@msg	A graphic draws at most {MAX_PIECES} fills and strokes: simplify the symbol's art	Графика рисува най-много {MAX_PIECES} запълвания и щриха: опростете изображението на символа
+@msg	`surface` must be one of {_1}	`surface` трябва да е едно от {_1}
+@msg	{label} draws the source art for this object instead of its 3D surface	{label} рисува изходното изображение за този обект вместо неговата 3D повърхност
+@msg	{label} draws no faces for this object	{label} не рисува страни за този обект
+@msg	the wireframe has more than {MAX_WIRE_EDGES} edges	каркасът има повече от {MAX_WIRE_EDGES} ръба
+@msg	the params must be an object, not {got}	параметрите трябва да са обект, а не {got}
+@msg	unknown parameter `{path}`; the object takes no keys	непознат параметър `{path}`; обектът не приема ключове
+@msg	unknown parameter `{path}`; it takes: {keys}	непознат параметър `{path}`; приема: {keys}
+@msg	missing `{path}`	липсва `{path}`
+@msg	`{path}` must be {expected}, not {got}	`{path}` трябва да е {expected}, а не {got}
+@msg	`{path}` is nested too deeply	`{path}` е вложен твърде дълбоко
+@msg	{path}: not a PNG, JPEG, WebP, TIFF or BMP image	{path}: не е PNG, JPEG, WebP, TIFF или BMP изображение
+@msg	the image is {iw} × {ih} pixels and the artboard at that width is {rw} × {rh} pixels: their proportions differ	изображението е {iw} × {ih} пиксела, а работната област при тази ширина е {rw} × {rh} пиксела: пропорциите им се различават
+@msg	`threshold` must be a number from 0 to 1	`threshold` трябва да е число от 0 до 1
+@msg	background {v}: a color such as "#808080"	фон {v}: цвят като "#808080"
+@msg	comparing with an image file isn't available in the browser	сравняването с файл с изображение не е налично в браузъра
+@msg	Import reads a data source file ending in .csv, .tsv, .txt or .xml	Импортът чете файл с източник на данни, завършващ на .csv, .tsv, .txt или .xml
+@msg	{k} has control characters	{k} съдържа управляващи знаци
+@msg	{k} has control characters or line breaks	{k} съдържа управляващи знаци или нови редове
+@msg	columns {first} and {column} both name the variable `{name}`	колони {first} и {column} назовават една и съща променлива `{name}`
+@msg	nothing in data set {name} was applied: no object is bound to a variable it has a value for	нищо от набора от данни {name} не е приложено: няма обект, свързан с променлива, за която има стойност
+@msg	no bound object reports a value (locked objects and embedded images report none)	никой свързан обект не съобщава стойност (заключените обекти и вградените изображения не съобщават)
+@msg	a mask has more than one art block	маската има повече от един блок с графика
+@msg	mask art ends outside a mask dictionary	графиката на маската завършва извън речник на маска
+@msg	cancelled; nothing was changed	отказано; нищо не е променено
+@msg	a linked image can't become a gradient mesh: embed it first	свързано изображение не може да стане градиентна мрежа: първо го вградете
+@msg	the image has no usable size or position	изображението няма използваем размер или позиция
+@msg	the image's pixels can't be read	пикселите на изображението не могат да се прочетат
+@msg	Persistent libraries not found: {files}	Не са намерени постоянните библиотеки: {files}
+@msg	`{given}` isn't a library panel (see window.swatchLibrary)	`{given}` не е панел с библиотека (вижте window.swatchLibrary)
+@msg	library panel `{given}` isn't open	панелът с библиотека `{given}` не е отворен
+@msg	too many changed shortcuts	твърде много променени клавишни комбинации
+@msg	library panel `{given}` isn't missing its library	панелът с библиотека `{given}` не е без своята библиотека
+@msg	too many library panels were opened in this session	твърде много панели с библиотеки са отворени в тази сесия
+@msg	The image is {_1} × {_2} pixels, more than {LARGE_TRACE_SIDE} on a side: it is traced, but more slowly. A lower-fidelity preset or a smaller copy of the image traces faster.	Изображението е {_1} × {_2} пиксела, повече от {LARGE_TRACE_SIDE} по една страна: ще бъде трасирано, но по-бавно. По-бърза трасировка се получава с настройка с по-ниска точност или с по-малко копие на изображението.
+@msg	The image was traced at {_1} × {_2} pixels, scaled down from {_3} × {_4} ({_5} megapixels at most).	Изображението е трасирано при {_1} × {_2} пиксела, намалено от {_3} × {_4} (най-много {_5} мегапиксела).
+@msg	byColor must be true or false	byColor трябва да е true или false
+@msg	byColor can't split Auto Grouping groups: trace without Auto Grouping	byColor не може да разделя групи на автоматичното групиране: трасирайте без автоматично групиране
+@msg	byColor can't regroup a trace with a live Pathfinder effect: expand without byColor	byColor не може да прегрупира трасировка с активен ефект Pathfinder: разгънете без byColor
+@msg	Flat Logo mode does not use keepColors: it traces the colors named in logoColors, or the colors it finds.	Режимът Плосък логотип не използва keepColors: той трасира цветовете, посочени в logoColors, или цветовете, които намери.
+@msg	Nothing was traced: none of the colors the trace found matches keepColors ({_1}).	Нищо не е трасирано: нито един от цветовете, намерени при трасирането, не съвпада с keepColors ({_1}).
+@msg	Nothing was traced: Ignore Color leaves out every area of the colors keepColors lists.	Нищо не е трасирано: Игнориране на цвят изключва всички области с цветовете от keepColors.
+@msg	Nothing was traced: the colors that match keepColors produce no paths.	Нищо не е трасирано: цветовете, които съвпадат с keepColors, не дават контури.
+@msg	keepColors: none of the colors the trace found matches {c}, so nothing of it is traced.	keepColors: нито един от цветовете, намерени при трасирането, не съвпада с {c}, затова нищо от него не е трасирано.
+@msg	`colorGroup` needs `library: "document"`	`colorGroup` изисква `library: "document"`
+@msg	`colorGroup` needs `palette: "documentLibrary"`	`colorGroup` изисква `palette: "documentLibrary"`
+@msg	`colorGroup` needs `mode: "color"`	`colorGroup` изисква `mode: "color"`
+@msg	no color group `{name}` in the document (see swatch.list)	в документа няма цветова група `{name}` (вижте swatch.list)
+@msg	Flat Logo traced the image at {_1} × {_2} pixels, averaged down from {_3} × {_4}.	Плосък логотип трасира изображението при {_1} × {_2} пиксела, усреднено от {_3} × {_4}.
+@msg	`{name}`: Minimum must not exceed Desired, nor Desired Maximum	`{name}`: Минимумът не трябва да надвишава Желаното, нито Желаният максимум
+@msg	`spread` must be pad, repeat or reflect	`spread` трябва да е pad, repeat или reflect
+@msg	`repeats` must be a whole number from 1 to {MAX_REPEATS}	`repeats` трябва да е цяло число от 1 до {MAX_REPEATS}
+@msg	`spread` applies to linear, radial, conic and diamond gradients	`spread` важи за линейни, радиални, конусни и ромбовидни градиенти
+@msg	{_1} finished, but the document or the plug-in changed meanwhile: run it again	{_1} приключи, но междувременно документът или приставката са се променили: стартирайте отново
+@msg	Running “{name}”…	Изпълнява се „{name}“…
+@msg	a live effect runs while the document is drawn, so it can't be `heavy`	активният ефект се изпълнява, докато документът се рисува, затова не може да бъде `heavy`
+@msg	an exporter always gets an export's budget: leave `budget` out	експортерът винаги получава бюджета на експорта: пропуснете `budget`
+@msg	“{_1}” asks for a heavy budget (each run up to {minutes} minutes and {times} times the usual instructions): a person has to approve it in the desktop app, or pass `allowHeavy: true` in a session started with --allow-plugin-grants	„{_1}“ изисква тежък бюджет (всяко изпълнение до {minutes} минути и {times} пъти повече от обичайните инструкции): трябва да го одобри човек в настолното приложение или да се подаде `allowHeavy: true` в сесия, стартирана с --allow-plugin-grants
+@msg	`name` must be 1-64 printable characters	`name` трябва да е от 1 до 64 печатаеми знака
+@msg	`version`, `description` or `author` is too long	`version`, `description` или `author` е твърде дълго
+@msg	`warnings` must be a list of strings	`warnings` трябва да е списък от низове
+@msg	`{k}` must be one of {_1}	`{k}` трябва да е едно от {_1}
+@msg	`{k}` must be {what}	`{k}` трябва да е {what}
+@msg	an exporter declares 1 to {MAX_EXTENSIONS} `extensions`	експортерът декларира от 1 до {MAX_EXTENSIONS} `extensions`
+@msg	at most {MAX_UNGROUPED} parameters outside groups: give the others a `group`	най-много {MAX_UNGROUPED} параметъра извън групи: дайте на останалите `group`
+@msg	can't encode the input	входът не може да бъде кодиран
+@msg	expected {{"dataBase64": "…"}}	очаква се {{"dataBase64": "…"}}
+@msg	expected {{"objects": [...]}}	очаква се {{"objects": [...]}}
+@msg	export `{name}`: {e}	експорт `{name}`: {e}
+@msg	extension {e} is listed twice	разширението {e} е изброено два пъти
+@msg	extension {e}: use 1-16 lower-case letters and digits, without the dot	разширение {e}: използвайте от 1 до 16 малки букви и цифри, без точка
+@msg	invalid id {_1}: use 1-64 characters from A-Z a-z 0-9 . _ -	невалиден id {_1}: използвайте от 1 до 64 знака от A-Z a-z 0-9 . _ -
+@msg	invalid parameter name {k}	невалидно име на параметър {k}
+@msg	manifest is not UTF-8	манифестът не е в UTF-8
+@msg	manifest is too long (limit {MAX_MANIFEST_BYTES} bytes)	манифестът е твърде дълъг (лимит {MAX_MANIFEST_BYTES} байта)
+@msg	manifest is {_1} bytes (limit {MAX_MANIFEST_BYTES})	манифестът е {_1} байта (лимит {MAX_MANIFEST_BYTES})
+@msg	module is {_1} bytes (limit {_2})	модулът е {_1} байта (лимит {_2})
+@msg	needs approval: it asks for {0}, which the user grants when installing it on its own	изисква одобрение: иска {0}, което потребителят предоставя при самостоятелното инсталиране
+@msg	not JSON: {e}	не е JSON: {e}
+@msg	not a WebAssembly binary (missing \0asm header)	не е двоичен файл на WebAssembly (липсва заглавие \0asm)
+@msg	parameter `{k}`: {what}	параметър `{k}`: {what}
+@msg	parameter `{name}`: {what}	параметър `{name}`: {what}
+@msg	plug-in parameters must be a JSON object	параметрите на приставката трябва да са JSON обект
+@msg	the module must export its linear memory as `memory`	модулът трябва да експортира линейната си памет като `memory`
+@msg	the objects to change are no longer in the document	обектите за промяна вече не са в документа
+@msg	the runtime panicked	изпълнителната среда е аварирала
+@msg	unexpected host trap	неочакван капан на хоста
+@msg	vc_abi_version returned {v}; this host implements version {ABI_VERSION}	vc_abi_version върна {v}; този хост имплементира версия {ABI_VERSION}
+@msg	vc_alloc returned 0 (out of memory)	vc_alloc върна 0 (недостиг на памет)
+@msg	vc_alloc returned a block outside memory	vc_alloc върна блок извън паметта
+@msg	vc_run returned error code {packed}	vc_run върна код за грешка {packed}
+@msg	{_1} is not a file	{_1} не е файл
+@msg	{_1} is {_2} bytes (limit {_3})	{_1} е {_2} байта (лимит {_3})
+@msg	{_1} objects (limit {MAX_OBJECTS})	{_1} обекта (лимит {MAX_OBJECTS})
+@msg	{at}: {msg}	{at}: {msg}
+@msg	{what} points outside memory	{what} сочи извън паметта
+@msg	`angle` must be a number	`angle` трябва да е число
+@msg	`aspect` must be from 0.01 to 100	`aspect` трябва да е от 0,01 до 100
+@msg	`axes` must be [a, b, c, d], each from -1000 to 1000, with a·d - b·c at least 0.001 from 0	`axes` трябва да е [a, b, c, d], всяко от -1000 до 1000, като a·d - b·c да е поне на 0,001 от 0
+@msg	`cap` must be "butt", "round" or "square"	`cap` трябва да е "butt", "round" или "square"
+@msg	`fillRule` must be "nonzero" or "evenodd"	`fillRule` трябва да е "nonzero" или "evenodd"
+@msg	`helpUrl` must be an https:// address of at most {MAX_HELP_URL} bytes	`helpUrl` трябва да е адрес с https:// не по-дълъг от {MAX_HELP_URL} байта
+@msg	`help` must be 1-{MAX_HELP} printable characters	`help` трябва да е от 1 до {MAX_HELP} печатаеми знака
+@msg	`id` must be an effect id of 1-{MAX_EFFECT_ID} bytes	`id` трябва да е id на ефект от 1 до {MAX_EFFECT_ID} байта
+@msg	`id` must be the id of an input object	`id` трябва да е id на входен обект
+@msg	`join` must be "miter", "round" or "bevel"	`join` трябва да е "miter", "round" или "bevel"
+@msg	`label` and `group` must be 1-{MAX_LABEL} printable characters	`label` и `group` трябва да са от 1 до {MAX_LABEL} печатаеми знака
+@msg	`maxLength` must be 1-{MAX_TEXT}, and the default no longer	`maxLength` трябва да е от 1 до {MAX_TEXT}, а стойността по подразбиране да не е по-дълга
+@msg	`minItems` and `maxItems` must be 0-{MAX_LIST}, `maxItems` at least 1, and the default that many	`minItems` и `maxItems` трябва да са от 0 до {MAX_LIST}, `maxItems` поне 1, а стойността по подразбиране — толкова
+@msg	`name` must be a string	`name` трябва да е низ
+@msg	`opacity` must be a number	`opacity` трябва да е число
+@msg	`type` must be "path" or "compound"	`type` трябва да е "path" или "compound"
+@msg	`unit` must be 1-{MAX_UNIT} printable characters	`unit` трябва да е от 1 до {MAX_UNIT} печатаеми знака
+@msg	`visibleWhen` lists 1 to {MAX_CONDITION_VALUES} values for `{other}`	`visibleWhen` изброява от 1 до {MAX_CONDITION_VALUES} стойности за `{other}`
+@msg	`visibleWhen` names `{other}`, which isn't a parameter declared before this one	`visibleWhen` назовава `{other}`, който не е параметър, деклариран преди този
+@msg	`visibleWhen` names at most {MAX_CONDITIONS} parameters	`visibleWhen` назовава най-много {MAX_CONDITIONS} параметъра
+@msg	`visibleWhen` takes `{other}`'s values, of a checkbox or a choice	`visibleWhen` приема стойностите на `{other}`, от квадратче за отметка или избор
+@msg	`visible` must be true or false	`visible` трябва да е true или false
+@msg	`{key}` must be a number from {_1} to {_2}	`{key}` трябва да е число от {_1} до {_2}
+@msg	`{key}` must be an array of at most {MAX_ITEMS} entries	`{key}` трябва да е масив от най-много {MAX_ITEMS} елемента
+@msg	a color default must be a color object or a hex string such as "#3a7bd5"	стойността по подразбиране за цвят трябва да е обект на цвят или шестнадесетичен низ като "#3a7bd5"
+@msg	a color object or a hex string such as "#3a7bd5"	обект на цвят или шестнадесетичен низ като "#3a7bd5"
+@msg	a freeform gradient holds at most {MAX_ITEMS} points and lines	свободен градиент съдържа най-много {MAX_ITEMS} точки и линии
+@msg	a freeform gradient line names a point it doesn't have	линия на свободен градиент назовава точка, която не съществува
+@msg	a gradient needs 1-{MAX_ITEMS} stops	градиентът изисква от 1 до {MAX_ITEMS} цветови спирки
+@msg	a list of numbers	списък от числа
+@msg	a list of {min_items} to {max_items} numbers	списък от {min_items} до {max_items} числа
+@msg	a new object needs a `path`	новият обект изисква `path`
+@msg	a number	число
+@msg	a painted live effect returns only `objects`	нарисуваният активен ефект връща само `objects`
+@msg	a painted live effect's piece has only `path`, `fillRule`, `fills` and `strokes`	частта на нарисувания активен ефект има само `path`, `fillRule`, `fills` и `strokes`
+@msg	a read-only object was left out	един обект само за четене е пропуснат
+@msg	a read-only object was left out: return it, as {{"id": …}} alone or as it was given	един обект само за четене е пропуснат: върнете го — само като {{"id": …}} или във вида, в който е даден
+@msg	a string	низ
+@msg	a stroke has only `paint`, `width`, `join`, `cap` and `miterLimit`	щрихът има само `paint`, `width`, `join`, `cap` и `miterLimit`
+@msg	a stroke must be {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}	щрихът трябва да е {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}
+@msg	an effect must be {{"id", "params"?, "visible"?}}	ефектът трябва да е {{"id", "params"?, "visible"?}}
+@msg	an effect on a fill returns only `fills`	ефект върху запълване връща само `fills`
+@msg	an effect on a stroke returns only `strokes`	ефект върху щрих връща само `strokes`
+@msg	an object must be a JSON object	обектът трябва да е JSON обект
+@msg	bad range	невалиден диапазон
+@msg	choices must be 1-64 non-empty, printable strings	изборите трябва да са от 1 до 64 непразни печатаеми низове
+@msg	coordinate out of range (limit ±{MAX_COORD} pt)	координатата е извън диапазона (лимит ±{MAX_COORD} pt)
+@msg	default is not one of the options	стойността по подразбиране не е една от опциите
+@msg	each piece needs a `path`	всяка част изисква `path`
+@msg	is listed twice	е изброено два пъти
+@msg	pattern transform out of range	трансформацията на шарката е извън диапазона
+@msg	read-only field '{field}' changed	полето само за четене „{field}“ е променено
+@msg	stops must be in order of `offset`	спирките трябва да са подредени по `offset`
+@msg	the document has no pattern {pattern}	в документа няма шарка {pattern}
+@msg	the document has no swatch {n}	в документа няма образец {n}
+@msg	`plates` requires a stop linked to a spot swatch	`plates` изисква спирка, свързана със специален образец
+@msg	the output	изходът
+@msg	the path has no anchor points	контурът няма опорни точки
+@msg	too many anchor points (limit {MAX_ANCHORS})	твърде много опорни точки (лимит {MAX_ANCHORS})
+@msg	true or false	true или false
+@msg	a number >= {_1}	число >= {_1}
+@msg	a number > {_1}	число > {_1}
+@msg	a number <= {_1}	число <= {_1}
+@msg	a number < {_1}	число < {_1}
+@msg	a number {_1} to {_2}	число от {_1} до {_2}
+@msg	a number >= {_1} and < {_2}	число >= {_1} и < {_2}
+@msg	a number > {_1} and <= {_2}	число > {_1} и <= {_2}
+@msg	a number > {_1} and < {_2}	число > {_1} и < {_2}
+@msg	a number ({_1})	число ({_1})
+@msg	a number >= {_1} ({_2})	число >= {_1} ({_2})
+@msg	a number > {_1} ({_2})	число > {_1} ({_2})
+@msg	a number <= {_1} ({_2})	число <= {_1} ({_2})
+@msg	a number < {_1} ({_2})	число < {_1} ({_2})
+@msg	a number {_1} to {_2} ({_3})	число от {_1} до {_2} ({_3})
+@msg	a number >= {_1} and < {_2} ({_3})	число >= {_1} и < {_2} ({_3})
+@msg	a number > {_1} and <= {_2} ({_3})	число > {_1} и <= {_2} ({_3})
+@msg	a number > {_1} and < {_2} ({_3})	число > {_1} и < {_2} ({_3})
+@msg	an integer	цяло число
+@msg	an integer >= {_1}	цяло число >= {_1}
+@msg	an integer <= {_1}	цяло число <= {_1}
+@msg	an integer {_1} to {_2}	цяло число от {_1} до {_2}
+@msg	one of {_1}	едно от {_1}
+@msg	an object id (a non-negative integer)	id на обект (неотрицателно цяло число)
+@msg	a list of object ids	списък от id на обекти
+@msg	a color (a string, [r, g, b] or an object)	цвят (низ, [r, g, b] или обект)
+@msg	[x, y] (two numbers)	[x, y] (две числа)
+@msg	an object	обект
+@msg	a list	списък
+@msg	unknown key `{k}`; the keys here are {_1}	непознат ключ `{k}`; ключовете тук са {_1}
+@msg	{_1} is listed twice	{_1} е изброено два пъти
+@msg	{_1} is not the id of an input object	{_1} не е id на входен обект
+@msg	{_1} is read-only	{_1} е само за четене
+@msg	{what} must be from {lo} to {hi}	{what} трябва да е от {lo} до {hi}
+@msg	a color component	цветови компонент
+@msg	a plate	плака
+@msg	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	Автоматизацията поиска да инсталира тази приставка. За да я инсталирате, изберете сами Обект › Приставки › Инсталиране на приставка…
+@msg	“{name}” is another module than the plug-in with id {_1} and would get the settings and cache kept for it: install it with `replace: true` once the user agrees	„{name}“ е друг модул, а не приставката с id {_1}, и би получил настройките и кеша, пазени за нея: инсталирайте я с `replace: true`, след като потребителят се съгласи
+@msg	“{name}” lists `{id}` in `commandAllowlist`, which a plug-in may not call	„{name}“ изброява `{id}` в `commandAllowlist`, което приставка не може да извиква
+@msg	vc_call `{shown}`: {why}	vc_call `{shown}`: {why}
+@msg	vc_call `{shown}`: the manifest's `commandAllowlist` doesn't list it	vc_call `{shown}`: `commandAllowlist` в манифеста не го изброява
+@msg	vc_call `{shown}`: the id or the arguments lie outside the module's memory	vc_call `{shown}`: id или аргументите са извън паметта на модула
+@msg	vc_call `{shown}`: the id or the arguments are not UTF-8	vc_call `{shown}`: id или аргументите не са в UTF-8
+@msg	vc_call `{shown}`: the arguments are not a JSON object	vc_call `{shown}`: аргументите не са JSON обект
+@msg	only a filter with the usual budget declares `commandAllowlist`	само филтър с обичайния бюджет декларира `commandAllowlist`
+@msg	command calls ({MAX_CALLS} calls and {MAX_CALL_BYTES} bytes per run)	извиквания на команди ({MAX_CALLS} извиквания и {MAX_CALL_BYTES} байта на изпълнение)
+@msg	command call size (vc_call `{shown}`: {len} bytes, limit {MAX_CALL_DATA})	размер на извикването на команда (vc_call `{shown}`: {len} байта, лимит {MAX_CALL_DATA})
+@msg	at most {MAX_ALLOWED_COMMANDS} commands in `commandAllowlist`	най-много {MAX_ALLOWED_COMMANDS} команди в `commandAllowlist`
+@msg	a plug-in may not call this command	приставка не може да извиква тази команда
+@msg	`commandAllowlist` needs the permission `commands`, and `commands` needs a `commandAllowlist`	`commandAllowlist` изисква разрешението `commands`, а `commands` изисква `commandAllowlist`
+@msg	`commandAllowlist` names `{shown}`, which is not a command id or is listed twice	`commandAllowlist` назовава `{shown}`, което не е id на команда или е изброено два пъти
+@msg	permission `{permission}` needs plug-in API level {PROGRESS_API}: give `api` {PROGRESS_API}	разрешението `{permission}` изисква ниво {PROGRESS_API} на API на приставките: задайте `api` {PROGRESS_API}
+@msg	the module imports `env.{name}` with another type than the host's: it is {signature}	модулът импортира `env.{name}` с тип, различен от този на хоста: той е {signature}
+@msg	the module imports `env.{name}`, which a plug-in may use only at plug-in API level {PROGRESS_API} (`api` {PROGRESS_API}) and with the permission `{permission}`	модулът импортира `env.{name}`, което приставка може да използва само при ниво {PROGRESS_API} на API на приставките (`api` {PROGRESS_API}) и с разрешението `{permission}`
+@msg	the module imports `{from}.{name}`, which the host doesn't offer: a plug-in may import only the `env.vc_*` functions that docs/plugins.md lists (plug-in API level 2), and no WASI, files or network	модулът импортира `{from}.{name}`, което хостът не предлага: приставка може да импортира само функциите `env.vc_*`, изброени в docs/plugins.md (ниво 2 на API на приставките), и никакви WASI, файлове или мрежа
+@msg	`api` is {_1}; this host implements plug-in API levels 1 to {API_LEVEL}	`api` е {_1}; този хост имплементира нива от 1 до {API_LEVEL} на API на приставките
+@msg	`paintOutput` may only be true	`paintOutput` може да е само true
+@msg	`paintOutput` is only for a live effect (`kind` "effect") at `api` 2	`paintOutput` е само за активен ефект (`kind` "effect") при `api` 2
+@msg	`grant` must be a list of permission names	`grant` трябва да е списък с имена на разрешения
+@msg	`grant` names an unknown permission `{shown}`	`grant` назовава непознато разрешение `{shown}`
+@msg	a plug-in of kind `{_1}` needs the permission `{_2}`	приставка от вид `{_1}` изисква разрешението `{_2}`
+@msg	at most {MAX_PERMISSIONS} `permissions`	най-много {MAX_PERMISSIONS} `permissions`
+@msg	permission `{shown}` doesn't apply to a plug-in of kind `{_1}`	разрешението `{shown}` не важи за приставка от вид `{_1}`
+@msg	permission `{shown}` is listed twice	разрешението `{shown}` е изброено два пъти
+@msg	only a filter declares `inputs`	само филтър декларира `inputs`
+@msg	`inputs` names an unknown object kind `{shown}`: use type, image or symbolInstance	`inputs` назовава непознат вид обект `{shown}`: използвайте type, image или symbolInstance
+@msg	`inputs` lists `{shown}` twice	`inputs` изброява `{shown}` два пъти
+@msg	`inputs` needs `api` 2 or later	`inputs` изисква `api` 2 или по-нов
+@msg	`inputs` needs the permission `doc.read`	`inputs` изисква разрешението `doc.read`
+@msg	memory budget (object {_1} needs {size} bytes of input, {left} left)	бюджет на паметта (обект {_1} изисква {size} байта вход, остават {left})
+@msg	object budget (more than {MAX_OBJECTS} read-only objects)	бюджет на обектите (повече от {MAX_OBJECTS} обекта само за четене)
+@msg	instruction budget	бюджет на инструкциите
+@msg	time budget	бюджет на времето
+@msg	memory budget (the selection is too large to hand over)	бюджет на паметта (селекцията е твърде голяма, за да бъде предадена)
+@msg	output size ({what} is {len} bytes, limit {max})	размер на изхода ({what} е {len} байта, лимит {max})
+@msg	the plug-in's grant can't be removed from the plug-in store	разрешението на приставката не може да бъде премахнато от хранилището на приставки
+@msg	permission `{shown}` is reserved for a later plug-in API; this host doesn't grant it	разрешението `{shown}` е резервирано за по-късен API на приставки; този хост не го предоставя
+@msg	unknown permission `{shown}`	непознато разрешение `{shown}`
+@msg	“{name}” asks for the permissions {asked}: a person has to approve them in the desktop app, or pass `grant` in a session started with --allow-plugin-grants	„{name}“ изисква разрешенията {asked}: трябва да ги одобри човек в настолното приложение или да се подаде `grant` в сесия, стартирана с --allow-plugin-grants
+@msg	`grant` and `allowHeavy` take effect only in a session started with --allow-plugin-grants: approve the plug-in in the desktop app	`grant` и `allowHeavy` имат ефект само в сесия, стартирана с --allow-plugin-grants: одобрете приставката в настолното приложение
+@msg	Only the person at the keyboard can approve installing a plug-in	Само човекът пред клавиатурата може да одобри инсталирането на приставка
+@msg	“{name}” wasn't granted `{p}`, which its output needs: nothing was changed	„{name}“ не е получила `{p}`, което е нужно на изхода ѝ: нищо не е променено
+@msg	a heavy filter runs in the background, so it can't declare `commands`	тежък филтър се изпълнява във фонов режим, затова не може да декларира `commands`
+@msg	at most {MAX_COMMANDS} `commands`	най-много {MAX_COMMANDS} `commands`
+@msg	command {name} is declared twice	командата {name} е декларирана два пъти
+@msg	command {name}: `label` must be 1-64 printable characters	команда {name}: `label` трябва да е от 1 до 64 печатаеми знака
+@msg	command {name}: use an id of 1-{MAX_COMMAND_ID} characters from a-z 0-9 _ that starts with a letter	команда {name}: използвайте id от 1 до {MAX_COMMAND_ID} знака от a-z 0-9 _, започващ с буква
+@msg	command {name}: {e}	команда {name}: {e}
+@msg	manifest: {e}	манифест: {e}
+@msg	manifest: {e} at line {line} column {column}	манифест: {e} на ред {line}, колона {column}
+@msg	`commands` must be a list of commands, each with an `id` and a `label`	`commands` трябва да е списък от команди, всяка с `id` и `label`
+@msg	command {name} must be an object with an `id` and a `label`	командата {name} трябва да е обект с `id` и `label`
+@msg	missing field `{key}`	липсва поле `{key}`
+@msg	duplicate field `{key}`	дублирано поле `{key}`
+@msg	only a filter or a live effect declares `commands`	само филтър или активен ефект декларира `commands`
+@msg	“{name}” › {label}: {e}	„{name}“ › {label}: {e}
+@msg	the module doesn't have the SHA-256 `hash` gives: nothing was installed	модулът няма SHA-256, който дава `hash`: нищо не е инсталирано
+@msg	select one object	изберете един обект
+@msg	no similar objects found (reflected copies are not matched); change the Global Edit Options and try again	не са намерени подобни обекти (огледалните копия не се съпоставят); променете Глобалните опции за редактиране и опитайте отново
+@msg	Global Edit is off	Глобалното редактиране е изключено
+@msg	only an object of the Global Edit other than the one it started from can be left out	може да бъде изключен само обект от Глобалното редактиране, различен от този, от който е започнато
+@msg	`artboards`: all or a range such as 1, 3-5, not {v}	`artboards`: всички или диапазон като 1, 3-5, а не {v}
+@msg	`{_1}` has no symbols to place	`{_1}` няма символи за поставяне
+@msg	missing `library` (see symbol.libraries)	липсва `library` (вижте symbol.libraries)
+@msg	no symbol `{n}`	няма символ `{n}`
+@msg	no symbol `{n}` in `{_1}`	няма символ `{n}` в `{_1}`
+@msg	no symbol library `{key}` (see symbol.libraries)	няма библиотека със символи `{key}` (вижте symbol.libraries)
+@msg	the document has no symbols to save	в документа няма символи за запазване
+@msg	`{_1}` has no brushes to apply	`{_1}` няма четки за прилагане
+@msg	missing `library` (see brush.libraries)	липсва `library` (вижте brush.libraries)
+@msg	no brush `{n}`	няма четка `{n}`
+@msg	no brush `{n}` in `{_1}`	няма четка `{n}` в `{_1}`
+@msg	no brush library `{key}` (see brush.libraries)	няма библиотека с четки `{key}` (вижте brush.libraries)
+@msg	the document has no brushes to save	в документа няма четки за запазване
+@msg	a {width}×{height} screenshot's byte count overflows	броят байтове на екранна снимка {width}×{height} препълва
+@msg	the window's {what} ({points} points × {scale} DPI) cannot size a screenshot	{what} на прозореца ({points} точки × {scale} DPI) не може да определи размера на екранна снимка
+@msg	{label} must be a number	{label} трябва да е число
+@msg	{label} must be a number of at least 0.1	{label} трябва да е число, не по-малко от 0,1
+	Basic Paragraph Formats	Основни формати на абзаци
+	Composition	Композиране
+@msg	{label} must be a number from {min} to {max}	{label} трябва да е число от {min} до {max}
+@msg	{label} must be a whole number from {min} to {max}	{label} трябва да е цяло число от {min} до {max}
+@msg	features lists at most {max} tags	features изброява най-много {max} тага
+@msg	unknown OpenType feature `{t}`	непозната функция на OpenType `{t}`
+@msg	{label} must be a number above 0 and at most {max}	{label} трябва да е число над 0 и най-много {max}
+@msg	{label} must be at most {max} characters	{label} трябва да е най-много {max} знака
+@msg	{label} must be one character	{label} трябва да е един знак
+@msg	at most {max} tab stops	най-много {max} позиции на табулация
+@msg	unknown align `{other}`	непознато подравняване `{other}`
+@msg	no character style `{name}`	няма стил на знаци `{name}`
+@msg	{_1} is an importer (File › Open With)	{_1} е импортер (Файл › Отваряне с)
+@msg	missing `importer` (see document.formats)	липсва `importer` (вижте document.formats)
+@msg	`importer` must be a plug-in format id (see document.formats)	`importer` трябва да е id на формат на приставка (вижте document.formats)
+@msg	“{shown}” opens {_1} files, not `{_2}`	„{shown}“ отваря {_1} файлове, а не `{_2}`
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an importer	`{_1}` е приставка от вид `{_2}`, а не импортер
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an exporter	`{_1}` е приставка от вид `{_2}`, а не експортер
+@msg	`{_1}` is an importer: open a file with document.open {{"importer": "{_2}"}}	`{_1}` е импортер: отворете файл с document.open {{"importer": "{_2}"}}
+@msg	`{_1}` is an exporter: export with document.export {{"format": "{_2}"}}	`{_1}` е експортер: експортирайте с document.export {{"format": "{_2}"}}
+@msg	`{_1}` is a live effect: apply it with effect.apply {{"effect": "{_2}"}}	`{_1}` е активен ефект: приложете го с effect.apply {{"effect": "{_2}"}}
+@msg	the importer returned no objects	импортерът не върна обекти
+@msg	an importer returns `objects` and `warnings`, not `{key}`	импортерът връща `objects` и `warnings`, а не `{key}`
+@msg	the file is larger than the {MAX_INPUT_BYTES} bytes an importer reads	файлът е по-голям от {MAX_INPUT_BYTES} байта, които импортерът чете
+@msg	an importer declares 1 to {MAX_EXTENSIONS} `extensions`	импортерът декларира от 1 до {MAX_EXTENSIONS} `extensions`
+@msg	only an exporter or an importer declares `extensions`	само експортер или импортер декларира `extensions`
+@msg	an importer always gets an import's budget: leave `budget` out	импортерът винаги получава бюджета на импорта: пропуснете `budget`
+@msg	3D effects require finite coordinates within 100 million points	3D ефектите изискват крайни координати в рамките на 100 милиона точки
+@msg	3D effects require one to ten lights	3D ефектите изискват от една до десет светлини
+@msg	BMP depth {_1}: 1, 4, 8, 16, 24 or 32 bits per pixel	BMP дълбочина {_1}: 1, 4, 8, 16, 24 или 32 бита на пиксел
+@msg	BMP encoding failed: {width} × {height} pixels doesn't fit the format or the pixel buffer	BMP кодирането е неуспешно: {width} × {height} пиксела не се побират във формата или в буфера на пикселите
+@msg	GIF encoding failed: the palette image is malformed	GIF кодирането е неуспешно: изображението с палитра е повредено
+@msg	GIF encoding failed: {e}	GIF кодирането е неуспешно: {e}
+@msg	JPEG colour profile: {e}	Цветови профил на JPEG: {e}
+@msg	JPEG encoding failed: pixel buffer doesn't match the image size	JPEG кодирането е неуспешно: буферът на пикселите не съответства на размера на изображението
+@msg	JPEG encoding failed: {e}	JPEG кодирането е неуспешно: {e}
+@msg	PNG encoding failed: pixel buffer doesn't match the image size	PNG кодирането е неуспешно: буферът на пикселите не съответства на размера на изображението
+@msg	PNG encoding failed: the palette image is malformed	PNG кодирането е неуспешно: изображението с палитра е повредено
+@msg	PNG encoding failed: {e}	PNG кодирането е неуспешно: {e}
+@msg	PNG encoding failed: {width} × {height} pixels is not a valid image size	PNG кодирането е неуспешно: {width} × {height} пиксела не е валиден размер на изображение
+@msg	PSD colour profile: {e}	Цветови профил на PSD: {e}
+@msg	PSD encoding failed: the pixel buffer doesn't match the image size	PSD кодирането е неуспешно: буферът на пикселите не съответства на размера на изображението
+@msg	Revolve profile contains invalid coordinates	Профилът на Завъртане съдържа невалидни координати
+@msg	Revolve profile is too complex	Профилът на Завъртане е твърде сложен
+@msg	Revolve projection is not finite	Проекцията на Завъртане не е крайна
+@msg	Revolve requires finite profile coordinates within 100 million points	Завъртане изисква крайни координати на профила в рамките на 100 милиона точки
+@msg	Revolve surface is too complex; reduce Segments or simplify the profile	Повърхността на Завъртане е твърде сложна; намалете Сегментите или опростете профила
+@msg	Revolve surface is too complex; simplify the profile	Повърхността на Завъртане е твърде сложна; опростете профила
+@msg	Revolve visibility cannot split the projected boundary	Видимостта на Завъртане не може да раздели проектираната граница
+@msg	Revolve visibility creates too many fragments	Видимостта на Завъртане създава твърде много фрагменти
+@msg	Revolve visibility creates too many vector anchors	Видимостта на Завъртане създава твърде много векторни опорни точки
+@msg	Revolve visibility exceeds its geometry work limit	Видимостта на Завъртане надхвърля лимита на геометричната работа
+@msg	Revolve visibility exceeds its spatial index limit	Видимостта на Завъртане надхвърля лимита на пространствения индекс
+@msg	Revolve visibility has too many boundary crossings	Видимостта на Завъртане има твърде много пресичания на границата
+@msg	Revolve visibility has too many input anchors	Видимостта на Завъртане има твърде много входни опорни точки
+@msg	Revolve visibility requires convex cap sectors	Видимостта на Завъртане изисква изпъкнали сектори на капачките
+@msg	Revolve visibility requires finite projected faces	Видимостта на Завъртане изисква крайни проектирани стени
+@msg	SVG options: {e}	Опции за SVG: {e}
+@msg	Save for Web settings: {e}	Настройки за Запазване за уеб: {e}
+@msg	TIFF colour profile: {e}	Цветови профил на TIFF: {e}
+@msg	TIFF encoding failed: the pixel buffer doesn't match the image size	TIFF кодирането е неуспешно: буферът на пикселите не съответства на размера на изображението
+@msg	TIFF encoding failed: {e}	TIFF кодирането е неуспешно: {e}
+@msg	Targa depth {_1}: 16, 24 or 32 bits per pixel	Дълбочина на Targa {_1}: 16, 24 или 32 бита на пиксел
+@msg	Targa encoding failed: the pixel buffer doesn't match the image size	Targa кодирането е неуспешно: буферът на пикселите не съответства на размера на изображението
+@msg	The 3D projection is not finite	3D проекцията не е крайна
+@msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D сянката е твърде сложна; изключете Сенките или опростете графиката
+@msg	The shape contains invalid coordinates	Фигурата съдържа невалидни координати
+@msg	Too many Revolve faces for visibility evaluation	Твърде много стени на Завъртане за оценка на видимостта
+@msg	Pluma reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	Pluma чете най-много {ASE_MAX_ENTRIES} цвята и групи от файл за обмен на образци, а тази библиотека има {entries}
+@msg	WebP encoding failed: {e}	WebP кодирането е неуспешно: {e}
+@msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP кодирането е неуспешно: изображението е твърде голямо за WebP със загуби: намалете разделителната способност или изберете Без загуби
+@msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
+@msg	`answers[{i}]` {e}	`answers[{i}]` {e}
+@msg	`view` is smallThumb, mediumThumb, largeThumb, smallList or largeList	`view` е smallThumb, mediumThumb, largeThumb, smallList или largeList
+@msg	a line can't run from a point to itself	линия не може да върви от точка към самата нея
+@msg	a line needs at least two points	линията изисква поне две точки
+@msg	a number cannot be read	число не може да бъде прочетено
+@msg	a swatch exchange block is too long	блок за обмен на образци е твърде дълъг
+@msg	a swatch exchange name is too long	име в обмен на образци е твърде дълго
+@msg	a {sw} × {sh} image can't be resized to {width} × {height} pixels	изображение {sw} × {sh} не може да бъде преоразмерено на {width} × {height} пиксела
+@msg	a {width} × {height} image is too large	изображение {width} × {height} е твърде голямо
+@msg	a {width} × {height} image: {e}	изображение {width} × {height}: {e}
+@msg	an image could not be written: {e}	изображение не можа да бъде записано: {e}
+@msg	an image that couldn't be read was left out	изображение, което не можа да бъде прочетено, е пропуснато
+@msg	can't open “{name}”: {e}	„{name}“ не може да се отвори: {e}
+@msg	cannot align zip entries to {align} bytes	записите в zip не могат да се подравнят до {align} байта
+@msg	cannot open the automation {kind} root `{_1}`: {e}	коренът `{_1}` на {kind} за автоматизация не може да се отвори: {e}
+@msg	cannot read profile: {0}	профилът не може да се прочете: {0}
+@msg	color book version {version} isn't supported (only 1)	версия {version} на цветовата книга не се поддържа (само 1)
+@msg	color books in color space {other} aren't supported (only RGB, CMYK and Lab)	цветови книги в цветово пространство {other} не се поддържат (само RGB, CMYK и Lab)
+@msg	file name too long to zip: {_1}	името на файла е твърде дълго за zip: {_1}
+@msg	file name too long to zip: {name}	името на файла е твърде дълго за zip: {name}
+@msg	freeform line {i}: {e}	линия {i} на свободен градиент: {e}
+@msg	freeform point {i}: {e}	точка {i} на свободен градиент: {e}
+@msg	give `{key}` or `{other}`, not both	задайте `{key}` или `{other}`, не и двете
+@msg	grayscale profiles can't be working spaces yet	профилите в сива скала още не могат да бъдат работни пространства
+@msg	input contains NaN or infinite coordinates	входът съдържа NaN или безкрайни координати
+@msg	input path could not be closed	входният контур не можа да бъде затворен
+@msg	invalid ICC profile: {0}	невалиден ICC профил: {0}
+@msg	invalid scale {scale}	невалиден мащаб {scale}
+@msg	its localized names take more than {_1} KB	локализираните му имена заемат повече от {_1} KB
+@msg	its objects are nested too deep ({e})	обектите му са вложени твърде дълбоко ({e})
+@msg	its tag table lists the `{_1}` tag more than once	таблицата му с тагове изброява тага `{_1}` повече от веднъж
+@msg	not a graphic style library: {e}	не е библиотека с графични стилове: {e}
+@msg	not a swatch library (.vcswatches or .gpl)	не е библиотека с образци (.vcswatches или .gpl)
+@msg	not a swatch library (format `{_1}`)	не е библиотека с образци (формат `{_1}`)
+@msg	not a swatch library: {e}	не е библиотека с образци: {e}
+@msg	not an action set file ({e})	не е файл с набор от действия ({e})
+@msg	profile colour space {other} is not RGB, CMYK or Gray	цветовото пространство на профила {other} не е RGB, CMYK или сиво
+@msg	regular expression too large	регулярният израз е твърде голям
+@msg	script file is not UTF-8 text: {value}	файлът със скрипт не е UTF-8 текст: {value}
+@msg	stop {i}: {e}	спирка {i}: {e}
+@msg	swatch exchange version {major}.{minor} isn't supported (only 1.x)	версия {major}.{minor} на обмена на образци не се поддържа (само 1.x)
+@msg	the color book holds more than {ASE_MAX_ENTRIES} colors	цветовата книга съдържа повече от {ASE_MAX_ENTRIES} цвята
+@msg	the color book is cut short	цветовата книга е прекъсната
+@msg	the color book's names take more than {_1} MB	имената в цветовата книга заемат повече от {_1} MB
+@msg	the image would be {w} × {h} pixels; raster exports are limited to {MAX_RASTER_SIDE} pixels per side and {_1} megapixels: lower the scale or resolution	изображението би било {w} × {h} пиксела; растерните експорти са ограничени до {MAX_RASTER_SIDE} пиксела по страна и {_1} мегапиксела: намалете мащаба или разделителната способност
+@msg	the optimised image can't be read back: {e}	оптимизираното изображение не може да бъде прочетено обратно: {e}
+@msg	the pixel buffer doesn't match the image size	буферът на пикселите не съответства на размера на изображението
+@msg	the preview: {e}	визуализацията: {e}
+@msg	the request may not read the New Document profiles folder	заявката не може да чете папката с профили за Нов документ
+@msg	the shapes are too degenerate to combine	фигурите са твърде изродени, за да бъдат комбинирани
+@msg	the shapes cross themselves and each other too often to combine	фигурите се пресичат сами със себе си и помежду си твърде често, за да бъдат комбинирани
+@msg	the swatch exchange file holds more than {ASE_MAX_ENTRIES} colors and groups	файлът за обмен на образци съдържа повече от {ASE_MAX_ENTRIES} цвята и групи
+@msg	the swatch exchange file is cut short	файлът за обмен на образци е прекъснат
+@msg	the {_1} plate can't be read: {e}	плаката {_1} не може да бъде прочетена: {e}
+@msg	this binary DXF file is damaged or cut short	този двоичен DXF файл е повреден или прекъснат
+@msg	this is a DWG drawing, which can't be read: save it from the CAD app as a DXF and open that	това е чертеж във формат DWG, който не може да бъде прочетен: запазете го от CAD приложението като DXF и отворете него
+@msg	too many classes	твърде много класове
+@msg	too many groups	твърде много групи
+@msg	too many layers for PSD (at most 32767)	твърде много слоеве за PSD (най-много 32767)
+@msg	too many swatch exchange blocks	твърде много блокове за обмен на образци
+@msg	unknown colour profile: {0}	непознат цветови профил: {0}
+@msg	{_1} clashes with a built-in profile name	{_1} се засича с името на вграден профил
+@msg	{_1} × {_2} pixels is too large for GIF (at most 65535 pixels a side): lower the resolution	{_1} × {_2} пиксела е твърде много за GIF (най-много 65535 пиксела по страна): намалете разделителната способност
+@msg	{_1}: no usable transform to/from sRGB	{_1}: няма използваема трансформация към/от sRGB
+@msg	{name} is not a CMYK profile	{name} не е CMYK профил
+@msg	{name} is not an RGB profile	{name} не е RGB профил
+@msg	{path}: could not be read	{path}: не можа да бъде прочетен
+@msg	{width} × {height} pixels is too large for JPEG (at most 65535 pixels a side): lower the resolution	{width} × {height} пиксела е твърде много за JPEG (най-много 65535 пиксела по страна): намалете разделителната способност
+@msg	{width} × {height} pixels is too large for Targa (at most 65535 pixels a side): lower the resolution	{width} × {height} пиксела е твърде много за Targa (най-много 65535 пиксела по страна): намалете разделителната способност
+@msg	{w} × {h} pixels is too large for PSD (at most {MAX_SIDE} pixels a side): lower the resolution	{w} × {h} пиксела е твърде много за PSD (най-много {MAX_SIDE} пиксела по страна): намалете разделителната способност
+@msg	only paths and compound paths can be aligned to the pixel grid	само контури и съставни контури могат да бъдат подравнени към пикселната мрежа
+@msg	side is left or right, not `{v}`	страната е left или right, а не `{v}`
+@msg	order is a whole number from 0 to {others}, not `{v}`	редът е цяло число от 0 до {others}, а не `{v}`
+@msg	toolbar (a toolbar's name) must be a string	toolbar (името на лентата с инструменти) трябва да е низ
+@msg	no toolbar named `{name}`	няма лента с инструменти с име `{name}`
+@msg	toolbar name can't be empty	името на лентата с инструменти не може да е празно
+@msg	a toolbar name has at most {MAX_NAME} characters	името на лентата с инструменти е най-много {MAX_NAME} знака
+@msg	there is already a toolbar named `{name}`	вече има лента с инструменти с име `{name}`
+@msg	there is already a toolbar named `{to}`	вече има лента с инструменти с име `{to}`
+@msg	a workspace keeps at most {MAX} toolbars	работното пространство съдържа най-много {MAX} ленти с инструменти
+@msg	name (a toolbar's name) must be a string	name (името на лентата с инструменти) трябва да е низ
+@msg	name (a toolbar's name) is required	name (името на лентата с инструменти) е задължително
+@msg	to (the new name) is required	to (новото име) е задължително
+@msg	name must be a toolbar's name	name трябва да е име на лента с инструменти
+@msg	`first` and `last` must be numbers of lines the console holds, first before last	`first` и `last` трябва да са номера на редове, които консолата съдържа, като first е преди last
+@msg	no plug-in effect is deferred	няма отложен ефект на приставка
+@msgplural	Opened with {n} plug-in effect deferred. Effect › Refresh Deferred Effects runs it.|Opened with {n} plug-in effects deferred. Effect › Refresh Deferred Effects runs them.	Отворено с {n} отложен ефект на приставка. Ефект › Обновяване на отложените ефекти го изпълнява.|Отворено с {n} отложени ефекта на приставки. Ефект › Обновяване на отложените ефекти ги изпълнява.
+@msg	The selected art has no islands to bridge	избраната графика няма острови за свързване
+@msg	No bridge of this width fits across the selected art	През избраната графика не може да се постави мост с тази ширина
+@msg	Some islands could not be joined to the area around the art	Някои острови не можаха да бъдат свързани с областта около графиката
+@msg	`width` must be from {lo} to {hi} pt	`width` трябва да е от {lo} до {hi} pt
+@msg	`angle` must be from -180 to 180 degrees	`angle` трябва да е от -180 до 180 градуса
+@msg	`roundness` must be from 0 to 100%	`roundness` трябва да е от 0 до 100%
+@msg	`fidelity` must be from 0.01 to 100 pt	`fidelity` трябва да е от 0,01 до 100 pt
+@msg	style must be "pencil" or "brush"	style трябва да е "pencil" или "brush"
+@msg	extend end must be "start" or "end"	extend end трябва да е "start" или "end"
+@msg	connect end must be "start" or "end"	connect end трябва да е "start" или "end"
+@msg	`roundness` must be from 1 to 100%	`roundness` трябва да е от 1 до 100%
+@msg	`count` must be a whole number from 1 to {MAX_BRIDGES_PER_ISLAND}	`count` трябва да е цяло число от 1 до {MAX_BRIDGES_PER_ISLAND}
+@msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: използвайте "{_1}" или "{_2}"
+	Template Gallery	Галерия с шаблони
+	Template Gallery…	Галерия с шаблони…
+	New from Gallery	Нов от галерията
+	Start from a template	Започнете от шаблон
+	Browse all templates	Преглед на всички шаблони
+	Choose a template first.	Първо изберете шаблон.

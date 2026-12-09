@@ -10205,3 +10205,18 @@ swatch	Yellow	Jaune
 swatch	Yellow Green	Vert jaune
 swatch	[None]	[Aucun]
 swatch	[Registration]	[Repérage]
+	Version {version}	Version {version}
+	Open-source vector illustration in pure Rust.	Illustration vectorielle open source en pur Rust.
+	Part of the Nodalia suite of open creative tools.	Fait partie de la suite d’outils créatifs ouverts Nodalia.
+	Open source. No telemetry.	Open source. Aucune télémétrie.
+	Includes work by other open-source authors (see NOTICE).	Inclut le travail d’autres auteurs open source (voir NOTICE).
+@plural	Delete this {n} brush?|Delete these {n} brushes?	Supprimer ce pinceau ({n}) ?|Supprimer ces {n} pinceaux ?
+@msg	Saved {path} with {_1} note(s): {first}	{path} enregistré avec {_1} remarque(s) : {first}
+@msg	Exported {what} with {_1} note(s): {first}	{what} exporté avec {_1} remarque(s) : {first}
+	Graphics map onto the Plane, Extrude and Revolve object types.	Les graphismes sont projetés sur les types d’objet Plan, Extrusion et Révolution.
+	Template Gallery	Galerie de modèles
+	Template Gallery…	Galerie de modèles…
+	New from Gallery	Nouveau depuis la galerie
+	Start from a template	Partir d’un modèle
+	Browse all templates	Parcourir tous les modèles
+	Choose a template first.	Choisissez d’abord un modèle.

@@ -1023,8 +1023,8 @@ mod tests {
         let partly = "the file's variable library was partly read (entries skipped: 7): the Variables panel lists the rest";
         let unread = "the file's variable library couldn't be read: the Variables panel doesn't list it";
         let codes = [
-            "bg", "bs", "ca", "cs", "da", "de", "el", "es", "fi", "fr", "hu", "id", "it", "ja", "ka", "ko", "nl", "pl", "pt-br", "ru", "sv", "tr",
-            "uk", "vi", "zh-hans", "zh-hant",
+            "ar", "bg", "bs", "ca", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hu", "id", "it", "ja", "ka", "ko", "nb", "nl", "pl", "pt-br",
+            "ro", "ru", "sr", "sv", "tr", "uk", "vi", "zh-hans", "zh-hant",
         ];
         for l in codes.iter().map(|c| Lang::from_code(c).expect("registered")) {
             let shown = message(l, partly);

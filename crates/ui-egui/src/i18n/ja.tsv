@@ -9876,3 +9876,311 @@ breakText	Glyphs	字形
 	Duplicate Effects	効果を複製
 	Remove Effects	効果を削除
 	Points:	点の数:
+	Mojikumi	文字組み
+	Name 40%	名前 40%
+	Name* @ 66.67 % (RGB/Preview)	名前* @ 66.67 % (RGB/プレビュー)
+	Name* @ 66.67% (RGB/Preview)	名前* @ 66.67% (RGB/プレビュー)
+	Opacity: 50% Multiply	不透明度: 50% 乗算
+	Opacity: Default	不透明度: 初期設定
+	Rectangle: Sunshine	長方形: サンシャイン
+	Saving Poster.pluma	Poster.pluma を保存中
+	Source Sans 3	Source Sans 3
+	Version {version}	バージョン {version}
+	Open-source vector illustration in pure Rust.	純粋な Rust で作られたオープンソースのベクターイラストレーション。
+	Part of the Nodalia suite of open creative tools.	オープンなクリエイティブツール群 Nodalia の一部です。
+	Open source. No telemetry.	オープンソース。テレメトリーなし。
+	Includes work by other open-source authors (see NOTICE).	他のオープンソース作者の成果物を含みます (NOTICE を参照)。
+@msg	its editing data is for a different page	編集データが別のページのものです
+@msg	Saved {path} with {_1} note(s): {first}	{path} を保存しました (注記 {_1} 件): {first}
+@msg	Exported {what} with {_1} note(s): {first}	{what} を書き出しました (注記 {_1} 件): {first}
+	3 x 3 Average	3 x 3 平均
+	5 x 5 Average	5 x 5 平均
+	PDF File	PDF ファイル
+	1 Color Job	1 色ジョブ
+	2 Color Job	2 色ジョブ
+	3 Color Job	3 色ジョブ
+	CMYK profile in effect	CMYK プロファイルが有効
+	CMYK Equivalents	CMYK 相当値
+effect	Points	ポイント
+effect	Regular	通常
+	Phone 393×852	スマートフォン 393×852
+	Phone 430×932	スマートフォン 430×932
+	Phone 360×800	スマートフォン 360×800
+	Phone 412×915	スマートフォン 412×915
+	Phone 375×667	スマートフォン 375×667
+	Tablet 768×1024	タブレット 768×1024
+	Tablet 820×1180	タブレット 820×1180
+	Tablet 834×1194	タブレット 834×1194
+	Tablet 1024×1366	タブレット 1024×1366
+	Tablet 800×1280	タブレット 800×1280
+	Watch 184×224	ウォッチ 184×224
+	Watch 198×242	ウォッチ 198×242
+	Web 1600×900	Web 1600×900
+	Web 1440×900	Web 1440×900
+	Web 1366×768	Web 1366×768
+	Web 1280×800	Web 1280×800
+	Web 1024×768	Web 1024×768
+	Legal	リーガル
+	Tabloid	タブロイド
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	2K シネマ
+	4K Cinema	4K シネマ
+	Greeting Card	グリーティングカード
+	Square 8 × 8 in	正方形 8 × 8 in
+	Poster 18 × 24 in	ポスター 18 × 24 in
+	Poster 24 × 36 in	ポスター 24 × 36 in
+	Logo 1000×1000	ロゴ 1000×1000
+	Business Card 3.5 × 2 in	名刺 3.5 × 2 in
+	Business Card 85 × 55 mm	名刺 85 × 55 mm
+	Business Card 91 × 55 mm	名刺 91 × 55 mm
+	Letterhead Letter	レターヘッド Letter
+	Letterhead A4	レターヘッド A4
+	Envelope DL	封筒 DL
+	Envelope #10	封筒 #10
+	Social Portrait Post 1080×1350	ソーシャル縦向き投稿 1080×1350
+	Social Landscape Post 1200×630	ソーシャル横向き投稿 1200×630
+	Social Story 1080×1920	ソーシャルストーリー 1080×1920
+	Social Tall Post 1000×1500	ソーシャル縦長投稿 1000×1500
+	Profile Cover 1500×500	プロフィールカバー 1500×500
+	Page Cover 1640×624	ページカバー 1640×624
+	Video Banner 2560×1440	動画バナー 2560×1440
+	Video Thumbnail 1280×720	動画サムネール 1280×720
+	Menu Commands	メニューコマンド
+	Pluma Defaults	Pluma の初期設定
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n} 個のショートカットが複数回割り当てられています
+	Simulate	シミュレート
+	Portrait (flipped)	縦 (反転)
+	Landscape (flipped)	横 (反転)
+	Visible & Printable Layers	表示レイヤーと印刷可能レイヤー
+	Visible Layers	表示レイヤー
+	All Layers	すべてのレイヤー
+	Do Not Scale	拡大・縮小しない
+	Fit to Page	ページに合わせる
+	Custom Scale	カスタム倍率
+	Tile Imageable Areas	イメージ可能領域をタイル
+	Composite	コンポジット
+	Separations	分版
+	Up (right reading)	上 (右読み)
+	Down (right reading)	下 (右読み)
+	Positive	ポジ
+	Negative	ネガ
+	Subset	サブセット
+	Complete	完全
+	[Custom]	[カスタム]
+	[Default]	[初期設定]
+	No downsampling	ダウンサンプルしない
+	Subsample	サブサンプリング
+	Bicubic	バイキュービック
+	Run Length	ランレングス
+	No conversion	変換しない
+	Convert to destination	出力先に変換
+	Convert to destination (preserve numbers)	出力先に変換 (数値を保持)
+	Don't include profiles	プロファイルを含めない
+	Include all profiles	すべてのプロファイルを含める
+	Include destination profile	出力先プロファイルを含める
+	Include tagged source profiles	タグ付きソースプロファイルを含める
+	Low resolution (150 ppi)	低解像度 (150 ppi)
+	High resolution	高解像度
+	Inserting, deleting and rotating pages	ページの挿入、削除、回転
+	Filling in form fields and signing	フォームフィールドへの入力と署名
+	Commenting, filling in form fields and signing	コメント、フォームフィールドへの入力、署名
+	Any except extracting pages	ページの抽出以外すべて
+	Bounding Box	バウンディングボックス
+	Mobile	モバイル
+	Film & Video	フィルムとビデオ
+	Art & Illustration	アート・イラスト
+	Branding	ブランディング
+	Social	ソーシャル
+	Triangle	三角形
+	Triangle (open)	三角形 (開)
+	Circle (open)	円 (開)
+	Square (open)	四角形 (開)
+	Bar	バー
+	Arrow (open)	矢印 (開)
+	Barbed	かえし
+	Half Arrow (left)	半矢印 (左)
+	Half Arrow (right)	半矢印 (右)
+	Double Bar	二重バー
+	Feather	ぼかし
+	Dot on Bar	バー上のドット
+	Chevron	シェブロン
+	Double Arrow	二重矢印
+	Plus	プラス
+	Hexagon	六角形
+	Hexagon (open)	六角形 (開)
+	Tag	タグ
+	Tag (open)	タグ (開)
+	Half Circle	半円
+	Drop	しずく
+	Slash	スラッシュ
+	Double Slash	二重スラッシュ
+	Diamond (open)	ひし形 (開)
+	Reverse Triangle	逆三角形
+	Swallowtail	ツバメの尾
+	Bracket	角かっこ
+	Fork	フォーク
+	Leaf	葉
+	Kite	凧
+	Triangle to Bar	三角形からバー
+	Oval	楕円
+	Complementary	補色
+	Complementary 2	補色 2
+	Split Complementary	分割補色
+	Left Complement	左補色
+	Right Complement	右補色
+	Analogous	類似色
+	Analogous 2	類似色 2
+	Monochromatic	単色
+	Shades	シェード
+	Triad	トライアド
+	Triad 2	トライアド 2
+	Triad 3	トライアド 3
+	Tetrad	テトラッド
+	Tetrad 2	テトラッド 2
+	Tetrad 3	テトラッド 3
+	Compound	複合
+	Compound 2	複合 2
+	High Contrast	高コントラスト
+	High Contrast 2	高コントラスト 2
+	High Contrast 3	高コントラスト 3
+	Pentagram	ペンタグラム
+	Relative Colorimetric	相対的な色域を維持
+	Absolute Colorimetric	絶対的な色域を維持
+	Exact	正確
+	Preserve Tints	濃淡を保持
+	Scale Tints	濃淡を拡大・縮小
+	8 Colors	8 色
+	16 Colors	16 色
+	256 Colors	256 色
+	True Colors	トゥルーカラー
+	Preserve Appearance	アピアランスを保持
+	Maximize Editability	編集可能性を最大化
+	Clip Group	クリップグループ
+	Guide	ガイド
+	Symbol	シンボル
+	Envelope	エンベロープ
+	Mesh	メッシュ
+	Placed Document	配置されたドキュメント
+	Auto Size	自動サイズ
+	Shrink Text to Fit	テキストを縮小して収める
+	Justify	両端揃え
+	First Baseline	最初のベースライン
+	Vertical Align	垂直方向の整列
+	Unknown	不明
+	Copyrighted	著作権あり
+	Public Domain	パブリックドメイン
+	None (Color Preview)	なし (カラープレビュー)
+	Rasterized Complex Regions	ラスタライズされた複雑な領域
+	Transparent Objects	透明オブジェクト
+	All Affected Objects	影響を受けるすべてのオブジェクト
+	Expanded Patterns	拡張されたパターン
+	Outlined Strokes	アウトライン化された線
+	Outlined Text	アウトライン化されたテキスト
+	All Rasterized Regions	すべてのラスタライズ領域
+	Copyright and Contact Info	著作権と連絡先
+	All Slices	すべてのスライス
+	Selected Slices	選択したスライス
+	No Slices	スライスなし
+	Images Only	イメージのみ
+	HTML and Images	HTML とイメージ
+	Selective	特定色
+	Adaptive	アダプティブ
+	Black & White	白黒
+	No Dither	ディザなし
+	Diffusion	拡散
+	Unsorted	並べ替えなし
+	Sort by Hue	色相順
+	Sort by Luminance	輝度順
+	Sort by Popularity	使用頻度順
+	Baseline (Standard)	ベースライン (標準)
+	Baseline Optimized	ベースライン（最適化）
+	1 bit	1 ビット
+	4 bit	4 ビット
+	8 bit	8 ビット
+	16 bit	16 ビット
+	24 bit	24 ビット
+	32 bit	32 ビット
+	16 bits/pixel	16 ビット/ピクセル
+	24 bits/pixel	24 ビット/ピクセル
+	32 bits/pixel	32 ビット/ピクセル
+	DWG (use DXF)	DWG (DXF を使用)
+	2-Up	2 アップ
+	2up	2 アップ
+	3 Colors	3 色
+	4-Up	4 アップ
+	4up	4 アップ
+	6 Colors	6 色
+	A6	A6
+	Alt+Click	Alt+クリック
+	Alt+Drag	Alt+ドラッグ
+	Black Outline	黒の輪郭
+	Brown	ブラウン
+	Convert to Global	グローバルに変換
+	Cool	クール
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	現在のカラー
+	Default Graphic Style	初期設定のグラフィックスタイル
+	Direct Selection	ダイレクト選択
+	Distance:	距離:
+	GIF, 128 colours	GIF、128 色
+	Gray	グレー
+	Grey	グレー
+	Group Selection	グループ選択
+	Hand	手のひら
+	Harmony Rules	ハーモニールール
+	Heavy Ink	濃いインク
+	High Fidelity Photo	高精細写真
+	Joins:	角:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	ドキュメントを編集可能な状態に保ちます。Pluma は何も失わずに PDF を開き直します。再編集するファイル向けです。
+	Lab Spot Colors	Lab スポットカラー
+	Lasso	なげなわ
+	Length:	長さ:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	ラインアート
+	Low Fidelity Photo	低精細写真
+	Measure	測定
+	Monochrome	モノクロ
+	Muted	くすんだ色
+	of	/
+	PDF 1.7	PDF 1.7
+	Pixel	ピクセル
+	RGB	RGB
+	Scissors	はさみ
+	Shades of Gray	グレースケール
+	Shear:	シアー:
+	Shift+Click	Shift+クリック
+	Shift+Drag	Shift+ドラッグ
+	Silhouettes	シルエット
+	Sketched Art	スケッチ
+	Spectrum	スペクトル
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	サンシャイン
+	SVG 1.1	SVG 1.1
+	Technical Drawing	技術図面
+	Text Displayed in Cell	セルに表示されるテキスト
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	バリエーション
+	Pluma Default	Pluma 初期設定
+	Pluma Generic CMYK (SWOP-like)	Pluma 汎用 CMYK (SWOP 類似)
+	Pluma Swatches (.vcswatches)	Pluma スウォッチ (.vcswatches)
+	Vertical Area Type	縦書きエリア内文字
+	Vertical Type	縦書き文字
+	Vertical Type on a Path	パス上縦書き文字
+	Vivid	ビビッド
+	Warm	ウォーム
+	WebP	WebP
+	Working RGB	作業用 RGB
+	Template Gallery	テンプレートギャラリー
+	Template Gallery…	テンプレートギャラリー…
+	New from Gallery	ギャラリーから新規作成
+	Start from a template	テンプレートから始める
+	Browse all templates	すべてのテンプレートを参照
+	Choose a template first.	先にテンプレートを選択してください。

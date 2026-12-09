@@ -10184,3 +10184,16 @@ swatch	[Registration]	[Çakıştırma]
 	Lock Selected	Seçiliyi Kilitle
 	Unlock Artboards	Çalışma Yüzeylerinin Kilidini Aç
 	Unlock Selected	Seçilinin Kilidini Aç
+	Version {version}	Sürüm {version}
+	Open-source vector illustration in pure Rust.	Saf Rust ile yazılmış açık kaynaklı vektör çizim uygulaması.
+	Part of the Nodalia suite of open creative tools.	Açık yaratıcı araçlardan oluşan Nodalia paketinin bir parçası.
+	Open source. No telemetry.	Açık kaynak. Telemetri yok.
+	Includes work by other open-source authors (see NOTICE).	Diğer açık kaynak yazarların çalışmalarını içerir (bkz. NOTICE).
+	Graphics map onto the Plane, Extrude and Revolve object types.	Grafikler Düzlem, Ekstrüzyon ve Eğim ile Eksen Etrafında Döndür nesne türlerine eşlenir.
+@msg	unknown snap option `{key}` (use {options})	bilinmeyen yapışma seçeneği `{key}` ({options} kullanın)
+	Template Gallery	Şablon Galerisi
+	Template Gallery…	Şablon Galerisi…
+	New from Gallery	Galeriden Yeni
+	Start from a template	Bir şablonla başla
+	Browse all templates	Tüm şablonlara göz at
+	Choose a template first.	Önce bir şablon seçin.

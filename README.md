@@ -77,7 +77,7 @@ rounded islands on the window colour, bold icons, and the suite's own window con
 - **Files.** Its own `.pluma` documents, SVG, PDF, EPS and Affinity import, and export to SVG, PDF,
   PNG and more.
 - **Updates from the app.** Pluma tells you when a new version is out and installs it for you.
-- **Many languages.** English, Spanish and more, switched live.
+- **34 languages.** English and 33 translations, from Arabic and Hebrew (right to left) to Japanese and Traditional Chinese, switched live.
 
 The full, honest list of what works and what does not yet is in [ROADMAP.md](ROADMAP.md) and
 [docs/gaps.md](docs/gaps.md).

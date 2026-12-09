@@ -214,10 +214,18 @@ pub fn unmatchable_rows(text: &str) -> Vec<String> {
     parse_entries(text).0.into_iter().filter(left_out).map(|(_, src, _)| src).collect()
 }
 
+/// How many spaces `s` ends with.
+fn trailing_spaces(s: &str) -> usize {
+    s.len() - s.trim_end_matches(' ').len()
+}
+
 impl Catalog {
     pub fn parse(text: &str) -> Catalog {
         let mut c = Catalog::default();
-        for (ctx, src, tr) in parse_entries(text).0 {
+        for (ctx, src, mut tr) in parse_entries(text).0 {
+            // A source that ends in spaces is glued to what follows it. The catalogs written
+            // since may not end a line in whitespace (patch hygiene), so the spaces are put back here.
+            tr.push_str(&" ".repeat(trailing_spaces(&src).saturating_sub(trailing_spaces(&tr))));
             match ctx.as_str() {
                 "" => {
                     c.plain.insert(src, tr);

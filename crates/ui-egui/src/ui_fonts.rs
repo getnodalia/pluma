@@ -337,6 +337,36 @@ mod tests {
         }
     }
 
+    /// The Arabic and Hebrew interfaces draw their letters from a face found for them (nodalia-fonts'
+    /// Noto Sans Arabic or an installed one) in every family, with the text in its logical order:
+    /// the egui fork does the bidirectional layout, so nothing here reverses a string.
+    #[test]
+    fn arabic_and_hebrew_ui_load_a_fallback_in_every_family() {
+        for (script, sample) in [("Arabic", "ملف تحرير عرض نافذة مساعدة RGB 123"), ("Hebrew", "קובץ עריכה תצוגה חלון עזרה RGB 123")]
+        {
+            let first = sample.chars().find(|c| !c.is_ascii()).unwrap_or('a');
+            if FontDb::global().face_covering(first).is_none() {
+                eprintln!("skipped: install an {script} font to check the native {script} UI fallback");
+                continue;
+            }
+            let ctx = egui::Context::default();
+            crate::theme::install_fonts(&ctx);
+            let mut fonts = UiFonts::default();
+            frame(&ctx, &mut fonts, sample);
+            fonts.finish(&ctx);
+            frame(&ctx, &mut fonts, sample);
+            let families: Vec<_> = ctx.fonts(|f| f.definitions().families.keys().cloned().collect());
+            for family in families {
+                let id = FontId::new(13.0, family.clone());
+                for c in sample.chars().filter(|c| !c.is_whitespace()) {
+                    assert!(ctx.fonts_mut(|f| f.has_glyph(&id, c)), "{script} {family:?}: missing {c}");
+                }
+                let galley = ctx.fonts_mut(|f| f.layout_no_wrap(sample.into(), id, egui::Color32::WHITE));
+                assert!(galley.rect.width().is_finite() && galley.rect.width() > 0.0, "{script} {family:?}");
+            }
+        }
+    }
+
     #[test]
     fn japanese_renders_with_the_nodalia_fonts_without_installed_fonts() {
         if !pluma_text::NODALIA_FONTS.iter().any(|f| f.is_japanese()) {

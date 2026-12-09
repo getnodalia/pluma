@@ -10257,3 +10257,15 @@ shape	Open	Открытый
 	Website	Сайт
 	Duplicate Effects	Дублировать эффекты
 	Remove Effects	Удалить эффекты
+	Version {version}	Версия {version}
+	Open-source vector illustration in pure Rust.	Векторная иллюстрация с открытым исходным кодом на чистом Rust.
+	Part of the Nodalia suite of open creative tools.	Часть набора открытых творческих инструментов Nodalia.
+	Open source. No telemetry.	Открытый исходный код. Без телеметрии.
+	Includes work by other open-source authors (see NOTICE).	Включает работы других авторов открытого ПО (см. NOTICE).
+	Graphics map onto the Plane, Extrude and Revolve object types.	Графика сопоставляется с типами объектов «Плоскость», «Выдавливание» и «Вращение».
+	Template Gallery	Галерея шаблонов
+	Template Gallery…	Галерея шаблонов…
+	New from Gallery	Новый из галереи
+	Start from a template	Начать с шаблона
+	Browse all templates	Просмотреть все шаблоны
+	Choose a template first.	Сначала выберите шаблон.

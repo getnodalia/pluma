@@ -9835,3 +9835,316 @@ swatch	Yellow Green	Жовто-зелений
 swatch	[None]	[Немає]
 swatch	[Registration]	[Реєстрація]
 	Points:	Точки:
+	Version {version}	Версія {version}
+	Open-source vector illustration in pure Rust.	Векторна ілюстрація з відкритим кодом, написана на чистому Rust.
+	Part of the Nodalia suite of open creative tools.	Частина набору відкритих творчих інструментів Nodalia.
+	Open source. No telemetry.	Відкритий код. Без телеметрії.
+	Includes work by other open-source authors (see NOTICE).	Містить роботи інших авторів із відкритим кодом (див. NOTICE).
+@id	pathfinder.add	Додати
+	3 x 3 Average	3 x 3 середнє
+	5 x 5 Average	5 x 5 середнє
+	PDF File	Файл PDF
+	1 Color Job	Завдання в 1 колір
+	2 Color Job	Завдання у 2 кольори
+	3 Color Job	Завдання у 3 кольори
+	CMYK profile in effect	Чинний профіль CMYK
+	CMYK Equivalents	Еквіваленти CMYK
+effect	Soft	М’який
+effect	Horizontal	По горизонталі
+effect	Vertical	По вертикалі
+theme	Appearance	Вигляд
+effect	Regular	Звичайний
+	Phone 393×852	Телефон 393×852
+	Phone 430×932	Телефон 430×932
+	Phone 360×800	Телефон 360×800
+	Phone 412×915	Телефон 412×915
+	Phone 375×667	Телефон 375×667
+	Tablet 768×1024	Планшет 768×1024
+	Tablet 820×1180	Планшет 820×1180
+	Tablet 834×1194	Планшет 834×1194
+	Tablet 1024×1366	Планшет 1024×1366
+	Tablet 800×1280	Планшет 800×1280
+	Watch 184×224	Годинник 184×224
+	Watch 198×242	Годинник 198×242
+	Web 1600×900	Веб 1600×900
+	Web 1440×900	Веб 1440×900
+	Web 1366×768	Веб 1366×768
+	Web 1280×800	Веб 1280×800
+	Web 1024×768	Веб 1024×768
+	Legal	Legal
+	Tabloid	Tabloid
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	Кіно 2K
+	4K Cinema	Кіно 4K
+	Greeting Card	Листівка
+	Square 8 × 8 in	Квадрат 8 × 8 дюймів
+	Poster 18 × 24 in	Плакат 18 × 24 дюймів
+	Poster 24 × 36 in	Плакат 24 × 36 дюймів
+	Logo 1000×1000	Логотип 1000×1000
+	Business Card 3.5 × 2 in	Візитівка 3,5 × 2 дюйма
+	Business Card 85 × 55 mm	Візитівка 85 × 55 мм
+	Business Card 91 × 55 mm	Візитівка 91 × 55 мм
+	Letterhead Letter	Фірмовий бланк Letter
+	Letterhead A4	Фірмовий бланк A4
+	Envelope DL	Конверт DL
+	Envelope #10	Конверт #10
+	Social Portrait Post 1080×1350	Допис для соцмереж, портретний 1080×1350
+	Social Landscape Post 1200×630	Допис для соцмереж, альбомний 1200×630
+	Social Story 1080×1920	Сторіс для соцмереж 1080×1920
+	Social Tall Post 1000×1500	Високий допис для соцмереж 1000×1500
+	Profile Cover 1500×500	Обкладинка профілю 1500×500
+	Page Cover 1640×624	Обкладинка сторінки 1640×624
+	Video Banner 2560×1440	Відеобаннер 2560×1440
+	Video Thumbnail 1280×720	Мініатюра відео 1280×720
+	Keyboard Shortcuts	Комбінації клавіш
+	Set:	Набір:
+	Reset to Defaults	Скинути до типових
+	Menu Commands	Команди меню
+	Press keys…	Натисніть клавіші…
+	Use Default	Використати типове значення
+	Go to Conflict	Перейти до конфлікту
+	Remove the shortcut	Вилучити комбінацію клавіш
+	Click, then press the new shortcut (Esc cancels)	Клацніть, потім натисніть нову комбінацію клавіш (Esc скасовує)
+	All shortcuts reset to defaults.	Усі комбінації клавіш скинуто до значень за замовчуванням.
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} уже використовувалася для {names} — там її вилучено.
+	Pluma Defaults	Параметри Pluma за замовчуванням
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n} комбінація клавіш призначена кілька разів|{n} комбінації клавіш призначено кілька разів|{n} комбінацій клавіш призначено кілька разів
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	«Імітація» друкує накладення так, як їх показує «Перегляд накладення»; кольороподіл завжди зберігає їх. Набір перед друком сплющує прозорість (файли PostScript завжди її сплющують).
+	Simulate	Імітація
+	Portrait (flipped)	Книжкова (перевернута)
+	Landscape (flipped)	Альбомна (перевернута)
+	Visible & Printable Layers	Видимі та придатні для друку шари
+	Visible Layers	Видимі шари
+	All Layers	Усі шари
+	Do Not Scale	Не масштабувати
+	Fit to Page	Вмістити на сторінку
+	Custom Scale	Власний масштаб
+	Tile Imageable Areas	Мозаїка із зображуваних областей
+	Composite	Складене
+	Separations	Кольороподіл
+	Up (right reading)	Угору (пряме читання)
+	Down (right reading)	Униз (пряме читання)
+	Positive	Позитив
+	Negative	Негатив
+	Subset	Підмножина
+	Complete	Повний
+	[Custom]	[Власний]
+	[Default]	[За замовчуванням]
+	No downsampling	Без зниження дискретизації
+	Subsample	Підвибірка
+	Bicubic	Бікубічна
+	Run Length	Довжина серії
+	No conversion	Без перетворення
+	Convert to destination	Перетворити на цільовий
+	Convert to destination (preserve numbers)	Перетворити на цільовий (зберегти числа)
+	Don't include profiles	Не включати профілі
+	Include all profiles	Включити всі профілі
+	Include destination profile	Включити цільовий профіль
+	Include tagged source profiles	Включити позначені вихідні профілі
+	Low resolution (150 ppi)	Низька роздільність (150 ppi)
+	High resolution	Висока роздільна здатність
+	Inserting, deleting and rotating pages	Вставлення, видалення та обертання сторінок
+	Filling in form fields and signing	Заповнення полів форм і підписання
+	Commenting, filling in form fields and signing	Коментування, заповнення полів форм і підписання
+	Any except extracting pages	Усе, крім видобування сторінок
+	Bounding Box	Обмежувальна рамка
+	Mobile	Мобільні пристрої
+	Film & Video	Кіно й відео
+	Art & Illustration	Мистецтво та ілюстрація
+	Branding	Брендинг
+	Social	Соцмережі
+	Triangle	Трикутник
+	Triangle (open)	Трикутник (порожній)
+	Circle (open)	Коло (порожнє)
+	Square (open)	Квадрат (порожній)
+	Bar	Риска
+	Arrow (open)	Стрілка (порожня)
+	Barbed	Із зазубринами
+	Half Arrow (left)	Половина стрілки (ліва)
+	Half Arrow (right)	Половина стрілки (права)
+	Double Bar	Подвійна риска
+	Feather	Розтушовування
+	Dot on Bar	Крапка на рисці
+	Chevron	Шеврон
+	Double Arrow	Подвійна стрілка
+	Plus	Плюс
+	Hexagon	Шестикутник
+	Hexagon (open)	Шестикутник (порожній)
+	Tag	Мітка
+	Tag (open)	Мітка (порожня)
+	Half Circle	Півколо
+	Drop	Крапля
+	Slash	Коса риска
+	Double Slash	Подвійна коса риска
+	Diamond (open)	Ромб (порожній)
+	Reverse Triangle	Перевернутий трикутник
+	Swallowtail	Ластівчин хвіст
+	Bracket	Дужка
+	Fork	Вилка
+	Leaf	Листок
+	Kite	Змій
+	Triangle to Bar	Трикутник до риски
+	Oval	Овал
+	Complementary	Комплементарні
+	Complementary 2	Комплементарні 2
+	Split Complementary	Розділені комплементарні
+	Left Complement	Лівий комплемент
+	Right Complement	Правий комплемент
+	Analogous	Аналогові
+	Analogous 2	Аналогові 2
+	Monochromatic	Монохроматичні
+	Shades	Темні відтінки
+	Triad	Тріада
+	Triad 2	Тріада 2
+	Triad 3	Тріада 3
+	Tetrad	Тетрада
+	Tetrad 2	Тетрада 2
+	Tetrad 3	Тетрада 3
+	Compound	Складені
+	Compound 2	Складені 2
+	High Contrast	Високий контраст
+	High Contrast 2	Високий контраст 2
+	High Contrast 3	Високий контраст 3
+	Pentagram	Пентаграма
+	Relative Colorimetric	Відносний колориметричний
+	Absolute Colorimetric	Абсолютний колориметричний
+	Exact	Точний
+	Preserve Tints	Зберігати тони
+	Scale Tints	Масштабувати тони
+	8 Colors	8 кольорів
+	16 Colors	16 кольорів
+	256 Colors	256 кольорів
+	True Colors	Справжні кольори
+	Preserve Appearance	Зберегти вигляд
+	Maximize Editability	Максимальна можливість редагування
+	Clip Group	Група відсікання
+	Guide	Напрямна
+	Symbol	Символ
+	Envelope	Оболонка
+	Mesh	Сітка деформації
+	Placed Document	Вставлений документ
+	Auto Size	Автоматичний розмір
+	Shrink Text to Fit	Стискати текст до розміру
+	Justify	По ширині
+	First Baseline	Перша базова лінія
+	Vertical Align	Вертикальне вирівнювання
+	Unknown	Невідомо
+	Copyrighted	Захищено авторським правом
+	Public Domain	Суспільне надбання
+	None (Color Preview)	Немає (перегляд кольорів)
+	Rasterized Complex Regions	Растеризовані складні ділянки
+	Transparent Objects	Прозорі об’єкти
+	All Affected Objects	Усі зачеплені об’єкти
+	Expanded Patterns	Розгорнуті візерунки
+	Outlined Strokes	Обведення, перетворені на контури
+	Outlined Text	Текст, перетворений на контури
+	All Rasterized Regions	Усі растеризовані ділянки
+	Copyright and Contact Info	Авторське право та контактні дані
+	All Slices	Усі фрагменти
+	Selected Slices	Вибрані фрагменти
+	No Slices	Без фрагментів
+	Images Only	Лише зображення
+	HTML and Images	HTML і зображення
+	Selective	Вибіркова
+	Adaptive	Адаптивний
+	Black & White	Чорно-біле
+	No Dither	Без дизерингу
+	Diffusion	Дифузія
+	Unsorted	Не впорядковано
+	Sort by Hue	За відтінком
+	Sort by Luminance	За яскравістю
+	Sort by Popularity	За популярністю
+	Baseline (Standard)	Базовий (стандартний)
+	Baseline Optimized	Базовий оптимізований
+	1 bit	1 біт
+	4 bit	4 біти
+	8 bit	8 біт
+	16 bit	16 біт
+	24 bit	24 біти
+	32 bit	32 біти
+	16 bits/pixel	16 біт/піксель
+	24 bits/pixel	24 біт/піксель
+	32 bits/pixel	32 біт/піксель
+	DWG (use DXF)	DWG (використовуйте DXF)
+	2-Up	2 вікна
+	2up	2 вікна
+	3 Colors	3 кольори
+	4-Up	4 вікна
+	4up	4 вікна
+	6 Colors	6 кольорів
+	A6	A6
+	Alt+Click	Alt+клацання
+	Alt+Drag	Alt+перетягування
+	Black Outline	Чорний контур
+	Brown	Коричневий
+	Convert to Global	Перетворити на глобальний
+	Cool	Холодні
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	Поточні кольори
+	Default Graphic Style	Графічний стиль за замовчуванням
+	Direct Selection	Пряме виділення
+	Distance:	Відстань:
+	GIF, 128 colours	GIF, 128 кольорів
+	Gray	Сірий
+	Grey	Сірий
+	Group Selection	Вибір груп
+	Hand	Рука
+	Harmony Rules	Правила гармонії
+	Heavy Ink	Густа туш
+	High Fidelity Photo	Фото високої точності
+	Joins:	З’єднання:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	Зберігає можливість редагування документа: Pluma повторно відкриває PDF без втрат. Для файлів, які ви ще редагуватимете.
+	Lab Spot Colors	Плашкові кольори Lab
+	Lasso	Ласо
+	Length:	Довжина:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	Лінійний малюнок
+	Low Fidelity Photo	Фото низької точності
+	Measure	Вимірювання
+	Monochrome	Монохромний
+	Muted	Приглушені
+	of	з
+	PDF 1.7	PDF 1.7
+	Pixel	Піксель
+	RGB	RGB
+	Scissors	Ножиці
+	Shades of Gray	Відтінки сірого
+	Shear:	Нахил:
+	Shift+Click	Shift+клацання
+	Shift+Drag	Shift+перетягування
+	Silhouettes	Силуети
+	Sketched Art	Ескізна графіка
+	Spectrum	Спектр
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	Сонячне світло
+	SVG 1.1	SVG 1.1
+	Technical Drawing	Технічне креслення
+	Text Displayed in Cell	Текст, що відображається в комірці
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	Варіація
+	Pluma Default	Pluma за замовчуванням
+	Pluma Generic CMYK (SWOP-like)	Універсальний CMYK Pluma (типу SWOP)
+	Pluma Swatches (.vcswatches)	Зразки Pluma (.vcswatches)
+	Vertical Area Type	Вертикальний текст в області
+	Vertical Type	Вертикальний текст
+	Vertical Type on a Path	Вертикальний текст по контуру
+	Vivid	Яскраві
+	Warm	Теплі
+	WebP	WebP
+	Working RGB	Робочий RGB
+@id	file.close	Закрити
+	Graphics map onto the Plane, Extrude and Revolve object types.	Графіка відображається на типах об’єктів «Площина», «Видавлювання» та «Обертання».
+	Template Gallery	Галерея шаблонів
+	Template Gallery…	Галерея шаблонів…
+	New from Gallery	Створити з галереї
+	Start from a template	Почати з шаблону
+	Browse all templates	Переглянути всі шаблони
+	Choose a template first.	Спершу виберіть шаблон.

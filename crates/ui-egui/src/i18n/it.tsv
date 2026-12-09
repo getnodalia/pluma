@@ -9859,3 +9859,313 @@ swatch	Yellow Green	Giallo verde
 swatch	[None]	[Nessuno]
 swatch	[Registration]	[Registro]
 	Points:	Punti:
+	Version {version}	Versione {version}
+	Open-source vector illustration in pure Rust.	Illustrazione vettoriale open source in puro Rust.
+	Part of the Nodalia suite of open creative tools.	Parte della suite Nodalia di strumenti creativi aperti.
+	Open source. No telemetry.	Open source. Nessuna telemetria.
+	Includes work by other open-source authors (see NOTICE).	Include il lavoro di altri autori open source (vedi NOTICE).
+	3 x 3 Average	Media 3 x 3
+	5 x 5 Average	Media 5 x 5
+	PDF File	File PDF
+	1 Color Job	Lavoro a 1 colore
+	2 Color Job	Lavoro a 2 colori
+	3 Color Job	Lavoro a 3 colori
+	CMYK profile in effect	Profilo CMYK attivo
+	CMYK Equivalents	Equivalenti CMYK
+effect	Horizontal	Orizzontale
+effect	Vertical	Verticale
+theme	Appearance	Aspetto
+effect	Points	Punti
+	Phone 393×852	Telefono 393×852
+	Phone 430×932	Telefono 430×932
+	Phone 360×800	Telefono 360×800
+	Phone 412×915	Telefono 412×915
+	Phone 375×667	Telefono 375×667
+	Tablet 768×1024	Tablet 768×1024
+	Tablet 820×1180	Tablet 820×1180
+	Tablet 834×1194	Tablet 834×1194
+	Tablet 1024×1366	Tablet 1024×1366
+	Tablet 800×1280	Tablet 800×1280
+	Watch 184×224	Orologio 184×224
+	Watch 198×242	Orologio 198×242
+	Web 1600×900	Web 1600×900
+	Web 1440×900	Web 1440×900
+	Web 1366×768	Web 1366×768
+	Web 1280×800	Web 1280×800
+	Web 1024×768	Web 1024×768
+	Legal	Legale
+	Tabloid	Tabloid
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	Cinema 2K
+	4K Cinema	Cinema 4K
+	Greeting Card	Biglietto d'auguri
+	Square 8 × 8 in	Quadrato 8 × 8 in
+	Poster 18 × 24 in	Poster 18 × 24 in
+	Poster 24 × 36 in	Poster 24 × 36 in
+	Logo 1000×1000	Logo 1000×1000
+	Business Card 3.5 × 2 in	Biglietto da visita 3,5 × 2 in
+	Business Card 85 × 55 mm	Biglietto da visita 85 × 55 mm
+	Business Card 91 × 55 mm	Biglietto da visita 91 × 55 mm
+	Letterhead Letter	Carta intestata Letter
+	Letterhead A4	Carta intestata A4
+	Envelope DL	Busta DL
+	Envelope #10	Busta #10
+	Social Portrait Post 1080×1350	Post social verticale 1080×1350
+	Social Landscape Post 1200×630	Post social orizzontale 1200×630
+	Social Story 1080×1920	Storia social 1080×1920
+	Social Tall Post 1000×1500	Post social alto 1000×1500
+	Profile Cover 1500×500	Copertina profilo 1500×500
+	Page Cover 1640×624	Copertina pagina 1640×624
+	Video Banner 2560×1440	Banner video 2560×1440
+	Video Thumbnail 1280×720	Miniatura video 1280×720
+	Keyboard Shortcuts	Scorciatoie da tastiera
+	Set:	Set:
+	Reset to Defaults	Ripristina predefiniti
+	Menu Commands	Comandi di menu
+	Press keys…	Premi tasti…
+	Use Default	Usa predefinito
+	Go to Conflict	Vai al conflitto
+	Remove the shortcut	Rimuovi la scorciatoia
+	Click, then press the new shortcut (Esc cancels)	Fai clic, quindi premi la nuova scorciatoia (Esc annulla)
+	All shortcuts reset to defaults.	Tutte le scorciatoie sono state ripristinate ai valori predefiniti.
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} era già usato da {names}: è stato rimosso da lì.
+	Pluma Defaults	Impostazioni predefinite di Pluma
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n} scorciatoia è assegnata più di una volta|{n} scorciatoie sono assegnate più di una volta
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	Simula stampa gli overprint come li mostra Anteprima sovrastampa; le separazioni li mantengono sempre. Un preset appiattisce la trasparenza prima della stampa (i file PostScript la appiattiscono sempre).
+	Simulate	Simula
+	Portrait (flipped)	Verticale (capovolto)
+	Landscape (flipped)	Orizzontale (capovolto)
+	Visible & Printable Layers	Livelli visibili e stampabili
+	Visible Layers	Livelli visibili
+	All Layers	Tutti i livelli
+	Do Not Scale	Non scalare
+	Fit to Page	Adatta alla pagina
+	Custom Scale	Scala personalizzata
+	Tile Imageable Areas	Affianca aree stampabili
+	Composite	Composito
+	Separations	Separazioni
+	Up (right reading)	Su (lettura corretta)
+	Down (right reading)	Giù (lettura corretta)
+	Positive	Positivo
+	Negative	Negativo
+	Subset	Sottoinsieme
+	Complete	Completo
+	[Custom]	[Personalizzato]
+	[Default]	[Predefinito]
+	No downsampling	Nessun sottocampionamento
+	Subsample	Sottocampionamento
+	Bicubic	Bicubica
+	Run Length	Run Length
+	No conversion	Nessuna conversione
+	Convert to destination	Converti nella destinazione
+	Convert to destination (preserve numbers)	Converti nella destinazione (mantieni i valori)
+	Don't include profiles	Non includere profili
+	Include all profiles	Includi tutti i profili
+	Include destination profile	Includi profilo di destinazione
+	Include tagged source profiles	Includi profili di origine con tag
+	Low resolution (150 ppi)	Bassa risoluzione (150 ppi)
+	High resolution	Alta risoluzione
+	Inserting, deleting and rotating pages	Inserimento, eliminazione e rotazione di pagine
+	Filling in form fields and signing	Compilazione di campi modulo e firma
+	Commenting, filling in form fields and signing	Commenti, compilazione di campi modulo e firma
+	Any except extracting pages	Qualsiasi tranne l'estrazione di pagine
+	Bounding Box	Riquadro di delimitazione
+	Mobile	Mobile
+	Film & Video	Film e video
+	Art & Illustration	Arte e illustrazione
+	Branding	Branding
+	Social	Social
+	Triangle	Triangolo
+	Triangle (open)	Triangolo (aperto)
+	Circle (open)	Cerchio (aperto)
+	Square (open)	Quadrato (aperto)
+	Bar	Barra
+	Arrow (open)	Freccia (aperta)
+	Barbed	Uncinata
+	Half Arrow (left)	Mezza freccia (sinistra)
+	Half Arrow (right)	Mezza freccia (destra)
+	Double Bar	Doppia barra
+	Feather	Sfumatura
+	Dot on Bar	Punto su barra
+	Chevron	Chevron
+	Double Arrow	Doppia freccia
+	Plus	Più
+	Hexagon	Esagono
+	Hexagon (open)	Esagono (aperto)
+	Tag	Etichetta
+	Tag (open)	Etichetta (aperta)
+	Half Circle	Semicerchio
+	Drop	Goccia
+	Slash	Barra obliqua
+	Double Slash	Doppia barra obliqua
+	Diamond (open)	Rombo (aperto)
+	Reverse Triangle	Triangolo rovesciato
+	Swallowtail	Coda di rondine
+	Bracket	Parentesi quadra
+	Fork	Forcella
+	Leaf	Foglia
+	Kite	Aquilone
+	Triangle to Bar	Da triangolo a barra
+	Oval	Ovale
+	Complementary	Complementare
+	Complementary 2	Complementare 2
+	Split Complementary	Complementare divisa
+	Left Complement	Complementare sinistro
+	Right Complement	Complementare destro
+	Analogous	Analogo
+	Analogous 2	Analogo 2
+	Monochromatic	Monocromatico
+	Shades	Tonalità scure
+	Triad	Triade
+	Triad 2	Triade 2
+	Triad 3	Triade 3
+	Tetrad	Tetrade
+	Tetrad 2	Tetrade 2
+	Tetrad 3	Tetrade 3
+	Compound	Composto
+	Compound 2	Composto 2
+	High Contrast	Contrasto elevato
+	High Contrast 2	Contrasto elevato 2
+	High Contrast 3	Contrasto elevato 3
+	Pentagram	Pentagramma
+	Relative Colorimetric	Colorimetrico relativo
+	Absolute Colorimetric	Colorimetrico assoluto
+	Exact	Esatto
+	Preserve Tints	Mantieni tinte
+	Scale Tints	Scala tinte
+	8 Colors	8 colori
+	16 Colors	16 colori
+	256 Colors	256 colori
+	True Colors	Colori reali
+	Preserve Appearance	Mantieni aspetto
+	Maximize Editability	Massimizza modificabilità
+	Clip Group	Gruppo di ritaglio
+	Guide	Guida
+	Symbol	Simbolo
+	Envelope	Involucro
+	Mesh	Mesh
+	Placed Document	Documento inserito
+	Auto Size	Dimensione automatica
+	Shrink Text to Fit	Riduci testo per adattarlo
+	Justify	Giustifica
+	First Baseline	Prima linea di base
+	Vertical Align	Allineamento verticale
+	Unknown	Sconosciuto
+	Copyrighted	Protetto da copyright
+	Public Domain	Pubblico dominio
+	None (Color Preview)	Nessuno (anteprima colore)
+	Rasterized Complex Regions	Aree complesse rasterizzate
+	Transparent Objects	Oggetti trasparenti
+	All Affected Objects	Tutti gli oggetti interessati
+	Expanded Patterns	Pattern espansi
+	Outlined Strokes	Tracce convertite in contorni
+	Outlined Text	Testo convertito in contorni
+	All Rasterized Regions	Tutte le aree rasterizzate
+	Copyright and Contact Info	Copyright e info contatto
+	All Slices	Tutte le sezioni
+	Selected Slices	Sezioni selezionate
+	No Slices	Nessuna sezione
+	Images Only	Solo immagini
+	HTML and Images	HTML e immagini
+	Selective	Selettivo
+	Adaptive	Adattivo
+	Black & White	Bianco e nero
+	No Dither	Nessun dithering
+	Diffusion	Diffusione
+	Unsorted	Non ordinato
+	Sort by Hue	Ordina per tonalità
+	Sort by Luminance	Ordina per luminanza
+	Sort by Popularity	Ordina per popolarità
+	Baseline (Standard)	Linea di base (standard)
+	Baseline Optimized	Linea di base ottimizzata
+	1 bit	1 bit
+	4 bit	4 bit
+	8 bit	8 bit
+	16 bit	16 bit
+	24 bit	24 bit
+	32 bit	32 bit
+	16 bits/pixel	16 bit/pixel
+	24 bits/pixel	24 bit/pixel
+	32 bits/pixel	32 bit/pixel
+	DWG (use DXF)	DWG (usa DXF)
+	2-Up	2 riquadri
+	2up	2 riquadri
+	3 Colors	3 colori
+	4-Up	4 riquadri
+	4up	4 riquadri
+	6 Colors	6 colori
+	A6	A6
+	Alt+Click	Alt+clic
+	Alt+Drag	Alt+trascina
+	Black Outline	Contorno nero
+	Brown	Marrone
+	Convert to Global	Converti in globale
+	Cool	Freddo
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	Colori correnti
+	Default Graphic Style	Stile grafico predefinito
+	Direct Selection	Selezione diretta
+	Distance:	Distanza:
+	GIF, 128 colours	GIF, 128 colori
+	Gray	Grigio
+	Grey	Grigio
+	Group Selection	Selezione gruppo
+	Hand	Mano
+	Harmony Rules	Regole di armonia
+	Heavy Ink	Inchiostro intenso
+	High Fidelity Photo	Foto ad alta fedeltà
+	Joins:	Angoli:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	Mantiene il documento modificabile: Pluma riapre il PDF senza perdere nulla. Per i file che modificherai di nuovo.
+	Lab Spot Colors	Colori spot Lab
+	Lasso	Lazo
+	Length:	Lunghezza:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	Line art
+	Low Fidelity Photo	Foto a bassa fedeltà
+	Measure	Misura
+	Monochrome	Monocromia
+	Muted	Attenuato
+	of	di
+	PDF 1.7	PDF 1.7
+	Pixel	Pixel
+	RGB	RGB
+	Scissors	Forbici
+	Shades of Gray	Scala di grigi
+	Shear:	Inclinazione:
+	Shift+Click	Maiusc+clic
+	Shift+Drag	Maiusc+trascina
+	Silhouettes	Sagome
+	Sketched Art	Disegno a schizzo
+	Spectrum	Spettro
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	Luce del sole
+	SVG 1.1	SVG 1.1
+	Technical Drawing	Disegno tecnico
+	Text Displayed in Cell	Testo visualizzato nella cella
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	Variazione
+	Pluma Default	Predefinito di Pluma
+	Pluma Generic CMYK (SWOP-like)	CMYK generico di Pluma (simile a SWOP)
+	Pluma Swatches (.vcswatches)	Campioni di Pluma (.vcswatches)
+	Vertical Area Type	Testo in area verticale
+	Vertical Type	Testo verticale
+	Vertical Type on a Path	Testo verticale su tracciato
+	Vivid	Vivace
+	Warm	Caldo
+	WebP	WebP
+	Working RGB	RGB di lavoro
+	Graphics map onto the Plane, Extrude and Revolve object types.	Le grafiche vengono mappate sui tipi di oggetto Piano, Estrusione e Rivoluzione.
+	Template Gallery	Galleria modelli
+	Template Gallery…	Galleria modelli…
+	New from Gallery	Nuovo da galleria
+	Start from a template	Inizia da un modello
+	Browse all templates	Sfoglia tutti i modelli
+	Choose a template first.	Scegli prima un modello.

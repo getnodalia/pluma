@@ -8065,3 +8065,309 @@ swatch	Yellow Green	Vàng lục
 swatch	[None]	[Không]
 swatch	[Registration]	[Đăng ký]
 	Points:	Số điểm:
+	Version {version}	Phiên bản {version}
+	Open-source vector illustration in pure Rust.	Phần mềm minh họa vector mã nguồn mở viết hoàn toàn bằng Rust.
+	Part of the Nodalia suite of open creative tools.	Một phần của bộ công cụ sáng tạo mở Nodalia.
+	Open source. No telemetry.	Mã nguồn mở. Không thu thập dữ liệu từ xa.
+	Includes work by other open-source authors (see NOTICE).	Có tác phẩm của các tác giả mã nguồn mở khác (xem NOTICE).
+@msg	Saved {path} with {_1} note(s): {first}	Đã lưu {path} kèm {_1} ghi chú: {first}
+@msg	Exported {what} with {_1} note(s): {first}	Đã xuất {what} kèm {_1} ghi chú: {first}
+@id	pathfinder.add	Cộng
+effect	Horizontal	Ngang
+effect	Vertical	Dọc
+effect	Points	Điểm
+effect	Regular	Thường
+	Phone 393×852	Điện thoại 393×852
+	Phone 430×932	Điện thoại 430×932
+	Phone 360×800	Điện thoại 360×800
+	Phone 412×915	Điện thoại 412×915
+	Phone 375×667	Điện thoại 375×667
+	Tablet 768×1024	Máy tính bảng 768×1024
+	Tablet 820×1180	Máy tính bảng 820×1180
+	Tablet 834×1194	Máy tính bảng 834×1194
+	Tablet 1024×1366	Máy tính bảng 1024×1366
+	Tablet 800×1280	Máy tính bảng 800×1280
+	Watch 184×224	Đồng hồ 184×224
+	Watch 198×242	Đồng hồ 198×242
+	Web 1600×900	Web 1600×900
+	Web 1440×900	Web 1440×900
+	Web 1366×768	Web 1366×768
+	Web 1280×800	Web 1280×800
+	Web 1024×768	Web 1024×768
+	Legal	Khổ pháp lý
+	Tabloid	Khổ báo
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	Điện ảnh 2K
+	4K Cinema	Điện ảnh 4K
+	Greeting Card	Thiệp chúc mừng
+	Square 8 × 8 in	Vuông 8 × 8 inch
+	Poster 18 × 24 in	Áp phích 18 × 24 inch
+	Poster 24 × 36 in	Áp phích 24 × 36 inch
+	Logo 1000×1000	Logo 1000×1000
+	Business Card 3.5 × 2 in	Danh thiếp 3,5 × 2 inch
+	Business Card 85 × 55 mm	Danh thiếp 85 × 55 mm
+	Business Card 91 × 55 mm	Danh thiếp 91 × 55 mm
+	Letterhead Letter	Tiêu đề thư Letter
+	Letterhead A4	Tiêu đề thư A4
+	Envelope DL	Phong bì DL
+	Envelope #10	Phong bì #10
+	Social Portrait Post 1080×1350	Bài đăng mạng xã hội dọc 1080×1350
+	Social Landscape Post 1200×630	Bài đăng mạng xã hội ngang 1200×630
+	Social Story 1080×1920	Story mạng xã hội 1080×1920
+	Social Tall Post 1000×1500	Bài đăng mạng xã hội cao 1000×1500
+	Profile Cover 1500×500	Ảnh bìa trang cá nhân 1500×500
+	Page Cover 1640×624	Ảnh bìa trang 1640×624
+	Video Banner 2560×1440	Biểu ngữ video 2560×1440
+	Video Thumbnail 1280×720	Hình thu nhỏ video 1280×720
+	Keyboard Shortcuts	Phím tắt
+	Set:	Bộ:
+	Reset to Defaults	Về mặc định
+	Menu Commands	Lệnh menu
+	Press keys…	Nhấn phím…
+	Use Default	Dùng mặc định
+	Go to Conflict	Đi đến xung đột
+	Remove the shortcut	Xóa phím tắt
+	Click, then press the new shortcut (Esc cancels)	Nhấp, rồi nhấn phím tắt mới (Esc để hủy)
+	All shortcuts reset to defaults.	Đã đặt lại mọi phím tắt về mặc định.
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} đã được dùng cho {names} — đã xóa khỏi đó.
+	Pluma Defaults	Mặc định của Pluma
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	Có {n} phím tắt bị gán nhiều lần
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	Mô phỏng: in chồng in như chế độ Xem trước chồng in; tách màu luôn giữ chồng in. Thiết lập sẵn làm phẳng độ trong suốt trước khi in (tệp PostScript luôn được làm phẳng).
+	Simulate	Mô phỏng
+	Portrait (flipped)	Dọc (lật)
+	Landscape (flipped)	Ngang (lật)
+	Visible & Printable Layers	Lớp hiển thị và có thể in
+	Visible Layers	Lớp hiển thị
+	All Layers	Mọi lớp
+	Do Not Scale	Không co giãn
+	Fit to Page	Vừa trang
+	Custom Scale	Tỷ lệ tùy chỉnh
+	Tile Imageable Areas	Lát vùng có thể tạo ảnh
+	Composite	Tổng hợp
+	Separations	Tách màu
+	Up (right reading)	Hướng lên (đọc xuôi)
+	Down (right reading)	Hướng xuống (đọc xuôi)
+	Positive	Dương bản
+	Negative	Âm bản
+	Subset	Tập con
+	Complete	Đầy đủ
+	[Custom]	[Tùy chỉnh]
+	[Default]	[Mặc định]
+	No downsampling	Không giảm mẫu
+	Subsample	Lấy mẫu con
+	Bicubic	Bicubic
+	Run Length	Độ dài chuỗi
+	No conversion	Không chuyển đổi
+	Convert to destination	Chuyển đổi sang đích
+	Convert to destination (preserve numbers)	Chuyển đổi sang đích (giữ nguyên giá trị số)
+	Don't include profiles	Không bao gồm hồ sơ màu
+	Include all profiles	Bao gồm tất cả hồ sơ màu
+	Include destination profile	Bao gồm hồ sơ màu đích
+	Include tagged source profiles	Bao gồm hồ sơ màu nguồn đã gắn thẻ
+	Low resolution (150 ppi)	Độ phân giải thấp (150 ppi)
+	High resolution	Độ phân giải cao
+	Inserting, deleting and rotating pages	Chèn, xóa và xoay trang
+	Filling in form fields and signing	Điền trường biểu mẫu và ký
+	Commenting, filling in form fields and signing	Nhận xét, điền trường biểu mẫu và ký
+	Any except extracting pages	Mọi thao tác trừ trích xuất trang
+	Bounding Box	Hộp giới hạn
+	Mobile	Di động
+	Film & Video	Phim và video
+	Art & Illustration	Nghệ thuật & Minh họa
+	Branding	Thương hiệu
+	Social	Mạng xã hội
+	Triangle	Tam giác
+	Triangle (open)	Tam giác (rỗng)
+	Circle (open)	Hình tròn (rỗng)
+	Square (open)	Hình vuông (rỗng)
+	Bar	Thanh
+	Arrow (open)	Mũi tên (rỗng)
+	Barbed	Có ngạnh
+	Half Arrow (left)	Nửa mũi tên (trái)
+	Half Arrow (right)	Nửa mũi tên (phải)
+	Double Bar	Thanh đôi
+	Feather	Lông vũ
+	Dot on Bar	Chấm trên thanh
+	Chevron	Chữ V
+	Double Arrow	Mũi tên đôi
+	Plus	Dấu cộng
+	Hexagon	Lục giác
+	Hexagon (open)	Lục giác (rỗng)
+	Tag	Thẻ
+	Tag (open)	Thẻ (rỗng)
+	Half Circle	Nửa hình tròn
+	Drop	Giọt nước
+	Slash	Dấu gạch chéo
+	Double Slash	Gạch chéo đôi
+	Diamond (open)	Hình thoi (rỗng)
+	Reverse Triangle	Tam giác ngược
+	Swallowtail	Đuôi én
+	Bracket	Dấu ngoặc
+	Fork	Chạc
+	Leaf	Chiếc lá
+	Kite	Hình diều
+	Triangle to Bar	Tam giác đến thanh
+	Oval	Hình bầu dục
+	Complementary	Màu bổ sung
+	Complementary 2	Màu bổ sung 2
+	Split Complementary	Màu bổ sung chia tách
+	Left Complement	Bổ sung trái
+	Right Complement	Bổ sung phải
+	Analogous	Màu tương tự
+	Analogous 2	Màu tương tự 2
+	Monochromatic	Đơn sắc
+	Shades	Sắc độ tối
+	Triad	Bộ ba
+	Triad 2	Bộ ba 2
+	Triad 3	Bộ ba 3
+	Tetrad	Bộ bốn
+	Tetrad 2	Bộ bốn 2
+	Tetrad 3	Bộ bốn 3
+	Compound	Hỗn hợp
+	Compound 2	Hỗn hợp 2
+	High Contrast	Tương phản cao
+	High Contrast 2	Tương phản cao 2
+	High Contrast 3	Tương phản cao 3
+	Pentagram	Ngôi sao năm cánh
+	Relative Colorimetric	Đo màu tương đối
+	Absolute Colorimetric	Đo màu tuyệt đối
+	Exact	Chính xác
+	Preserve Tints	Giữ sắc nhạt
+	Scale Tints	Co giãn sắc nhạt
+	8 Colors	8 màu
+	16 Colors	16 màu
+	256 Colors	256 màu
+	True Colors	Màu thực
+	Preserve Appearance	Giữ nguyên diện mạo
+	Maximize Editability	Tối đa khả năng chỉnh sửa
+	Clip Group	Nhóm cắt xén
+	Guide	Đường hướng dẫn
+	Symbol	Ký hiệu
+	Envelope	Bao biến dạng
+	Mesh	Lưới
+	Placed Document	Tài liệu đã đặt
+	Auto Size	Tự động đổi cỡ
+	Shrink Text to Fit	Thu nhỏ văn bản cho vừa
+	Justify	Căn đều
+	First Baseline	Đường cơ sở đầu tiên
+	Vertical Align	Căn dọc
+	Unknown	Không rõ
+	Copyrighted	Có bản quyền
+	Public Domain	Phạm vi công cộng
+	None (Color Preview)	Không có (xem trước màu)
+	Rasterized Complex Regions	Vùng phức tạp đã raster hóa
+	Transparent Objects	Đối tượng trong suốt
+	All Affected Objects	Tất cả đối tượng bị ảnh hưởng
+	Expanded Patterns	Mẫu đã mở rộng
+	Outlined Strokes	Nét vẽ đã chuyển thành đường bao
+	Outlined Text	Văn bản đã chuyển thành đường bao
+	All Rasterized Regions	Tất cả vùng đã raster hóa
+	Copyright and Contact Info	Bản quyền và thông tin liên hệ
+	All Slices	Mọi lát cắt
+	Selected Slices	Các lát cắt đã chọn
+	No Slices	Không có lát cắt
+	Images Only	Chỉ ảnh
+	HTML and Images	HTML và ảnh
+	Selective	Chọn lọc
+	Adaptive	Thích ứng
+	Black & White	Đen trắng
+	No Dither	Không hòa sắc
+	Diffusion	Khuếch tán
+	Unsorted	Chưa sắp xếp
+	Sort by Hue	Sắp xếp theo sắc độ
+	Sort by Luminance	Sắp xếp theo độ sáng
+	Sort by Popularity	Sắp xếp theo mức độ phổ biến
+	Baseline (Standard)	Cơ sở (Chuẩn)
+	Baseline Optimized	Đường cơ sở tối ưu
+	1 bit	1 bit
+	4 bit	4 bit
+	8 bit	8-bit
+	16 bit	16-bit
+	24 bit	24 bit
+	32 bit	32 bit
+	16 bits/pixel	16 bit/pixel
+	24 bits/pixel	24 bit/pixel
+	32 bits/pixel	32 bit/pixel
+	DWG (use DXF)	DWG (dùng DXF)
+	2-Up	2 khung
+	2up	2 khung
+	3 Colors	3 màu
+	4-Up	4 khung
+	4up	4 khung
+	6 Colors	6 màu
+	A6	A6
+	Alt+Click	Alt+Nhấp
+	Alt+Drag	Alt+Kéo
+	Black Outline	Viền đen
+	Brown	Nâu
+	Convert to Global	Chuyển thành toàn cục
+	Cool	Lạnh
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	Màu hiện tại
+	Default Graphic Style	Kiểu đồ họa mặc định
+	Direct Selection	Chọn trực tiếp
+	Distance:	Khoảng cách:
+	GIF, 128 colours	GIF, 128 màu
+	Gray	Xám
+	Grey	Xám
+	Group Selection	Chọn nhóm
+	Hand	Tay
+	Harmony Rules	Quy tắc hòa sắc
+	Heavy Ink	Mực đậm
+	High Fidelity Photo	Ảnh độ trung thực cao
+	Joins:	Nối:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	Giữ tài liệu có thể chỉnh sửa: Pluma mở lại PDF mà không mất gì. Dùng cho tệp bạn sẽ chỉnh sửa tiếp.
+	Lab Spot Colors	Màu spot Lab
+	Lasso	Thòng lọng
+	Length:	Độ dài:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	Hình vẽ nét
+	Low Fidelity Photo	Ảnh độ trung thực thấp
+	Measure	Đo
+	Monochrome	Đơn sắc
+	Muted	Dịu
+	of	trên
+	PDF 1.7	PDF 1.7
+	Pixel	Pixel
+	RGB	RGB
+	Scissors	Kéo
+	Shades of Gray	Sắc độ xám
+	Shear:	Cắt xiên:
+	Shift+Click	Shift+Nhấp
+	Shift+Drag	Shift+Kéo
+	Silhouettes	Bóng hình
+	Sketched Art	Tranh phác thảo
+	Spectrum	Quang phổ
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	Ánh nắng
+	SVG 1.1	SVG 1.1
+	Technical Drawing	Bản vẽ kỹ thuật
+	Text Displayed in Cell	Văn bản hiển thị trong ô
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	Biến thể
+	Pluma Default	Mặc định của Pluma
+	Pluma Generic CMYK (SWOP-like)	CMYK chung của Pluma (giống SWOP)
+	Pluma Swatches (.vcswatches)	Bảng màu Pluma (.vcswatches)
+	Vertical Area Type	Văn bản vùng dọc
+	Vertical Type	Văn bản dọc
+	Vertical Type on a Path	Văn bản dọc trên đường dẫn
+	Vivid	Rực rỡ
+	Warm	Ấm
+	WebP	WebP
+	Working RGB	RGB làm việc
+@id	file.close	Đóng
+	Graphics map onto the Plane, Extrude and Revolve object types.	Đồ họa được ánh xạ lên các loại đối tượng Mặt phẳng, Đùn và Xoay.
+	Template Gallery	Thư viện mẫu
+	Template Gallery…	Thư viện mẫu…
+	New from Gallery	Tạo mới từ thư viện
+	Start from a template	Bắt đầu từ một mẫu
+	Browse all templates	Duyệt tất cả mẫu
+	Choose a template first.	Hãy chọn một mẫu trước.

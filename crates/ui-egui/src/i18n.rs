@@ -71,8 +71,8 @@ fn plural_french(n: u64) -> usize {
     usize::from(n > 1)
 }
 
-/// Russian, Ukrainian and Bosnian integer counts: 1 (but not 11) is `one`, 2–4 (but not 12–14)
-/// `few`, everything else `many` (Bosnian `other`).
+/// Russian, Ukrainian, Bosnian and Serbian integer counts: 1 (but not 11) is `one`, 2–4 (but not
+/// 12–14) `few`, everything else `many` (Bosnian and Serbian `other`).
 fn plural_east_slavic(n: u64) -> usize {
     match n % 100 {
         11..=14 => 2,
@@ -96,8 +96,45 @@ fn plural_polish(n: u64) -> usize {
     }
 }
 
+/// Arabic, six forms in CLDR order (`zero`, `one`, `two`, `few`, `many`, `other`): 0, 1 and 2 have
+/// their own; the last two digits 3–10 are `few`, 11–99 `many`, everything else (100, 101, 102…) `other`.
+fn plural_arabic(n: u64) -> usize {
+    match n {
+        0 => 0,
+        1 => 1,
+        2 => 2,
+        _ => match n % 100 {
+            3..=10 => 3,
+            11..=99 => 4,
+            _ => 5,
+        },
+    }
+}
+
+/// Hebrew, three forms (`one`, `two`, `other`): 1 and 2 have their own.
+fn plural_hebrew(n: u64) -> usize {
+    match n {
+        1 => 0,
+        2 => 1,
+        _ => 2,
+    }
+}
+
+/// Romanian integer counts: 1 is `one`; 0 and the counts whose last two digits are 1–19 (2, 19,
+/// 101, 112…) are `few`; everything else (20, 100…) `other`.
+fn plural_romanian(n: u64) -> usize {
+    match n {
+        1 => 0,
+        0 => 1,
+        _ => match n % 100 {
+            1..=19 => 1,
+            _ => 2,
+        },
+    }
+}
+
 /// The registry. English first: it is the fallback and the source language.
-pub static LANGUAGES: [LangInfo; 29] = [
+pub static LANGUAGES: [LangInfo; 34] = [
     LangInfo { code: "en", name: "English", source: "", plural: plural_one_other, complete_menus: false, catalog: OnceLock::new() },
     // Hindi shares the integer zero/one rule with French. Desktop UI fonts are loaded lazily
     // from installed faces by ui_fonts; the web fetches a Devanagari nodalia-fonts face on demand.
@@ -364,17 +401,79 @@ pub static LANGUAGES: [LangInfo; 29] = [
         complete_menus: true,
         catalog: OnceLock::new(),
     },
+    // Arabic (Modern Standard, right to left): the whole interface and the status and error
+    // messages, with the six CLDR plural forms. The egui text engine lays out the bidirectional text
+    // (never pre-reverse a string); letters come from nodalia-fonts' Noto Sans Arabic or an installed
+    // face (`ui_fonts`). Every `ar-*` locale resolves here.
+    LangInfo {
+        code: "ar",
+        name: "العربية",
+        source: include_str!("i18n/ar.tsv"),
+        plural: plural_arabic,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    // Hebrew (right to left): the whole interface and the status and error messages, with
+    // one/two/other plurals. Letters come from an installed face (`ui_fonts`; nodalia-fonts has no
+    // Hebrew face, so the web build offers it only once one is listed). `he-*` and the legacy `iw`
+    // resolve here.
+    LangInfo {
+        code: "he",
+        name: "עברית",
+        source: include_str!("i18n/he.tsv"),
+        plural: plural_hebrew,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    // Norwegian Bokmål: the whole interface and the status and error messages; `nb-*`, `no-*` and
+    // `nn-*` locales resolve here.
+    LangInfo {
+        code: "nb",
+        name: "Norsk bokmål",
+        source: include_str!("i18n/nb.tsv"),
+        plural: plural_one_other,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    // Romanian: the whole interface and the status and error messages, with one/few/other plurals;
+    // every `ro-*` locale resolves here.
+    LangInfo {
+        code: "ro",
+        name: "Română",
+        source: include_str!("i18n/ro.tsv"),
+        plural: plural_romanian,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    // Serbian in Cyrillic: the whole interface and the status and error messages, with one/few/other
+    // plurals (the Russian rule for whole counts); every `sr-*` locale, Cyrillic or Latin, resolves here.
+    LangInfo {
+        code: "sr",
+        name: "Српски",
+        source: include_str!("i18n/sr.tsv"),
+        plural: plural_east_slavic,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
 ];
 
 impl LangInfo {
     fn available(&self) -> bool {
-        self.available_with_fonts(cfg!(target_arch = "wasm32"), pluma_text::NODALIA_FONTS.iter().any(|f| f.scripts.contains(&"Gujr")))
+        let has = |script: &str| {
+            pluma_text::NODALIA_FONTS.iter().any(|f| f.scripts.contains(&script)) || pluma_text::WEB_FONTS.iter().any(|f| f.scripts.contains(&script))
+        };
+        self.available_with_fonts(cfg!(target_arch = "wasm32"), has("Gujr"), has("Hebr"))
     }
 
-    fn available_with_fonts(&self, web: bool, gujarati_font: bool) -> bool {
+    fn available_with_fonts(&self, web: bool, gujarati_font: bool, hebrew_font: bool) -> bool {
         // Browsers cannot use the native installed-font fallback. Do not offer a language
         // whose text would be missing-glyph boxes, including when restoring a preference.
-        self.code != "gu" || !web || gujarati_font
+        // (Arabic, Georgian, Korean and Hindi have a nodalia-fonts face the web fetches.)
+        match self.code {
+            "gu" => !web || gujarati_font,
+            "he" => !web || hebrew_font,
+            _ => true,
+        }
     }
 
     fn catalog(&self) -> &Catalog {
@@ -426,7 +525,7 @@ impl Lang {
     /// Every available language in the order a picker lists them: English first (the source
     /// language and the fallback), then the rest by their own name with accents folded, so
     /// Čeština sits under C rather than after Z. Names in other scripts follow the Latin ones in
-    /// code point order: Greek, Cyrillic, Arabic, then the CJK languages.
+    /// code point order: Greek, Cyrillic, Hebrew, Arabic, then the CJK languages.
     pub fn for_picker() -> Vec<Lang> {
         let mut rest: Vec<Lang> = Lang::all().filter(|l| l.code() != Lang::EN.code()).collect();
         rest.sort_by_cached_key(|l| name_sort_key(l.name()));
@@ -448,10 +547,19 @@ impl Lang {
 }
 
 /// Candidate language codes for a locale tag, most specific first: `zh_TW.UTF-8` →
-/// `zh-tw`, `zh-hant`, `zh`.
+/// `zh-tw`, `zh-hant`, `zh`; `no_NO` → `nb-no`, `nb`.
 fn candidates(tag: &str) -> Vec<String> {
     let base = tag.split(['.', '@']).next().unwrap_or("").replace('_', "-").to_ascii_lowercase();
-    let parts: Vec<&str> = base.split('-').filter(|p| !p.is_empty()).collect();
+    let mut parts: Vec<&str> = base.split('-').filter(|p| !p.is_empty()).collect();
+    // Legacy and macro codes: Norwegian (`no`, `nn`) is Bokmål, `iw` is Hebrew and `in` Indonesian.
+    if let Some(first) = parts.first_mut() {
+        *first = match *first {
+            "no" | "nn" => "nb",
+            "iw" => "he",
+            "in" => "id",
+            other => other,
+        };
+    }
     let Some(&primary) = parts.first() else { return Vec::new() };
     let mut out = Vec::new();
     for n in (1..=parts.len()).rev() {
