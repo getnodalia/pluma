@@ -9880,3 +9880,322 @@ swatch	Yellow Green	黃綠色
 swatch	[None]	[無]
 swatch	[Registration]	[對位]
 	Points:	點數：
+	Mojikumi	日文排版組合
+	Version {version}	版本 {version}
+	Open-source vector illustration in pure Rust.	以純 Rust 打造的開放原始碼向量繪圖軟體。
+	Part of the Nodalia suite of open creative tools.	Nodalia 開放創作工具套件的一員。
+	Open source. No telemetry.	開放原始碼，無遙測。
+	Includes work by other open-source authors (see NOTICE).	包含其他開放原始碼作者的作品（請參閱 NOTICE）。
+@msg	its editing data is for a different page	其編輯資料屬於另一個頁面
+@msg	thumbnail: no page {n} (the file has 1)	縮圖：沒有第 {n} 頁（檔案只有 1 頁）
+@msg	Saved {path} with {_1} note(s): {first}	已儲存 {path}，含 {_1} 則備註：{first}
+@msg	Exported {what} with {_1} note(s): {first}	已匯出 {what}，含 {_1} 則備註：{first}
+@id	pathfinder.add	相加
+	3 x 3 Average	3 x 3 平均
+	5 x 5 Average	5 x 5 平均
+	PDF File	PDF 檔案
+	1 Color Job	1 色印件
+	2 Color Job	2 色印件
+	3 Color Job	3 色印件
+	CMYK profile in effect	生效的 CMYK 描述檔
+	CMYK Equivalents	CMYK 對等值
+effect	Horizontal	水平
+effect	Vertical	垂直
+theme	Appearance	外觀
+effect	Points	點
+effect	Regular	標準
+	Phone 393×852	手機 393×852
+	Phone 430×932	手機 430×932
+	Phone 360×800	手機 360×800
+	Phone 412×915	手機 412×915
+	Phone 375×667	手機 375×667
+	Tablet 768×1024	平板 768×1024
+	Tablet 820×1180	平板 820×1180
+	Tablet 834×1194	平板 834×1194
+	Tablet 1024×1366	平板 1024×1366
+	Tablet 800×1280	平板 800×1280
+	Watch 184×224	手錶 184×224
+	Watch 198×242	手錶 198×242
+	Web 1600×900	網頁 1600×900
+	Web 1440×900	網頁 1440×900
+	Web 1366×768	網頁 1366×768
+	Web 1280×800	網頁 1280×800
+	Web 1024×768	網頁 1024×768
+	Legal	Legal
+	Tabloid	Tabloid
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	2K 電影
+	4K Cinema	4K 電影
+	Greeting Card	賀卡
+	Square 8 × 8 in	方形 8 × 8 英吋
+	Poster 18 × 24 in	海報 18 × 24 英吋
+	Poster 24 × 36 in	海報 24 × 36 英吋
+	Logo 1000×1000	標誌 1000×1000
+	Business Card 3.5 × 2 in	名片 3.5 × 2 英吋
+	Business Card 85 × 55 mm	名片 85 × 55 公釐
+	Business Card 91 × 55 mm	名片 91 × 55 公釐
+	Letterhead Letter	信箋 Letter
+	Letterhead A4	信箋 A4
+	Envelope DL	信封 DL
+	Envelope #10	信封 #10
+	Social Portrait Post 1080×1350	社群直式貼文 1080×1350
+	Social Landscape Post 1200×630	社群橫式貼文 1200×630
+	Social Story 1080×1920	社群限時動態 1080×1920
+	Social Tall Post 1000×1500	社群長型貼文 1000×1500
+	Profile Cover 1500×500	個人檔案封面 1500×500
+	Page Cover 1640×624	粉絲專頁封面 1640×624
+	Video Banner 2560×1440	影片橫幅 2560×1440
+	Video Thumbnail 1280×720	影片縮圖 1280×720
+	Keyboard Shortcuts	鍵盤快速鍵
+	Set:	組合：
+	Reset to Defaults	重設為預設值
+	Menu Commands	選單命令
+	Press keys…	請按下按鍵…
+	Use Default	使用預設值
+	Go to Conflict	前往衝突處
+	Remove the shortcut	移除快速鍵
+	Click, then press the new shortcut (Esc cancels)	按一下，然後按下新的快速鍵（按 Esc 取消）
+	All shortcuts reset to defaults.	所有快速鍵已重設為預設值。
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} 原已指定給 {names}，現已從該處移除。
+	Pluma Defaults	Pluma 預設值
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	有 {n} 個快速鍵被重複指定
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	「模擬」會依「疊印預視」的顯示方式列印疊印效果；分色一律保留疊印。預設集會在列印前拼合透明度（PostScript 檔案一律會拼合）。
+	Simulate	模擬
+	Portrait (flipped)	直向（翻轉）
+	Landscape (flipped)	橫向（翻轉）
+	Visible & Printable Layers	可見且可列印的圖層
+	Visible Layers	可見圖層
+	All Layers	所有圖層
+	Do Not Scale	不縮放
+	Fit to Page	符合頁面
+	Custom Scale	自訂縮放
+	Tile Imageable Areas	拼貼可成像區域
+	Composite	複合
+	Separations	分色
+	Up (right reading)	向上（正讀）
+	Down (right reading)	向下（正讀）
+	Positive	正片
+	Negative	負片
+	Subset	子集
+	Complete	完整
+	[Custom]	[自訂]
+	[Default]	[預設]
+	No downsampling	不降低取樣
+	Subsample	次取樣
+	Bicubic	雙三次
+	Run Length	行程長度
+	No conversion	不轉換
+	Convert to destination	轉換為目的地
+	Convert to destination (preserve numbers)	轉換為目的地（保留數值）
+	Don't include profiles	不包含描述檔
+	Include all profiles	包含所有描述檔
+	Include destination profile	包含目的地描述檔
+	Include tagged source profiles	包含已標記的來源描述檔
+	Low resolution (150 ppi)	低解析度（150 ppi）
+	High resolution	高解析度
+	Inserting, deleting and rotating pages	插入、刪除與旋轉頁面
+	Filling in form fields and signing	填寫表單欄位與簽署
+	Commenting, filling in form fields and signing	加註解、填寫表單欄位與簽署
+	Any except extracting pages	除擷取頁面外的所有操作
+	Bounding Box	邊界框
+	Mobile	行動裝置
+	Film & Video	電影與視訊
+	Art & Illustration	藝術與插畫
+	Branding	品牌
+	Social	社群
+	Triangle	三角形
+	Triangle (open)	三角形（空心）
+	Circle (open)	圓形（空心）
+	Square (open)	方形（空心）
+	Bar	豎線
+	Arrow (open)	箭頭（空心）
+	Barbed	倒鉤
+	Half Arrow (left)	半箭頭（左）
+	Half Arrow (right)	半箭頭（右）
+	Double Bar	雙豎線
+	Feather	羽化
+	Dot on Bar	豎線加圓點
+	Chevron	人字形
+	Double Arrow	雙箭頭
+	Plus	加號
+	Hexagon	六邊形
+	Hexagon (open)	六邊形（空心）
+	Tag	標籤
+	Tag (open)	標籤（空心）
+	Half Circle	半圓
+	Drop	水滴
+	Slash	斜線
+	Double Slash	雙斜線
+	Diamond (open)	菱形（空心）
+	Reverse Triangle	倒三角形
+	Swallowtail	燕尾
+	Bracket	括號
+	Fork	分叉
+	Leaf	葉形
+	Kite	風箏形
+	Triangle to Bar	三角形至豎線
+	Oval	橢圓形
+	Complementary	互補色
+	Complementary 2	互補色 2
+	Split Complementary	分割互補色
+	Left Complement	左互補色
+	Right Complement	右互補色
+	Analogous	類似色
+	Analogous 2	類似色 2
+	Monochromatic	單色
+	Shades	暗色調
+	Triad	三色組
+	Triad 2	三色組 2
+	Triad 3	三色組 3
+	Tetrad	四色組
+	Tetrad 2	四色組 2
+	Tetrad 3	四色組 3
+	Compound	複合色
+	Compound 2	複合色 2
+	High Contrast	高對比
+	High Contrast 2	高對比 2
+	High Contrast 3	高對比 3
+	Pentagram	五角星
+	Relative Colorimetric	相對色度
+	Absolute Colorimetric	絕對色度
+	Exact	精確
+	Preserve Tints	保留色調
+	Scale Tints	縮放色調
+	8 Colors	8 色
+	16 Colors	16 色
+	256 Colors	256 色
+	True Colors	全彩
+	Preserve Appearance	保留外觀
+	Maximize Editability	最大化可編輯性
+	Clip Group	剪裁群組
+	Guide	參考線
+	Symbol	符號
+	Envelope	封套
+	Mesh	網格
+	Placed Document	已置入的文件
+	Auto Size	自動調整大小
+	Shrink Text to Fit	縮小文字以符合
+	Justify	兩端對齊
+	First Baseline	第一行基線
+	Vertical Align	垂直對齊
+	Unknown	未知
+	Copyrighted	受著作權保護
+	Public Domain	公共領域
+	None (Color Preview)	無（色彩預視）
+	Rasterized Complex Regions	點陣化的複雜區域
+	Transparent Objects	透明物件
+	All Affected Objects	所有受影響的物件
+	Expanded Patterns	展開後的圖樣
+	Outlined Strokes	外框化的筆畫
+	Outlined Text	外框化的文字
+	All Rasterized Regions	所有點陣化區域
+	Copyright and Contact Info	版權與聯絡資訊
+	All Slices	所有切片
+	Selected Slices	已選取的切片
+	No Slices	無切片
+	Images Only	僅圖像
+	HTML and Images	HTML 與圖像
+	Selective	選擇性
+	Adaptive	適應性
+	Black & White	黑白
+	No Dither	無遞色
+	Diffusion	擴散
+	Unsorted	未排序
+	Sort by Hue	依色相排序
+	Sort by Luminance	依明度排序
+	Sort by Popularity	依使用頻率排序
+	Baseline (Standard)	基線（標準）
+	Baseline Optimized	基線已最佳化
+	1 bit	1 位元
+	4 bit	4 位元
+	8 bit	8 位元
+	16 bit	16 位元
+	24 bit	24 位元
+	32 bit	32 位元
+	16 bits/pixel	16 位元／像素
+	24 bits/pixel	24 位元/像素
+	32 bits/pixel	32 位元/像素
+	DWG (use DXF)	DWG（使用 DXF）
+	2-Up	雙聯
+	2up	雙聯
+	3 Colors	3 色
+	4-Up	四聯
+	4up	四聯
+	6 Colors	6 色
+	A6	A6
+	Alt+Click	Alt+按一下
+	Alt+Drag	Alt+拖曳
+	Black Outline	黑色外框
+	Brown	棕色
+	Convert to Global	轉換為全域
+	Cool	冷色
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	目前色彩
+	Default Graphic Style	預設圖形樣式
+	Direct Selection	直接選取
+	Distance:	距離：
+	GIF, 128 colours	GIF，128 色
+	Gray	灰色
+	Grey	灰色
+	Group Selection	群組選取
+	Hand	手形
+	Harmony Rules	調和規則
+	Heavy Ink	濃墨
+	High Fidelity Photo	高傳真相片
+	Joins:	接合：
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	保持文件可編輯：Pluma 重新開啟 PDF 時不會遺失任何內容。適用於之後還要再編輯的檔案。
+	Lab Spot Colors	Lab 特別色
+	Lasso	套索
+	Length:	長度：
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	線條圖
+	Low Fidelity Photo	低傳真相片
+	Measure	測量
+	Monochrome	單色
+	Muted	柔和
+	of	／
+	PDF 1.7	PDF 1.7
+	Pixel	像素
+	RGB	RGB
+	Scissors	剪刀
+	Shades of Gray	灰階
+	Shear:	傾斜：
+	Shift+Click	Shift+按一下
+	Shift+Drag	Shift+拖曳
+	Silhouettes	剪影
+	Sketched Art	素描圖稿
+	Spectrum	光譜
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	陽光
+	SVG 1.1	SVG 1.1
+	Technical Drawing	技術製圖
+	Text Displayed in Cell	儲存格中顯示的文字
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	變化
+	Pluma Default	Pluma 預設
+	Pluma Generic CMYK (SWOP-like)	Pluma 通用 CMYK（類似 SWOP）
+	Pluma Swatches (.vcswatches)	Pluma 色票 (.vcswatches)
+	Vertical Area Type	垂直區域文字
+	Vertical Type	垂直文字
+	Vertical Type on a Path	路徑上的垂直文字
+	Vivid	鮮豔
+	Warm	暖色
+	WebP	WebP
+	Working RGB	工作 RGB
+@id	file.close	關閉
+@msg	Unknown dimension style	未知的標註樣式
+@msg	Unknown unit	未知單位
+	Template Gallery	範本庫
+	Template Gallery…	範本庫…
+	New from Gallery	從範本庫新增
+	Start from a template	從範本開始
+	Browse all templates	瀏覽所有範本
+	Choose a template first.	請先選擇範本。

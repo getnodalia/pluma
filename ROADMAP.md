@@ -99,7 +99,7 @@ Weights, evidence and the missing items per area: [target-app-parity.md](docs/ta
 | Spanish | `es` | full | 100% |
 | Hindi | `hi` | catalog complete; machine-assisted draft, native review pending | complete under the scanner |
 | Gujarati | `gu` | 4,673 contributor-reviewed catalog rows; 11 corrections applied to the 387 additions | menus and dialogs; status/error messages partial |
-| Arabic | `ar` | none (no right-to-left interface) | 0% |
+| Arabic | `ar` | 8,257 catalog rows, right to left (text shaped and ordered; no mirrored panels); status and error messages partial; AI-translated, native review pending | menus, dialogs and tooltips |
 | French | `fr` | full | 100% |
 | Portuguese (Brazil) | `pt-br` | full | 100% |
 | Indonesian | `id` | 6,947 catalog rows; status and error messages partial | most dialogs and tooltips |
@@ -109,7 +109,7 @@ Weights, evidence and the missing items per area: [target-app-parity.md](docs/ta
 | Bosnian | `bs` | full (AI-assisted, native review pending) | 100% |
 | Vietnamese | `vi` | full | 100% |
 
-Also shipped: Traditional Chinese (partial, 80%), Bulgarian, Finnish, Greek, Hungarian, Italian, Polish, Russian, Swedish, Ukrainian, Georgian, Dutch, Danish and Turkish (full), Catalan (full; AI-drafted, native review welcome), Czech (catalog complete; render-site gaps reduced; native review pending).
+Also shipped: Traditional Chinese (partial, 80%), Bulgarian, Finnish, Greek, Hungarian, Italian, Polish, Russian, Swedish, Ukrainian, Georgian, Dutch, Danish and Turkish (full), Catalan (full; AI-drafted, native review welcome), Czech (catalog complete; render-site gaps reduced; native review pending). Also Hebrew (right to left; installed font, not offered on the web yet), Norwegian Bokmål, Romanian and Serbian (Cyrillic): 8,257 catalog rows each, status and error messages partial, AI-translated, native review pending.
 The Georgian catalog has had a native speaker's review; no other catalog has. Details: [localization-parity.md](docs/localization-parity.md).
 
 ## Upcoming
@@ -238,6 +238,7 @@ The full earlier record of what landed is kept in [docs/roadmap.md](docs/roadmap
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-09 | minor | 0.3.0: Arabic, Hebrew, Norwegian Bokmål, Romanian and Serbian (Cyrillic) join the interface languages, completing the 29 languages of the Nodalia suite; Arabic and Hebrew right to left, six and three plural forms. Status and error messages are partial in the five. |
 | 2026-11-19 | minor | Template Gallery: twelve original bilingual templates (`file.templates`, `file.newFromGallery`, `file.templateGallery`), a gallery dialog and a Home row; scores and estimates unchanged |
 | 2026-11-15 | minor | Graphic Styles: built-in Neon & Glow graphic style library (Cyan Neon, Magenta Laser, Amber Tube, Electric Lime, Pulse Violet, Cobalt Phosphor); G5 estimate unchanged (3–13 h). |
 | 2026-11-14 | minor | Tech Circuit adds three original procedural brushes (Circuit Trace, Bus Lines, Terminal Nodes); ten built-in brush libraries. G5 remaining estimate 3–13 h (estimated); parity scores and headline totals unchanged. |

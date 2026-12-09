@@ -9824,3 +9824,363 @@ swatch	Yellow Green	Gelbgrün
 swatch	[None]	[Ohne]
 swatch	[Registration]	[Passermarken]
 	Points:	Punkte:
+	Color Halftone	Farbraster
+	Crystallize	Kristallisieren
+	Mezzotint	Mezzotint
+	Pointillize	Punktieren
+	Max. Radius	Max. Radius
+	Channel 1	Kanal 1
+	Channel 2	Kanal 2
+	Channel 3	Kanal 3
+	Channel 4	Kanal 4
+	Cell Size	Zellengröße
+	Fine Dots	Feine Punkte
+	Medium Dots	Mittlere Punkte
+	Grainy Dots	Körnige Punkte
+	Coarse Dots	Grobe Punkte
+	Short Lines	Kurze Linien
+	Medium Lines	Mittlere Linien
+	Long Lines	Lange Linien
+	Short Strokes	Kurze Striche
+	Medium Strokes	Mittlere Striche
+	Long Strokes	Lange Striche
+	New Group…	Neue Gruppe…
+	No Group	Keine Gruppe
+	Rename Group…	Gruppe umbenennen…
+	Delete Group	Gruppe löschen
+	Import Library…	Bibliothek importieren…
+	Export Library…	Bibliothek exportieren…
+	Version {version}	Version {version}
+	Open-source vector illustration in pure Rust.	Open-Source-Vektorillustration in reinem Rust.
+	Part of the Nodalia suite of open creative tools.	Teil der Nodalia-Suite offener Kreativwerkzeuge.
+	Open source. No telemetry.	Open Source. Keine Telemetrie.
+	Includes work by other open-source authors (see NOTICE).	Enthält Arbeiten anderer Open-Source-Autoren (siehe NOTICE).
+	De-Interlace	Zeilensprung entfernen
+	Eliminate	Entfernen
+	Create New Fields by	Neue Halbbilder erzeugen durch
+	Odd Fields	Ungerade Halbbilder
+	Even Fields	Gerade Halbbilder
+	Duplication	Duplizieren
+	Interpolation	Interpolation
+	Craquelure	Krakelee
+	Mosaic Tiles	Mosaikfliesen
+	Patchwork	Patchwork
+	Stained Glass	Buntglas-Mosaik
+	Texturizer	Strukturierung
+	Crack Spacing	Rissabstand
+	Crack Depth	Risstiefe
+	Crack Brightness	Risshelligkeit
+	Grain Type	Kornart
+	Tile Size	Kachelgröße
+	Grout Width	Fugenbreite
+	Lighten Grout	Fugen aufhellen
+	Square Size	Quadratgröße
+	Relief	Relief
+	Border Thickness	Randstärke
+	Sprinkles	Sprenkel
+	Clumped	Verklumpt
+	Contrasty	Kontrastreich
+	Enlarged	Vergrößert
+	Stippled	Gepunktet
+	Speckle	Gesprenkelt
+	Brick	Ziegel
+	Burlap	Sackleinen
+	Sandstone	Sandstein
+	Edge	Kante
+@id	pathfinder.add	Hinzufügen
+effect	Horizontal	Horizontal
+effect	Vertical	Vertikal
+	Phone 393×852	Smartphone 393×852
+	Phone 430×932	Smartphone 430×932
+	Phone 360×800	Smartphone 360×800
+	Phone 412×915	Smartphone 412×915
+	Phone 375×667	Smartphone 375×667
+	Tablet 768×1024	Tablet 768×1024
+	Tablet 820×1180	Tablet 820×1180
+	Tablet 834×1194	Tablet 834×1194
+	Tablet 1024×1366	Tablet 1024×1366
+	Tablet 800×1280	Tablet 800×1280
+	Watch 184×224	Uhr 184×224
+	Watch 198×242	Uhr 198×242
+	Web 1600×900	Web 1600×900
+	Web 1440×900	Web 1440×900
+	Web 1366×768	Web 1366×768
+	Web 1280×800	Web 1280×800
+	Web 1024×768	Web 1024×768
+	Legal	Legal
+	Tabloid	Tabloid
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	2K Kino
+	4K Cinema	4K Kino
+	Greeting Card	Grußkarte
+	Square 8 × 8 in	Quadrat 8 × 8 Zoll
+	Poster 18 × 24 in	Poster 18 × 24 Zoll
+	Poster 24 × 36 in	Poster 24 × 36 Zoll
+	Logo 1000×1000	Logo 1000×1000
+	Business Card 3.5 × 2 in	Visitenkarte 3,5 × 2 Zoll
+	Business Card 85 × 55 mm	Visitenkarte 85 × 55 mm
+	Business Card 91 × 55 mm	Visitenkarte 91 × 55 mm
+	Letterhead Letter	Briefkopf Letter
+	Letterhead A4	Briefkopf A4
+	Envelope DL	Umschlag DL
+	Envelope #10	Umschlag #10
+	Social Portrait Post 1080×1350	Social-Hochformat-Beitrag 1080×1350
+	Social Landscape Post 1200×630	Social-Querformat-Beitrag 1200×630
+	Social Story 1080×1920	Social-Story 1080×1920
+	Social Tall Post 1000×1500	Hoher Social-Beitrag 1000×1500
+	Profile Cover 1500×500	Profil-Titelbild 1500×500
+	Page Cover 1640×624	Seiten-Titelbild 1640×624
+	Video Banner 2560×1440	Video-Banner 2560×1440
+	Video Thumbnail 1280×720	Video-Vorschaubild 1280×720
+	Keyboard Shortcuts	Tastaturbefehle
+	Set:	Satz:
+	Reset to Defaults	Auf Standardwerte zurücksetzen
+	Menu Commands	Menübefehle
+	Press keys…	Tasten drücken…
+	Use Default	Standard verwenden
+	Go to Conflict	Zum Konflikt springen
+	Remove the shortcut	Tastaturbefehl entfernen
+	Click, then press the new shortcut (Esc cancels)	Klicken Sie und drücken Sie dann den neuen Tastaturbefehl (Esc bricht ab)
+	All shortcuts reset to defaults.	Alle Tastaturbefehle wurden auf die Standardwerte zurückgesetzt.
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} war bereits {names} zugewiesen – dort wurde er entfernt.
+	Pluma Defaults	Pluma-Standards
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n} Tastaturbefehl ist mehrfach zugewiesen|{n} Tastaturbefehle sind mehrfach zugewiesen
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	„Simulieren“ druckt Überdrucken so, wie die Überdruckenvorschau sie zeigt; Farbauszüge behalten sie immer. Eine Vorgabe reduziert die Transparenz vor dem Drucken (PostScript-Dateien reduzieren sie immer).
+	Simulate	Simulieren
+	Portrait (flipped)	Hochformat (gedreht)
+	Landscape (flipped)	Querformat (gedreht)
+	Visible & Printable Layers	Sichtbare und druckbare Ebenen
+	Visible Layers	Sichtbare Ebenen
+	All Layers	Alle Ebenen
+	Do Not Scale	Nicht skalieren
+	Fit to Page	An Seite anpassen
+	Custom Scale	Benutzerdefinierte Skalierung
+	Tile Imageable Areas	Druckbare Bereiche kacheln
+	Composite	Composite
+	Separations	Separationen
+	Up (right reading)	Oben (rechtslesbar)
+	Down (right reading)	Unten (rechtslesbar)
+	Positive	Positiv
+	Negative	Negativ
+	Subset	Teilmenge
+	Complete	Vollständig
+	[Custom]	[Benutzerdefiniert]
+	[Default]	[Standard]
+	No downsampling	Kein Downsampling
+	Subsample	Subsampling
+	Bicubic	Bikubisch
+	Run Length	Lauflängen
+	No conversion	Keine Konvertierung
+	Convert to destination	In Zielprofil konvertieren
+	Convert to destination (preserve numbers)	In Zielprofil konvertieren (Werte beibehalten)
+	Don't include profiles	Profile nicht einschließen
+	Include all profiles	Alle Profile einschließen
+	Include destination profile	Zielprofil einschließen
+	Include tagged source profiles	Mit Tags versehene Quellprofile einschließen
+	Low resolution (150 ppi)	Niedrige Auflösung (150 ppi)
+	High resolution	Hohe Auflösung
+	Inserting, deleting and rotating pages	Einfügen, Löschen und Drehen von Seiten
+	Filling in form fields and signing	Ausfüllen von Formularfeldern und Unterschreiben
+	Commenting, filling in form fields and signing	Kommentieren, Ausfüllen von Formularfeldern und Unterschreiben
+	Any except extracting pages	Alle außer Extrahieren von Seiten
+	Bounding Box	Begrenzungsrahmen
+	Mobile	Mobil
+	Film & Video	Film und Video
+	Art & Illustration	Kunst & Illustration
+	Branding	Branding
+	Social	Social Media
+	Triangle	Dreieck
+	Triangle (open)	Dreieck (offen)
+	Circle (open)	Kreis (offen)
+	Square (open)	Quadrat (offen)
+	Bar	Balken
+	Arrow (open)	Pfeil (offen)
+	Barbed	Mit Widerhaken
+	Half Arrow (left)	Halber Pfeil (links)
+	Half Arrow (right)	Halber Pfeil (rechts)
+	Double Bar	Doppelbalken
+	Feather	Weiche Kante
+	Dot on Bar	Punkt auf Balken
+	Chevron	Winkel
+	Double Arrow	Doppelpfeil
+	Plus	Plus
+	Hexagon	Sechseck
+	Hexagon (open)	Sechseck (offen)
+	Tag	Etikett
+	Tag (open)	Etikett (offen)
+	Half Circle	Halbkreis
+	Drop	Tropfen
+	Slash	Schrägstrich
+	Double Slash	Doppelter Schrägstrich
+	Diamond (open)	Raute (offen)
+	Reverse Triangle	Umgekehrtes Dreieck
+	Swallowtail	Schwalbenschwanz
+	Bracket	Klammer
+	Fork	Gabel
+	Leaf	Blatt
+	Kite	Drachen
+	Triangle to Bar	Dreieck zu Balken
+	Oval	Oval
+	Complementary	Komplementär
+	Complementary 2	Komplementär 2
+	Split Complementary	Geteilt komplementär
+	Left Complement	Linkes Komplement
+	Right Complement	Rechtes Komplement
+	Analogous	Analog
+	Analogous 2	Analog 2
+	Monochromatic	Monochromatisch
+	Shades	Schattierungen
+	Triad	Triade
+	Triad 2	Triade 2
+	Triad 3	Triade 3
+	Tetrad	Tetrade
+	Tetrad 2	Tetrade 2
+	Tetrad 3	Tetrade 3
+	Compound	Zusammengesetzt
+	Compound 2	Zusammengesetzt 2
+	High Contrast	Hoher Kontrast
+	High Contrast 2	Hoher Kontrast 2
+	High Contrast 3	Hoher Kontrast 3
+	Pentagram	Pentagramm
+	Relative Colorimetric	Relativ farbmetrisch
+	Absolute Colorimetric	Absolut farbmetrisch
+	Exact	Exakt
+	Preserve Tints	Farbtöne beibehalten
+	Scale Tints	Farbtöne skalieren
+	8 Colors	8 Farben
+	16 Colors	16 Farben
+	256 Colors	256 Farben
+	True Colors	Echtfarben
+	Preserve Appearance	Aussehen beibehalten
+	Maximize Editability	Bearbeitbarkeit maximieren
+	Clip Group	Schnittgruppe
+	Guide	Hilfslinie
+	Symbol	Symbol
+	Envelope	Hülle
+	Mesh	Gitternetz
+	Placed Document	Platziertes Dokument
+	Auto Size	Automatische Größe
+	Shrink Text to Fit	Text verkleinern, um zu passen
+	Justify	Blocksatz
+	First Baseline	Erste Grundlinie
+	Vertical Align	Vertikal ausrichten
+	Unknown	Unbekannt
+	Copyrighted	Urheberrechtlich geschützt
+	Public Domain	Gemeinfrei
+	None (Color Preview)	Ohne (Farbvorschau)
+	Rasterized Complex Regions	Gerasterte komplexe Bereiche
+	Transparent Objects	Transparente Objekte
+	All Affected Objects	Alle betroffenen Objekte
+	Expanded Patterns	Umgewandelte Muster
+	Outlined Strokes	In Pfade umgewandelte Konturen
+	Outlined Text	In Pfade umgewandelter Text
+	All Rasterized Regions	Alle gerasterten Bereiche
+	Copyright and Contact Info	Urheberrecht und Kontaktinfo
+	All Slices	Alle Slices
+	Selected Slices	Ausgewählte Slices
+	No Slices	Keine Slices
+	Images Only	Nur Bilder
+	HTML and Images	HTML und Bilder
+	Selective	Selektiv
+	Adaptive	Adaptiv
+	Black & White	Schwarzweiß
+	No Dither	Kein Dithering
+	Diffusion	Diffusion
+	Unsorted	Unsortiert
+	Sort by Hue	Nach Farbton sortieren
+	Sort by Luminance	Nach Luminanz sortieren
+	Sort by Popularity	Nach Häufigkeit sortieren
+	Baseline (Standard)	Baseline (Standard)
+	Baseline Optimized	Baseline optimiert
+	1 bit	1 Bit
+	4 bit	4 Bit
+	8 bit	8 Bit
+	16 bit	16 Bit
+	24 bit	24 Bit
+	32 bit	32 Bit
+	16 bits/pixel	16 Bit/Pixel
+	24 bits/pixel	24 Bit/Pixel
+	32 bits/pixel	32 Bit/Pixel
+	DWG (use DXF)	DWG (DXF verwenden)
+	2-Up	2-fach
+	2up	2-fach
+	3 Colors	3 Farben
+	4-Up	4-fach
+	4up	4-fach
+	6 Colors	6 Farben
+	A6	A6
+	Alt+Click	Alt+Klick
+	Alt+Drag	Alt+Ziehen
+	Black Outline	Schwarze Kontur
+	Brown	Braun
+	Convert to Global	In Global umwandeln
+	Cool	Kühl
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	Aktuelle Farben
+	Default Graphic Style	Standard-Grafikstil
+	Direct Selection	Direktauswahl
+	Distance:	Abstand:
+	GIF, 128 colours	GIF, 128 Farben
+	Gray	Grau
+	Grey	Grau
+	Group Selection	Gruppenauswahl
+	Hand	Hand
+	Harmony Rules	Harmonieregeln
+	Heavy Ink	Starker Farbauftrag
+	High Fidelity Photo	Foto, hohe Wiedergabetreue
+	Joins:	Ecken:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	Das Dokument bleibt bearbeitbar: Pluma öffnet das PDF erneut, ohne dass etwas verloren geht. Für Dateien, die Sie noch einmal bearbeiten möchten.
+	Lab Spot Colors	Lab-Volltonfarben
+	Lasso	Lasso
+	Length:	Länge:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	Strichzeichnung
+	Low Fidelity Photo	Foto, niedrige Wiedergabetreue
+	Measure	Messen
+	Monochrome	Monochrom
+	Muted	Gedämpft
+	of	von
+	PDF 1.7	PDF 1.7
+	Pixel	Pixel
+	RGB	RGB
+	Scissors	Schere
+	Shades of Gray	Graustufen
+	Shear:	Verbiegen:
+	Shift+Click	Umschalt+Klick
+	Shift+Drag	Umschalt+Ziehen
+	Silhouettes	Silhouetten
+	Sketched Art	Skizzierte Grafik
+	Spectrum	Spektrum
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	Sonnenschein
+	SVG 1.1	SVG 1.1
+	Technical Drawing	Technische Zeichnung
+	Text Displayed in Cell	In Zelle angezeigter Text
+	UTF-16 (Unicode)	UTF-16 (Unicode)
+	Variation	Variation
+	Pluma Default	Pluma-Standard
+	Pluma Generic CMYK (SWOP-like)	Pluma Generisches CMYK (SWOP-ähnlich)
+	Pluma Swatches (.vcswatches)	Pluma-Farbfelder (.vcswatches)
+	Vertical Area Type	Vertikaler Flächentext
+	Vertical Type	Vertikaler Text
+	Vertical Type on a Path	Vertikaler Text auf Pfad
+	Vivid	Lebendig
+	Warm	Warm
+	WebP	WebP
+	Working RGB	Arbeits-RGB
+@id	file.close	Datei schließen
+	Graphics map onto the Plane, Extrude and Revolve object types.	Grafiken werden auf die Objekttypen „Ebene“, „Extrudieren“ und „Rotation“ abgebildet.
+	Template Gallery	Vorlagengalerie
+	Template Gallery…	Vorlagengalerie…
+	New from Gallery	Neu aus Galerie
+	Start from a template	Mit einer Vorlage beginnen
+	Browse all templates	Alle Vorlagen durchsuchen
+	Choose a template first.	Wählen Sie zuerst eine Vorlage aus.

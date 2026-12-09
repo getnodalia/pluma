@@ -10065,3 +10065,177 @@ swatch	Yellow	黄色
 swatch	Yellow Green	黄绿色
 swatch	[None]	[无]
 swatch	[Registration]	[套准]
+	Mojikumi	日文排版组合
+	Version {version}	版本 {version}
+	Open-source vector illustration in pure Rust.	纯 Rust 打造的开源矢量插画软件。
+	Part of the Nodalia suite of open creative tools.	Nodalia 开放创作工具套件的一员。
+	Open source. No telemetry.	开源，无遥测。
+	Includes work by other open-source authors (see NOTICE).	包含其他开源作者的作品（请参阅 NOTICE）。
+@msg	its editing data is for a different page	其编辑数据属于另一个页面
+@msg	Saved {path} with {_1} note(s): {first}	已保存 {path}，含 {_1} 条备注：{first}
+@msg	Exported {what} with {_1} note(s): {first}	已导出 {what}，含 {_1} 条备注：{first}
+@id	pathfinder.add	相加
+	3 x 3 Average	3 x 3 平均
+	5 x 5 Average	5 x 5 平均
+	PDF File	PDF 文件
+	CMYK profile in effect	生效的 CMYK 配置文件
+theme	Appearance	外观
+effect	Points	点
+effect	Regular	常规
+	Phone 393×852	手机 393×852
+	Phone 430×932	手机 430×932
+	Phone 360×800	手机 360×800
+	Phone 412×915	手机 412×915
+	Phone 375×667	手机 375×667
+	Tablet 768×1024	平板 768×1024
+	Tablet 820×1180	平板 820×1180
+	Tablet 834×1194	平板 834×1194
+	Tablet 1024×1366	平板 1024×1366
+	Tablet 800×1280	平板 800×1280
+	Watch 184×224	手表 184×224
+	Watch 198×242	手表 198×242
+	Web 1600×900	网页 1600×900
+	Web 1440×900	网页 1440×900
+	Web 1366×768	网页 1366×768
+	Web 1280×800	网页 1280×800
+	A4	A4
+	B4	B4
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	2K 影院
+	4K Cinema	4K 影院
+	Greeting Card	贺卡
+	Square 8 × 8 in	方形 8 × 8 英寸
+	Poster 18 × 24 in	海报 18 × 24 英寸
+	Poster 24 × 36 in	海报 24 × 36 英寸
+	Logo 1000×1000	标志 1000×1000
+	Business Card 3.5 × 2 in	名片 3.5 × 2 英寸
+	Business Card 85 × 55 mm	名片 85 × 55 毫米
+	Business Card 91 × 55 mm	名片 91 × 55 毫米
+	Letterhead Letter	信笺 Letter
+	Letterhead A4	信笺 A4
+	Envelope DL	信封 DL
+	Envelope #10	信封 #10
+	Social Portrait Post 1080×1350	社交媒体竖版帖子 1080×1350
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord} 原已分配给 {names}，现已从该处移除。
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	有 {n} 个快捷键被重复分配
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	“模拟”会按“叠印预览”的显示方式打印叠印效果；分色始终保留叠印。预设会在打印前拼合透明度（PostScript 文件始终会拼合）。
+	Portrait (flipped)	纵向（翻转）
+	Landscape (flipped)	横向（翻转）
+	Visible Layers	可见图层
+	All Layers	所有图层
+	Do Not Scale	不缩放
+	Fit to Page	适合页面
+	Custom Scale	自定缩放
+	Tile Imageable Areas	拼贴可成像区域
+	Composite	合成
+	Separations	分色
+	Up (right reading)	向上（正读）
+	Down (right reading)	向下（正读）
+	Positive	正片
+	Negative	负片
+	Subset	子集
+	Complete	完整
+	No downsampling	不降低取样
+	Subsample	次级取样
+	Bicubic	双三次
+	Run Length	行程长度
+	No conversion	不转换
+	Convert to destination	转换为目标
+	Convert to destination (preserve numbers)	转换为目标（保留数值）
+	Don't include profiles	不包含配置文件
+	Include all profiles	包含所有配置文件
+	Include destination profile	包含目标配置文件
+	Include tagged source profiles	包含已标记的源配置文件
+	Low resolution (150 ppi)	低分辨率（150 ppi）
+	High resolution	高分辨率
+	Inserting, deleting and rotating pages	插入、删除和旋转页面
+	Filling in form fields and signing	填写表单域和签名
+	Commenting, filling in form fields and signing	添加注释、填写表单域和签名
+	Any except extracting pages	除提取页面外的任何操作
+	Bounding Box	定界框
+	Triangle	三角形
+	Triangle (open)	三角形（空心）
+	Circle (open)	圆形（空心）
+	Square (open)	方形（空心）
+	Bar	竖线
+	Arrow (open)	箭头（空心）
+	Barbed	倒钩
+	Half Arrow (left)	半箭头（左）
+	Half Arrow (right)	半箭头（右）
+	Double Bar	双竖线
+	Feather	羽化
+	Dot on Bar	竖线加圆点
+	Chevron	人字形
+	Double Arrow	双箭头
+	Plus	加号
+	Hexagon	六边形
+	Hexagon (open)	六边形（空心）
+	Tag	标签
+	Tag (open)	标签（空心）
+	Half Circle	半圆
+	Drop	水滴
+	Slash	斜线
+	Double Slash	双斜线
+	Diamond (open)	菱形（空心）
+	Reverse Triangle	倒三角形
+	Swallowtail	燕尾
+	Bracket	括号
+	Fork	分叉
+	Leaf	叶形
+	Kite	风筝形
+	Triangle to Bar	三角形到竖线
+	Oval	椭圆
+	8 Colors	8 色
+	256 Colors	256 色
+	True Colors	真彩色
+	Clip Group	剪切组
+	Guide	参考线
+	Symbol	符号
+	Envelope	封套
+	Placed Document	置入的文档
+	Auto Size	自动大小
+	Shrink Text to Fit	缩小文字以适应
+	Justify	两端对齐
+	First Baseline	首行基线
+	Vertical Align	垂直对齐
+	Unknown	未知
+	Copyrighted	受版权保护
+	Public Domain	公共领域
+	Copyright and Contact Info	版权与联系信息
+	All Slices	所有切片
+	Selected Slices	选中的切片
+	No Slices	无切片
+	Images Only	仅图像
+	HTML and Images	HTML 和图像
+	Selective	选择性
+	Adaptive	自适应
+	Black & White	黑白
+	No Dither	无仿色
+	Diffusion	扩散
+	Sort by Hue	按色相排序
+	Sort by Luminance	按明度排序
+	Sort by Popularity	按使用频率排序
+	Baseline (Standard)	基线（标准）
+	Baseline Optimized	基线已优化
+	1 bit	1 位
+	4 bit	4 位
+	8 bit	8 位
+	16 bit	16 位
+	24 bit	24 位
+	32 bit	32 位
+	16 bits/pixel	16 位/像素
+	24 bits/pixel	24 位/像素
+	32 bits/pixel	32 位/像素
+	DWG (use DXF)	DWG（使用 DXF）
+@id	file.close	关闭
+@msg	Unknown dimension style	未知的标注样式
+@msg	Unknown unit	未知单位
+	Template Gallery	模板库
+	Template Gallery…	模板库…
+	New from Gallery	从模板库新建
+	Start from a template	从模板开始
+	Browse all templates	浏览所有模板
+	Choose a template first.	请先选择模板。

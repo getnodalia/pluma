@@ -10207,3 +10207,17 @@ swatch	Yellow	Sárga
 swatch	Yellow Green	Sárgászöld
 swatch	[None]	[Nincs]
 swatch	[Registration]	[Illesztés]
+	Version {version}	Verzió: {version}
+	Open-source vector illustration in pure Rust.	Nyílt forráskódú vektorgrafikus illusztráció tiszta Rustban.
+	Part of the Nodalia suite of open creative tools.	A Nodalia nyílt kreatív eszközcsomag része.
+	Open source. No telemetry.	Nyílt forráskód. Telemetria nélkül.
+	Includes work by other open-source authors (see NOTICE).	Más nyílt forráskódú szerzők munkáját is tartalmazza (lásd: NOTICE).
+@msg	Saved {path} with {_1} note(s): {first}	{path} mentve, {_1} megjegyzéssel: {first}
+@msg	Exported {what} with {_1} note(s): {first}	{what} exportálva, {_1} megjegyzéssel: {first}
+	Graphics map onto the Plane, Extrude and Revolve object types.	A grafikák a Sík, az Extrudálás és a Körbeforgatás objektumtípusokra képezhetők le.
+	Template Gallery	Sablongaléria
+	Template Gallery…	Sablongaléria…
+	New from Gallery	Új a galériából
+	Start from a template	Indítás sablonból
+	Browse all templates	Az összes sablon böngészése
+	Choose a template first.	Először válassz sablont.

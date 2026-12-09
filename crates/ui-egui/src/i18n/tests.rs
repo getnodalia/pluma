@@ -272,12 +272,123 @@ fn tags_map_to_languages() {
 #[test]
 fn gujarati_web_selection_requires_a_bundled_interface_font() {
     let gu = LANGUAGES.iter().find(|l| l.code == "gu").expect("Gujarati catalog");
-    assert!(gu.available_with_fonts(false, false), "native installed-font fallback");
-    assert!(!gu.available_with_fonts(true, false), "web must not offer missing glyphs");
-    assert!(gu.available_with_fonts(true, true));
-    assert!(LANGUAGES[0].available_with_fonts(true, false), "English fallback");
+    assert!(gu.available_with_fonts(false, false, false), "native installed-font fallback");
+    assert!(!gu.available_with_fonts(true, false, true), "web must not offer missing glyphs");
+    assert!(gu.available_with_fonts(true, true, false));
+    assert!(LANGUAGES[0].available_with_fonts(true, false, false), "English fallback");
     assert_eq!(Lang::from_code("gu").is_some(), gu.available());
     assert_eq!(Lang::for_picker().iter().any(|l| l.code() == "gu"), gu.available());
+}
+
+/// nodalia-fonts has no Hebrew face, so the web offers Hebrew only once one is listed; native
+/// builds draw it with an installed font.
+#[test]
+fn hebrew_web_selection_requires_a_hebrew_face() {
+    let he = LANGUAGES.iter().find(|l| l.code == "he").expect("Hebrew catalog");
+    assert!(he.available_with_fonts(false, false, false), "native installed-font fallback");
+    assert!(!he.available_with_fonts(true, true, false), "web must not offer missing glyphs");
+    assert!(he.available_with_fonts(true, false, true));
+    // Arabic has a face the web fetches at startup, so it is always offered.
+    let ar = LANGUAGES.iter().find(|l| l.code == "ar").expect("Arabic catalog");
+    assert!(ar.available_with_fonts(true, false, false));
+    assert_eq!(Lang::from_code("he").is_some(), he.available());
+}
+
+/// The registry holds the suite's 29 interface languages and English, each once, in the form the
+/// preference stores (lowercase code).
+#[test]
+fn registry_has_the_suite_languages() {
+    const SUITE: [&str; 29] = [
+        "ar", "bg", "bs", "cs", "da", "de", "es", "fi", "fr", "he", "hu", "id", "it", "ja", "ka", "ko", "nb", "nl", "pl", "pt-br", "ro", "ru", "sr",
+        "sv", "tr", "uk", "vi", "zh-hans", "zh-hant",
+    ];
+    for code in SUITE {
+        let l = LANGUAGES.iter().find(|l| l.code == code).unwrap_or_else(|| panic!("{code} is not registered"));
+        assert!(!l.source.is_empty() && l.complete_menus, "{code}");
+    }
+    let mut codes: Vec<&str> = LANGUAGES.iter().map(|l| l.code).collect();
+    codes.sort_unstable();
+    codes.dedup();
+    assert_eq!(codes.len(), LANGUAGES.len(), "a language is registered twice");
+    let mut names: Vec<&str> = LANGUAGES.iter().map(|l| l.name).collect();
+    names.sort_unstable();
+    names.dedup();
+    assert_eq!(names.len(), LANGUAGES.len(), "two languages share a name");
+}
+
+/// Arabic, Hebrew, Norwegian, Romanian and Serbian resolve from their locale tags, including the
+/// legacy codes (`iw`, `in`, `no`, `nn`) and Latin-script Serbian, and name themselves.
+#[test]
+fn new_languages_resolve_from_their_tags_and_name_themselves() {
+    let lang = |code: &str| Lang::from_code(code).expect("registered");
+    for (code, tags) in [
+        ("ar", &["ar", "ar-SA", "ar_EG.UTF-8", "AR-ae", "ar-001"][..]),
+        ("nb", &["nb", "nb-NO", "nb_NO.UTF-8", "no", "no-NO", "no_NO.UTF-8", "nn", "nn-NO", "nn_NO"]),
+        ("ro", &["ro", "ro-RO", "ro_RO.UTF-8", "ro-MD"]),
+        ("sr", &["sr", "sr-RS", "sr_RS.UTF-8", "sr-Cyrl-RS", "sr-Latn-RS", "sr_RS@latin", "sr-ME"]),
+        ("id", &["id", "in", "in-ID", "in_ID.UTF-8"]),
+    ] {
+        for tag in tags {
+            assert_eq!(lang_from_tag(tag), Some(lang(code)), "{tag}");
+        }
+    }
+    // Hebrew resolves wherever its face is available (see `hebrew_web_selection_requires_a_hebrew_face`).
+    for tag in ["he", "he-IL", "he_IL.UTF-8", "iw", "iw-IL", "iw_IL"] {
+        assert_eq!(lang_from_tag(tag), Lang::from_code("he"), "{tag}");
+    }
+    for (code, name) in [("ar", "العربية"), ("he", "עברית"), ("nb", "Norsk bokmål"), ("ro", "Română"), ("sr", "Српски")] {
+        if let Some(l) = Lang::from_code(code) {
+            assert_eq!(l.name(), name);
+            assert_eq!(Lang::from_pref(&code.to_uppercase()), l, "{code}");
+        }
+    }
+    // A bare `nynorsk` or `non` tag is not Norwegian by accident.
+    assert_eq!(lang_from_tag("non"), None);
+    // `PLUMA_LOCALE`-style lists take the first supported tag.
+    assert_eq!(set_first(&["xx", "iw", "en"]), Lang::from_code("he"));
+}
+
+/// The first of `tags` that names a supported language.
+fn set_first(tags: &[&str]) -> Option<Lang> {
+    tags.iter().find_map(|t| lang_from_tag(t))
+}
+
+/// The CLDR plural categories of the new languages, as indexes into the forms a catalog lists.
+#[test]
+fn new_languages_follow_their_cldr_plural_rules() {
+    let plural = |code: &str| LANGUAGES.iter().find(|l| l.code == code).expect("registered").plural;
+    // Arabic: zero, one, two, few (3–10), many (11–99), other (100–102, 200…).
+    let ar = plural("ar");
+    assert_eq!([0, 1, 2, 3, 10, 11, 99, 100, 101, 102, 103, 111, 200].map(ar), [0, 1, 2, 3, 3, 4, 4, 5, 5, 5, 3, 4, 5]);
+    // Hebrew: one, two, other.
+    let he = plural("he");
+    assert_eq!([0, 1, 2, 3, 10, 20, 100].map(he), [2, 0, 1, 2, 2, 2, 2]);
+    // Romanian: one (1), few (0 and 2–19, and the same last two digits after a hundred), other.
+    let ro = plural("ro");
+    assert_eq!([0, 1, 2, 19, 20, 21, 100, 101, 102, 119, 120].map(ro), [1, 0, 1, 1, 2, 2, 2, 1, 1, 1, 2]);
+    // Serbian: one (1, 21), few (2–4, 22), other (0, 5–20, 11, 12).
+    let sr = plural("sr");
+    assert_eq!([0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 101].map(sr), [2, 0, 1, 1, 2, 2, 2, 2, 0, 1, 2, 0]);
+    // Norwegian: one, other.
+    let nb = plural("nb");
+    assert_eq!([0, 1, 2].map(nb), [1, 0, 1]);
+}
+
+/// The `@plural` and `@msgplural` rows of the Arabic, Hebrew, Norwegian, Romanian and Serbian
+/// catalogs list as many forms as the language has plural categories, so a count never picks a
+/// form that is not there.
+#[test]
+fn every_catalog_lists_the_forms_of_its_plural_rule() {
+    for l in LANGUAGES.iter().filter(|l| matches!(l.code, "ar" | "he" | "nb" | "ro" | "sr")) {
+        // The highest form the rule can pick among the counts that tell the categories apart.
+        let forms = (0..=200u64).map(|n| (l.plural)(n)).max().unwrap_or(0) + 1;
+        let (entries, errors) = parse_entries(l.source);
+        assert!(errors.is_empty(), "{}: {errors:?}", l.code);
+        for (ctx, src, translation) in entries.iter().filter(|(ctx, _, _)| ctx == "@plural" || ctx == "@msgplural") {
+            let listed = translation.split('|').count();
+            assert!(listed >= forms, "{} {ctx} {src:?}: {listed} forms for a rule with {forms}", l.code);
+        }
+    }
 }
 
 /// The Bosnian, Georgian, Ukrainian, Hungarian, Korean, Vietnamese, Swedish and Catalan tags of
@@ -897,6 +1008,12 @@ fn candidates_walk_from_specific_to_general() {
     assert_eq!(candidates("zh_TW"), ["zh-tw", "zh-hant", "zh"]);
     assert_eq!(candidates("zh-CN"), ["zh-cn", "zh-hans", "zh"]);
     assert_eq!(candidates("zh-Hant-HK"), ["zh-hant-hk", "zh-hant", "zh"]);
+    // Legacy and macro language codes name the current ones.
+    assert_eq!(candidates("no_NO.UTF-8"), ["nb-no", "nb"]);
+    assert_eq!(candidates("nn"), ["nb"]);
+    assert_eq!(candidates("iw-IL"), ["he-il", "he"]);
+    assert_eq!(candidates("in_ID"), ["id-id", "id"]);
+    assert_eq!(candidates("sr-Latn-RS"), ["sr-latn-rs", "sr-latn", "sr"]);
 }
 
 #[test]
@@ -1006,6 +1123,14 @@ fn bundled_catalogs_are_consistent() {
                     let mut got = placeholders(form);
                     want.sort_unstable();
                     got.sort_unstable();
+                    // Arabic and Hebrew spell the count out in some forms ("نتيجة واحدة", "תוצאה
+                    // אחת", "two results"): such a form may leave `{n}` out.
+                    if matches!(l.code, "ar" | "he")
+                        && let Some(at) = want.iter().position(|p| *p == "n")
+                        && got != want
+                    {
+                        want.remove(at);
+                    }
                     assert_eq!(want, got, "{}: placeholders differ in {src:?}", l.code);
                 }
                 continue;
@@ -1114,6 +1239,18 @@ fn is_cjk(c: char) -> bool {
     matches!(c as u32, 0x1100..=0x11FF | 0x3000..=0x9FFF | 0xAC00..=0xD7AF | 0xF900..=0xFAFF | 0xFF00..=0xFFEF | 0x20000..=0x2FFFF)
 }
 
+/// Arabic letters and presentation forms: left to nodalia-fonts' Noto Sans Arabic and the installed fonts.
+#[cfg(feature = "interface-fonts")]
+fn is_arabic(c: char) -> bool {
+    matches!(c as u32, 0x0600..=0x06FF | 0x0750..=0x077F | 0x08A0..=0x08FF | 0xFB50..=0xFDFF | 0xFE70..=0xFEFF)
+}
+
+/// Hebrew letters and presentation forms: no nodalia-fonts face, so left to the installed fonts.
+#[cfg(feature = "interface-fonts")]
+fn is_hebrew(c: char) -> bool {
+    matches!(c as u32, 0x0590..=0x05FF | 0xFB1D..=0xFB4F)
+}
+
 /// Georgian letters (Mkhedruli, Mtavruli, Asomtavruli): only nodalia-fonts' Noto Sans Georgian has them.
 #[cfg(feature = "interface-fonts")]
 fn is_georgian(c: char) -> bool {
@@ -1135,7 +1272,9 @@ fn is_gujarati(c: char) -> bool {
 /// the nodalia-fonts build input, which is optional: without it they are left to the installed
 /// fonts, and with it the Japanese catalog is checked against BIZ UDPGothic (the Traditional
 /// Chinese one waits for a Traditional Chinese UI font in nodalia-fonts). Georgian letters are the
-/// same: checked against Noto Sans Georgian when nodalia-fonts has it. It needs the interface's own
+/// same: checked against Noto Sans Georgian when nodalia-fonts has it. Arabic and Hebrew letters come
+/// from a face `ui_fonts` finds for them (nodalia-fonts' Noto Sans Arabic, or an installed font), which
+/// `ui_fonts` tests. It needs the interface's own
 /// faces (`interface-fonts`): egui's built-in fonts lack some of the catalogs' symbols.
 #[cfg(feature = "interface-fonts")]
 #[test]
@@ -1168,6 +1307,8 @@ fn bundled_fonts_cover_the_catalogs() {
                         && (georgian_ui_font || !is_georgian(*c))
                         && (devanagari_ui_font || !is_devanagari(*c))
                         && (gujarati_ui_font || !is_gujarati(*c))
+                        && !is_arabic(*c)
+                        && !is_hebrew(*c)
                 })
                 .collect();
             for family in &families {
@@ -2434,13 +2575,17 @@ fn ukrainian_translates_encoder_profile_swatch_revolve_and_parameter_errors() {
 }
 
 /// Catalogs written with spaces between words keep a fragment's leading and trailing spaces: the
-/// hint bar and a few labels are joined from pieces (" to finish", "Press ").
+/// hint bar and a few labels are joined from pieces (" to finish", "Press "). A file may leave off
+/// the trailing spaces of a source that ends in spaces (a line may not end in whitespace);
+/// the parser puts them back, so the check looks at the row as loaded.
 #[test]
 fn spaced_catalogs_keep_the_spaces_around_fragments() {
     let edge = |s: &str| (s.len() - s.trim_start_matches(' ').len(), s.len() - s.trim_end_matches(' ').len());
+    let loaded = |src: &str, tr: &str| format!("{tr}{}", " ".repeat((edge(src).1).saturating_sub(edge(tr).1)));
     for l in LANGUAGES.iter().filter(|l| !l.source.is_empty() && !l.source.chars().any(is_cjk)) {
         let (entries, _) = parse_entries(l.source);
-        let bad: Vec<_> = entries.iter().filter(|(ctx, src, tr)| ctx.is_empty() && edge(src) != edge(tr)).map(|(_, src, _)| src).collect();
+        let bad: Vec<_> =
+            entries.iter().filter(|(ctx, src, tr)| ctx.is_empty() && edge(src) != edge(&loaded(src, tr))).map(|(_, src, _)| src).collect();
         assert!(bad.is_empty(), "{}: spaces differ around {bad:?}", l.code);
     }
 }

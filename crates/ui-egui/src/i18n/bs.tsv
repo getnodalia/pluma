@@ -7550,3 +7550,895 @@ shape	Open	Otvoren
 	Load Character Styles	Učitaj stilove znakova
 	Load Paragraph Styles	Učitaj stilove pasusa
 	Replace Missing Fonts	Zamijeni nedostajuće fontove
+@msg	no path painted with a brush is selected	nijedna putanja obojena četkicom nije odabrana
+@msg	the selected paths are painted with brushes of different types	odabrane putanje su obojene četkicama različitih vrsta
+@msg	give `params` or `reset`, not both	navedite `params` ili `reset`, ne oboje
+@msg	a bristle brush has no options of its own on a path	četkica sa čekinjama nema vlastitih opcija na putanji
+@msg	the template name can't be empty	naziv šablona ne može biti prazan
+@msg	the template name isn't usable as a file name	naziv šablona se ne može koristiti kao naziv datoteke
+@msg	no metadata templates folder here	ovdje nema mape sa šablonima metapodataka
+@msg	give `name` or `path`, not both	navedite `name` ili `path`, ne oboje
+@msg	give one of `path`, `name` and `data`	navedite jedno od `path`, `name` i `data`
+@msg	mode must be replace, keep or append	mode mora biti replace, keep ili append
+@msg	the file is not an XMP metadata template	datoteka nije XMP šablon metapodataka
+@msg	{what} can't be exported in 3D: {e}	{what} se ne može izvesti u 3D: {e}
+@msg	asset {id} isn't a 3D asset	resurs {id} nije 3D resurs
+@msg	asset {id} is a 3D asset: assets.export3D writes it	resurs {id} je 3D resurs: assets.export3D ga upisuje
+@msg	no 3D assets yet: collect an object with a 3D effect first (assets.add3D)	još nema 3D resursa: prvo prikupite objekt s 3D efektom (assets.add3D)
+@msg	select an object with a 3D effect (or give its ids)	odaberite objekt s 3D efektom (ili navedite njegove ID-ove)
+@msg	select point type or type on a path	odaberite tekst u tački ili tekst na putanji
+@msg	type on a path in a thread cannot use Dynamic Text: {frames}	tekst na putanji u nizu ne može koristiti Dinamički tekst: {frames}
+@msg	type on an open or compound path cannot be centered on its top or bottom: {open}	tekst na otvorenoj ili složenoj putanji ne može se centrirati po njenom vrhu ili dnu: {open}
+@msg	type on a path with no length or no height cannot be centered: {flat}	tekst na putanji bez dužine ili visine ne može se centrirati: {flat}
+@msg	type on a path in a thread cannot be centered on its top or bottom: {frames}	tekst na putanji u nizu ne može se centrirati po njenom vrhu ili dnu: {frames}
+@msg	select type on a closed path	odaberite tekst na zatvorenoj putanji
+@msg	turn on Use Monitor Profile for Canvas first	prvo uključite Koristi profil monitora za platno
+@msg	this build doesn't read display profiles	ova verzija ne čita profile ekrana
+@msg	each font must be {{name, parts}}	svaki font mora biti {{name, parts}}
+@msg	unknown key `{k}`; a font takes name and parts	nepoznat ključ `{k}`; font prima name i parts
+@msg	each font needs a name	svaki font treba naziv
+@msg	`{raw}` can't name a composite font (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` ne može biti naziv složenog fonta (1 do {COMPOSITE_NAME_MAX} znakova, bez kontrolnih znakova)
+@msg	`{name}`: parts must be an object	`{name}`: parts mora biti objekt
+@msg	`{name}`: unknown class `{k}`; the classes are kanji, kana, punctuation, symbols, roman and numerals	`{name}`: nepoznata klasa `{k}`; klase su kanji, kana, punctuation, symbols, roman i numerals
+@msg	`{name}`: {_1} must be an object	`{name}`: {_1} mora biti objekt
+@msg	`{name}`: unknown key `{k}` in {_1}	`{name}`: nepoznat ključ `{k}` u {_1}
+@msg	`{name}`: give the kanji part	`{name}`: navedite dio za kanji
+@msg	a document keeps at most {COMPOSITE_FONTS_MAX} composite fonts	dokument može sadržavati najviše {COMPOSITE_FONTS_MAX} složenih fontova
+@msg	two composite fonts are named `{_1}`	dva složena fonta imaju naziv `{_1}`
+@msg	`{_1}` is the name of an installed font	`{_1}` je naziv instaliranog fonta
+@msg	`{_1}`: {_2} is set in `{font}`, a composite font	`{_1}`: {_2} je postavljeno u `{font}`, složenom fontu
+@msg	give fonts: [{{name, parts}}…]	navedite fonts: [{{name, parts}}…]
+@msg	`scope` must be "document", {{artboards: [index, …]}} or {{layers: [id, …]}}	`scope` mora biti "document", {{artboards: [index, …]}} ili {{layers: [id, …]}}
+@msg	numbers out of order in {{}} quantifier	brojevi su u pogrešnom redoslijedu u kvantifikatoru {{}}
+@msg	the paint is not a freeform gradient (apply one with paint.editGradient {{kind: "freeform"}})	ispuna nije slobodni gradijent (primijenite ga s paint.editGradient {{kind: "freeform"}})
+@msg	path is empty	path je prazan
+@msg	fonts must be a list of composite fonts	fonts mora biti lista složenih fontova
+@msg	names must be strings	names moraju biti nizovi znakova
+@msg	no composite font named `{n}`	nema složenog fonta pod nazivom `{n}`
+@msg	names must be a list of names	names mora biti lista naziva
+@msg	no composite fonts to export	nema složenih fontova za izvoz
+@msg	not a composite fonts file: {e}	nije datoteka složenih fontova: {e}
+@msg	not a composite fonts file: no compositeFonts list	nije datoteka složenih fontova: nema liste compositeFonts
+@msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	datoteka sadrži više od {COMPOSITE_FONTS_MAX} složenih fontova
+@msg	the file is larger than 4 MB	datoteka je veća od 4 MB
+@msg	dataBase64 is not base64	dataBase64 nije base64
+@msg	give one of path, data or dataBase64	navedite jedno od path, data ili dataBase64
+@msg	the file holds no composite fonts	datoteka ne sadrži složene fontove
+@msg	the file holds two composite fonts named `{_1}`	datoteka sadrži dva složena fonta pod nazivom `{_1}`
+@msg	`{_1}` can't name a composite font	`{_1}` ne može biti naziv složenog fonta
+@msg	{k}: give a font	{k}: navedite font
+@msg	`{name}`: {k}: give a font	`{name}`: {k}: navedite font
+@msg	{k}: size must be {_1} to {_2}%	{k}: size mora biti {_1} do {_2}%
+@msg	`{name}`: {k}: size must be {_1} to {_2}%	`{name}`: {k}: size mora biti {_1} do {_2}%
+@msg	{k}: baseline must be {_1} to {_2}%	{k}: baseline mora biti {_1} do {_2}%
+@msg	`{name}`: {k}: baseline must be {_1} to {_2}%	`{name}`: {k}: baseline mora biti {_1} do {_2}%
+@msg	{k}: scale must be {_1} to {_2}%	{k}: razmjer mora biti {_1} do {_2}%
+@msg	`{name}`: {k}: scale must be {_1} to {_2}%	`{name}`: {k}: razmjer mora biti {_1} do {_2}%
+@msg	{k}: only kana, roman and numerals can be scaled	{k}: samo kana, roman i numerals mogu se skalirati
+@msg	`{name}`: {k}: only kana, roman and numerals can be scaled	`{name}`: {k}: samo kana, roman i numerals mogu se skalirati
+@msg	{k}: only kana can be scaled at the center	{k}: samo kana se može skalirati po sredini
+@msg	`{name}`: {k}: only kana can be scaled at the center	`{name}`: {k}: samo kana se može skalirati po sredini
+@msg	no composite font	nema složenog fonta
+	Version {version}	Verzija {version}
+	Open-source vector illustration in pure Rust.	Vektorska ilustracija otvorenog koda u čistom Rustu.
+	Part of the Nodalia suite of open creative tools.	Dio paketa Nodalia otvorenih kreativnih alata.
+	Open source. No telemetry.	Otvoreni kod. Bez telemetrije.
+	Includes work by other open-source authors (see NOTICE).	Uključuje rad drugih autora otvorenog koda (pogledajte NOTICE).
+@plural	Delete this {n} brush?|Delete these {n} brushes?	Obrisati ovu {n} četkicu?|Obrisati ove {n} četkice?|Obrisati ovih {n} četkica?
+@msg	`fontHeightReference` must be "emBox", "capHeight", "xHeight" or "icfBox"	`fontHeightReference` mora biti "emBox", "capHeight", "xHeight" ili "icfBox"
+@msg	Choose a .js or .jsx script	Odaberite .js ili .jsx skriptu
+@msg	Ran {name}	Pokrenuto: {name}
+@msg	The script was stopped and its changes were undone	Skripta je zaustavljena i njene promjene su poništene
+@msg	a script is running: stop it or wait for it to finish	skripta je u toku: zaustavite je ili sačekajte da završi
+@msg	this is a compiled script, which cannot be run; use its source text	ovo je kompilirana skripta koja se ne može pokrenuti; koristite njen izvorni tekst
+@msg	the script is not UTF-8 text	skripta nije UTF-8 tekst
+@msg	the script is too large to run	skripta je prevelika za pokretanje
+@msg	a drag or an undo group is open; finish it before running a script	otvoreno je prevlačenje ili grupa poništavanja; završite ga prije pokretanja skripte
+@msg	the script left a document that cannot be kept	skripta je ostavila dokument koji se ne može zadržati
+@msg	the script is no longer in the Scripts folder	skripte više nema u mapi Skripte
+@msg	the script's run is no longer available	pokretanje skripte više nije dostupno
+@msg	a failed command changed undo steps that could not be put back, so the script was stopped	neuspjela naredba promijenila je korake poništavanja koji se nisu mogli vratiti, pa je skripta zaustavljena
+@msg	a recovery copy could not be written, so the script was not run	kopija za oporavak nije mogla biti upisana, pa skripta nije pokrenuta
+@msg	Script file access denied	Pristup datoteci skripte je odbijen
+@msg	Script file exceeds 8 MiB	Datoteka skripte premašuje 8 MiB
+@msg	Script file is not open	Datoteka skripte nije otvorena
+@msg	Script file cannot be decoded	Datoteka skripte se ne može dekodirati
+@msg	Script file is not a regular file	Datoteka skripte nije obična datoteka
+@msg	Script file does not exist	Datoteka skripte ne postoji
+@msg	Script file could not be read	Datoteka skripte nije mogla biti pročitana
+@msg	Script folder has more than 2,048 entries	Mapa skripte ima više od 2.048 stavki
+@msg	Script file open mode must be r, w, e or a	Način otvaranja datoteke skripte mora biti r, w, e ili a
+@msg	Script files cannot be opened in another application	Datoteke skripte se ne mogu otvoriti u drugoj aplikaciji
+@msg	Script file access is unavailable on the web	Pristup datotekama skripte nije dostupan na webu
+@msg	Script has 256 files open	Skripta ima otvorenih 256 datoteka
+@msg	Script file path exceeds 32,767 characters	Putanja datoteke skripte premašuje 32.767 znakova
+@msg	Script folder mask takes too many steps to match	Maska mape skripte zahtijeva previše koraka za poklapanje
+@msg	the script opened more file data than one run may open (32 MiB)	skripta je otvorila više podataka datoteka nego što jedno pokretanje smije otvoriti (32 MiB)
+@msg	File.seek: takes a position and a mode	File.seek: prima poziciju i način
+@msg	vc.run: give a command id, as a string	vc.run: navedite ID naredbe, kao niz znakova
+@msg	vc.run: takes a command id and an object of parameters	vc.run: prima ID naredbe i objekt s parametrima
+@msg	vc.run: the parameters must be an object	vc.run: parametri moraju biti objekt
+@msg	vc.run: the result{place} is too large for a script	vc.run: rezultat{place} je prevelik za skriptu
+@msg	$.evalFile requires a file path	$.evalFile zahtijeva putanju datoteke
+@msg	$.evalFile: the timeout must be a finite number of milliseconds, 0 or more	$.evalFile: vremensko ograničenje mora biti konačan broj milisekundi, 0 ili više
+@msg	$.evalFile: takes a file path and a timeout	$.evalFile: prima putanju datoteke i vremensko ograničenje
+@msg	assignment to a constant binding	dodjela konstantnom vezivanju
+@msg	invalid array length	nevažeća dužina niza
+@msg	array literal too long	literal niza je predug
+@msg	the value is not a function	vrijednost nije funkcija
+@msg	apply was called on a value that is not a function	apply je pozvan na vrijednosti koja nije funkcija
+@msg	the argument list is not an object	lista argumenata nije objekt
+@msg	too many arguments	previše argumenata
+@msg	the value is not a constructor	vrijednost nije konstruktor
+@msg	cannot convert the object to a primitive value	objekt se ne može pretvoriti u primitivnu vrijednost
+@msg	cannot convert undefined or null to an object	undefined ili null se ne mogu pretvoriti u objekt
+@msg	the right side of 'in' is not an object	desna strana operatora 'in' nije objekt
+@msg	the right side of 'instanceof' is not a function	desna strana operatora 'instanceof' nije funkcija
+@msg	the function's prototype is not an object	prototip funkcije nije objekt
+@msg	Error: {e}	Greška: {e}
+@msg	TypeError: {e}	TypeError: {e}
+@msg	ReferenceError: {e}	ReferenceError: {e}
+@msg	RangeError: {e}	RangeError: {e}
+@msg	SyntaxError: {e}	SyntaxError: {e}
+@msg	EvalError: {e}	EvalError: {e}
+@msg	URIError: {e}	URIError: {e}
+@msg	{ident} is not defined	{ident} nije definirano
+@msg	cannot read property '{key}' of {base}	ne može se pročitati svojstvo '{key}' od {base}
+@msg	cannot set property '{key}' of {base}	ne može se postaviti svojstvo '{key}' od {base}
+@msg	cannot read a property of {base}	ne može se pročitati svojstvo od {base}
+@msg	cannot set a property of {base}	ne može se postaviti svojstvo od {base}
+@msg	cannot define property '{key}': {why}	ne može se definirati svojstvo '{key}': {why}
+@msg	cannot assign to property '{key}': {why}	ne može se dodijeliti svojstvu '{key}': {why}
+@msg	cannot delete property '{key}'	ne može se obrisati svojstvo '{key}'
+@msg	cannot declare function {ident}	ne može se deklarirati funkcija {ident}
+@msg	invalid assignment target	nevažeći cilj dodjele
+@msg	the array's length is read-only	dužina niza je samo za čitanje
+@msg	the property cannot be redefined	svojstvo se ne može ponovo definirati
+@msg	the object is not extensible	objekt nije proširiv
+@msg	the length cannot be redefined	dužina se ne može ponovo definirati
+@msg	it is read-only	samo je za čitanje
+@msg	an element cannot be deleted	element se ne može obrisati
+@msg	it has only a getter	ima samo getter
+@msg	the value is a primitive	vrijednost je primitivna
+@msg	{name}: line {line}, column {column} of {file}: {e} (thrown)	{name}: red {line}, kolona {column} u {file}: {e} (izbačeno)
+@msg	{name}: line {line}, column {column}: {e} (thrown)	{name}: red {line}, kolona {column}: {e} (izbačeno)
+@msg	{name}: {e} (thrown)	{name}: {e} (izbačeno)
+@msg	{name}: line {line}, column {column} of {file}: {e} (limit)	{name}: red {line}, kolona {column} u {file}: {e} (ograničenje)
+@msg	{name}: line {line}, column {column}: {e} (limit)	{name}: red {line}, kolona {column}: {e} (ograničenje)
+@msg	{name}: {e} (limit)	{name}: {e} (ograničenje)
+@msg	{name}: line {line}, column {column} of {file}: {e} (syntax)	{name}: red {line}, kolona {column} u {file}: {e} (sintaksa)
+@msg	{name}: line {line}, column {column}: {e} (syntax)	{name}: red {line}, kolona {column}: {e} (sintaksa)
+@msg	{name}: {e} (syntax)	{name}: {e} (sintaksa)
+@msg	{name}: line {line}, column {column} of {file}: {e} (stopped)	{name}: red {line}, kolona {column} u {file}: {e} (zaustavljeno)
+@msg	{name}: line {line}, column {column}: {e} (stopped)	{name}: red {line}, kolona {column}: {e} (zaustavljeno)
+@msg	{name}: {e} (stopped)	{name}: {e} (zaustavljeno)
+@msg	{name}: line {line}, column {column} of {file}: {e} (internal)	{name}: red {line}, kolona {column} u {file}: {e} (interno)
+@msg	{name}: line {line}, column {column}: {e} (internal)	{name}: red {line}, kolona {column}: {e} (interno)
+@msg	{name}: {e} (internal)	{name}: {e} (interno)
+@msg	{e} (these files stay written: {paths})	{e} (ove datoteke ostaju upisane: {paths})
+@msg	$.{name}: give a name, as a string	$.{name}: navedite naziv, kao niz znakova
+@msg	$.locale: give a locale such as "en" or "de_DE", or null for the interface's	$.locale: navedite lokalizaciju kao "en" ili "de_DE", ili null za lokalizaciju sučelja
+@msg	$.localize: give true or false	$.localize: navedite true ili false
+@msg	$.flags: only 512, which turns localization on, or 0 can be set	$.flags: može se postaviti samo 512, što uključuje lokalizaciju, ili 0
+@msg	$.flags: give a number	$.flags: navedite broj
+@msg	$.appEncoding: scripts here read and write UTF-8 only	$.appEncoding: skripte ovdje čitaju i pišu samo UTF-8
+@msg	$.appEncoding: give an encoding's name, as a string	$.appEncoding: navedite naziv kodiranja, kao niz znakova
+@msg	$.memCache: the memory cache size cannot be set	$.memCache: veličina memorijskog keša se ne može postaviti
+@msg	$.setenv: give a value, as a string	$.setenv: navedite vrijednost, kao niz znakova
+@msg	$.setenv: only {_1} can be set	$.setenv: može se postaviti samo {_1}
+@msg	$.setenv: a value has at most {MAX_ENV_BYTES} letters, digits and _ . - @	$.setenv: vrijednost ima najviše {MAX_ENV_BYTES} slova, cifara i znakova _ . - @
+@msg	$.sleep: give a number of milliseconds from 0 to {MAX_SLEEP_MS}	$.sleep: navedite broj milisekundi od 0 do {MAX_SLEEP_MS}
+@msg	$.sleep: give a number of milliseconds	$.sleep: navedite broj milisekundi
+@msg	$.sleep: a run cannot wait inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	$.sleep: pokretanje ne može čekati unutar povratnog poziva ugrađene funkcije, gettera, pretvorbe ili datoteke koju pokreće $.evalFile; pozovite ga iz vlastitog koda skripte
+@msg	$.bp: scripts here have no debugger	$.bp: skripte ovdje nemaju debugger
+@msg	$.colorPicker: scripts cannot show a dialog yet	$.colorPicker: skripte još ne mogu prikazati dijalog
+@msg	{name}: give a message	{name}: navedite poruku
+@msg	{name}: give the text the field starts with	{name}: navedite tekst kojim polje počinje
+@msg	{name}: the message is longer than 16 KiB	{name}: poruka je duža od 16 KiB
+@msg	{name}: the title is longer than 256 bytes	{name}: naslov je duži od 256 bajtova
+@msg	{name}: the text the field starts with is longer than 16 KiB	{name}: tekst kojim polje počinje duži je od 16 KiB
+@msg	{name}: a dialog cannot open inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	{name}: dijalog se ne može otvoriti unutar povratnog poziva ugrađene funkcije, gettera, pretvorbe ili datoteke koju pokreće $.evalFile; pozovite ga iz vlastitog koda skripte
+@msg	{name}: the next answer in `answers` is for {_1}, not {name}	{name}: sljedeći odgovor u `answers` je za {_1}, a ne za {name}
+@msg	{name}: `answers` has no answer left for this dialog	{name}: `answers` nema više odgovora za ovaj dijalog
+@msgplural	`answers` has {n} answer the script did not use|`answers` has {n} answers the script did not use	`answers` ima {n} odgovor koji skripta nije iskoristila|`answers` ima {n} odgovora koje skripta nije iskoristila|`answers` ima {n} odgovora koje skripta nije iskoristila
+@msgplural	{_1} left {n} object under the brush as it was ({_2}): it reshapes paths only|{_1} left {n} objects under the brush as they were ({_2}): it reshapes paths only	{_1} je ostavio {n} objekt ispod četkice kakav je bio ({_2}): preoblikuje samo putanje|{_1} je ostavio {n} objekta ispod četkice kakvi su bili ({_2}): preoblikuje samo putanje|{_1} je ostavio {n} objekata ispod četkice kakvi su bili ({_2}): preoblikuje samo putanje
+liquify-tool	Warp	Savijanje
+liquify-tool	Twirl	Uvijanje
+liquify-tool	Pucker	Stezanje
+liquify-tool	Bloat	Naduvavanje
+liquify-tool	Scallop	Nazubljivanje
+liquify-tool	Crystallize	Kristalizacija
+liquify-tool	Wrinkle	Nabiranje
+liquify-kind	graphs	grafikoni
+liquify-kind	type	tekst
+liquify-kind	symbols	simboli
+liquify-kind	images	slike
+liquify-kind	meshes	mreže
+liquify-kind	envelopes	omotači
+liquify-kind	repeats	ponavljanja
+liquify-kind	placed documents	postavljeni dokumenti
+liquify-kind	blends	stapanja
+liquify-list-two	{0}, {1}	{0}, {1}
+liquify-list-middle	{0}, {1}	{0}, {1}
+liquify-list-end	{0}, {1}	{0}, {1}
+@msg	vc.document{place} is too large for a script	vc.document{place} je prevelik za skriptu
+@msg	vc.log: the log of this run is full	vc.log: dnevnik ovog pokretanja je pun
+@msg	this function's script run has ended	pokretanje skripte za ovu funkciju je završeno
+@msg	the script made more host calls than one run may make	skripta je uputila više poziva hostu nego što jedno pokretanje smije
+@msg	the script passed more data to and from commands than one run may pass	skripta je proslijedila više podataka prema naredbama i od njih nego što jedno pokretanje smije
+@msg	the script added more objects and data to the documents than one run may add	skripta je dodala više objekata i podataka u dokumente nego što jedno pokretanje smije dodati
+@msg	{what}: the object is not a File or a Folder	{what}: objekt nije File ni Folder
+@msg	{what}: the count must be a finite number, 0 or more	{what}: broj mora biti konačan broj, 0 ili više
+@msg	File.seek: the position must be a finite number	File.seek: pozicija mora biti konačan broj
+@msg	File.seek: the mode must be 0, 1 or 2	File.seek: način mora biti 0, 1 ili 2
+@msg	script file is compiled: {value}	datoteka skripte je kompilirana: {value}
+@msg	`name` must be the name of a script engine	`name` mora biti naziv skriptnog motora
+@msg	the main script engine is new for each run and is never kept, so it cannot be dropped	glavni skriptni motor je nov za svako pokretanje i nikad se ne zadržava, pa se ne može odbaciti
+@msg	there is no script engine named {name}	ne postoji skriptni motor pod nazivom {name}
+@msg	`answers` must be a list of answers	`answers` mora biti lista odgovora
+@msg	`answers` has more than {MAX_ANSWERS} answers	`answers` ima više od {MAX_ANSWERS} odgovora
+@msg	`answers` is larger than 1 MiB	`answers` je veći od 1 MiB
+@msg	must be an object with `kind` and `value`	mora biti objekt s `kind` i `value`
+@msg	must have exactly `kind` and `value`	mora imati tačno `kind` i `value`
+@msg	is an alert's answer, whose `value` must be "ok"	je odgovor na alert, čiji `value` mora biti "ok"
+@msg	is a confirm's answer, whose `value` must be true or false	je odgovor na confirm, čiji `value` mora biti true ili false
+@msg	is longer than 16 KiB	je duže od 16 KiB
+@msg	is a prompt's answer, whose `value` must be a string or null	je odgovor na prompt, čiji `value` mora biti niz znakova ili null
+@msg	must have `kind` alert, confirm or prompt	mora imati `kind` alert, confirm ili prompt
+@msg	`answers` is only for a run with nobody to ask: in the app, the person answers each dialog	`answers` služi samo za pokretanje bez ikoga ko bi odgovarao: u aplikaciji osoba odgovara na svaki dijalog
+@msg	`maxFuel` must be a whole number from 1 to {_1}	`maxFuel` mora biti cijeli broj od 1 do {_1}
+@msg	`args{place}` is nested more than 64 levels deep	`args{place}` je ugniježđen dublje od 64 nivoa
+@msg	`args` must be an object	`args` mora biti objekt
+@msg	`args` is larger than 1 MiB	`args` je veći od 1 MiB
+@msg	`path` is empty	`path` je prazan
+@msg	`installed` takes a `path`, not a `source`	`installed` prima `path`, a ne `source`
+@msg	`path` must name a .js or .jsx file	`path` mora označavati .js ili .jsx datoteku
+@msg	give exactly one of `path` and `source`	navedite tačno jedno od `path` i `source`
+@msg	Running a script	Pokretanje skripte
+@msg	Script file access denied: {path}	Pristup datoteci skripte je odbijen: {path}
+@msg	Script file access to the app's own folders is not allowed	Pristup skripte vlastitim mapama aplikacije nije dozvoljen
+@msg	Script file cannot encode the text	Datoteka skripte ne može kodirati tekst
+@msg	Script file could not be written	Datoteka skripte nije mogla biti upisana
+@msg	Script file dialogs need a person to answer them	Dijalozi datoteka skripte zahtijevaju osobu koja će na njih odgovoriti
+@msg	Script file is not open for writing	Datoteka skripte nije otvorena za pisanje
+@msg	Script file name is already in use	Naziv datoteke skripte je već u upotrebi
+@msg	Script file name must be a name without a folder	Naziv datoteke skripte mora biti naziv bez mape
+@msg	Script file permission can be kept only for a script run from a file	Dozvola za datoteku skripte može se zadržati samo za skriptu pokrenutu iz datoteke
+@msg	Script file permission could not be saved	Dozvola za datoteku skripte nije mogla biti sačuvana
+@msg	Script folder is not empty	Mapa skripte nije prazna
+@msg	Script files cannot make aliases	Datoteke skripte ne mogu praviti aliase
+@msg	Script file hidden setting cannot be changed	Postavka skrivenosti datoteke skripte ne može se promijeniti
+@msg	{name}: a file dialog cannot open inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	{name}: dijalog datoteke se ne može otvoriti unutar povratnog poziva ugrađene funkcije, gettera, pretvorbe ili datoteke koju pokreće $.evalFile; pozovite ga iz vlastitog koda skripte
+@msg	the script wrote more file data than one run may write (32 MiB)	skripta je upisala više podataka datoteka nego što jedno pokretanje smije upisati (32 MiB)
+@msg	`answer` for a script's file dialog must be one of: once, always, deny, stop	`answer` za dijalog datoteke skripte mora biti jedno od: once, always, deny, stop
+@msg	choose a file or folder first, or deny	prvo odaberite datoteku ili mapu, ili odbijte
+@msg	the script file permissions could not be saved: {e}	dozvole datoteka skripte nisu mogle biti sačuvane: {e}
+@msg	this script's file access can be allowed only once	pristup datotekama ove skripte može se dozvoliti samo jednom
+@msg	Only the person at the keyboard can allow a script's file access	Samo osoba za tastaturom može dozvoliti skripti pristup datotekama
+@msg	A script is given at most 2,048 files: the files picked after them were left out	Skripta dobija najviše 2.048 datoteka: datoteke odabrane nakon toga su izostavljene
+@msg	Data Recovery can't keep copies in {path}: {e}	Oporavak podataka ne može čuvati kopije u {path}: {e}
+@msg	Plug-ins can't be loaded from {path}: {e}	Dodaci se ne mogu učitati iz {path}: {e}
+@msg	select a path	odaberite putanju
+@msg	some raster effects were not made into images: they would take more than 1,024 images or 256 megapixels in all	neki rasterski efekti nisu pretvoreni u slike: zauzeli bi ukupno više od 1.024 slike ili 256 megapiksela
+@msg	Shape Builder: select all paths you want to merge	Alat za gradnju oblika: odaberite sve putanje koje želite spojiti
+@msg	`{key}` must be an array	`{key}` mora biti niz
+@msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` mora biti boja u obliku #rrggbb ili naziv boje sloja
+@msg	unknown Live Paint option `{key}`	nepoznata opcija Žive boje `{key}`
+@msg	unknown Shape Builder option `{key}`	nepoznata opcija Alata za gradnju oblika `{key}`
+@msg	`{key}` must be a profile name or null	`{key}` mora biti naziv profila ili null
+@msg	`{key}` must be four numbers not below 0: [tl, tr, br, bl]	`{key}` mora biti četiri broja koja nisu manja od 0: [tl, tr, br, bl]
+@msg	`guideLabel` is null, a layer color's name or #rrggbb	`guideLabel` je null, naziv boje sloja ili #rrggbb
+@msg	action step {_1} (`{id}`) failed: {reason}	korak {_1} radnje (`{id}`) nije uspio: {reason}
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): it is written with a UserUnit of {unit}, so apps that ignore UserUnit show it that many times smaller	stranica radne plohe {n} je {size}, duža od PDF ograničenja stranice od 14.400 pt (200 in): upisuje se s UserUnit {unit}, pa je aplikacije koje ignoriraju UserUnit prikazuju toliko puta manjom
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): it is written with a UserUnit of {unit}, so apps that ignore UserUnit show it that many times smaller: turn on Write pages longer than 200 in at full size in points	stranica radne plohe {n} je {size}, duža od PDF ograničenja stranice od 14.400 pt (200 in): upisuje se s UserUnit {unit}, pa je aplikacije koje ignoriraju UserUnit prikazuju toliko puta manjom: uključite Upisuj stranice duže od 200 in u punoj veličini u tačkama
+@msg	the page of artboard {n} is {size}, longer than PDF's page limit of 14,400 pt (200 in): {label} pages are written without a UserUnit, in points, and apps that keep to the limit cut the page to 200 in	stranica radne plohe {n} je {size}, duža od PDF ograničenja stranice od 14.400 pt (200 in): stranice za {label} upisuju se bez UserUnit, u tačkama, a aplikacije koje poštuju ograničenje režu stranicu na 200 in
+@msg	PDF 1.5 has no UserUnit, which a page longer than 14,400 pt (200 in) needs to keep its size: the file is written as PDF 1.6	PDF 1.5 nema UserUnit, koji je potreban stranici dužoj od 14.400 pt (200 in) da zadrži svoju veličinu: datoteka se upisuje kao PDF 1.6
+@msg	PDF 1.4 has no UserUnit, which a page longer than 14,400 pt (200 in) needs to stay within PDF/A-2's page limit of 14,400 units: the file is written as PDF 1.6	PDF 1.4 nema UserUnit, koji je potreban stranici dužoj od 14.400 pt (200 in) da ostane unutar ograničenja stranice PDF/A-2 od 14.400 jedinica: datoteka se upisuje kao PDF 1.6
+@msg	the page of artboard {n} is {size}, too long and narrow for PDF's page sides of 3 to 14,400 units: it is written with a UserUnit of {unit}, which keeps the short side at 3 units or more, and apps that keep to the limit cut the long side to 14,400 units	stranica radne plohe {n} je {size}, preduga i preuska za stranice PDF-a od 3 do 14.400 jedinica: upisuje se s UserUnit {unit}, koji zadržava kraću stranu na najmanje 3 jedinice, a aplikacije koje poštuju ograničenje režu dužu stranu na 14.400 jedinica
+@msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	datoteke za {label} sadrže realne brojeve do {max}, a stranica radne plohe {n}, duga {side} pt, treba veće: odaberite PDF 1.6 ili noviji bez PDF/X standarda, ili manju radnu plohu
+@msg	line {line}: value for `{var}` must be true or false	red {line}: vrijednost za `{var}` mora biti true ili false
+@msg	line {line}: value for `{var}` is longer than {MAX_GRAPH_CSV} bytes	red {line}: vrijednost za `{var}` je duža od {MAX_GRAPH_CSV} bajtova
+@msg	the perspective grid is hidden	perspektivna mreža je skrivena
+@msg	Automatic Plane Positioning is off: turn on anchorPoint or gridlineIntersection (perspective.widget.options)	Automatsko pozicioniranje ravni je isključeno: uključite anchorPoint ili gridlineIntersection (perspective.widget.options)
+@msg	anchorPoint must be true or false	anchorPoint mora biti true ili false
+@msg	gridlineIntersection must be true or false	gridlineIntersection mora biti true ili false
+@msg	tolerance must be 0 or more	tolerance mora biti 0 ili više
+@msg	give `at` or `clear`, not both	navedite `at` ili `clear`, ne oboje
+@msg	`points` must be two or three [x, y] pairs of numbers	`points` moraju biti dva ili tri para brojeva [x, y]
+@msg	direct-select two or three anchor points, or give `points`	direktno odaberite dvije ili tri sidrene tačke ili navedite `points`
+@msg	no circle passes through these points: two are the same or all three lie on one line	nijedan krug ne prolazi kroz ove tačke: dvije se poklapaju ili sve tri leže na jednoj liniji
+@msg	no Pathfinder operation applied yet	još nije primijenjena nijedna operacija Pathfindera
+@msgplural	Loaded “{name}”: {n} step has an unknown command and was kept: “{action}”, step {step}, `{command}`|Loaded “{name}”: {n} steps have unknown commands and were kept; the first: “{action}”, step {step}, `{command}`	Učitano „{name}“: {n} korak ima nepoznatu naredbu i zadržan je: „{action}“, korak {step}, `{command}`|Učitano „{name}“: {n} koraka ima nepoznate naredbe i zadržani su; prvi: „{action}“, korak {step}, `{command}`|Učitano „{name}“: {n} koraka ima nepoznate naredbe i zadržani su; prvi: „{action}“, korak {step}, `{command}`
+@msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: referenca bi bila veća od {MAX_BYTES} bajtova
+@msg	`{file}` has no swatches of its own	`{file}` nema vlastitih uzoraka boja
+@msg	`{_1}` has pattern swatches, which a .vcswatches file can't hold	`{_1}` ima uzorke s motivom, koje .vcswatches datoteka ne može sadržavati
+@msg	node {_1} is on a locked artboard	čvor {_1} je na zaključanoj radnoj plohi
+@msg	not a PICT file	nije PICT datoteka
+@msg	the SVG's style sheets take too long to match	stilske tablice SVG-a predugo se poklapaju
+@msg	the SVG's styles expand to more than {0} MB	stilovi SVG-a se šire na više od {0} MB
+@msg	`background` must be edges, corners or colors	`background` mora biti edges, corners ili colors
+@msg	`match` must be distance or channels	`match` mora biti distance ili channels
+@msg	`{key}` must be from 0 to 100	`{key}` mora biti od 0 do 100
+@msg	`colors` must list 1 to 16 colors, each hex (#rrggbb or #rgb) or black, white, red, green or blue	`colors` mora navesti 1 do 16 boja, svaku heksadecimalno (#rrggbb ili #rgb) ili black, white, red, green ili blue
+@msg	the linked image shows its preview: embed or relink it first	povezana slika prikazuje svoj pregled: prvo je ugradite ili ponovo povežite
+@msg	a CMYK image has no transparency to set	CMYK slika nema prozirnosti koja bi se mogla postaviti
+@msg	every pixel matches the background: no image would be left	svaki piksel se poklapa s pozadinom: ne bi ostala nijedna slika
+@msg	an image of {w} × {h} pixels is too large to change	slika od {w} × {h} piksela je prevelika za promjenu
+@msg	select an image with a color mask	odaberite sliku s maskom boje
+@msg	the color mask's settings are out of range	postavke maske boje su izvan raspona
+@msg	a CMYK image can't take a color mask	CMYK slika ne može imati masku boje
+@msg	the mask would hide every pixel	maska bi sakrila svaki piksel
+@msg	Recolor completed; {locked} and {hidden} were left unchanged	Ponovno bojenje je završeno; {locked} i {hidden} su ostali nepromijenjeni
+@msg	Recolor completed; {objects} were left unchanged	Ponovno bojenje je završeno; {objects} su ostali nepromijenjeni
+@msg	Recolor completed; {objects} was left unchanged	Ponovno bojenje je završeno; {objects} je ostao nepromijenjen
+@msg	1 locked object	1 zaključani objekt
+@msg	{n} locked objects	{n} zaključanih objekata
+@msg	1 hidden object	1 skriveni objekt
+@msg	{n} hidden objects	{n} skrivenih objekata
+@msg	step {step} of “{action}” runs the unknown command `{command}`	korak {step} radnje „{action}“ pokreće nepoznatu naredbu `{command}`
+@msg	`{panel}` has no display sizes to cycle	`{panel}` nema veličina prikaza za izmjenu
+@msg	the panels are not shown	paneli nisu prikazani
+@msg	panels can't be shown in Presentation Mode	paneli se ne mogu prikazati u Prezentacijskom načinu
+@msg	more than {MAX_CSV_ROWS} data sets: Import Data Sets reads at most {MAX_CSV_ROWS}	više od {MAX_CSV_ROWS} skupova podataka: Uvoz skupova podataka čita najviše {MAX_CSV_ROWS}
+@msg	more than {MAX_CSV_COLS} variables: Import Data Sets reads at most {MAX_CSV_COLS}	više od {MAX_CSV_COLS} varijabli: Uvoz skupova podataka čita najviše {MAX_CSV_COLS}
+variable-kind	Visibility	Vidljivost
+variable-kind	Linked File	Povezana datoteka
+variable-kind	Graph Data	Podaci grafikona
+variable-kind	Unknown	Nepoznato
+variable-list-two	{0}, {1}	{0}, {1}
+variable-list-middle	{0}, {1}	{0}, {1}
+variable-list-end	{0}, {1}	{0}, {1}
+@msg	a line or other open path that encloses no area does not change the result's shape; to include it, apply Object › Path › Outline Stroke to it first	linija ili druga otvorena putanja koja ne zatvara nikakvu površinu ne mijenja oblik rezultata; da biste je uključili, prvo na nju primijenite Objekt › Putanja › Obrisni potez
+@msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	{label} je dao prazan rezultat: linija ili druga otvorena putanja ne zatvara nikakvu površinu; da biste je uključili, prvo na nju primijenite Objekt › Putanja › Obrisni potez
+@msgplural	Unembedded {n} image to {folder}|Unembedded {n} images to {folder}	Neugrađena je {n} slika u {folder}|Neugrađene su {n} slike u {folder}|Neugrađeno je {n} slika u {folder}
+@msg	every numbered name for {name} is taken in that folder	svaki numerirani naziv za {name} je zauzet u toj mapi
+@msg	Presentation Mode hides the toolbars: change the screen mode to show them	Prezentacijski način skriva trake sa alatima: promijenite način ekrana da biste ih prikazali
+@msg	Tab has hidden the toolbars: press Tab to show them	Tab je sakrio trake sa alatima: pritisnite Tab da ih prikažete
+@msg	a mask that covers several layers comes in as a clipping group in each layer it covers	maska koja prekriva nekoliko slojeva uvozi se kao grupa za obrezivanje u svakom sloju koji prekriva
+@msg	a graph's records don't end where they should: its art was read as it is	zapisi grafikona ne završavaju tamo gdje bi trebali: njegov crtež je pročitan onakav kakav jeste
+@msg	`{w}` takes no operands	`{w}` ne prima operande
+@msg	a wraparound group is inside a compound path	grupa za obavijanje je unutar složene putanje
+@msg	it ends inside a multi-layer mask	završava unutar višeslojne maske
+@msg	a multi-layer mask's operators are out of order	operatori višeslojne maske su u pogrešnom redoslijedu
+@msg	a multi-layer mask needs one clipping path	višeslojna maska zahtijeva jednu putanju za obrezivanje
+@msg	a group crosses a multi-layer mask	grupa presijeca višeslojnu masku
+@msg	graphs come in as plain art, without their data or settings	grafikoni se uvoze kao običan crtež, bez svojih podataka i postavki
+@msg	the active document changed while the question was open; nothing was deleted	aktivni dokument se promijenio dok je pitanje bilo otvoreno; ništa nije obrisano
+@msg	The link is inside a symbol, graph design, pattern or opacity mask and has no place on the canvas	Veza je unutar simbola, dizajna grafikona, motiva ili maske neprozirnosti i nema mjesto na platnu
+@msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	crtež dizajna grafikona u nizu grafikona ponovo se crta iz dizajna: uredite dizajn da ga promijenite
+@msg	a linked JavaScript file is outside the read roots	povezana JavaScript datoteka je izvan korijena za čitanje
+@msg	a linked image file is outside the read roots	povezana datoteka slike je izvan korijena za čitanje
+@msg	a linked file's export folder is outside the read roots	mapa za izvoz povezane datoteke je izvan korijena za čitanje
+@msg	a linked file's editing data can't be read to check it against the read roots	podaci za uređivanje povezane datoteke ne mogu se pročitati da bi se provjerili prema korijenima za čitanje
+@msg	the JPEG XL file is cut short	JPEG XL datoteka je prekinuta
+@msg	the JPEG XL container is too large to read	JPEG XL kontejner je prevelik za čitanje
+@msg	CMYK JPEG XL images can't be read	CMYK JPEG XL slike se ne mogu pročitati
+@msg	the JPEG XL file can't be read: {e}	JPEG XL datoteka se ne može pročitati: {e}
+@msg	Extrude & Bevel	Ekstruzija i zakošenje
+@msg	Revolve	Obrtanje
+@msg	Inflate	Napuhavanje
+@msg	Rotate	Rotiranje
+@msg	Extrude & Bevel (Classic)	Ekstruzija i zakošenje (klasično)
+@msg	Revolve (Classic)	Obrtanje (klasično)
+@msg	Rotate (Classic)	Rotiranje (klasično)
+@msg	This effect	Ovaj efekat
+@msg	clipping paths	putanje za obrezivanje
+@msg	other objects	drugi objekti
+@msg	{label} requires a group holding a shape with at least two anchors	{label} zahtijeva grupu koja sadrži oblik s najmanje dvije sidrene tačke
+@msg	Revolve requires a group holding a shape with at least two anchors	Obrtanje zahtijeva grupu koja sadrži oblik s najmanje dvije sidrene tačke
+@msg	Revolve requires a shape with at least two anchors	Obrtanje zahtijeva oblik s najmanje dvije sidrene tačke
+@msg	{label} on a group needs paths, compound paths, type, groups, clipping groups, blends and symbol instances: release or expand its {what} first.	{label} na grupi zahtijeva putanje, složene putanje, tekst, grupe, grupe za obrezivanje, stapanja i instance simbola: prvo oslobodite ili proširite sljedeće: {what}.
+@msg	{label} on a group takes at most {MAX_MEMBERS} objects	{label} na grupi prima najviše {MAX_MEMBERS} objekata
+@msg	A 3D effect on a group or layer goes on the group itself, not on its fill or stroke	3D efekat na grupi ili sloju postavlja se na samu grupu, a ne na njenu ispunu ili potez
+@msg	a 3D effect on a group's fill or stroke draws nothing	3D efekat na ispuni ili potezu grupe ne crta ništa
+@msg	a 3D effect on a group's fill or stroke draws nothing to export	3D efekat na ispuni ili potezu grupe ne crta ništa za izvoz
+@msg	The 3D object is too complex to export	3D objekt je previše složen za izvoz
+@msg	give one <filter> element	navedite jedan element <filter>
+@msg	the <filter> element needs an id, the filter's name	element <filter> treba id, naziv filtera
+@msg	an SVG filter's id is at most {MAX_NAME} characters	id SVG filtera ima najviše {MAX_NAME} znakova
+@msg	<{_1}> isn't an element of an SVG filter	<{_1}> nije element SVG filtera
+@msg	an SVG filter has no event attributes such as {_1}	SVG filter nema atribute događaja kao što je {_1}
+@msg	an SVG filter's images are PNG, JPEG, GIF or WebP data: URLs	slike SVG filtera su PNG, JPEG, GIF ili WebP data: URL-ovi
+@msg	the SVG filter isn't valid XML: {e}	SVG filter nije valjan XML: {e}
+@msg	feTurbulence's numOctaves is at most {MAX_OCTAVES}	numOctaves elementa feTurbulence je najviše {MAX_OCTAVES}
+@msg	{what} is at most {max}	{what} je najviše {max}
+@msg	feConvolveMatrix's order	red elementa feConvolveMatrix
+@msg	feMorphology's radius	radijus elementa feMorphology
+@msg	a blur's stdDeviation	stdDeviation zamućenja
+@msg	the SVG filter has no primitives	SVG filter nema primitiva
+@msg	an SVG filter has at most {MAX_PRIMITIVES} primitives	SVG filter ima najviše {MAX_PRIMITIVES} primitiva
+@msg	the SVG filter is too large once its attributes are written out	SVG filter je prevelik kad se njegovi atributi ispišu
+@msg	an SVG filter's images have at most {MAX_IMAGE_PIXELS} pixels in all	slike SVG filtera imaju ukupno najviše {MAX_IMAGE_PIXELS} piksela
+@msg	the SVG filter can't be drawn: check its primitives and their inputs	SVG filter se ne može nacrtati: provjerite njegove primitive i njihove ulaze
+@msg	an SVG filter's elements nest at most {MAX_DEPTH} deep	elementi SVG filtera se ugnježđuju najviše {MAX_DEPTH} nivoa duboko
+@msg	an SVG filter is at most {_1} KB	SVG filter je najviše {_1} KB
+@msg	the object has no 3D effect (Extrude & Bevel, Revolve, Inflate or Rotate)	objekt nema 3D efekat (Ekstruzija i zakošenje, Obrtanje, Napuhavanje ili Rotiranje)
+@msg	`render` must be an object holding only `mode`, set to shaded or wireframe	`render` mora biti objekt koji sadrži samo `mode`, postavljen na shaded ili wireframe
+@msg	its 3D effect builds no solid	njegov 3D efekat ne gradi nikakvo čvrsto tijelo
+@msg	bevel must be none or one of {_1}	bevel mora biti none ili jedno od: {_1}
+@msg	{_1} can't build solids from this art: its symbol instances, blends and clipping groups hold too many objects	{_1} ne može graditi čvrsta tijela iz ovog crteža: njegove instance simbola, stapanja i grupe za obrezivanje sadrže previše objekata
+@msg	{label} can't build a solid from the instance of symbol "{symbol}": the symbol's art isn't available	{label} ne može graditi čvrsto tijelo iz instance simbola "{symbol}": crtež simbola nije dostupan
+@msg	{_1}: the clipping path is too complex to cut the art with	{_1}: putanja za obrezivanje je previše složena da bi se njome izrezao crtež
+@msg	{_1} takes at most {MAX_MEMBERS} objects	{_1} prima najviše {MAX_MEMBERS} objekata
+@msg	{_1} can't build solids from art nested more than {MAX_DEPTH} levels deep	{_1} ne može graditi čvrsta tijela iz crteža ugniježđenog dublje od {MAX_DEPTH} nivoa
+@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	Boja obrtanja je previše složena za ovu površinu; smanjite Segmente ili pojednostavite gradijent
+@msg	Revolve edge must be left or right	edge obrtanja mora biti left ili right
+@msg	Revolve cap must be a boolean	cap obrtanja mora biti logička vrijednost
+@msg	the revolved object has no fill or stroke	obrnuti objekt nema ispunu ni potez
+@msg	lightColor must be an opaque RGB color in #rrggbb form	lightColor mora biti neprozirna RGB boja u obliku #rrggbb
+@msg	lights must contain one to ten lights	lights mora sadržavati od jednog do deset svjetala
+@msg	each light must be an object	svako svjetlo mora biti objekt
+@msg	unknown light setting: use color, intensity, rotation, height, softness or behind	nepoznata postavka svjetla: koristite color, intensity, rotation, height, softness ili behind
+@msg	light {key} must be a number from {min} to {max}	svjetlo {key} mora biti broj od {min} do {max}
+@msg	light color must use opaque #rrggbb	color svjetla mora koristiti neprozirni #rrggbb
+@msg	light behind must be true or false	svjetlo behind mora biti true ili false
+@msg	shadow must be true or false	shadow mora biti true ili false
+@msg	shadowPosition must be behind or below	shadowPosition mora biti behind ili below
+@msg	{key} must be a number from {min} to {max}	{key} mora biti broj od {min} do {max}
+@msg	each of `{GRAPHICS}` must be an object	svaki unos u `{GRAPHICS}` mora biti objekt
+@msg	`{GRAPHICS}` entries take symbol, face, x, y, scale and rotation, not `{k}`	unosi u `{GRAPHICS}` primaju symbol, face, x, y, scale i rotation, a ne `{k}`
+@msg	each of `{GRAPHICS}` needs `symbol`, the name of a symbol	svaki unos u `{GRAPHICS}` treba `symbol`, naziv simbola
+@msg	`{GRAPHICS}` face must be front, back or side	`{GRAPHICS}` face mora biti front, back ili side
+@msg	`{GRAPHICS}` {key} must be a number from {lo} to {hi}	`{GRAPHICS}` {key} mora biti broj od {lo} do {hi}
+@msg	`{GRAPHICS}` must be an array	`{GRAPHICS}` mora biti niz
+@msg	Graphics map onto the Plane, Extrude and Revolve object types	Grafike se mapiraju na tipove objekata Ravan, Ekstruzija i Obrtanje
+	Graphics map onto the Plane, Extrude and Revolve object types.	Grafike se mapiraju na tipove objekata Ravan, Ekstruzija i Obrtanje.
+@msg	Revolve maps graphics onto its side: map them onto the front	Obrtanje mapira grafike na svoju stranu: mapirajte ih na prednju
+@msg	The graphics are too complex for this surface: simplify the symbols' art or reduce Segments	Grafike su previše složene za ovu površinu: pojednostavite crtež simbola ili smanjite Segmente
+@msg	`{GRAPHICS}` takes at most {MAX_GRAPHICS} graphics	`{GRAPHICS}` prima najviše {MAX_GRAPHICS} grafika
+@msg	A plane has one face: map its graphics onto the front	Ravan ima jednu stranu: mapirajte njene grafike na prednju
+@msg	The graphics are too complex: simplify the symbols' art	Grafike su previše složene: pojednostavite crtež simbola
+@msg	A graphic's art may be nested at most {MAX_LEVELS} levels deep: simplify the symbol's art	Crtež grafike može biti ugniježđen najviše {MAX_LEVELS} nivoa duboko: pojednostavite crtež simbola
+@msg	A graphic's art may nest symbols at most {MAX_NESTING} levels deep: simplify the symbol's art	Crtež grafike može ugnijezditi simbole najviše {MAX_NESTING} nivoa duboko: pojednostavite crtež simbola
+@msg	A graphic's art holds too many objects: simplify the symbol's art	Crtež grafike sadrži previše objekata: pojednostavite crtež simbola
+@msg	A graphic draws at most {MAX_PIECES} fills and strokes: simplify the symbol's art	Grafika crta najviše {MAX_PIECES} ispuna i poteza: pojednostavite crtež simbola
+@msg	`surface` must be one of {_1}	`surface` mora biti jedno od {_1}
+@msg	{label} draws the source art for this object instead of its 3D surface	{label} crta izvorni crtež za ovaj objekt umjesto njegove 3D površine
+@msg	{label} draws no faces for this object	{label} ne crta nikakve plohe za ovaj objekt
+@msg	the wireframe has more than {MAX_WIRE_EDGES} edges	žičani model ima više od {MAX_WIRE_EDGES} rubova
+@msg	the params must be an object, not {got}	params mora biti objekt, a ne {got}
+@msg	unknown parameter `{path}`; the object takes no keys	nepoznat parametar `{path}`; objekt ne prima nikakve ključeve
+@msg	unknown parameter `{path}`; it takes: {keys}	nepoznat parametar `{path}`; prima: {keys}
+@msg	missing `{path}`	nedostaje `{path}`
+@msg	`{path}` must be {expected}, not {got}	`{path}` mora biti {expected}, a ne {got}
+@msg	`{path}` is nested too deeply	`{path}` je ugniježđen previše duboko
+@msg	{path}: not a PNG, JPEG, WebP, TIFF or BMP image	{path}: nije PNG, JPEG, WebP, TIFF ni BMP slika
+@msg	the image is {iw} × {ih} pixels and the artboard at that width is {rw} × {rh} pixels: their proportions differ	slika je {iw} × {ih} piksela, a radna ploha te širine je {rw} × {rh} piksela: njihove proporcije se razlikuju
+@msg	`threshold` must be a number from 0 to 1	`threshold` mora biti broj od 0 do 1
+@msg	background {v}: a color such as "#808080"	pozadina {v}: boja poput "#808080"
+@msg	comparing with an image file isn't available in the browser	poređenje sa datotekom slike nije dostupno u pregledniku
+@msg	Import reads a data source file ending in .csv, .tsv, .txt or .xml	Uvoz čita datoteku izvora podataka s nastavkom .csv, .tsv, .txt ili .xml
+@msg	{k} has control characters	{k} sadrži kontrolne znakove
+@msg	{k} has control characters or line breaks	{k} sadrži kontrolne znakove ili prijelome redova
+@msg	columns {first} and {column} both name the variable `{name}`	kolone {first} i {column} obje nazivaju varijablu `{name}`
+@msg	no bound object reports a value (locked objects and embedded images report none)	nijedan povezani objekt ne prijavljuje vrijednost (zaključani objekti i ugrađene slike ne prijavljuju nijednu)
+@msg	byColor must be true or false	byColor mora biti true ili false
+@msg	byColor can't split Auto Grouping groups: trace without Auto Grouping	byColor ne može razdvojiti grupe automatskog grupiranja: trasirajte bez automatskog grupiranja
+@msg	byColor can't regroup a trace with a live Pathfinder effect: expand without byColor	byColor ne može ponovo grupirati trasiranje sa živim Pathfinder efektom: proširite bez byColor
+@msg	Flat Logo mode does not use keepColors: it traces the colors named in logoColors, or the colors it finds.	Način Flat Logo ne koristi keepColors: trasira boje navedene u logoColors ili boje koje pronađe.
+@msg	Nothing was traced: none of the colors the trace found matches keepColors ({_1}).	Ništa nije trasirano: nijedna boja koju je trasiranje pronašlo ne odgovara keepColors ({_1}).
+@msg	Nothing was traced: Ignore Color leaves out every area of the colors keepColors lists.	Ništa nije trasirano: Ignoriši boju izostavlja svako područje boja koje navodi keepColors.
+@msg	Nothing was traced: the colors that match keepColors produce no paths.	Ništa nije trasirano: boje koje odgovaraju keepColors ne daju nijednu putanju.
+@msg	keepColors: none of the colors the trace found matches {c}, so nothing of it is traced.	keepColors: nijedna boja koju je trasiranje pronašlo ne odgovara {c}, pa se ništa od toga ne trasira.
+@msg	`{name}`: Minimum must not exceed Desired, nor Desired Maximum	`{name}`: Minimum ne smije premašiti željenu vrijednost, niti željena vrijednost maksimum
+@msg	`spread` must be pad, repeat or reflect	`spread` mora biti pad, repeat ili reflect
+@msg	`repeats` must be a whole number from 1 to {MAX_REPEATS}	`repeats` mora biti cijeli broj od 1 do {MAX_REPEATS}
+@msg	`spread` applies to linear, radial, conic and diamond gradients	`spread` se odnosi na linearne, radijalne, konusne i dijamantne gradijente
+@msg	`name` must be 1-64 printable characters	`name` mora imati 1-64 znaka koja se mogu ispisati
+@msg	`version`, `description` or `author` is too long	`version`, `description` ili `author` je predug
+@msg	`warnings` must be a list of strings	`warnings` mora biti lista tekstualnih nizova
+@msg	`{k}` must be one of {_1}	`{k}` mora biti jedno od {_1}
+@msg	`{k}` must be {what}	`{k}` mora biti {what}
+@msg	an exporter declares 1 to {MAX_EXTENSIONS} `extensions`	izvoznik deklarira 1 do {MAX_EXTENSIONS} `extensions`
+@msg	at most {MAX_UNGROUPED} parameters outside groups: give the others a `group`	najviše {MAX_UNGROUPED} parametara izvan grupa: ostalima dodijelite `group`
+@msg	can't encode the input	ulaz se ne može kodirati
+@msg	expected {{"dataBase64": "…"}}	očekivano {{"dataBase64": "…"}}
+@msg	expected {{"objects": [...]}}	očekivano {{"objects": [...]}}
+@msg	export `{name}`: {e}	izvoz `{name}`: {e}
+@msg	extension {e} is listed twice	nastavak {e} je naveden dvaput
+@msg	extension {e}: use 1-16 lower-case letters and digits, without the dot	nastavak {e}: koristite 1-16 malih slova i cifara, bez tačke
+@msg	invalid id {_1}: use 1-64 characters from A-Z a-z 0-9 . _ -	nevažeći id {_1}: koristite 1-64 znaka iz A-Z a-z 0-9 . _ -
+@msg	invalid parameter name {k}	nevažeći naziv parametra {k}
+@msg	manifest is not UTF-8	manifest nije UTF-8
+@msg	manifest is too long (limit {MAX_MANIFEST_BYTES} bytes)	manifest je predug (ograničenje {MAX_MANIFEST_BYTES} bajta)
+@msg	manifest is {_1} bytes (limit {MAX_MANIFEST_BYTES})	manifest ima {_1} bajta (ograničenje {MAX_MANIFEST_BYTES})
+@msg	module is {_1} bytes (limit {_2})	modul ima {_1} bajta (ograničenje {_2})
+@msg	needs approval: it asks for {0}, which the user grants when installing it on its own	potrebno odobrenje: traži {0}, što korisnik odobrava pri samostalnoj instalaciji dodatka
+@msg	not JSON: {e}	nije JSON: {e}
+@msg	not a WebAssembly binary (missing \0asm header)	nije WebAssembly binarna datoteka (nedostaje zaglavlje \0asm)
+@msg	parameter `{k}`: {what}	parametar `{k}`: {what}
+@msg	parameter `{name}`: {what}	parametar `{name}`: {what}
+@msg	plug-in parameters must be a JSON object	parametri dodatka moraju biti JSON objekt
+@msg	the module must export its linear memory as `memory`	modul mora izvesti svoju linearnu memoriju kao `memory`
+@msg	the objects to change are no longer in the document	objekti koje treba promijeniti više nisu u dokumentu
+@msg	the runtime panicked	izvršno okruženje se srušilo
+@msg	unexpected host trap	neočekivana zamka domaćina
+@msg	vc_abi_version returned {v}; this host implements version {ABI_VERSION}	vc_abi_version je vratio {v}; ovaj domaćin implementira verziju {ABI_VERSION}
+@msg	vc_alloc returned 0 (out of memory)	vc_alloc je vratio 0 (nedostatak memorije)
+@msg	vc_alloc returned a block outside memory	vc_alloc je vratio blok izvan memorije
+@msg	vc_run returned error code {packed}	vc_run je vratio kôd greške {packed}
+@msg	{_1} is not a file	{_1} nije datoteka
+@msg	{_1} is {_2} bytes (limit {_3})	{_1} ima {_2} bajta (ograničenje {_3})
+@msg	{_1} objects (limit {MAX_OBJECTS})	{_1} objekata (ograničenje {MAX_OBJECTS})
+@msg	{at}: {msg}	{at}: {msg}
+@msg	{what} points outside memory	{what} pokazuje izvan memorije
+@msg	`angle` must be a number	`angle` mora biti broj
+@msg	`aspect` must be from 0.01 to 100	`aspect` mora biti od 0.01 do 100
+@msg	`axes` must be [a, b, c, d], each from -1000 to 1000, with a·d - b·c at least 0.001 from 0	`axes` mora biti [a, b, c, d], svaki od -1000 do 1000, a a·d - b·c mora biti udaljeno najmanje 0.001 od 0
+@msg	`cap` must be "butt", "round" or "square"	`cap` mora biti "butt", "round" ili "square"
+@msg	`fillRule` must be "nonzero" or "evenodd"	`fillRule` mora biti "nonzero" ili "evenodd"
+@msg	`helpUrl` must be an https:// address of at most {MAX_HELP_URL} bytes	`helpUrl` mora biti https:// adresa od najviše {MAX_HELP_URL} bajta
+@msg	`help` must be 1-{MAX_HELP} printable characters	`help` mora imati 1-{MAX_HELP} znakova koji se mogu ispisati
+@msg	`id` must be an effect id of 1-{MAX_EFFECT_ID} bytes	`id` mora biti id efekta od 1-{MAX_EFFECT_ID} bajta
+@msg	`id` must be the id of an input object	`id` mora biti id ulaznog objekta
+@msg	`join` must be "miter", "round" or "bevel"	`join` mora biti "miter", "round" ili "bevel"
+@msg	`label` and `group` must be 1-{MAX_LABEL} printable characters	`label` i `group` moraju imati 1-{MAX_LABEL} znakova koji se mogu ispisati
+@msg	`maxLength` must be 1-{MAX_TEXT}, and the default no longer	`maxLength` mora biti 1-{MAX_TEXT}, a zadana vrijednost ne duža
+@msg	`minItems` and `maxItems` must be 0-{MAX_LIST}, `maxItems` at least 1, and the default that many	`minItems` i `maxItems` moraju biti 0-{MAX_LIST}, `maxItems` najmanje 1, a zadana vrijednost toliko
+@msg	`name` must be a string	`name` mora biti tekstualni niz
+@msg	`opacity` must be a number	`opacity` mora biti broj
+@msg	`type` must be "path" or "compound"	`type` mora biti "path" ili "compound"
+@msg	`unit` must be 1-{MAX_UNIT} printable characters	`unit` mora imati 1-{MAX_UNIT} znakova koji se mogu ispisati
+@msg	`visibleWhen` lists 1 to {MAX_CONDITION_VALUES} values for `{other}`	`visibleWhen` navodi 1 do {MAX_CONDITION_VALUES} vrijednosti za `{other}`
+@msg	`visibleWhen` names `{other}`, which isn't a parameter declared before this one	`visibleWhen` navodi `{other}`, što nije parametar deklariran prije ovog
+@msg	`visibleWhen` names at most {MAX_CONDITIONS} parameters	`visibleWhen` navodi najviše {MAX_CONDITIONS} parametara
+@msg	`visibleWhen` takes `{other}`'s values, of a checkbox or a choice	`visibleWhen` prima vrijednosti parametra `{other}`, koji je polje za potvrdu ili izbor
+@msg	`visible` must be true or false	`visible` mora biti true ili false
+@msg	`{key}` must be a number from {_1} to {_2}	`{key}` mora biti broj od {_1} do {_2}
+@msg	`{key}` must be an array of at most {MAX_ITEMS} entries	`{key}` mora biti niz od najviše {MAX_ITEMS} unosa
+@msg	a color default must be a color object or a hex string such as "#3a7bd5"	zadana boja mora biti objekt boje ili heksadecimalni niz poput "#3a7bd5"
+@msg	a color object or a hex string such as "#3a7bd5"	objekt boje ili heksadecimalni niz poput "#3a7bd5"
+@msg	a freeform gradient holds at most {MAX_ITEMS} points and lines	slobodni gradijent sadrži najviše {MAX_ITEMS} tačaka i linija
+@msg	a freeform gradient line names a point it doesn't have	linija slobodnog gradijenta navodi tačku koju nema
+@msg	a gradient needs 1-{MAX_ITEMS} stops	gradijent treba 1-{MAX_ITEMS} zaustavljanja
+@msg	a list of numbers	lista brojeva
+@msg	a list of {min_items} to {max_items} numbers	lista od {min_items} do {max_items} brojeva
+@msg	a new object needs a `path`	novi objekt treba `path`
+@msg	a number	broj
+@msg	a painted live effect returns only `objects`	obojeni živi efekat vraća samo `objects`
+@msg	a painted live effect's piece has only `path`, `fillRule`, `fills` and `strokes`	dio obojenog živog efekta ima samo `path`, `fillRule`, `fills` i `strokes`
+@msg	a read-only object was left out	objekt samo za čitanje je izostavljen
+@msg	a read-only object was left out: return it, as {{"id": …}} alone or as it was given	objekt samo za čitanje je izostavljen: vratite ga, samo kao {{"id": …}} ili onako kako je dat
+@msg	a string	tekstualni niz
+@msg	a stroke has only `paint`, `width`, `join`, `cap` and `miterLimit`	potez ima samo `paint`, `width`, `join`, `cap` i `miterLimit`
+@msg	a stroke must be {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}	potez mora biti {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}
+@msg	an effect must be {{"id", "params"?, "visible"?}}	efekat mora biti {{"id", "params"?, "visible"?}}
+@msg	an effect on a fill returns only `fills`	efekat na ispuni vraća samo `fills`
+@msg	an effect on a stroke returns only `strokes`	efekat na potezu vraća samo `strokes`
+@msg	an object must be a JSON object	objekt mora biti JSON objekt
+@msg	bad range	neispravan raspon
+@msg	choices must be 1-64 non-empty, printable strings	izbori moraju biti 1-64 neprazna tekstualna niza koja se mogu ispisati
+@msg	coordinate out of range (limit ±{MAX_COORD} pt)	koordinata izvan raspona (ograničenje ±{MAX_COORD} pt)
+@msg	default is not one of the options	zadana vrijednost nije jedna od opcija
+@msg	each piece needs a `path`	svaki dio treba `path`
+@msg	is listed twice	je naveden dvaput
+@msg	pattern transform out of range	transformacija uzorka izvan raspona
+@msg	read-only field '{field}' changed	polje samo za čitanje '{field}' je promijenjeno
+@msg	stops must be in order of `offset`	zaustavljanja moraju biti u redoslijedu `offset`
+@msg	the document has no pattern {pattern}	dokument nema uzorak {pattern}
+@msg	the document has no swatch {n}	dokument nema uzorak boje {n}
+@msg	`plates` requires a stop linked to a spot swatch	`plates` zahtijeva zaustavljanje povezano sa spot uzorkom boje
+@msg	the output	izlaz
+@msg	the path has no anchor points	putanja nema sidrenih tačaka
+@msg	too many anchor points (limit {MAX_ANCHORS})	previše sidrenih tačaka (ograničenje {MAX_ANCHORS})
+@msg	true or false	true ili false
+@msg	a number >= {_1}	broj >= {_1}
+@msg	a number > {_1}	broj > {_1}
+@msg	a number <= {_1}	broj <= {_1}
+@msg	a number < {_1}	broj < {_1}
+@msg	a number {_1} to {_2}	broj {_1} do {_2}
+@msg	a number >= {_1} and < {_2}	broj >= {_1} i < {_2}
+@msg	a number > {_1} and <= {_2}	broj > {_1} i <= {_2}
+@msg	a number > {_1} and < {_2}	broj > {_1} i < {_2}
+@msg	a number ({_1})	broj ({_1})
+@msg	a number >= {_1} ({_2})	broj >= {_1} ({_2})
+@msg	a number > {_1} ({_2})	broj > {_1} ({_2})
+@msg	a number <= {_1} ({_2})	broj <= {_1} ({_2})
+@msg	a number < {_1} ({_2})	broj < {_1} ({_2})
+@msg	a number {_1} to {_2} ({_3})	broj {_1} do {_2} ({_3})
+@msg	a number >= {_1} and < {_2} ({_3})	broj >= {_1} i < {_2} ({_3})
+@msg	a number > {_1} and <= {_2} ({_3})	broj > {_1} i <= {_2} ({_3})
+@msg	a number > {_1} and < {_2} ({_3})	broj > {_1} i < {_2} ({_3})
+@msg	an integer	cijeli broj
+@msg	an integer >= {_1}	cijeli broj >= {_1}
+@msg	an integer <= {_1}	cijeli broj <= {_1}
+@msg	an integer {_1} to {_2}	cijeli broj {_1} do {_2}
+@msg	one of {_1}	jedno od {_1}
+@msg	an object id (a non-negative integer)	id objekta (nenegativan cijeli broj)
+@msg	a list of object ids	lista id-eva objekata
+@msg	a color (a string, [r, g, b] or an object)	boja (tekstualni niz, [r, g, b] ili objekt)
+@msg	[x, y] (two numbers)	[x, y] (dva broja)
+@msg	an object	objekt
+@msg	a list	lista
+@msg	unknown key `{k}`; the keys here are {_1}	nepoznat ključ `{k}`; ovdje su ključevi {_1}
+@msg	{_1} is listed twice	{_1} je navedeno dvaput
+@msg	{_1} is not the id of an input object	{_1} nije id ulaznog objekta
+@msg	{_1} is read-only	{_1} je samo za čitanje
+@msg	{what} must be from {lo} to {hi}	{what} mora biti od {lo} do {hi}
+@msg	a color component	komponenta boje
+@msg	a plate	ploča
+@msg	“{name}” lists `{id}` in `commandAllowlist`, which a plug-in may not call	“{name}” navodi `{id}` u `commandAllowlist`, što dodatak ne smije pozvati
+@msg	vc_call `{shown}`: {why}	vc_call `{shown}`: {why}
+@msg	vc_call `{shown}`: the manifest's `commandAllowlist` doesn't list it	vc_call `{shown}`: `commandAllowlist` manifesta ga ne navodi
+@msg	vc_call `{shown}`: the id or the arguments lie outside the module's memory	vc_call `{shown}`: id ili argumenti leže izvan memorije modula
+@msg	vc_call `{shown}`: the id or the arguments are not UTF-8	vc_call `{shown}`: id ili argumenti nisu UTF-8
+@msg	vc_call `{shown}`: the arguments are not a JSON object	vc_call `{shown}`: argumenti nisu JSON objekt
+@msg	only a filter with the usual budget declares `commandAllowlist`	samo filter s uobičajenim budžetom deklarira `commandAllowlist`
+@msg	command calls ({MAX_CALLS} calls and {MAX_CALL_BYTES} bytes per run)	pozivi naredbi ({MAX_CALLS} poziva i {MAX_CALL_BYTES} bajta po izvršavanju)
+@msg	command call size (vc_call `{shown}`: {len} bytes, limit {MAX_CALL_DATA})	veličina poziva naredbe (vc_call `{shown}`: {len} bajta, ograničenje {MAX_CALL_DATA})
+@msg	at most {MAX_ALLOWED_COMMANDS} commands in `commandAllowlist`	najviše {MAX_ALLOWED_COMMANDS} naredbi u `commandAllowlist`
+@msg	a plug-in may not call this command	dodatak ne smije pozvati ovu naredbu
+@msg	`commandAllowlist` needs the permission `commands`, and `commands` needs a `commandAllowlist`	`commandAllowlist` treba dozvolu `commands`, a `commands` treba `commandAllowlist`
+@msg	`commandAllowlist` names `{shown}`, which is not a command id or is listed twice	`commandAllowlist` navodi `{shown}`, što nije id naredbe ili je navedeno dvaput
+@msg	`paintOutput` may only be true	`paintOutput` smije biti samo true
+@msg	`paintOutput` is only for a live effect (`kind` "effect") at `api` 2	`paintOutput` je samo za živi efekat (`kind` "effect") pri `api` 2
+@msg	only a filter declares `inputs`	samo filter deklarira `inputs`
+@msg	`inputs` names an unknown object kind `{shown}`: use type, image or symbolInstance	`inputs` navodi nepoznatu vrstu objekta `{shown}`: koristite type, image ili symbolInstance
+@msg	`inputs` lists `{shown}` twice	`inputs` navodi `{shown}` dvaput
+@msg	`inputs` needs `api` 2 or later	`inputs` treba `api` 2 ili noviji
+@msg	`inputs` needs the permission `doc.read`	`inputs` treba dozvolu `doc.read`
+@msg	memory budget (object {_1} needs {size} bytes of input, {left} left)	budžet memorije (objekt {_1} treba {size} bajta ulaza, preostalo je {left})
+@msg	object budget (more than {MAX_OBJECTS} read-only objects)	budžet objekata (više od {MAX_OBJECTS} objekata samo za čitanje)
+@msg	instruction budget	budžet instrukcija
+@msg	time budget	vremenski budžet
+@msg	memory budget (the selection is too large to hand over)	budžet memorije (odabir je prevelik za predaju)
+@msg	output size ({what} is {len} bytes, limit {max})	veličina izlaza ({what} ima {len} bajta, ograničenje {max})
+@msg	the plug-in's grant can't be removed from the plug-in store	dozvola dodatka ne može se ukloniti iz pohrane dodataka
+@msg	a heavy filter runs in the background, so it can't declare `commands`	težak filter radi u pozadini, pa ne može deklarirati `commands`
+@msg	at most {MAX_COMMANDS} `commands`	najviše {MAX_COMMANDS} `commands`
+@msg	command {name} is declared twice	naredba {name} je deklarirana dvaput
+@msg	command {name}: `label` must be 1-64 printable characters	naredba {name}: `label` mora imati 1-64 znaka koja se mogu ispisati
+@msg	command {name}: use an id of 1-{MAX_COMMAND_ID} characters from a-z 0-9 _ that starts with a letter	naredba {name}: koristite id od 1-{MAX_COMMAND_ID} znakova iz a-z 0-9 _ koji počinje slovom
+@msg	command {name}: {e}	naredba {name}: {e}
+@msg	manifest: {e}	manifest: {e}
+@msg	manifest: {e} at line {line} column {column}	manifest: {e} u liniji {line}, koloni {column}
+@msg	`commands` must be a list of commands, each with an `id` and a `label`	`commands` mora biti lista naredbi, svaka s `id` i `label`
+@msg	command {name} must be an object with an `id` and a `label`	naredba {name} mora biti objekt s `id` i `label`
+@msg	missing field `{key}`	nedostaje polje `{key}`
+@msg	duplicate field `{key}`	duplo polje `{key}`
+@msg	only a filter or a live effect declares `commands`	samo filter ili živi efekat deklarira `commands`
+@msg	“{name}” › {label}: {e}	“{name}” › {label}: {e}
+	Ring	Prsten
+	Heart	Srce
+	Gear	Zupčanik
+	Speech Bubble	Oblačić za govor
+	Count:	Broj:
+	Thickness:	Debljina:
+	Head:	Glava:
+	Shaft:	Drška:
+	Point:	Šiljak:
+	Tooth Height:	Visina zuba:
+	Tail:	Rep:
+	Tip:	Vrh:
+@msg	the object is not an editable parametric shape	objekt nije uređivi parametarski oblik
+@msg	select plain rectangles, ellipses or regular polygons to convert	odaberite obične pravougaonike, elipse ili pravilne mnogouglove za pretvaranje
+@msg	the shape's numbers are out of range	brojevi oblika su izvan raspona
+@msg	`kind` must be one of: rectangle, ellipse, polygon, star, ring, arrow, cross, heart, gear, bubble	`kind` mora biti jedno od: rectangle, ellipse, polygon, star, ring, arrow, cross, heart, gear, bubble
+@msg	`count` must be a whole number from 3 to 1000	`count` mora biti cijeli broj od 3 do 1000
+@msg	`{key}` must be from {lo} to {hi}	`{key}` mora biti od {lo} do {hi}
+@msg	`id` is not a path	`id` nije putanja
+@msg	the path has no open subpath	putanja nema otvorenu potputanju
+@msg	the subpath is closed	potputanja je zatvorena
+@msg	the subpath is closed or too short to close	potputanja je zatvorena ili prekratka za zatvaranje
+@msg	the path is too short to remove a point from	putanja je prekratka da bi se iz nje uklonila tačka
+@msg	the segment can't be bent that far	segment se ne može saviti toliko
+@msg	give `{a}` and `{b}`	navedite `{a}` i `{b}`
+@msg	`t` must be from 0 to 1	`t` mora biti od 0 do 1
+@msg	`segment` must be "straight" or "curved"	`segment` mora biti "straight" ili "curved"
+@msg	`mode` must be "free", "keepAngles" or "symmetric"	`mode` mora biti "free", "keepAngles" ili "symmetric"
+@msg	`{key}` must be [x, y]	`{key}` mora biti [x, y]
+@msg	`kind` must be spotColors, colorEffects, rgbImages, cmykImages or grayImages	`kind` mora biti spotColors, colorEffects, rgbImages, cmykImages ili grayImages
+@msg	{label} must be a number	{label} mora biti broj
+@msg	{label} must be a number of at least 0.1	{label} mora biti broj od najmanje 0.1
+	Basic Paragraph Formats	Osnovni formati pasusa
+	Composition	Slaganje
+@msg	{label} must be a number from {min} to {max}	{label} mora biti broj od {min} do {max}
+@msg	{label} must be a whole number from {min} to {max}	{label} mora biti cijeli broj od {min} do {max}
+@msg	features lists at most {max} tags	features navodi najviše {max} oznaka
+@msg	unknown OpenType feature `{t}`	nepoznata OpenType funkcija `{t}`
+@msg	{label} must be a number above 0 and at most {max}	{label} mora biti broj veći od 0 i najviše {max}
+@msg	{label} must be at most {max} characters	{label} smije imati najviše {max} znakova
+@msg	{label} must be one character	{label} mora biti jedan znak
+@msg	at most {max} tab stops	najviše {max} tabulatorskih zaustavljanja
+@msg	unknown align `{other}`	nepoznat align `{other}`
+@msg	no character style `{name}`	nema stila znakova `{name}`
+	Ink Limit	Ograničenje tinte
+	Exclude Pure Black	Izuzmi čistu crnu
+	Remove White Overprint	Ukloni bijelo preštampavanje
+@msg	give `inkLimit`, `removeWhiteOverprint` or `overprintBlack`	navedite `inkLimit`, `removeWhiteOverprint` ili `overprintBlack`
+@msg	Print Ink Fixes works on CMYK documents: choose File › Document Color Mode › CMYK Color first	Ispravke tinte za štampu rade na CMYK dokumentima: prvo odaberite Datoteka › Način boje dokumenta › CMYK boja
+@msg	`{key}` must be 0..{max}	`{key}` mora biti 0..{max}
+	Set Alignment, Keep Position:	Postavi poravnanje, zadrži položaj:
+	Break Text into:	Razbij tekst na:
+	Split at Cursor	Podijeli na kursoru
+	Reset Transform	Vrati transformaciju na početno
+	Shift-click: break into paragraphs	Shift+klik: razbij na pasuse
+	Alt-click: reset the horizontal scale too	Alt+klik: poništi i vodoravnu skalu
+breakText	Lines	Linije
+breakText	Words	Riječi
+breakText	Glyphs	Glifovi
+@msg	Click in type with a Type tool to split it	Kliknite u tekst alatom za tekst da ga podijelite
+@msg	Too many type objects to change at once	Previše tekstualnih objekata za promjenu odjednom
+@msg	Too many pieces to make at once	Previše dijelova za pravljenje odjednom
+@msg	Select horizontal point or area type whose text fits	Odaberite vodoravni tačkasti tekst ili tekst u području čiji tekst staje
+@msg	Nothing to split at the cursor	Nema šta podijeliti na kursoru
+@msg	Select two or more one-line point type objects on one baseline to combine	Odaberite dva ili više jednolinijskih tačkastih tekstualnih objekata na istoj osnovnoj liniji da ih kombinujete
+@msg	Select two or more one-line point type objects to join	Odaberite dva ili više jednolinijskih tačkastih tekstualnih objekata da ih spojite
+@msg	No line breaks to remove	Nema prijeloma redova za uklanjanje
+@msg	No paragraph breaks to remove	Nema prijeloma pasusa za uklanjanje
+@msg	Too many breaks to remove at once	Previše prijeloma za uklanjanje odjednom
+@msg	Select point type	Odaberite tačkasti tekst
+@msg	The point type is aligned that way already	Tačkasti tekst je već tako poravnat
+@msg	The point type has no transform to reset	Tačkasti tekst nema transformaciju za poništavanje
+@msg	No fonts are missing	Nijedan font ne nedostaje
+@msg	the replacement font is not available	zamjenski font nije dostupan
+@msg	missing `align`	nedostaje `align`
+@msg	`by` must be lines, paragraphs, words or glyphs, not {other}	`by` mora biti lines, paragraphs, words ili glyphs, a ne {other}
+@msg	`kind` must be "line" or "paragraph", not {other}	`kind` mora biti "line" ili "paragraph", a ne {other}
+@msg	`align` must be "left", "center" or "right", not {other}	`align` mora biti "left", "center" ili "right", a ne {other}
+@msg	{_1} is an importer (File › Open With)	{_1} je uvoznik (Datoteka › Otvori pomoću)
+@msg	missing `importer` (see document.formats)	nedostaje `importer` (vidi document.formats)
+@msg	`importer` must be a plug-in format id (see document.formats)	`importer` mora biti id formata dodatka (vidi document.formats)
+@msg	“{shown}” opens {_1} files, not `{_2}`	“{shown}” otvara {_1} datoteke, a ne `{_2}`
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an importer	`{_1}` je dodatak vrste `{_2}`, a ne uvoznik
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an exporter	`{_1}` je dodatak vrste `{_2}`, a ne izvoznik
+@msg	`{_1}` is an importer: open a file with document.open {{"importer": "{_2}"}}	`{_1}` je uvoznik: otvorite datoteku s document.open {{"importer": "{_2}"}}
+@msg	`{_1}` is an exporter: export with document.export {{"format": "{_2}"}}	`{_1}` je izvoznik: izvezite s document.export {{"format": "{_2}"}}
+@msg	`{_1}` is a live effect: apply it with effect.apply {{"effect": "{_2}"}}	`{_1}` je živi efekat: primijenite ga s effect.apply {{"effect": "{_2}"}}
+@msg	the importer returned no objects	uvoznik nije vratio nijedan objekt
+@msg	an importer returns `objects` and `warnings`, not `{key}`	uvoznik vraća `objects` i `warnings`, a ne `{key}`
+@msg	the file is larger than the {MAX_INPUT_BYTES} bytes an importer reads	datoteka je veća od {MAX_INPUT_BYTES} bajta koje uvoznik čita
+@msg	an importer declares 1 to {MAX_EXTENSIONS} `extensions`	uvoznik deklarira 1 do {MAX_EXTENSIONS} `extensions`
+@msg	only an exporter or an importer declares `extensions`	samo izvoznik ili uvoznik deklarira `extensions`
+@msg	an importer always gets an import's budget: leave `budget` out	uvoznik uvijek dobija budžet uvoza: izostavite `budget`
+@msg	3D effects require finite coordinates within 100 million points	3D efekti zahtijevaju konačne koordinate unutar 100 miliona pt
+@msg	3D effects require one to ten lights	3D efekti zahtijevaju od jednog do deset svjetala
+@msg	BMP depth {_1}: 1, 4, 8, 16, 24 or 32 bits per pixel	BMP dubina {_1}: 1, 4, 8, 16, 24 ili 32 bita po pikselu
+@msg	BMP encoding failed: {width} × {height} pixels doesn't fit the format or the pixel buffer	BMP kodiranje nije uspjelo: {width} × {height} piksela ne odgovara formatu ili međuspremniku piksela
+@msg	GIF encoding failed: the palette image is malformed	GIF kodiranje nije uspjelo: slika palete je neispravna
+@msg	GIF encoding failed: {e}	GIF kodiranje nije uspjelo: {e}
+@msg	JPEG colour profile: {e}	JPEG profil boje: {e}
+@msg	JPEG encoding failed: pixel buffer doesn't match the image size	JPEG kodiranje nije uspjelo: međuspremnik piksela ne odgovara veličini slike
+@msg	JPEG encoding failed: {e}	JPEG kodiranje nije uspjelo: {e}
+@msg	PNG encoding failed: pixel buffer doesn't match the image size	PNG kodiranje nije uspjelo: međuspremnik piksela ne odgovara veličini slike
+@msg	PNG encoding failed: the palette image is malformed	PNG kodiranje nije uspjelo: slika palete je neispravna
+@msg	PNG encoding failed: {e}	PNG kodiranje nije uspjelo: {e}
+@msg	PNG encoding failed: {width} × {height} pixels is not a valid image size	PNG kodiranje nije uspjelo: {width} × {height} piksela nije valjana veličina slike
+@msg	PSD colour profile: {e}	PSD profil boje: {e}
+@msg	PSD encoding failed: the pixel buffer doesn't match the image size	PSD kodiranje nije uspjelo: međuspremnik piksela ne odgovara veličini slike
+@msg	Revolve profile contains invalid coordinates	Profil obrtanja sadrži nevažeće koordinate
+@msg	Revolve profile is too complex	Profil obrtanja je previše složen
+@msg	Revolve projection is not finite	Projekcija obrtanja nije konačna
+@msg	Revolve requires finite profile coordinates within 100 million points	Obrtanje zahtijeva konačne koordinate profila unutar 100 miliona pt
+@msg	Revolve surface is too complex; reduce Segments or simplify the profile	Površina obrtanja je previše složena; smanjite Segmente ili pojednostavite profil
+@msg	Revolve surface is too complex; simplify the profile	Površina obrtanja je previše složena; pojednostavite profil
+@msg	Revolve visibility cannot split the projected boundary	Vidljivost obrtanja ne može podijeliti projicirani rub
+@msg	Revolve visibility creates too many fragments	Vidljivost obrtanja stvara previše fragmenata
+@msg	Revolve visibility creates too many vector anchors	Vidljivost obrtanja stvara previše vektorskih sidrenih tačaka
+@msg	Revolve visibility exceeds its geometry work limit	Vidljivost obrtanja premašuje ograničenje geometrijskog rada
+@msg	Revolve visibility exceeds its spatial index limit	Vidljivost obrtanja premašuje ograničenje prostornog indeksa
+@msg	Revolve visibility has too many boundary crossings	Vidljivost obrtanja ima previše presjeka granica
+@msg	Revolve visibility has too many input anchors	Vidljivost obrtanja ima previše ulaznih sidrenih tačaka
+@msg	Revolve visibility requires convex cap sectors	Vidljivost obrtanja zahtijeva konveksne sektore poklopca
+@msg	Revolve visibility requires finite projected faces	Vidljivost obrtanja zahtijeva konačne projicirane plohe
+@msg	SVG options: {e}	SVG opcije: {e}
+@msg	Save for Web settings: {e}	Postavke opcije Sačuvaj za web: {e}
+@msg	TIFF colour profile: {e}	TIFF profil boje: {e}
+@msg	TIFF encoding failed: the pixel buffer doesn't match the image size	TIFF kodiranje nije uspjelo: međuspremnik piksela ne odgovara veličini slike
+@msg	TIFF encoding failed: {e}	TIFF kodiranje nije uspjelo: {e}
+@msg	Targa depth {_1}: 16, 24 or 32 bits per pixel	Targa dubina {_1}: 16, 24 ili 32 bita po pikselu
+@msg	Targa encoding failed: the pixel buffer doesn't match the image size	Targa kodiranje nije uspjelo: međuspremnik piksela ne odgovara veličini slike
+@msg	The 3D projection is not finite	3D projekcija nije konačna
+@msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D sjena je previše složena; isključite sjene ili pojednostavite crtež
+@msg	The shape contains invalid coordinates	Oblik sadrži nevažeće koordinate
+@msg	Too many Revolve faces for visibility evaluation	Previše ploha obrtanja za procjenu vidljivosti
+@msg	Pluma reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	Pluma čita najviše {ASE_MAX_ENTRIES} boja i grupa iz datoteke za razmjenu uzoraka, a ova biblioteka ima {entries}
+@msg	WebP encoding failed: {e}	WebP kodiranje nije uspjelo: {e}
+@msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP kodiranje nije uspjelo: slika je prevelika za WebP sa gubicima: smanjite rezoluciju ili odaberite Bez gubitaka
+@msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
+@msg	`answers[{i}]` {e}	`answers[{i}]` {e}
+@msg	`view` is smallThumb, mediumThumb, largeThumb, smallList or largeList	`view` je smallThumb, mediumThumb, largeThumb, smallList ili largeList
+@msg	a line can't run from a point to itself	linija ne može ići od tačke do same sebe
+@msg	a line needs at least two points	linija treba najmanje dvije tačke
+@msg	a number cannot be read	broj se ne može pročitati
+@msg	a swatch exchange block is too long	blok razmjene uzoraka boja je predug
+@msg	a swatch exchange name is too long	naziv u razmjeni uzoraka je predug
+@msg	a {sw} × {sh} image can't be resized to {width} × {height} pixels	slika {sw} × {sh} ne može se promijeniti na {width} × {height} piksela
+@msg	a {width} × {height} image is too large	slika {width} × {height} je prevelika
+@msg	a {width} × {height} image: {e}	slika {width} × {height}: {e}
+@msg	an image could not be written: {e}	slika nije mogla biti zapisana: {e}
+@msg	an image that couldn't be read was left out	slika koja nije mogla biti pročitana je izostavljena
+@msg	can't open “{name}”: {e}	ne mogu otvoriti “{name}”: {e}
+@msg	cannot align zip entries to {align} bytes	ne mogu poravnati zip stavke na {align} bajta
+@msg	cannot open the automation {kind} root `{_1}`: {e}	ne mogu otvoriti korijen automatizacije {kind} `{_1}`: {e}
+@msg	cannot read profile: {0}	ne mogu pročitati profil: {0}
+@msg	color book version {version} isn't supported (only 1)	verzija knjige boja {version} nije podržana (samo 1)
+@msg	color books in color space {other} aren't supported (only RGB, CMYK and Lab)	knjige boja u prostoru boja {other} nisu podržane (samo RGB, CMYK i Lab)
+@msg	file name too long to zip: {_1}	naziv datoteke je predug za zip: {_1}
+@msg	file name too long to zip: {name}	naziv datoteke je predug za zip: {name}
+@msg	freeform line {i}: {e}	slobodna linija {i}: {e}
+@msg	freeform point {i}: {e}	tačka slobodnog oblika {i}: {e}
+@msg	give `{key}` or `{other}`, not both	navedite `{key}` ili `{other}`, ne oboje
+@msg	grayscale profiles can't be working spaces yet	sivi profili još ne mogu biti radni prostori
+@msg	input contains NaN or infinite coordinates	ulaz sadrži NaN ili beskonačne koordinate
+@msg	input path could not be closed	ulazna putanja nije mogla biti zatvorena
+@msg	invalid ICC profile: {0}	nevažeći ICC profil: {0}
+@msg	invalid scale {scale}	nevažeća skala {scale}
+@msg	its localized names take more than {_1} KB	njegovi lokalizirani nazivi zauzimaju više od {_1} KB
+@msg	its objects are nested too deep ({e})	njegovi objekti su ugniježđeni previše duboko ({e})
+@msg	its tag table lists the `{_1}` tag more than once	njegova tabela oznaka navodi oznaku `{_1}` više puta
+@msg	not a graphic style library: {e}	nije biblioteka grafičkih stilova: {e}
+@msg	not a swatch library (.vcswatches or .gpl)	nije biblioteka uzoraka boja (.vcswatches ili .gpl)
+@msg	not a swatch library (format `{_1}`)	nije biblioteka uzoraka boja (format `{_1}`)
+@msg	not a swatch library: {e}	nije biblioteka uzoraka boja: {e}
+@msg	not an action set file ({e})	nije datoteka skupa radnji ({e})
+@msg	profile colour space {other} is not RGB, CMYK or Gray	prostor boja profila {other} nije RGB, CMYK ili sivi
+@msg	regular expression too large	regularni izraz je prevelik
+@msg	script file is not UTF-8 text: {value}	datoteka skripte nije UTF-8 tekst: {value}
+@msg	stop {i}: {e}	zaustavljanje {i}: {e}
+@msg	swatch exchange version {major}.{minor} isn't supported (only 1.x)	verzija razmjene uzoraka boja {major}.{minor} nije podržana (samo 1.x)
+@msg	the color book holds more than {ASE_MAX_ENTRIES} colors	knjiga boja sadrži više od {ASE_MAX_ENTRIES} boja
+@msg	the color book is cut short	knjiga boja je skraćena
+@msg	the color book's names take more than {_1} MB	nazivi u knjizi boja zauzimaju više od {_1} MB
+@msg	the image would be {w} × {h} pixels; raster exports are limited to {MAX_RASTER_SIDE} pixels per side and {_1} megapixels: lower the scale or resolution	slika bi imala {w} × {h} piksela; rasterski izvozi su ograničeni na {MAX_RASTER_SIDE} piksela po strani i {_1} megapiksela: smanjite skalu ili rezoluciju
+@msg	the optimised image can't be read back: {e}	optimizirana slika se ne može ponovo pročitati: {e}
+@msg	the pixel buffer doesn't match the image size	međuspremnik piksela ne odgovara veličini slike
+@msg	the preview: {e}	pregled: {e}
+@msg	the request may not read the New Document profiles folder	zahtjev ne smije čitati mapu profila Novog dokumenta
+@msg	the shapes are too degenerate to combine	oblici su previše degenerirani za kombiniranje
+@msg	the shapes cross themselves and each other too often to combine	oblici se presijecaju sami sa sobom i međusobno prečesto da bi se mogli kombinirati
+@msg	the swatch exchange file holds more than {ASE_MAX_ENTRIES} colors and groups	datoteka razmjene uzoraka boja sadrži više od {ASE_MAX_ENTRIES} boja i grupa
+@msg	the swatch exchange file is cut short	datoteka razmjene uzoraka boja je skraćena
+@msg	the {_1} plate can't be read: {e}	ploča {_1} se ne može pročitati: {e}
+@msg	this binary DXF file is damaged or cut short	ova binarna DXF datoteka je oštećena ili skraćena
+@msg	this is a DWG drawing, which can't be read: save it from the CAD app as a DXF and open that	ovo je DWG crtež koji se ne može pročitati: sačuvajte ga iz CAD aplikacije kao DXF i otvorite njega
+@msg	too many classes	previše klasa
+@msg	too many groups	previše grupa
+@msg	too many layers for PSD (at most 32767)	previše slojeva za PSD (najviše 32767)
+@msg	too many swatch exchange blocks	previše blokova razmjene uzoraka boja
+@msg	unknown colour profile: {0}	nepoznat profil boje: {0}
+@msg	{_1} clashes with a built-in profile name	{_1} se sukobljava s nazivom ugrađenog profila
+@msg	{_1} × {_2} pixels is too large for GIF (at most 65535 pixels a side): lower the resolution	{_1} × {_2} piksela je preveliko za GIF (najviše 65535 piksela po strani): smanjite rezoluciju
+@msg	{_1}: no usable transform to/from sRGB	{_1}: nema upotrebljive transformacije u/iz sRGB
+@msg	{name} is not a CMYK profile	{name} nije CMYK profil
+@msg	{name} is not an RGB profile	{name} nije RGB profil
+@msg	{path}: could not be read	{path}: nije moglo biti pročitano
+@msg	{width} × {height} pixels is too large for JPEG (at most 65535 pixels a side): lower the resolution	{width} × {height} piksela je preveliko za JPEG (najviše 65535 piksela po strani): smanjite rezoluciju
+@msg	{width} × {height} pixels is too large for Targa (at most 65535 pixels a side): lower the resolution	{width} × {height} piksela je preveliko za Targa (najviše 65535 piksela po strani): smanjite rezoluciju
+@msg	{w} × {h} pixels is too large for PSD (at most {MAX_SIDE} pixels a side): lower the resolution	{w} × {h} piksela je preveliko za PSD (najviše {MAX_SIDE} piksela po strani): smanjite rezoluciju
+@msg	only paths and compound paths can be aligned to the pixel grid	samo putanje i složene putanje mogu se poravnati na mrežu piksela
+@msg	side is left or right, not `{v}`	strana je left ili right, a ne `{v}`
+@msg	order is a whole number from 0 to {others}, not `{v}`	redoslijed je cijeli broj od 0 do {others}, a ne `{v}`
+@msg	toolbar (a toolbar's name) must be a string	toolbar (naziv trake s alatima) mora biti tekstualni niz
+@msg	no toolbar named `{name}`	nema trake s alatima pod nazivom `{name}`
+@msg	toolbar name can't be empty	naziv trake s alatima ne može biti prazan
+@msg	a toolbar name has at most {MAX_NAME} characters	naziv trake s alatima ima najviše {MAX_NAME} znakova
+@msg	there is already a toolbar named `{name}`	već postoji traka s alatima pod nazivom `{name}`
+@msg	there is already a toolbar named `{to}`	već postoji traka s alatima pod nazivom `{to}`
+@msg	a workspace keeps at most {MAX} toolbars	radni prostor drži najviše {MAX} traka s alatima
+@msg	name (a toolbar's name) must be a string	name (naziv trake s alatima) mora biti tekstualni niz
+@msg	name (a toolbar's name) is required	name (naziv trake s alatima) je obavezan
+@msg	to (the new name) is required	to (novi naziv) je obavezan
+@msg	name must be a toolbar's name	name mora biti naziv trake s alatima
+@msg	`first` and `last` must be numbers of lines the console holds, first before last	`first` i `last` moraju biti brojevi linija koje konzola drži, a first mora biti prije last
+@msg	no plug-in effect is deferred	nijedan efekat dodatka nije odgođen
+@msgplural	Opened with {n} plug-in effect deferred. Effect › Refresh Deferred Effects runs it.|Opened with {n} plug-in effects deferred. Effect › Refresh Deferred Effects runs them.	Otvoreno s {n} odgođenim efektom dodatka. Efekat › Osvježi odgođene efekte pokreće ga.|Otvoreno s {n} odgođena efekta dodatka. Efekat › Osvježi odgođene efekte pokreće ih.|Otvoreno s {n} odgođenih efekata dodatka. Efekat › Osvježi odgođene efekte pokreće ih.
+@msg	The selected art has no islands to bridge	Odabrani crtež nema ostrva za premošćavanje
+@msg	No bridge of this width fits across the selected art	Nijedan most ove širine ne staje preko odabranog crteža
+@msg	Some islands could not be joined to the area around the art	Neka ostrva nisu mogla biti spojena s područjem oko crteža
+@msg	`width` must be from {lo} to {hi} pt	`width` mora biti od {lo} do {hi} pt
+@msg	`angle` must be from -180 to 180 degrees	`angle` mora biti od -180 do 180 stepeni
+@msg	`roundness` must be from 0 to 100%	`roundness` mora biti od 0 do 100%
+@msg	`fidelity` must be from 0.01 to 100 pt	`fidelity` mora biti od 0.01 do 100 pt
+@msg	style must be "pencil" or "brush"	style mora biti "pencil" ili "brush"
+@msg	extend end must be "start" or "end"	extend end mora biti "start" ili "end"
+@msg	connect end must be "start" or "end"	connect end mora biti "start" ili "end"
+@msg	`roundness` must be from 1 to 100%	`roundness` mora biti od 1 do 100%
+@msg	`count` must be a whole number from 1 to {MAX_BRIDGES_PER_ISLAND}	`count` mora biti cijeli broj od 1 do {MAX_BRIDGES_PER_ISLAND}
+@msg	text.{key} `{v}`: use "{_1}" or "{_2}"	text.{key} `{v}`: koristite "{_1}" ili "{_2}"
+	Template Gallery	Galerija predložaka
+	Template Gallery…	Galerija predložaka…
+	New from Gallery	Novo iz galerije
+	Start from a template	Počni od predloška
+	Browse all templates	Pregledaj sve predloške
+	Choose a template first.	Prvo odaberite predložak.

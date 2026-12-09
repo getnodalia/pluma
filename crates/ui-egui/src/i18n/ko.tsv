@@ -9823,3 +9823,323 @@ swatch	Yellow Green	연두
 swatch	[None]	[없음]
 swatch	[Registration]	[등록]
 	Points:	점 수:
+	Mojikumi	모지쿠미
+	Name 40%	이름 40%
+	Name* @ 66.67 % (RGB/Preview)	이름* @ 66.67 % (RGB/미리 보기)
+	Name* @ 66.67% (RGB/Preview)	이름* @ 66.67% (RGB/미리 보기)
+	Opacity: 50% Multiply	불투명도: 50% 곱하기
+	Opacity: Default	불투명도: 기본값
+	Rectangle: Sunshine	사각형: 햇살
+	Saving Poster.pluma	Poster.pluma 저장 중
+	Source Sans 3	Source Sans 3
+	Version {version}	버전 {version}
+	Open-source vector illustration in pure Rust.	순수 Rust로 만든 오픈 소스 벡터 일러스트레이션.
+	Part of the Nodalia suite of open creative tools.	오픈 소스 창작 도구 모음 Nodalia의 일부입니다.
+	Open source. No telemetry.	오픈 소스. 원격 측정 없음.
+	Includes work by other open-source authors (see NOTICE).	다른 오픈 소스 저작자의 작업이 포함되어 있습니다(NOTICE 참조).
+@msg	its editing data is for a different page	편집 데이터가 다른 페이지용입니다
+@msg	Saved {path} with {_1} note(s): {first}	{path} 저장됨 (참고 {_1}건): {first}
+@msg	Exported {what} with {_1} note(s): {first}	{what} 내보냄 (참고 {_1}건): {first}
+	3 x 3 Average	3 x 3 평균
+	5 x 5 Average	5 x 5 평균
+	PDF File	PDF 파일
+	1 Color Job	1색 작업
+	2 Color Job	2색 작업
+	3 Color Job	3색 작업
+	CMYK profile in effect	CMYK 프로필 적용 중
+	CMYK Equivalents	CMYK 상당값
+effect	Points	점
+effect	Regular	보통
+	Phone 393×852	휴대폰 393×852
+	Phone 430×932	휴대폰 430×932
+	Phone 360×800	휴대폰 360×800
+	Phone 412×915	휴대폰 412×915
+	Phone 375×667	휴대폰 375×667
+	Tablet 768×1024	태블릿 768×1024
+	Tablet 820×1180	태블릿 820×1180
+	Tablet 834×1194	태블릿 834×1194
+	Tablet 1024×1366	태블릿 1024×1366
+	Tablet 800×1280	태블릿 800×1280
+	Watch 184×224	시계 184×224
+	Watch 198×242	시계 198×242
+	Web 1600×900	웹 1600×900
+	Web 1440×900	웹 1440×900
+	Web 1366×768	웹 1366×768
+	Web 1280×800	웹 1280×800
+	Web 1024×768	웹 1024×768
+	Legal	리걸
+	Tabloid	타블로이드
+	A3	A3
+	A4	A4
+	A5	A5
+	B4	B4
+	B5	B5
+	HDTV 1080p	HDTV 1080p
+	HDTV 720p	HDTV 720p
+	4K UHD	4K UHD
+	8K UHD	8K UHD
+	2K Cinema	2K 시네마
+	4K Cinema	4K 시네마
+	Greeting Card	카드
+	Square 8 × 8 in	정사각형 8 × 8인치
+	Poster 18 × 24 in	포스터 18 × 24인치
+	Poster 24 × 36 in	포스터 24 × 36인치
+	Logo 1000×1000	로고 1000×1000
+	Business Card 3.5 × 2 in	명함 3.5 × 2인치
+	Business Card 85 × 55 mm	명함 85 × 55mm
+	Business Card 91 × 55 mm	명함 91 × 55mm
+	Letterhead Letter	레터헤드 Letter
+	Letterhead A4	레터헤드 A4
+	Envelope DL	봉투 DL
+	Envelope #10	봉투 #10
+	Social Portrait Post 1080×1350	소셜 세로형 게시물 1080×1350
+	Social Landscape Post 1200×630	소셜 가로형 게시물 1200×630
+	Social Story 1080×1920	소셜 스토리 1080×1920
+	Social Tall Post 1000×1500	소셜 긴 게시물 1000×1500
+	Profile Cover 1500×500	프로필 커버 1500×500
+	Page Cover 1640×624	페이지 커버 1640×624
+	Video Banner 2560×1440	비디오 배너 2560×1440
+	Video Thumbnail 1280×720	비디오 썸네일 1280×720
+	Keyboard Shortcuts	키보드 단축키
+	Set:	세트:
+	Reset to Defaults	기본값으로 초기화
+	Menu Commands	메뉴 명령
+	Press keys…	키를 누르세요…
+	Use Default	기본값 사용
+	Go to Conflict	충돌로 이동
+	Remove the shortcut	단축키 제거
+	Click, then press the new shortcut (Esc cancels)	클릭한 다음 새 단축키를 누르세요(Esc로 취소)
+	All shortcuts reset to defaults.	모든 단축키가 기본값으로 재설정되었습니다.
+	⚠ {chord} was already used by {names} — it has been removed there.	⚠ {chord}은(는) 이미 {names}에 사용 중이어서 해당 항목에서 제거되었습니다.
+	Pluma Defaults	Pluma 기본값
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n}개의 단축키가 두 번 이상 할당되어 있음
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	시뮬레이션은 오버프린트 미리 보기와 같이 오버프린트를 인쇄합니다. separation은 항상 오버프린트를 유지합니다. 프리셋은 인쇄 전에 투명도를 병합합니다(PostScript 파일은 항상 병합).
+	Simulate	시뮬레이션
+	Portrait (flipped)	세로 (뒤집음)
+	Landscape (flipped)	가로 (뒤집음)
+	Visible & Printable Layers	표시 및 인쇄 가능한 레이어
+	Visible Layers	표시된 레이어
+	All Layers	모든 레이어
+	Do Not Scale	크기 조정 안 함
+	Fit to Page	페이지에 맞추기
+	Custom Scale	사용자 정의 비율
+	Tile Imageable Areas	인쇄 가능 영역 타일링
+	Composite	합성
+	Separations	분판
+	Up (right reading)	위 (정방향 읽기)
+	Down (right reading)	아래 (정방향 읽기)
+	Positive	양화
+	Negative	음화
+	Subset	부분 집합
+	Complete	전체
+	[Custom]	[사용자 정의]
+	[Default]	[기본값]
+	No downsampling	다운샘플 안 함
+	Subsample	서브샘플
+	Bicubic	쌍입방
+	Run Length	런 렝스
+	No conversion	변환 안 함
+	Convert to destination	대상으로 변환
+	Convert to destination (preserve numbers)	대상으로 변환 (값 유지)
+	Don't include profiles	프로필 포함 안 함
+	Include all profiles	모든 프로필 포함
+	Include destination profile	대상 프로필 포함
+	Include tagged source profiles	태그된 소스 프로필 포함
+	Low resolution (150 ppi)	저해상도 (150ppi)
+	High resolution	고해상도
+	Inserting, deleting and rotating pages	페이지 삽입, 삭제 및 회전
+	Filling in form fields and signing	양식 필드 채우기 및 서명
+	Commenting, filling in form fields and signing	주석 달기, 양식 필드 채우기 및 서명
+	Any except extracting pages	페이지 추출을 제외한 모든 작업
+	Bounding Box	경계 상자
+	Mobile	모바일
+	Film & Video	필름 및 비디오
+	Art & Illustration	아트 및 일러스트레이션
+	Branding	브랜딩
+	Social	소셜
+	Triangle	삼각형
+	Triangle (open)	삼각형 (열림)
+	Circle (open)	원 (열림)
+	Square (open)	사각형 (열림)
+	Bar	막대
+	Arrow (open)	화살표 (열림)
+	Barbed	미늘
+	Half Arrow (left)	반 화살표 (왼쪽)
+	Half Arrow (right)	반 화살표 (오른쪽)
+	Double Bar	이중 막대
+	Feather	페더
+	Dot on Bar	막대 위 점
+	Chevron	갈매기 무늬
+	Double Arrow	이중 화살표
+	Plus	더하기
+	Hexagon	육각형
+	Hexagon (open)	육각형 (열림)
+	Tag	태그
+	Tag (open)	태그 (열림)
+	Half Circle	반원
+	Drop	물방울
+	Slash	슬래시
+	Double Slash	이중 슬래시
+	Diamond (open)	마름모 (열림)
+	Reverse Triangle	역삼각형
+	Swallowtail	제비꼬리
+	Bracket	대괄호
+	Fork	갈래
+	Leaf	잎
+	Kite	연
+	Triangle to Bar	삼각형에서 막대로
+	Oval	타원
+	Complementary	보색
+	Complementary 2	보색 2
+	Split Complementary	분할 보색
+	Left Complement	왼쪽 보색
+	Right Complement	오른쪽 보색
+	Analogous	유사색
+	Analogous 2	유사색 2
+	Monochromatic	단색
+	Shades	음영
+	Triad	트라이어드
+	Triad 2	트라이어드 2
+	Triad 3	트라이어드 3
+	Tetrad	테트라드
+	Tetrad 2	테트라드 2
+	Tetrad 3	테트라드 3
+	Compound	복합
+	Compound 2	복합 2
+	High Contrast	고대비
+	High Contrast 2	고대비 2
+	High Contrast 3	고대비 3
+	Pentagram	펜타그램
+	Relative Colorimetric	상대 색도계
+	Absolute Colorimetric	절대 색도계
+	Exact	정확하게
+	Preserve Tints	농도 유지
+	Scale Tints	농도 비율 조정
+	8 Colors	8색
+	16 Colors	16색
+	256 Colors	256색
+	True Colors	트루 컬러
+	Preserve Appearance	모양 유지
+	Maximize Editability	편집 가능성 최대화
+	Clip Group	클리핑 그룹
+	Guide	가이드
+	Symbol	심볼
+	Envelope	엔벨로프
+	Mesh	메시
+	Placed Document	가져온 문서
+	Auto Size	자동 크기 조정
+	Shrink Text to Fit	텍스트를 맞춰 축소
+	Justify	양쪽 맞춤
+	First Baseline	첫 번째 기준선
+	Vertical Align	세로 정렬
+	Unknown	알 수 없음
+	Copyrighted	저작권 있음
+	Public Domain	퍼블릭 도메인
+	None (Color Preview)	없음 (색상 미리 보기)
+	Rasterized Complex Regions	래스터화된 복합 영역
+	Transparent Objects	투명 개체
+	All Affected Objects	영향을 받는 모든 개체
+	Expanded Patterns	확장된 패턴
+	Outlined Strokes	윤곽선으로 만든 선
+	Outlined Text	윤곽선으로 만든 텍스트
+	All Rasterized Regions	래스터화된 모든 영역
+	Copyright and Contact Info	저작권 및 연락처 정보
+	All Slices	모든 분할 영역
+	Selected Slices	선택한 분할 영역
+	No Slices	슬라이스 없음
+	Images Only	이미지만
+	HTML and Images	HTML 및 이미지
+	Selective	선택적
+	Adaptive	적응형
+	Black & White	흑백
+	No Dither	디더링 없음
+	Diffusion	확산
+	Unsorted	정렬 안 함
+	Sort by Hue	색조순 정렬
+	Sort by Luminance	휘도순 정렬
+	Sort by Popularity	사용 빈도순 정렬
+	Baseline (Standard)	기본 (표준)
+	Baseline Optimized	기본 최적화
+	1 bit	1비트
+	4 bit	4비트
+	8 bit	8비트
+	16 bit	16비트
+	24 bit	24비트
+	32 bit	32비트
+	16 bits/pixel	16비트/픽셀
+	24 bits/pixel	24비트/픽셀
+	32 bits/pixel	32비트/픽셀
+	DWG (use DXF)	DWG (DXF 사용)
+	2-Up	2분할
+	2up	2분할
+	3 Colors	3색
+	4-Up	4분할
+	4up	4분할
+	6 Colors	6색
+	A6	A6
+	Alt+Click	Alt+클릭
+	Alt+Drag	Alt+드래그
+	Black Outline	검정 윤곽선
+	Brown	갈색
+	Convert to Global	글로벌로 변환
+	Cool	차가운 색
+	CRLF (Windows)	CRLF (Windows)
+	Current Colors	현재 색상
+	Default Graphic Style	기본 그래픽 스타일
+	Direct Selection	직접 선택
+	Distance:	거리:
+	GIF, 128 colours	GIF, 128색
+	Gray	회색
+	Grey	회색
+	Group Selection	그룹 선택
+	Hand	손바닥
+	Harmony Rules	조화 규칙
+	Heavy Ink	진한 잉크
+	High Fidelity Photo	고품질 사진
+	Joins:	모퉁이:
+	Keeps the document editable: Pluma reopens the PDF with nothing lost. For files you'll edit again.	문서를 편집 가능한 상태로 유지합니다. Pluma가 아무것도 잃지 않고 PDF를 다시 엽니다. 다시 편집할 파일용입니다.
+	Lab Spot Colors	Lab 별색
+	Lasso	올가미
+	Length:	길이:
+	LF (macOS, Linux)	LF (macOS, Linux)
+	Line Art	라인 아트
+	Low Fidelity Photo	저품질 사진
+	Measure	길이 분할
+	Monochrome	단색
+	Muted	차분한 색
+	of	/
+	PDF 1.7	PDF 1.7
+	Pixel	픽셀
+	RGB	RGB
+	Scissors	가위
+	Shades of Gray	회색조
+	Shear:	기울이기:
+	Shift+Click	Shift+클릭
+	Shift+Drag	Shift+드래그
+	Silhouettes	실루엣
+	Sketched Art	스케치 아트
+	Spectrum	스펙트럼
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Sunshine	햇살
+	SVG 1.1	SVG 1.1
+	Technical Drawing	기술 도면
+	Text Displayed in Cell	셀에 표시되는 텍스트
+	UTF-16 (Unicode)	UTF-16 (유니코드)
+	Variation	변형
+	Pluma Default	Pluma 기본값
+	Pluma Generic CMYK (SWOP-like)	Pluma 일반 CMYK (SWOP 유사)
+	Pluma Swatches (.vcswatches)	Pluma 견본 (.vcswatches)
+	Vertical Area Type	세로 영역 문자
+	Vertical Type	세로 문자
+	Vertical Type on a Path	패스 위의 세로 문자
+	Vivid	선명한 색
+	Warm	따뜻한 색
+	WebP	WebP
+	Working RGB	작업 RGB
+	Graphics map onto the Plane, Extrude and Revolve object types.	그래픽은 평면, 돌출, 회전체 개체 유형에 매핑됩니다.
+	Template Gallery	템플릿 갤러리
+	Template Gallery…	템플릿 갤러리…
+	New from Gallery	갤러리에서 새로 만들기
+	Start from a template	템플릿으로 시작
+	Browse all templates	모든 템플릿 찾아보기
+	Choose a template first.	먼저 템플릿을 선택하세요.

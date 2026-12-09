@@ -8432,3 +8432,15 @@ breakText	Glyphs	Merkit
 	Website	Verkkosivusto
 	Duplicate Effects	Kahdenna tehosteet
 	Remove Effects	Poista tehosteet
+	Version {version}	Versio {version}
+	Open-source vector illustration in pure Rust.	Avoimen lähdekoodin vektoripiirto puhtaalla Rustilla.
+	Part of the Nodalia suite of open creative tools.	Osa Nodalian avointen luovien työkalujen sarjaa.
+	Open source. No telemetry.	Avoin lähdekoodi. Ei telemetriaa.
+	Includes work by other open-source authors (see NOTICE).	Sisältää muiden avoimen lähdekoodin tekijöiden työtä (katso NOTICE).
+	Graphics map onto the Plane, Extrude and Revolve object types.	Grafiikka kuvautuu tasolle, pursotukseen ja kiertoon: nämä ovat objektityyppejä.
+	Template Gallery	Mallipohjagalleria
+	Template Gallery…	Mallipohjagalleria…
+	New from Gallery	Uusi galleriasta
+	Start from a template	Aloita mallista
+	Browse all templates	Selaa kaikkia mallipohjia
+	Choose a template first.	Valitse ensin mallipohja.
