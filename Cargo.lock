@@ -3598,7 +3598,7 @@ dependencies = [
 [[package]]
 name = "nodalia-theme"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/danielmigueltejedor/nodalia-design?rev=44bfd0a37e6bd2837c473b4e5607b70e8d169e61#44bfd0a37e6bd2837c473b4e5607b70e8d169e61"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=44bfd0a37e6bd2837c473b4e5607b70e8d169e61#44bfd0a37e6bd2837c473b4e5607b70e8d169e61"
 dependencies = [
  "egui",
 ]
@@ -3636,7 +3636,7 @@ dependencies = [
 [[package]]
 name = "nodalia-update"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/danielmigueltejedor/nodalia-design?rev=ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00#ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00#ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00"
 dependencies = [
  "egui",
  "serde_json",
