@@ -9,6 +9,7 @@ pub(super) mod adjust;
 mod ai_open_path;
 mod anchor_edit_work;
 mod appearance;
+mod arc_through;
 mod areafit;
 mod arrowheads;
 mod assets;

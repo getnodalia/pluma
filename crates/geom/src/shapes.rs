@@ -480,6 +480,42 @@ pub fn arc(a: Point, b: Point, slope: f64, closed: bool, _base_along_x: bool) ->
     PathData::single(SubPath::new(anchors, closed))
 }
 
+/// The circular arc that starts at `a`, passes through `b` and ends at `c` (the Three Point Arc):
+/// an open path of one cubic per quarter turn at most, or, when `closed`, the same closed by the
+/// straight chord from `c` back to `a`. `None` when no circle passes through the points (two are
+/// the same or the three lie on one line), the same test as [`circle_through`].
+pub fn arc_through(a: Point, b: Point, c: Point, closed: bool) -> Option<PathData> {
+    use std::f64::consts::TAU;
+    let (center, radius) = circle_through(a, b, c).filter(|(c, r)| c.is_finite() && r.is_finite() && *r > 0.0)?;
+    let angle = |p: Point| (p.y - center.y).atan2(p.x - center.x);
+    let (ta, tm, tb) = (angle(a), angle(b), angle(c));
+    let to_end = (tb - ta).rem_euclid(TAU);
+    let to_mid = (tm - ta).rem_euclid(TAU);
+    // Turn the way that meets `b` before `c`: increasing angle (clockwise on screen) or the other.
+    let sweep = if to_mid < to_end { to_end } else { to_end - TAU };
+    let pieces = ((sweep.abs() / std::f64::consts::FRAC_PI_2) - 1e-9).ceil().max(1.0) as usize;
+    let step = sweep / pieces as f64;
+    let k = 4.0 / 3.0 * (step / 4.0).tan();
+    let mut anchors = Vec::with_capacity(pieces + 1);
+    for i in 0..=pieces {
+        // The ends are the given points exactly, not a point computed from the angle.
+        let (p, t) = match i {
+            0 => (a, ta),
+            _ if i == pieces => (c, ta + sweep),
+            _ => {
+                let t = ta + step * i as f64;
+                (Point::new(center.x + radius * t.cos(), center.y + radius * t.sin()), t)
+            }
+        };
+        let d = Vec2::new(-radius * t.sin(), radius * t.cos()) * k;
+        let h_in = if i == 0 { p } else { p - d };
+        let h_out = if i == pieces { p } else { p + d };
+        let kind = if i == 0 || i == pieces { AnchorKind::Corner } else { AnchorKind::Smooth };
+        anchors.push(Anchor { p, h_in, h_out, kind });
+    }
+    Some(PathData::single(SubPath::new(anchors, closed)))
+}
+
 /// Logarithmic spiral with decay per full wind (`segments` quarter turns).
 pub fn spiral(center: Point, radius: f64, decay_percent: f64, segments: u32, clockwise: bool) -> PathData {
     let decay = (decay_percent / 100.0).clamp(0.05, 0.9999);
@@ -722,6 +758,50 @@ mod tests {
 
     /// A pie is the arc from its start to its end angle, counterclockwise on screen, closed through
     /// the centre; a whole turn (or none) is the ellipse.
+    /// Every point of the flattened path is `radius` from `center` and `b` lies on the path.
+    fn assert_arc_through(a: Point, b: Point, c: Point, closed: bool) {
+        use kurbo::{ParamCurve, ParamCurveNearest};
+        let path = arc_through(a, b, c, closed).unwrap();
+        let (center, radius) = circle_through(a, b, c).unwrap();
+        let sp = path.subpaths.first().unwrap();
+        assert_eq!(sp.closed, closed);
+        assert_eq!(sp.anchors.first().unwrap().p, a);
+        assert_eq!(sp.anchors.last().unwrap().p, c);
+        let mut near_b = f64::MAX;
+        // The segment that closes a closed arc is the straight chord, not part of the circle.
+        let arcs = sp.anchors.len() - 1;
+        for i in 0..arcs {
+            let seg = sp.segment(i);
+            for j in 0..=50 {
+                let p = seg.eval(f64::from(j) / 50.0);
+                assert!((p.distance(center) - radius).abs() < radius * 1e-3, "off the circle");
+            }
+            near_b = near_b.min(seg.nearest(b, 1e-9).distance_sq.sqrt());
+        }
+        // A cubic stands in for the circle: its error is about 3e-4 of the radius at worst.
+        assert!(near_b < radius * 1e-3, "misses the middle point by {near_b}");
+    }
+
+    #[test]
+    fn three_point_arc_runs_through_its_points_either_way_round_and_past_a_half_turn() {
+        // Short arc, clockwise and counterclockwise on screen, then one longer than a half turn.
+        assert_arc_through(Point::new(0.0, 0.0), Point::new(50.0, -20.0), Point::new(100.0, 0.0), false);
+        assert_arc_through(Point::new(100.0, 0.0), Point::new(50.0, 20.0), Point::new(0.0, 0.0), false);
+        assert_arc_through(Point::new(0.0, 0.0), Point::new(50.0, 80.0), Point::new(60.0, 10.0), false);
+        assert_arc_through(Point::new(10.0, 10.0), Point::new(60.0, 0.0), Point::new(10.0, 12.0), false);
+        assert_arc_through(Point::new(0.0, 0.0), Point::new(50.0, -20.0), Point::new(100.0, 0.0), true);
+    }
+
+    #[test]
+    fn three_point_arc_has_a_cubic_per_quarter_turn_and_refuses_no_circle() {
+        // A half circle through (-1,0), (0,-1), (1,0): two quarter turns.
+        let half = arc_through(Point::new(-1.0, 0.0), Point::new(0.0, -1.0), Point::new(1.0, 0.0), false).unwrap();
+        assert_eq!(half.subpaths[0].segment_count(), 2);
+        assert!(arc_through(Point::new(0.0, 0.0), Point::new(1.0, 1.0), Point::new(2.0, 2.0), false).is_none());
+        assert!(arc_through(Point::new(0.0, 0.0), Point::new(0.0, 0.0), Point::new(2.0, 2.0), false).is_none());
+        assert!(arc_through(Point::new(f64::NAN, 0.0), Point::new(1.0, 1.0), Point::new(2.0, 0.0), false).is_none());
+    }
+
     #[test]
     fn a_pie_is_its_arc_closed_through_the_centre() {
         let r = Rect::new(0.0, 0.0, 200.0, 100.0);

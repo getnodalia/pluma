@@ -554,6 +554,7 @@ pub(super) const ALLOWED: &[&str] = &[
     "select.toggle",
     "select.update",
     "shape.arc",
+    "shape.arcThroughPoints",
     "shape.circleThroughPoints",
     "shape.ellipse",
     "shape.flare",

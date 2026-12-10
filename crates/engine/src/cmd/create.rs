@@ -66,6 +66,15 @@ pub fn specs() -> Vec<CommandSpec> {
             has_doc,
             circle_through_points
         ),
+        cmd!(
+            "shape.arcThroughPoints",
+            "Three Point Arc",
+            [],
+            None,
+            "{points?: [[x, y], [x, y], [x, y]] (the start, a point the arc passes through, and the end; left out: the three selected anchor points, in the order they were drawn), closed?: bool (closed by the chord from the end back to the start)} → {id, cx, cy, radius}: an open circular arc in the new-art stroke (fill only when `closed`); two points that are the same or three on one line (no circle) are an error, and nothing is drawn",
+            has_doc,
+            arc_through_points
+        ),
         cmd!("shape.line", "Line Segment", [], None, "{x1, y1, x2, y2, fill?: bool (Fill Line: the current fill, else none)} → {id}", has_doc, line),
         cmd!(
             "shape.spiral",
@@ -428,6 +437,30 @@ fn circle_through_points(s: &mut Session, p: &Value) -> Result<Value> {
     let live = LiveShape::Ellipse { w: r.width(), h: r.height(), pie: (0.0, 360.0), xf: Affine::translate(r.origin().to_vec2()) };
     // Not pixel-aligned: the circle stays through the points.
     let mut out = add_art_unaligned(s, "Ellipse", path_kind(live.to_path(), Some(live)))?;
+    out["cx"] = json!(center.x);
+    out["cy"] = json!(center.y);
+    out["radius"] = json!(radius);
+    Ok(out)
+}
+
+fn arc_through_points(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "shape.arcThroughPoints";
+    let points = match p.get("points").filter(|v| !v.is_null()) {
+        Some(v) => two_or_three_points(v).filter(|v| v.len() == 3).ok_or_else(|| bad(C, "`points` must be three [x, y] pairs of numbers"))?,
+        None => selected_anchor_points(s)?.filter(|v| v.len() == 3).ok_or_else(|| bad(C, "direct-select three anchor points, or give `points`"))?,
+    };
+    let closed = switch_or(p, "closed", false, C)?;
+    let &[a, b, c] = points.as_slice() else { return Err(bad(C, "three points are needed")) };
+    let path = shapes::arc_through(a, b, c, closed)
+        .ok_or_else(|| bad(C, "no circle passes through these points: two are the same or all three lie on one line"))?;
+    let (center, radius) = shapes::circle_through(a, b, c).ok_or_else(|| bad(C, "no circle passes through these points"))?;
+    let fill = if closed { s.paint.fill.clone() } else { pluma_color::Paint::None };
+    let look = s.new_art_look(
+        fill,
+        if s.paint.stroke.is_none() { pluma_color::Paint::solid(pluma_color::Color::BLACK) } else { s.paint.stroke.clone() },
+        s.paint.stroke_width.max(0.1),
+    );
+    let mut out = insert_look_turned(s, "Arc", path_kind(path, None), look, None, true, 0.0, false)?;
     out["cx"] = json!(center.x);
     out["cy"] = json!(center.y);
     out["radius"] = json!(radius);
