@@ -37,7 +37,7 @@ fn the_arc_starts_and_ends_on_the_given_points_and_passes_through_the_middle_one
     assert!(miss < 0.1, "misses the middle point by {miss}");
     // The circle through them: centre (60, 152.5), radius 72.5.
     assert_eq!((out["cx"].as_f64(), out["radius"].as_f64()), (Some(60.0), Some(72.5)), "{out}");
-    assert_eq!(s.doc().unwrap().selection.objects.iter().copied().collect::<Vec<_>>(), vec![id]);
+    assert_eq!(s.doc().unwrap().selection.objects.to_vec(), vec![id]);
 }
 
 #[test]
