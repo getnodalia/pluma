@@ -243,6 +243,7 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                         c("Join", "path.join"),
                         c("Average…", "path.average"),
                         c("Average & Join…", "path.averageJoin"),
+                        c("Three Point Arc", "shape.arcThroughPoints"),
                         Sep,
                         c("Outline Stroke", "object.path.outlineStroke"),
                         c("Offset Path…", "object.path.offsetPath"),
