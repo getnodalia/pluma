@@ -37,6 +37,12 @@ pub const DISPLAY_P3: &str = "Display P3";
 pub const PROPHOTO_RGB: &str = "ProPhoto RGB";
 /// Our parametric press model (see [`generic`]). Not an Adobe/ECI profile.
 pub const GENERIC_CMYK: &str = "Pluma Generic CMYK (SWOP-like)";
+/// Press models fitted to Fogra's characterisation data of the same name (Fogra, www.fogra.org;
+/// see `NOTICE`). They are Pluma's own models of those printing conditions, not Fogra's or ECI's
+/// profiles, and the names imply no certification by Fogra.
+pub const FOGRA39: &str = "FOGRA39 (Pluma model)";
+pub const FOGRA51: &str = "FOGRA51 (Pluma model)";
+pub const FOGRA52: &str = "FOGRA52 (Pluma model)";
 /// Profile-free CMYK (`rgb = (1−c)(1−k)` …): uncalibrated, kept for legacy numbers.
 pub const DEVICE_CMYK: &str = "Device CMYK (uncalibrated)";
 /// The grey space greyscale exports are written in: sRGB's tone curve (a grey shows as on screen).
@@ -44,7 +50,7 @@ pub const GRAY: &str = "Gray (sRGB tone curve)";
 
 /// Built-in RGB and CMYK working spaces, in menu order.
 const BUILTIN_RGB: [&str; 4] = [SRGB, WIDE_GAMUT_RGB, DISPLAY_P3, PROPHOTO_RGB];
-const BUILTIN_CMYK: [&str; 2] = [GENERIC_CMYK, DEVICE_CMYK];
+const BUILTIN_CMYK: [&str; 5] = [GENERIC_CMYK, FOGRA39, FOGRA51, FOGRA52, DEVICE_CMYK];
 
 /// Names earlier versions gave built-in profiles: (old name, current name). Settings, documents
 /// and commands that still use an old name get the current profile.
@@ -228,6 +234,22 @@ fn generic() -> Arc<GenericCmyk> {
     G.get_or_init(|| Arc::new(GenericCmyk::new(generic::swop_like()))).clone()
 }
 
+/// The press model of built-in CMYK profile `name` (Pluma's generic one or a fitted press).
+fn press_model(name: &str) -> Option<Arc<GenericCmyk>> {
+    static F39: OnceLock<Arc<GenericCmyk>> = OnceLock::new();
+    static F51: OnceLock<Arc<GenericCmyk>> = OnceLock::new();
+    static F52: OnceLock<Arc<GenericCmyk>> = OnceLock::new();
+    let cell =
+        |c: &'static OnceLock<Arc<GenericCmyk>>, p: fn() -> generic::GenericCmykParams| c.get_or_init(|| Arc::new(GenericCmyk::new(p()))).clone();
+    match name {
+        GENERIC_CMYK => Some(generic()),
+        FOGRA39 => Some(cell(&F39, generic::fogra39)),
+        FOGRA51 => Some(cell(&F51, generic::fogra51)),
+        FOGRA52 => Some(cell(&F52, generic::fogra52)),
+        _ => None,
+    }
+}
+
 static USER: RwLock<Vec<Arc<IccProfile>>> = RwLock::new(Vec::new());
 /// Counts the profiles [`register_icc`] has registered ([`profiles_generation`]).
 static PROFILES_GENERATION: AtomicU64 = AtomicU64::new(0);
@@ -248,8 +270,11 @@ fn user_profile(name: &str) -> Option<Arc<IccProfile>> {
 }
 
 fn cmyk_space(name: &str) -> Result<CmykSpace, CmsError> {
-    match canonical_name(name) {
-        GENERIC_CMYK => Ok(CmykSpace::Generic(generic())),
+    let name = canonical_name(name);
+    if let Some(m) = press_model(name) {
+        return Ok(CmykSpace::Generic(m));
+    }
+    match name {
         DEVICE_CMYK => Ok(CmykSpace::Device),
         _ => match user_profile(name) {
             Some(p) if p.kind == ProfileKind::Cmyk => Ok(CmykSpace::Icc(p)),
@@ -1193,3 +1218,6 @@ pub(crate) fn cmyk_is_device() -> bool {
 mod tests;
 #[cfg(test)]
 mod tests_icc;
+
+#[cfg(test)]
+mod tests_press;

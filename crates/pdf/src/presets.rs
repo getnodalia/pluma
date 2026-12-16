@@ -2,6 +2,7 @@
 //! which keeps the document editable, plus presets for print, press, small files and the PDF/X
 //! standards); the user's own live in the app's preferences.
 
+use pluma_color::cms;
 use serde::{Deserialize, Serialize};
 
 use crate::{
@@ -47,9 +48,20 @@ fn print(codec: ImageCodec, bleed: bool) -> PdfSettings {
     }
 }
 
-/// A PDF/X preset: print settings for `standard` at PDF version `compatibility`.
+/// A PDF/X preset: print settings for `standard` at PDF version `compatibility`. Colours are
+/// converted to the FOGRA39 press model, which is also the output intent: a registered printing
+/// condition (<https://www.color.org>) a printer can recognise, with its profile embedded.
 fn pdf_x(standard: Standard, compatibility: Compatibility) -> PdfSettings {
-    PdfSettings { standard, compatibility, ..print(ImageCodec::Auto, true) }
+    let output = OutputSettings {
+        conversion: ColorConversion::Destination,
+        destination: cms::FOGRA39.into(),
+        output_intent: cms::FOGRA39.into(),
+        output_condition_id: "FOGRA39".into(),
+        output_condition: "Offset printing on coated paper (ISO 12647-2:2004), Fogra characterisation data FOGRA39".into(),
+        registry: "http://www.color.org".into(),
+        ..Default::default()
+    };
+    PdfSettings { standard, compatibility, output, ..print(ImageCodec::Auto, true) }
 }
 
 /// Every built-in preset, the app default first.

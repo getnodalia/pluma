@@ -9,6 +9,7 @@ Third-party material
 This product bundles third-party material under its own licenses, listed below. The per-file
 list (author, source, license) is in ASSETS.md.
 
+- FOGRA39, FOGRA51 and FOGRA52 press models (crates/color/src/cms/generic.rs) — fitted by Pluma to Fogra's characterisation data (Fogra, www.fogra.org; free use and redistribution of the data permitted with Fogra named as its source). The data files are not part of this repository. The models and the profiles written from them are Pluma's own; the names FOGRA39, FOGRA51 and FOGRA52 identify the reference data only and imply no certification, approval or endorsement by Fogra.
 - Source Sans 3 and Source Serif 4 (assets/fonts/Source*) — SIL Open Font License 1.1. See assets/fonts/OFL-SourceSans3.txt, OFL-SourceSerif4.txt.
 - Inter (assets/fonts/Inter-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.
 - JetBrains Mono (assets/fonts/JetBrainsMono-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-JetBrainsMono.txt.
