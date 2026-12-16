@@ -1,4 +1,6 @@
 use super::drag::{PanelDrag, drag_source};
+use nodalia_theme::creator::color_pair as pair;
+
 use super::{Color32, Paint, Rect, Response, Sense, Stroke, StrokeKind, Tokens, Ui, Vec2, icons, pos2, vec2};
 
 /// Draw a paint preview (swatch chip) into `rect`.
@@ -150,6 +152,9 @@ pub(super) fn gradient_chip_colors(gp: &pluma_color::GradientPaint, width: f32, 
 /// (`mixed`) shows a white chip with a "?" (in the hole for strokes).
 pub fn proxy_chip(ui: &Ui, rect: Rect, paint: &Paint, mixed: bool, ring: Option<f32>) -> Rect {
     let t = Tokens::get(ui.ctx());
+    if t.nodalia {
+        return round_chip(ui, rect, paint, mixed, ring);
+    }
     if mixed {
         ui.painter().rect_filled(rect, 0.0, Color32::WHITE);
     } else {
@@ -169,6 +174,92 @@ pub fn proxy_chip(ui: &Ui, rect: Rect, paint: &Paint, mixed: bool, ring: Option<
     hole
 }
 
+/// The inks the creator suite's round colour chips are drawn with, on the panel colour.
+pub(crate) fn pair_inks(t: &Tokens) -> pair::Inks {
+    pair::Inks { ground: t.panel, rim_light: t.text.gamma_multiply(0.9), rim_dark: t.input_border, ink: t.icon, ink_hot: t.text, hover: t.hover }
+}
+
+/// [`proxy_chip`] in the Nodalia scheme: the creator suite's round chip (`nodalia_theme`'s
+/// `creator::color_pair`, the one Lienzo's foreground and background are), a disc for a fill and a
+/// ring `ring` wide for a stroke, with its rims. Returns the square inside the ring's opening (the
+/// whole chip for a disc). Nothing is painted outside the chip's own shape.
+fn round_chip(ui: &Ui, rect: Rect, paint: &Paint, mixed: bool, ring: Option<f32>) -> Rect {
+    let t = Tokens::get(ui.ctx());
+    let inks = pair_inks(&t);
+    let p = ui.painter();
+    // A square chip is asked for; a wider rect gets the disc at its centre.
+    let side = rect.width().min(rect.height());
+    let rect = Rect::from_center_size(rect.center(), Vec2::splat(side));
+    let hole = ring.map_or(0.0, |w| pair::hole(rect, w));
+    let opening = if hole > 0.0 { Rect::from_center_size(rect.center(), Vec2::splat(hole * 2.0)) } else { rect };
+    if mixed {
+        pair::solid(p, &inks, rect, hole, Color32::WHITE);
+        let mark = if hole > 0.0 { t.text_strong } else { Color32::BLACK };
+        let size = if hole > 0.0 { hole * 1.6 } else { side * 0.7 };
+        p.text(rect.center(), egui::Align2::CENTER_CENTER, "?", egui::FontId::proportional(size), mark);
+        return opening;
+    }
+    match paint {
+        Paint::None => {
+            pair::solid(p, &inks, rect, hole, Color32::WHITE);
+            pair::slash(p, rect);
+        }
+        Paint::Solid { color, .. } => {
+            let [r, g, b, _] = color.to_rgba8(1.0);
+            pair::solid(p, &inks, rect, hole, Color32::from_rgb(r, g, b));
+        }
+        Paint::Gradient(gp) => {
+            let (cols, rows) = chip_grid(&gp.gradient, side, side);
+            let colors = gradient_chip_colors(gp, side, side, cols, rows);
+            if colors.iter().any(|c| c.a() < u8::MAX) {
+                pair::checker(p, rect, hole);
+            }
+            pair::sampled(p, rect, hole, |u| grid_color(&colors, cols, rows, u));
+            pair::rims(p, &inks, rect, hole);
+        }
+        Paint::Pattern { .. } => {
+            pair::solid(p, &inks, rect, hole, Color32::from_gray(200));
+            if hole <= 0.0 {
+                // The square chip's hatching, each line cut to the disc.
+                let (c, r) = (rect.center(), side / 2.0 - 1.0);
+                for i in -1..4 {
+                    let x = rect.left() + side * (i as f32 + 0.5) / 4.0;
+                    if let Some(chord) = chord(c, r, pos2(x, rect.bottom()), pos2(x + side / 4.0, rect.top())) {
+                        p.line_segment(chord, Stroke::new(1.0, Color32::from_gray(90)));
+                    }
+                }
+                pair::rims(p, &inks, rect, hole);
+            }
+        }
+    }
+    opening
+}
+
+/// The colour at `u` (a point of the unit square) of a chip sampled at the `(cols + 1) x
+/// (rows + 1)` grid points `colors`, row by row: the nearest grid point's.
+fn grid_color(colors: &[Color32], cols: usize, rows: usize, u: Vec2) -> Color32 {
+    let at = |v: f32, n: usize| if v.is_finite() { (v.clamp(0.0, 1.0) * n as f32).round() as usize } else { 0 };
+    colors.get(at(u.y, rows) * (cols + 1) + at(u.x, cols)).copied().unwrap_or(Color32::TRANSPARENT)
+}
+
+/// The part of the line through `a` and `b` inside the circle of radius `r` about `c`.
+fn chord(c: egui::Pos2, r: f32, a: egui::Pos2, b: egui::Pos2) -> Option<[egui::Pos2; 2]> {
+    let d = b - a;
+    let len = d.length();
+    if !(len > 0.0 && r > 0.0) {
+        return None;
+    }
+    let d = d / len;
+    let along = (c - a).dot(d);
+    let foot = a + d * along;
+    let off = (foot - c).length();
+    if off >= r {
+        return None;
+    }
+    let half = (r * r - off * off).sqrt();
+    Some([foot - d * half, foot + d * half])
+}
+
 /// A chip that opens something (the Control bar's and Properties' Fill/Stroke chips, the Control
 /// bar's Style picker): `draw` paints the `size`-square chip, which gets a frame, and with
 /// `chevron` a chevron follows it.
@@ -178,11 +269,24 @@ pub fn chip_button(ui: &mut Ui, size: f32, chevron: bool, draw: impl FnOnce(&Ui,
 
 /// [`chip_button`] with the tool tip `tip`, which screen readers also call it (none when empty).
 pub fn chip_button_named(ui: &mut Ui, size: f32, chevron: bool, tip: &str, draw: impl FnOnce(&Ui, Rect)) -> Response {
+    chip_button_framed(ui, size, chevron, tip, true, draw)
+}
+
+/// A [`chip_button_named`] whose chip is a paint ([`proxy_chip`]): in the Nodalia scheme that chip
+/// is round and carries its own rims, so it gets no square frame.
+pub fn paint_chip_button(ui: &mut Ui, size: f32, chevron: bool, tip: &str, draw: impl FnOnce(&Ui, Rect)) -> Response {
+    let framed = !Tokens::get(ui.ctx()).nodalia;
+    chip_button_framed(ui, size, chevron, tip, framed, draw)
+}
+
+fn chip_button_framed(ui: &mut Ui, size: f32, chevron: bool, tip: &str, framed: bool, draw: impl FnOnce(&Ui, Rect)) -> Response {
     let t = Tokens::get(ui.ctx());
     let (r, resp) = ui.allocate_exact_size(vec2(if chevron { size + 16.0 } else { size }, size), Sense::click());
     let chip = Rect::from_min_size(r.min, vec2(size, size)).shrink(2.0);
     draw(ui, chip);
-    ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.input_border), StrokeKind::Outside);
+    if framed {
+        ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.input_border), StrokeKind::Outside);
+    }
     if chevron {
         icons::paint(ui, "chevron-down", Rect::from_center_size(pos2(chip.right() + 9.0, r.center().y), vec2(12.0, 12.0)), t.text_dim);
     }
@@ -208,14 +312,46 @@ pub struct ProxyClicks {
     pub dropped_stroke: Option<serde_json::Value>,
 }
 
-/// The Fill/Stroke proxy pair (two overlapping squares). `mixed` (fill, stroke) draws a "?" square
-/// for a selection whose objects differ.
-pub fn fill_stroke_proxy(ui: &mut Ui, fill: &Paint, stroke: &Paint, mixed: (bool, bool), fill_active: bool, size: f32) -> ProxyClicks {
+/// Where a [`fill_stroke_proxy`] is drawn, which decides how its two chips lie.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ProxyPlace {
+    /// In a panel, in a square this many points a side: the chips at opposite corners.
+    Panel(f32),
+    /// At the foot of the toolbar, which has one column of tools or `two`. In the Nodalia scheme
+    /// the chips are stacked in one column and side by side in two, as Lienzo's are.
+    Toolbar { two: bool },
+}
+
+/// The Fill/Stroke proxy pair. In the Nodalia scheme they are the creator suite's round chips, a
+/// disc for the fill and a ring for the stroke, drawn by the code that draws Lienzo's foreground
+/// and background; in the other schemes two overlapping squares. `mixed` (fill, stroke) draws a
+/// "?" chip for a selection whose objects differ.
+pub fn fill_stroke_proxy(ui: &mut Ui, fill: &Paint, stroke: &Paint, mixed: (bool, bool), fill_active: bool, place: ProxyPlace) -> ProxyClicks {
     let t = Tokens::get(ui.ctx());
-    let (rect, _) = ui.allocate_exact_size(vec2(size, size), Sense::hover());
-    let s = size * 0.62;
-    let fill_r = Rect::from_min_size(rect.min + vec2(0.0, 0.0), Vec2::splat(s));
-    let stroke_r = Rect::from_min_size(rect.max - Vec2::splat(s), Vec2::splat(s));
+    let inks = pair_inks(&t);
+    // The chips' rectangles, the stroke's ring width, and whether Switch is the suite's curve.
+    let (layout, ring, curve) = match place {
+        ProxyPlace::Toolbar { two } if t.nodalia => {
+            let arrangement = if two { pair::Arrangement::Side } else { pair::Arrangement::Stacked };
+            let (rect, _) = ui.allocate_exact_size(pair::size(arrangement), Sense::hover());
+            (pair::layout(rect, arrangement), pair::CHIP * 0.28, true)
+        }
+        _ => {
+            let size = match place {
+                ProxyPlace::Panel(size) => size,
+                ProxyPlace::Toolbar { two } => {
+                    if two {
+                        54.0
+                    } else {
+                        36.0
+                    }
+                }
+            };
+            let (rect, _) = ui.allocate_exact_size(vec2(size, size), Sense::hover());
+            (pair::diagonal(rect, size * 0.62), size * 0.62 * 0.28, false)
+        }
+    };
+    let (fill_r, stroke_r, swap_r, def_r) = (layout.front, layout.back, layout.swap, layout.default);
     let stroke_resp = ui.interact(stroke_r, ui.scope_id().with("stroke-proxy"), Sense::click_and_drag());
     let fill_resp = ui.interact(fill_r, ui.scope_id().with("fill-proxy"), Sense::click_and_drag());
     let dropped_fill = if mixed.0 { None } else { proxy_paint_drop(ui, &fill_resp) };
@@ -226,36 +362,59 @@ pub fn fill_stroke_proxy(ui: &mut Ui, fill: &Paint, stroke: &Paint, mixed: (bool
             drag_source(ui, resp, || PanelDrag::paint(paint.clone()));
         }
     }
-    let draw_fill = |ui: &Ui| {
+    let draw_fill = |ui: &Ui, over: bool| {
+        if t.nodalia {
+            if over {
+                pair::lift(ui.painter(), &inks, fill_r);
+            }
+            proxy_chip(ui, fill_r, fill, mixed.0, None);
+            return;
+        }
         proxy_chip(ui, fill_r, fill, mixed.0, None);
         ui.painter().rect_stroke(fill_r, 0.0, Stroke::new(1.0, Color32::from_gray(20)), StrokeKind::Inside);
         ui.painter().rect_stroke(fill_r.expand(1.0), 0.0, Stroke::new(1.0, Color32::from_gray(150)), StrokeKind::Outside);
     };
-    let draw_stroke = |ui: &Ui| {
-        let inner = proxy_chip(ui, stroke_r, stroke, mixed.1, Some(s * 0.28));
+    let draw_stroke = |ui: &Ui, over: bool| {
+        if t.nodalia {
+            if over {
+                pair::lift(ui.painter(), &inks, stroke_r);
+            }
+            proxy_chip(ui, stroke_r, stroke, mixed.1, Some(ring));
+            return;
+        }
+        let inner = proxy_chip(ui, stroke_r, stroke, mixed.1, Some(ring));
         ui.painter().rect_stroke(stroke_r, 0.0, Stroke::new(1.0, Color32::from_gray(20)), StrokeKind::Inside);
         ui.painter().rect_stroke(inner, 0.0, Stroke::new(1.0, Color32::from_gray(20)), StrokeKind::Outside);
         ui.painter().rect_stroke(stroke_r.expand(1.0), 0.0, Stroke::new(1.0, Color32::from_gray(150)), StrokeKind::Outside);
     };
     if fill_active {
-        draw_stroke(ui);
-        draw_fill(ui);
+        draw_stroke(ui, false);
+        draw_fill(ui, true);
     } else {
-        draw_fill(ui);
-        draw_stroke(ui);
+        draw_fill(ui, false);
+        draw_stroke(ui, true);
     }
-    // Swap arrow (top-right) and default (bottom-left) mini buttons.
-    let swap_r = Rect::from_min_size(pos2(rect.right() - size * 0.3, rect.top()), Vec2::splat(size * 0.3));
-    let def_r = Rect::from_min_size(pos2(rect.left(), rect.bottom() - size * 0.3), Vec2::splat(size * 0.3));
+    // Swap and default: the suite's curve and dots under the toolbar's chips, mini buttons at the
+    // square's free corners (top right, bottom left) in a panel.
     let swap = ui.interact(swap_r, ui.scope_id().with("swap-proxy"), Sense::click());
     let def = ui.interact(def_r, ui.scope_id().with("default-proxy"), Sense::click());
-    icons::paint(ui, "dc-swap", swap_r.shrink(1.0), if swap.hovered() { t.text } else { t.icon });
-    let a = Rect::from_min_size(def_r.min + vec2(1.0, 1.0), Vec2::splat(size * 0.14));
-    let b = Rect::from_min_size(def_r.min + vec2(size * 0.1, size * 0.1), Vec2::splat(size * 0.14));
-    ui.painter().rect_filled(b, 0.0, Color32::BLACK);
-    ui.painter().rect_stroke(b, 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
-    ui.painter().rect_filled(a, 0.0, Color32::WHITE);
-    ui.painter().rect_stroke(a, 0.0, Stroke::new(1.0, Color32::BLACK), StrokeKind::Inside);
+    if curve {
+        pair::swap_curve(ui.painter(), &inks, swap_r, swap.hovered());
+    } else {
+        icons::paint(ui, "dc-swap", swap_r.shrink(1.0), if swap.hovered() { t.text } else { t.icon });
+    }
+    if t.nodalia {
+        // The default paints: a white fill over a black stroke.
+        pair::default_dots(ui.painter(), &inks, def_r, curve && def.hovered(), Color32::WHITE, Color32::BLACK);
+    } else {
+        let size = def_r.width() / 0.3;
+        let a = Rect::from_min_size(def_r.min + vec2(1.0, 1.0), Vec2::splat(size * 0.14));
+        let b = Rect::from_min_size(def_r.min + vec2(size * 0.1, size * 0.1), Vec2::splat(size * 0.14));
+        ui.painter().rect_filled(b, 0.0, Color32::BLACK);
+        ui.painter().rect_stroke(b, 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
+        ui.painter().rect_filled(a, 0.0, Color32::WHITE);
+        ui.painter().rect_stroke(a, 0.0, Stroke::new(1.0, Color32::BLACK), StrokeKind::Inside);
+    }
     let pick = if fill_resp.double_clicked() {
         Some(false)
     } else if stroke_resp.double_clicked() {
@@ -287,7 +446,11 @@ fn proxy_paint_drop(ui: &Ui, resp: &Response) -> Option<serde_json::Value> {
         && !params.is_null()
     {
         let t = Tokens::get(ui.ctx());
-        ui.painter().rect_stroke(resp.rect, 0.0, Stroke::new(2.0, t.accent), StrokeKind::Outside);
+        if t.nodalia {
+            ui.painter().circle_stroke(resp.rect.center(), resp.rect.width() / 2.0 + 1.0, Stroke::new(2.0, t.accent));
+        } else {
+            ui.painter().rect_stroke(resp.rect, 0.0, Stroke::new(2.0, t.accent), StrokeKind::Outside);
+        }
     }
     resp.dnd_release_payload::<PanelDrag>().and_then(|d| {
         let PanelDrag::Paint { params, .. } = &*d else { return None };

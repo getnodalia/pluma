@@ -411,9 +411,14 @@ pub(crate) fn active_paint(app: &PlumaApp) -> Paint {
 
 /// Draw the Fill/Stroke proxy and handle its clicks through commands.
 pub(crate) fn proxy(app: &mut PlumaApp, ui: &mut Ui, size: f32) {
+    proxy_at(app, ui, crate::widgets::ProxyPlace::Panel(size));
+}
+
+/// [`proxy`] where `place` says: in a panel's square, or at the foot of the toolbar.
+pub(crate) fn proxy_at(app: &mut PlumaApp, ui: &mut Ui, place: crate::widgets::ProxyPlace) {
     let (f, s) = current_paints(app);
     let mixed = mixed_paints(app, ui.ctx());
-    let c = crate::widgets::fill_stroke_proxy(ui, &f, &s, mixed, app.session.fill_active, size);
+    let c = crate::widgets::fill_stroke_proxy(ui, &f, &s, mixed, app.session.fill_active, place);
     if (c.fill && !app.session.fill_active) || (c.stroke && app.session.fill_active) {
         app.run("paint.toggleActive", json!({})).ok();
     }
@@ -447,7 +452,7 @@ pub(crate) fn paint_chip(app: &mut PlumaApp, ui: &mut Ui, stroke: bool, size: f3
     } else {
         tl!("Fill: click for swatches, Shift-click for the color mixer")
     };
-    let resp = crate::widgets::chip_button_named(ui, size, chevron, tip, |ui, chip| {
+    let resp = crate::widgets::paint_chip_button(ui, size, chevron, tip, |ui, chip| {
         crate::widgets::proxy_chip(ui, chip, &paint, mixed, stroke.then_some(size * 0.25));
     });
     if resp.clicked() {
@@ -755,6 +760,73 @@ mod tests {
         let id = st.selection.objects[0];
         assert_eq!(st.doc.node(id).unwrap().appearance.fill_paint().color().map(|c| c.to_hex()), Some("#ff0000".into()));
         assert!(egui::DragAndDrop::payload::<PanelDrag>(&ctx).is_none());
+    }
+
+    /// In the Nodalia scheme the proxy is the creator suite's round pair: stacked in a one-column
+    /// toolbar and side by side in two, a square with the chips at its corners in a panel. Each
+    /// chip, the Switch curve and the Default dots still run their commands.
+    #[test]
+    fn the_nodalia_proxy_is_the_suites_round_pair_and_still_runs_its_commands() {
+        use egui::{Event, Modifiers, PointerButton};
+        use nodalia_theme::creator::color_pair as pair;
+
+        use crate::widgets::ProxyPlace;
+
+        for (place, size) in [
+            (ProxyPlace::Toolbar { two: false }, pair::size(pair::Arrangement::Stacked)),
+            (ProxyPlace::Toolbar { two: true }, pair::size(pair::Arrangement::Side)),
+            (ProxyPlace::Panel(36.0), egui::vec2(36.0, 36.0)),
+        ] {
+            let mut app = crate::PlumaApp::new(pluma_engine::Session::new(), Default::default());
+            app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
+            app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 40, "height": 40})).unwrap();
+            app.run("paint.setFill", json!({"color": "#ff0000"})).unwrap();
+            app.run("paint.setStroke", json!({"color": "#0000ff"})).unwrap();
+            let ctx = egui::Context::default();
+            crate::theme::apply_with(&ctx, Default::default(), Default::default(), crate::theme::Scheme::Nodalia);
+            assert!(Tokens::get(&ctx).nodalia);
+            let rects = std::cell::RefCell::new(Vec::new());
+            let block = std::cell::Cell::new(egui::Vec2::ZERO);
+            let frame = |app: &mut crate::PlumaApp, events: Vec<Event>| {
+                let mut out = ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| {
+                    let top = ui.cursor().min;
+                    proxy_at(app, ui, place);
+                    block.set(ui.min_rect().max - top);
+                    *rects.borrow_mut() = ["fill-proxy", "stroke-proxy", "swap-proxy", "default-proxy"]
+                        .map(|id| ctx.read_response(ui.scope_id().with(id)).map(|r| r.rect).unwrap_or(egui::Rect::NOTHING))
+                        .to_vec();
+                });
+                out.textures_delta.clear();
+            };
+            let click = |app: &mut crate::PlumaApp, at: egui::Pos2| {
+                let button = |pressed| Event::PointerButton { pos: at, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+                frame(app, vec![Event::PointerMoved(at), button(true)]);
+                frame(app, vec![button(false)]);
+            };
+            frame(&mut app, vec![]);
+            assert_eq!(block.get(), size, "{place:?}");
+            let r = rects.borrow().clone();
+            // Round chips of one size, the fill first.
+            assert_eq!(r[0].size(), r[1].size(), "{place:?}");
+            assert_eq!(r[0].width(), r[0].height(), "{place:?}");
+            assert!(r[0].min.x <= r[1].min.x && r[0].min.y <= r[1].min.y, "{place:?}");
+            // The stroke chip, where the fill does not cover it, brings the stroke forward.
+            assert!(!app.session.fill_active);
+            app.run("paint.toggleActive", json!({"fill": true})).unwrap();
+            click(&mut app, r[1].max - egui::vec2(4.0, r[1].height() / 2.0));
+            assert!(!app.session.fill_active, "{place:?}: {}", app.ui.status);
+            click(&mut app, r[0].min + egui::vec2(4.0, r[0].height() / 2.0));
+            assert!(app.session.fill_active, "{place:?}");
+            // Switch, then Default.
+            click(&mut app, r[2].center());
+            let fill = |app: &crate::PlumaApp| {
+                let st = app.session.active().unwrap();
+                st.doc.node(st.selection.objects[0]).unwrap().appearance.fill_paint().color().map(|c| c.to_hex())
+            };
+            assert_eq!(fill(&app), Some("#0000ff".into()), "{place:?}: Switch");
+            click(&mut app, r[3].center());
+            assert_eq!(fill(&app), Some("#ffffff".into()), "{place:?}: Default");
+        }
     }
 
     #[test]

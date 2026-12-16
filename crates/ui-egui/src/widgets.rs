@@ -33,7 +33,9 @@ pub use buttons::{
 pub(crate) use buttons::{flat_button_fit_width, icon_button_info, paint_icon_button_named, primary_button_width, secondary_button_width};
 #[cfg(test)]
 use chips::gradient_chip_colors;
-pub use chips::{ProxyClicks, chip_button, chip_button_named, fill_stroke_proxy, gradient_chip, paint_chip, proxy_chip, swatch_tile};
+pub use chips::{
+    ProxyClicks, ProxyPlace, chip_button, chip_button_named, fill_stroke_proxy, gradient_chip, paint_chip, paint_chip_button, proxy_chip, swatch_tile,
+};
 pub use color::{
     FieldAxis, Live, RingResponse, SliderValue, WheelAxes, WheelResponse, channel_slider, channel_slider_named, channel_slider_stepped,
     channel_slider_valued, color_field, color_mesh, color_slider, color_slider_named, color_slider_stepped, color_slider_valued, harmony_wheel,
@@ -174,7 +176,7 @@ pub(crate) mod accessibility_tests {
             secondary_button(ui, "Cancel");
             link_label(ui, "Stroke:");
             icon_button_enabled(ui, "trash-2", "Delete Brush", false, false, 24.0);
-            fill_stroke_proxy(ui, &Paint::None, &Paint::None, (false, false), true, 36.0);
+            fill_stroke_proxy(ui, &Paint::None, &Paint::None, (false, false), true, ProxyPlace::Panel(36.0));
             chip_button_named(ui, 22.0, true, "Graphic Style", |_, _| {});
             spin_field(ui, "weight", Some(1.0), Unit::Points, 80.0, 1.0, 0.0, &[1.0, 2.0]);
             opacity_blend(ui, "opacity", Some(1.0), Some(BlendMode::Normal), true);

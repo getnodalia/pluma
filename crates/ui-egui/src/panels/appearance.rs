@@ -320,6 +320,11 @@ fn text(ui: &Ui, pos: egui::Pos2, s: &str, strong: bool) {
 /// Paint `p` as a swatch in `r`, with a black edge and a white frame; `mixed` (objects whose
 /// fills differ) shows "?".
 fn chip(ui: &Ui, r: Rect, p: &Paint, mixed: bool) {
+    // The Nodalia scheme's round chip carries its own rims.
+    if Tokens::get(ui.ctx()).nodalia {
+        widgets::proxy_chip(ui, r, p, mixed, None);
+        return;
+    }
     ui.painter().rect_filled(r.expand(1.0), 0.0, egui::Color32::BLACK);
     widgets::proxy_chip(ui, r, p, mixed, None);
     ui.painter().rect_stroke(r, 0.0, Stroke::new(1.0, egui::Color32::WHITE), StrokeKind::Inside);

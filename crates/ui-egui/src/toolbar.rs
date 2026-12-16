@@ -664,7 +664,7 @@ fn bottom_controls(app: &mut PlumaApp, ui: &mut Ui, t: &Tokens, cols: usize) {
     let two = cols == 2;
     let show = app.ui.toolbar_show;
     if show.fill_stroke {
-        ui.vertical_centered(|ui| crate::panels::proxy(app, ui, if two { 54.0 } else { 36.0 }));
+        ui.vertical_centered(|ui| crate::panels::proxy_at(app, ui, widgets::ProxyPlace::Toolbar { two }));
         ui.add_space(5.0);
     }
     // Color (the last solid colour), Gradient (the last gradient) and None, as commands.
@@ -679,6 +679,15 @@ fn bottom_controls(app: &mut PlumaApp, ui: &mut Ui, t: &Tokens, cols: usize) {
             {
                 let (r, resp) = ui.allocate_exact_size(vec2(chip, chip), Sense::click());
                 match cmd {
+                    // Round like the proxy above them in the Nodalia scheme.
+                    _ if t.nodalia => {
+                        let paint = match cmd {
+                            "paint.lastColor" => Paint::solid(app.session.last_solid),
+                            "paint.lastGradient" => Paint::Gradient(Box::new(app.session.last_gradient.clone())),
+                            _ => Paint::None,
+                        };
+                        widgets::proxy_chip(ui, r, &paint, false, None);
+                    }
                     "paint.lastColor" => widgets::paint_chip(ui, r, &Paint::solid(app.session.last_solid)),
                     "paint.lastGradient" => widgets::gradient_chip(ui, r, &app.session.last_gradient),
                     _ => widgets::paint_chip(ui, r, &Paint::None),

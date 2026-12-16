@@ -685,7 +685,7 @@ fn artboard_fill_row(app: &mut PlumaApp, ui: &mut Ui, i: usize, color: Option<Co
     ui.horizontal(|ui| {
         dim_label(ui, tl!("Fill:"));
         let paint = color.map_or(Paint::None, Paint::solid);
-        let chip = widgets::chip_button(ui, 22.0, false, |ui, r| {
+        let chip = widgets::paint_chip_button(ui, 22.0, false, "", |ui, r| {
             widgets::proxy_chip(ui, r, &paint, false, None);
         });
         pick = chip.on_hover_text(tl!("Color Picker…")).clicked();
