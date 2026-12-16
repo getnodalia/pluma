@@ -755,10 +755,10 @@ fn action_button(ui: &mut Ui, t: &Tokens, label: &str, icon: &str) -> bool {
     let galley = ui.painter().layout_no_wrap(label.to_string(), egui::FontId::proportional(13.0), t.text_strong);
     let (r, resp) = ui.allocate_exact_size(vec2(galley.size().x + 38.0, BAR_ROW), Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
-    if resp.hovered() {
-        ui.painter().rect_filled(r, CornerRadius::same(3), t.hover);
-    }
-    ui.painter().rect_stroke(r, CornerRadius::same(3), Stroke::new(1.0, t.button_border), StrokeKind::Inside);
+    // A fill a shade off the bar, not an outline; the field colour matches the bar in some themes.
+    let rest = if t.input == t.panel { t.hover } else { t.input };
+    let fill = if resp.hovered() && rest != t.hover { t.hover } else { rest };
+    ui.painter().rect_filled(r, CornerRadius::same(3), fill);
     crate::icons::paint(ui, icon, egui::Rect::from_min_size(r.min + vec2(8.0, 7.0), vec2(16.0, 16.0)), t.icon);
     ui.painter().galley(pos2(r.left() + 30.0, r.center().y - galley.size().y / 2.0), galley, t.text_strong);
     resp.clicked()
