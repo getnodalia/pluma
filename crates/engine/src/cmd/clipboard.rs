@@ -62,6 +62,23 @@ pub fn looks_like_svg(text: &str) -> bool {
     (t.starts_with("<svg") || t.starts_with("<?xml") || t.starts_with("<!--") || t.starts_with("<!DOCTYPE svg")) && t.contains("<svg")
 }
 
+/// A run of plain pastes of the same thing at the same place: each one after the first steps
+/// aside by the paste offset, so no copy lands exactly on the one before.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct PasteRun {
+    /// The document pasted into.
+    pub(crate) doc: u64,
+    /// Where the paste was asked to go: the centre given, or the offset from where the art was copied.
+    pub(crate) at: (f64, f64),
+    /// Whether `at` is a centre.
+    pub(crate) centred: bool,
+    /// Where the copied art lay, and how many objects it was: another copy starts a new run.
+    pub(crate) clip: (f64, f64, usize),
+    /// What each paste of the run made, in order. The run goes on while one of them is exactly
+    /// what is selected (the last one, or an earlier one after an undo), from that one.
+    pub(crate) made: Vec<Vec<NodeId>>,
+}
+
 /// What Copy puts on the internal clipboard: the objects and every document resource they use.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Clipboard {

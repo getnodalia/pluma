@@ -8,7 +8,7 @@ use pluma_geom::{Affine, Point, Vec2};
 use pluma_tools::distort::perspective::{PerspectiveGrid, Plane};
 use serde_json::{Value, json};
 
-use super::clipboard::SwatchChoices;
+use super::clipboard::{PasteRun, SwatchChoices};
 use super::{
     CommandSpec, Result, Session, always, bad, can_clear_history, can_redo, can_undo, check_numbers, checked_ids_param, clock_date, cmd, date_param,
     f64_req, finite_numbers, has_clipboard, has_doc, has_selection, has_selection_guides_or_artboard_tool, has_selection_or_guides, index, number_or,
@@ -1452,6 +1452,8 @@ fn paste_clip(s: &mut Session, p: &Value, mode: PasteMode, clip: &Clipboard, cho
         PasteMode::InPlace => paste_targets(s, p, "edit.pasteInPlace")?,
         _ => None,
     };
+    let earlier = s.paste_run.take();
+    let mut run: Option<PasteRun> = None;
     let st = s.doc()?;
     let same_doc = clip.source_doc == Some(st.uid);
     let parent = st.target_parent_for_path()?;
@@ -1500,10 +1502,31 @@ fn paste_clip(s: &mut Session, p: &Value, mode: PasteMode, clip: &Clipboard, cho
     };
     let placements: Vec<Affine> = match (mode, boards) {
         (_, Some((_, dv))) => vec![Affine::translate(dv)],
-        (PasteMode::Offset | PasteMode::Library | PasteMode::Drag, None) => vec![match point_param(p, "center") {
-            Some(c) => clip.bounds().map_or(Affine::IDENTITY, |b| Affine::translate(c - b.center())),
-            None => Affine::translate((number_or(p, "dx", off, mode.label())?, number_or(p, "dy", off, mode.label())?)),
-        }],
+        (PasteMode::Offset | PasteMode::Library | PasteMode::Drag, None) => {
+            let centre = point_param(p, "center");
+            let placed = match centre {
+                Some(c) => clip.bounds().map_or(Affine::IDENTITY, |b| Affine::translate(c - b.center())),
+                None => Affine::translate((number_or(p, "dx", off, mode.label())?, number_or(p, "dy", off, mode.label())?)),
+            };
+            // A plain Paste of the same thing at the same place again steps aside by the paste
+            // offset each time, so the copies don't pile up exactly on each other.
+            if let (PasteMode::Offset, Some(b)) = (mode, clip.bounds().filter(|_| !clip.nodes.is_empty())) {
+                let t = placed.translation();
+                let at = centre.map_or((t.x, t.y), |c| (c.x, c.y));
+                let key = (b.center().x, b.center().y, clip.nodes.len());
+                let mut made = earlier
+                    .filter(|r| r.doc == st.uid && r.at == at && r.centred == centre.is_some() && r.clip == key)
+                    .map(|r| r.made)
+                    .unwrap_or_default();
+                made.truncate(made.iter().rposition(|ids| *ids == st.selection.objects).map_or(0, |i| i + 1));
+                let count = u32::try_from(made.len()).unwrap_or(u32::MAX);
+                run = Some(PasteRun { doc: st.uid, at, centred: centre.is_some(), clip: key, made });
+                let step = off * f64::from(count);
+                vec![if step.is_finite() { Affine::translate((step, step)) * placed } else { placed }]
+            } else {
+                vec![placed]
+            }
+        }
         (PasteMode::AllArtboards, None) => {
             let src = clip.source_artboard.or_else(|| st.doc.artboards.first().map(|a| a.rect)).map(|r| r.origin()).unwrap_or_default();
             st.doc.artboards.iter().map(|a| Affine::translate(a.rect.origin() - src)).collect()
@@ -1637,6 +1660,10 @@ fn paste_clip(s: &mut Session, p: &Value, mode: PasteMode, clip: &Clipboard, cho
         super::typecmd::refresh_bounds_of(d, &new_ids);
         Ok((new_ids, imported, artboards, into))
     })?;
+    s.paste_run = run.map(|mut r| {
+        r.made.push(ids.clone());
+        r
+    });
     if let (Some(target), Some(group)) = (inside, into) {
         super::create::isolate_draw_inside_group(s, target, group)?;
     }

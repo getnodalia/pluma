@@ -47,6 +47,7 @@ mod blend_spec;
 mod envelope;
 mod expand;
 mod mesh;
+mod mesh_stitch;
 mod warp;
 
 pub use blend_spec::{BlendDefaults, BlendEase, BlendEaseType, BlendOrientation, BlendSpacing, BlendSpec, BlendSpineMode};

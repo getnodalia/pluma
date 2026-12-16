@@ -240,6 +240,55 @@ fn a_device_n_gradient_of_a_spot_ink_over_a_process_plate_keeps_both_inks() {
     }
 }
 
+/// A CMYK gradient of four stops, written as Illustrator's PDF part writes one (a stitching
+/// function of one ramp between each pair of stops), is those four stops: it used to be sampled in
+/// RGB, where a CMYK ramp bends, and came in as dozens of stops.
+#[test]
+fn a_cmyk_gradient_keeps_the_stops_it_was_made_of() {
+    let ramp = |a: &str, b: &str, n: &str| format!("<< /FunctionType 2 /Domain [0 1] /C0 [{a}] /C1 [{b}] /N {n} >>");
+    let shading = format!(
+        "<< /ShadingType 2 /ColorSpace /DeviceCMYK /Coords [0 0 100 0] /Function << /FunctionType 3 /Domain [0 1] /Functions [{} {} {}] /Bounds [0.3 0.65] /Encode [0 1 0 1 0 1] >> /Extend [true true] >>",
+        ramp("0.9 0.3 0 0", "0.1 0 0.8 0", "1"),
+        ramp("0.1 0 0.8 0", "0 0.7 0.9 0.1", "1"),
+        ramp("0 0.7 0.9 0.1", "0 0 0 0.9", "1"),
+    );
+    let page = PdfPage { resources: format!("/Shading << /Sh0 {shading} >>"), ..PdfPage::new(100.0, 50.0, "q 0 0 100 50 re W n /Sh0 sh Q") };
+    let r = import_with_report(&pdf_with(&[page], &[], None), &ImportOptions::default()).unwrap();
+    let stops = gradient_stops(&r.document);
+    let offsets: Vec<f32> = stops.iter().map(|s| s.offset).collect();
+    assert_eq!(stops.len(), 4, "{offsets:?}");
+    for (o, want) in offsets.iter().zip([0.0, 0.3, 0.65, 1.0]) {
+        assert!((o - want).abs() < 2e-3, "{offsets:?}");
+    }
+    assert!(stops.iter().all(|s| (s.midpoint - 0.5).abs() < 1e-3 && matches!(s.color, pluma_color::Color::Cmyk { .. })), "{stops:?}");
+}
+
+/// A ramp bent by an exponent (the stop's midpoint was moved) keeps its two stops' colours at its
+/// ends and its curve: the half-way colour is where the exponent puts it.
+#[test]
+fn a_gradient_whose_midpoint_was_moved_keeps_its_ends_and_its_curve() {
+    let shading = |n: &str| {
+        format!(
+            "<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 0 100 0] /Function << /FunctionType 2 /Domain [0 1] /C0 [1 0 0] /C1 [0 0 1] /N {n} >> /Extend [true true] >>"
+        )
+    };
+    let stops_of = |n: &str| {
+        let page = PdfPage { resources: format!("/Shading << /Sh0 {} >>", shading(n)), ..PdfPage::new(100.0, 50.0, "q 0 0 100 50 re W n /Sh0 sh Q") };
+        gradient_stops(&import_with_report(&pdf_with(&[page], &[], None), &ImportOptions::default()).unwrap().document)
+    };
+    // Bent a little: the two stops, and the midpoint where t^1.03 = ½.
+    let stops = stops_of("1.03");
+    assert_eq!(stops.len(), 2, "{stops:?}");
+    assert!((stops[0].midpoint - 0.5f32.powf(1.0 / 1.03)).abs() < 3e-3, "{stops:?}");
+    // Bent a lot: a few stops between the two, one at the half-way colour (t² = ½).
+    let stops = stops_of("2");
+    assert!((3..=24).contains(&stops.len()), "{} stops", stops.len());
+    assert_eq!(stops[0].color.to_rgb(), [1.0, 0.0, 0.0]);
+    assert_eq!(stops[stops.len() - 1].color.to_rgb(), [0.0, 0.0, 1.0]);
+    let half = stops.iter().find(|s| (s.offset - 0.5f32.sqrt()).abs() < 2e-3).unwrap_or_else(|| panic!("{stops:?}"));
+    assert!((half.color.to_rgb()[0] - 0.5).abs() < 0.01, "{half:?}");
+}
+
 #[test]
 fn a_spot_ink_only_between_a_shadings_stops_keeps_its_swatch() {
     // Varnish and Cyan → CMYK (cyan, 0, 0, 0): Varnish draws nothing, so the shading's RGB is one

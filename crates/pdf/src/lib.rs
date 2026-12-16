@@ -56,6 +56,7 @@ mod import_lines;
 mod import_mask;
 mod import_scan;
 mod import_shading;
+mod import_stops;
 mod import_text;
 mod lab_spot;
 mod linearize;

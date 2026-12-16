@@ -22,6 +22,7 @@ use pluma_geom::PathData;
 use crate::import::{closed_subpaths, round3};
 use crate::import_color::{Colors, Native, Space};
 use crate::import_mask::{contains, is_rectangle, luminance};
+use crate::import_stops::{AuthoredStop, authored_stops};
 
 /// The most mesh patches (or triangles) imported per shading: past it, the shading is a flat
 /// colour. (Illustrator writes meshes of up to 14,355 in files users sent.)
@@ -61,13 +62,20 @@ pub(crate) fn shading_gradient(sp: &ShadingPattern, colors: &mut Colors<'_>, ink
             colors.mark_inks(space, &v);
         }
     }
-    let ts: Vec<f32> = linear_keep(&pts).iter().filter_map(|&k| pts.get(k)).map(|p| p.0).collect();
-    let mut stop_at =
-        |t: f32, offset: f32| -> GradientStop { shading_stop(colors, space, at(t).as_deref(), offset, sample(t).unwrap_or(Color::BLACK)) };
+    // The stops the function was made from, read in its own components; else the samples a line
+    // doesn't reproduce.
+    let ts: Vec<AuthoredStop> = authored_stops(&|t| at(t).map(|v| v.to_vec())).unwrap_or_else(|| {
+        let kept = linear_keep(&pts);
+        kept.iter().filter_map(|&k| pts.get(k)).map(|p| AuthoredStop { at: p.0, offset: p.0, midpoint: 0.5 }).collect()
+    });
+    let mut stop_at = |s: &AuthoredStop, offset: f32| -> GradientStop {
+        let stop = shading_stop(colors, space, at(s.at).as_deref(), offset, sample(s.at).unwrap_or(Color::BLACK));
+        GradientStop { midpoint: s.midpoint, ..stop }
+    };
     let c = |x: f32, y: f32| m * Point::new(x as f64, y as f64);
     let (kind, geom, stops) = if *axial {
         let geom = GradientGeom { start: c(coords[0], coords[1]), end: c(coords[2], coords[3]), aspect: 1.0, focal: None };
-        (GradientKind::Linear, geom, ts.iter().map(|&t| stop_at(t, t)).collect::<Vec<_>>())
+        (GradientKind::Linear, geom, ts.iter().map(|s| stop_at(s, s.offset)).collect::<Vec<_>>())
     } else {
         let (r0, r1) = (coords[2].max(0.0), coords[5].max(1e-6));
         // The end circle, mapped (as an ellipse) into the page; a start circle off its centre
@@ -78,7 +86,7 @@ pub(crate) fn shading_gradient(sp: &ShadingPattern, colors: &mut Colors<'_>, ink
         geom.set_focal(Some(p(coords[0], coords[1])));
         geom.transform(m, GradientKind::Radial);
         // Offsets are relative to the outer radius; an inner radius shifts them outwards.
-        let stops = ts.iter().map(|&t| stop_at(t, (r0 + (r1 - r0) * t) / r1)).collect();
+        let stops = ts.iter().map(|s| stop_at(s, (r0 + (r1 - r0) * s.offset) / r1)).collect();
         (GradientKind::Radial, geom, stops)
     };
     let mut g = GradientPaint::new(Gradient::new(kind, stops));
@@ -664,8 +672,9 @@ fn mesh_color(v: &[f32], function: Option<&ShadingFunction>, sp: &ShadingPattern
     })
 }
 
-/// A patch mesh or triangle mesh shading as gradient meshes in document space (one per patch;
-/// a triangle is a patch with two corners together). `None`: not a mesh, or too big. `inks` as
+/// A patch mesh or triangle mesh shading as gradient meshes in document space: patches that share
+/// their edges and fill a grid are one mesh ([`GradientMesh::stitched`]), any other patch is a mesh
+/// of its own (a triangle is a patch with two corners together). `None`: not a mesh, or too big. `inks` as
 /// for [`shading_gradient`].
 pub(crate) fn mesh_shading(sp: &ShadingPattern, colors: &mut Colors<'_>, inks: Option<&[String]>) -> Option<Vec<GradientMesh>> {
     let m = sp.matrix;
@@ -701,7 +710,8 @@ pub(crate) fn mesh_shading(sp: &ShadingPattern, colors: &mut Colors<'_>, inks: O
         }
         _ => return None,
     }
-    Some(out)
+    // The patches of one mesh, written one by one, are that mesh again.
+    Some(GradientMesh::stitched(out))
 }
 
 /// The only painted leaf of mask art (through groups of one object and clip groups of one).
