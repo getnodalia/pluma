@@ -617,6 +617,48 @@ fn a_coons_patch_mesh_becomes_a_gradient_mesh() {
     assert!(!all(&d).iter().any(|n| matches!(n.kind, NodeKind::Group { clip: true, .. })), "the mesh lies inside the page");
 }
 
+/// A straight-edged patch over (x0, y0)–(x1, y1), each corner coloured by where it is, so
+/// patches side by side agree at the corners they share.
+fn grid_patch(x0: u8, y0: u8, x1: u8, y1: u8) -> Vec<u8> {
+    let third = |a: u8, b: u8, k: i32| (i32::from(a) + (i32::from(b) - i32::from(a)) * k / 3) as u8;
+    let side = |a: (u8, u8), b: (u8, u8)| [a, (third(a.0, b.0, 1), third(a.1, b.1, 1)), (third(a.0, b.0, 2), third(a.1, b.1, 2))];
+    let corners = [(x0, y0), (x0, y1), (x1, y1), (x1, y0)];
+    let mut data = vec![0u8];
+    for i in 0..4 {
+        for (x, y) in side(corners[i], corners[(i + 1) % 4]) {
+            data.extend([x, y]);
+        }
+    }
+    for (x, y) in corners {
+        data.extend([x, y, 128]);
+    }
+    data
+}
+
+/// A mesh written patch by patch (as a PDF has to write it) is one mesh again, of its rows and
+/// columns, not a group of one-patch meshes.
+#[test]
+fn the_patches_of_one_mesh_come_in_as_one_mesh() {
+    let xs = [10u8, 40, 70, 100];
+    let ys = [20u8, 50, 80];
+    let data: Vec<u8> = ys.windows(2).flat_map(|y| xs.windows(2).flat_map(move |x| grid_patch(x[0], y[0], x[1], y[1]))).collect();
+    let s = first_extra(1);
+    let sh = stream(COONS_MESH, &hex(&data));
+    let d = open(&one_page("/Sh0 sh", &format!("/Shading << /Sh0 {s} 0 R >>"), &[&sh]));
+    let meshes: Vec<pluma_doc::live::GradientMesh> =
+        all(&d).into_iter().filter_map(|n| if let NodeKind::Mesh(m) = n.kind { Some(m) } else { None }).collect();
+    let [m] = meshes.as_slice() else { panic!("one mesh: {} meshes", meshes.len()) };
+    assert_eq!(m.rows * m.cols, 6);
+    assert_eq!(m.rows.min(m.cols), 2);
+    // Every corner keeps its place and its colour (red and green from x and y).
+    for p in &m.points {
+        let [r, g, _] = p.color.to_rgb();
+        assert!((f64::from(r) * 255.0 - p.p.x).abs() < 0.6, "{p:?}");
+        assert!(xs.iter().any(|x| (f64::from(*x) - p.p.x).abs() < 0.01), "{p:?}");
+        assert!(g > 0.0);
+    }
+}
+
 /// Illustrator writes meshes of many thousands of patches (14,355 in one of a user's files): one
 /// of 5,000 comes in as gradient meshes, not a flat grey.
 #[test]

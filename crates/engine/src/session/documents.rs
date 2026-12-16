@@ -120,6 +120,7 @@ impl Session {
             place_queue_roots: None,
             place_queue_loads: 0,
             image_hand_off: None,
+            paste_run: None,
             trace_hand_off: None,
             place_cursor_requests: false,
             package_hand_off: None,
