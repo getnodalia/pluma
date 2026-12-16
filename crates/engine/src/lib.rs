@@ -257,6 +257,9 @@ pub struct Session {
     /// While [`Session::import_image_read`] runs `clipboard.importImage`: the image read for it,
     /// which the command loads instead of reading `dataBase64`; `None` otherwise.
     pub(crate) image_hand_off: Option<cmd::clipboard::ImageRead>,
+    /// Where the last plain Paste put its copy, so pasting the same thing at the same place again
+    /// steps aside instead of covering it ([`cmd::clipboard::PasteRun`]).
+    pub(crate) paste_run: Option<cmd::clipboard::PasteRun>,
     /// What a [`cmd::TraceRun`] traced, until the next `imageTrace.make` or
     /// `imageTrace.makeAndExpand` takes it ([`cmd::Traced::hand_in`]).
     pub(crate) trace_hand_off: Option<cmd::Traced>,

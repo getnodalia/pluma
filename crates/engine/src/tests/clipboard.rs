@@ -1723,6 +1723,58 @@ fn paste_centres_on_the_given_point() {
     assert_eq!(doc(&s).bounds_of(&ids_of(&v), false).unwrap().origin(), Point::new(5.0, 7.0));
 }
 
+/// Pasting the same thing again at the same place stepped onto the copy before it: every paste
+/// went to the centre of the view (or to the same offset), so the copies piled up exactly.
+#[test]
+fn pasting_again_at_the_same_place_steps_aside() {
+    let mut s = session();
+    let r = rect(&mut s, 0.0, 0.0, 40.0, 20.0);
+    copy(&mut s, &[r]);
+    let off = s.prefs.paste_offset;
+    let centre = |s: &Session, v: &Value| doc(s).bounds_of(&ids_of(v), false).unwrap().center();
+    let at = json!({"center": [300, 200]});
+    let first = s.execute("edit.paste", &at).unwrap();
+    let second = s.execute("edit.paste", &at).unwrap();
+    let third = s.execute("edit.paste", &at).unwrap();
+    assert!((centre(&s, &first) - Point::new(300.0, 200.0)).hypot() < 1e-9);
+    assert!((centre(&s, &second) - Point::new(300.0 + off, 200.0 + off)).hypot() < 1e-9, "{:?}", centre(&s, &second));
+    assert!((centre(&s, &third) - Point::new(300.0 + 2.0 * off, 200.0 + 2.0 * off)).hypot() < 1e-9);
+    // Somewhere else is a new run, and so is the same place once something else is selected.
+    let moved = s.execute("edit.paste", &json!({"center": [50, 60]})).unwrap();
+    assert!((centre(&s, &moved) - Point::new(50.0, 60.0)).hypot() < 1e-9);
+    s.execute("select.none", &json!({})).unwrap();
+    let again = s.execute("edit.paste", &json!({"center": [50, 60]})).unwrap();
+    assert!((centre(&s, &again) - Point::new(50.0, 60.0)).hypot() < 1e-9);
+    // Undoing a paste takes its step back too.
+    let stepped = s.execute("edit.paste", &json!({"center": [50, 60]})).unwrap();
+    assert!((centre(&s, &stepped) - Point::new(50.0 + off, 60.0 + off)).hypot() < 1e-9);
+    s.execute("edit.undo", &json!({})).unwrap();
+    let redone = s.execute("edit.paste", &json!({"center": [50, 60]})).unwrap();
+    assert!((centre(&s, &redone) - Point::new(50.0 + off, 60.0 + off)).hypot() < 1e-9, "{:?}", centre(&s, &redone));
+}
+
+#[test]
+fn pasting_again_without_a_place_steps_aside_too() {
+    let mut s = session();
+    let r = rect(&mut s, 0.0, 0.0, 40.0, 20.0);
+    copy(&mut s, &[r]);
+    let off = s.prefs.paste_offset;
+    let origin = |s: &Session, v: &Value| doc(s).bounds_of(&ids_of(v), false).unwrap().origin();
+    let first = s.execute("edit.paste", &json!({})).unwrap();
+    let second = s.execute("edit.paste", &json!({})).unwrap();
+    assert_eq!(origin(&s, &first), Point::new(off, off));
+    assert_eq!(origin(&s, &second), Point::new(2.0 * off, 2.0 * off));
+    // Copying again starts over from the new copy.
+    let ids = ids_of(&second);
+    copy(&mut s, &ids);
+    let third = s.execute("edit.paste", &json!({})).unwrap();
+    assert_eq!(origin(&s, &third), Point::new(3.0 * off, 3.0 * off));
+    // Paste in Place never steps.
+    let a = s.execute("edit.pasteInPlace", &json!({})).unwrap();
+    let b = s.execute("edit.pasteInPlace", &json!({})).unwrap();
+    assert_eq!(origin(&s, &a), origin(&s, &b));
+}
+
 #[test]
 fn front_and_back_without_a_selection_use_the_current_layers_ends() {
     let mut s = session();

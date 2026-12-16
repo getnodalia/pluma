@@ -238,6 +238,7 @@ The full earlier record of what landed is kept in [docs/roadmap.md](docs/roadmap
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-16 | minor | 0.4.1: Illustrator files read through their PDF part keep their gradients' stops and their meshes whole, and Paste no longer covers the copy before it; checked on 131 real `.ai` files. Scores and estimates unchanged. |
 | 2026-12-09 | minor | 0.3.0: Arabic, Hebrew, Norwegian Bokmål, Romanian and Serbian (Cyrillic) join the interface languages, completing the 29 languages of the Nodalia suite; Arabic and Hebrew right to left, six and three plural forms. Status and error messages are partial in the five. |
 | 2026-11-19 | minor | Template Gallery: twelve original bilingual templates (`file.templates`, `file.newFromGallery`, `file.templateGallery`), a gallery dialog and a Home row; scores and estimates unchanged |
 | 2026-11-15 | minor | Graphic Styles: built-in Neon & Glow graphic style library (Cyan Neon, Magenta Laser, Amber Tube, Electric Lime, Pulse Violet, Cobalt Phosphor); G5 estimate unchanged (3–13 h). |
