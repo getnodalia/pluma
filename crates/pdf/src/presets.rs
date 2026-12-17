@@ -49,11 +49,11 @@ fn print(codec: ImageCodec, bleed: bool) -> PdfSettings {
 }
 
 /// A PDF/X preset: print settings for `standard` at PDF version `compatibility`. Colours are
-/// converted to the FOGRA39 press model, which is also the output intent: a registered printing
+/// converted to the FOGRA39 press model (CMYK numbers kept, as in the Press Quality preset), which is also the output intent: a registered printing
 /// condition (<https://www.color.org>) a printer can recognise, with its profile embedded.
 fn pdf_x(standard: Standard, compatibility: Compatibility) -> PdfSettings {
     let output = OutputSettings {
-        conversion: ColorConversion::Destination,
+        conversion: ColorConversion::PreserveNumbers,
         destination: cms::FOGRA39.into(),
         output_intent: cms::FOGRA39.into(),
         output_condition_id: "FOGRA39".into(),
