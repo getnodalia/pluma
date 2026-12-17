@@ -74,7 +74,7 @@ pub fn opacity_blend(
         // Like a field's preset chevron, the slider's chevron is not a Tab stop: the field takes
         // the same value from the keyboard, and Tab goes on to the next field.
         let (r, resp) = ui.allocate_exact_size(vec2(18.0, 26.0), if enabled { Sense::CLICK } else { Sense::hover() });
-        ui.painter().rect_stroke(r, 2, Stroke::new(1.0, t.input_border), StrokeKind::Inside);
+        ui.painter().rect_filled(r, 2, if resp.hovered() { t.hover } else { t.input });
         icons::paint(ui, "chevron-right", r.shrink2(vec2(3.0, 7.0)), if enabled { t.icon } else { t.text_disabled });
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled && ui.is_enabled(), tl!("Opacity")));
         egui::Popup::menu(&resp).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
