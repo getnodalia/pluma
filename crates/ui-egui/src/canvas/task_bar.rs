@@ -829,7 +829,9 @@ fn paint_chip(ui: &mut Ui, t: &Tokens, paint: &pluma_color::Paint, mixed: bool, 
     let (r, resp) = ui.allocate_exact_size(vec2(26.0, 30.0), Sense::click());
     let chip = egui::Rect::from_center_size(r.center(), vec2(16.0, 16.0));
     widgets::proxy_chip(ui, chip, paint, mixed, ring);
-    ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.button_border), StrokeKind::Outside);
+    if !t.nodalia {
+        ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.button_border), StrokeKind::Outside);
+    }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     resp.on_hover_text(tip).clicked()
 }
