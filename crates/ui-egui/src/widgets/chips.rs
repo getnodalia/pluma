@@ -219,27 +219,35 @@ fn round_chip(ui: &Ui, rect: Rect, paint: &Paint, mixed: bool, ring: Option<f32>
         }
         Paint::Pattern { .. } => {
             pair::solid(p, &inks, rect, hole, Color32::from_gray(200));
-            if hole <= 0.0 {
-                // The square chip's hatching, each line cut to the disc.
-                let (c, r) = (rect.center(), side / 2.0 - 1.0);
-                for i in -1..4 {
-                    let x = rect.left() + side * (i as f32 + 0.5) / 4.0;
-                    if let Some(chord) = chord(c, r, pos2(x, rect.bottom()), pos2(x + side / 4.0, rect.top())) {
-                        p.line_segment(chord, Stroke::new(1.0, Color32::from_gray(90)));
-                    }
+            // The square chip's hatching, each line cut to the disc; the rims cover a ring's
+            // opening again.
+            let (c, r) = (rect.center(), side / 2.0 - 1.0);
+            for i in -1..4 {
+                let x = rect.left() + side * (i as f32 + 0.5) / 4.0;
+                if let Some(chord) = chord(c, r, pos2(x, rect.bottom()), pos2(x + side / 4.0, rect.top())) {
+                    p.line_segment(chord, Stroke::new(1.0, Color32::from_gray(90)));
                 }
-                pair::rims(p, &inks, rect, hole);
             }
+            pair::rims(p, &inks, rect, hole);
         }
     }
     opening
 }
 
 /// The colour at `u` (a point of the unit square) of a chip sampled at the `(cols + 1) x
-/// (rows + 1)` grid points `colors`, row by row: the nearest grid point's.
+/// (rows + 1)` grid points `colors`, row by row: blended from the four grid points round it, so
+/// points at one distance along a gradient get one colour.
 fn grid_color(colors: &[Color32], cols: usize, rows: usize, u: Vec2) -> Color32 {
-    let at = |v: f32, n: usize| if v.is_finite() { (v.clamp(0.0, 1.0) * n as f32).round() as usize } else { 0 };
-    colors.get(at(u.y, rows) * (cols + 1) + at(u.x, cols)).copied().unwrap_or(Color32::TRANSPARENT)
+    // A cell index and the fraction across it; both stay inside the grid for any `v`.
+    let at = |v: f32, n: usize| {
+        let x = if v.is_finite() { v.clamp(0.0, 1.0) * n as f32 } else { 0.0 };
+        let cell = (x.floor() as usize).min(n.saturating_sub(1));
+        (cell, (x - cell as f32).clamp(0.0, 1.0))
+    };
+    let ((cx, fx), (cy, fy)) = (at(u.x, cols), at(u.y, rows));
+    let get = |x: usize, y: usize| colors.get(y.min(rows) * (cols + 1) + x.min(cols)).copied().unwrap_or(Color32::TRANSPARENT);
+    let (top, bottom) = (get(cx, cy).lerp_to_gamma(get(cx + 1, cy), fx), get(cx, cy + 1).lerp_to_gamma(get(cx + 1, cy + 1), fx));
+    top.lerp_to_gamma(bottom, fy)
 }
 
 /// The part of the line through `a` and `b` inside the circle of radius `r` about `c`.
@@ -352,8 +360,21 @@ pub fn fill_stroke_proxy(ui: &mut Ui, fill: &Paint, stroke: &Paint, mixed: (bool
         }
     };
     let (fill_r, stroke_r, swap_r, def_r) = (layout.front, layout.back, layout.swap, layout.default);
-    let stroke_resp = ui.interact(stroke_r, ui.scope_id().with("stroke-proxy"), Sense::click_and_drag());
-    let fill_resp = ui.interact(fill_r, ui.scope_id().with("fill-proxy"), Sense::click_and_drag());
+    // The fill is in front, so it is registered last and takes the pointer where the two overlap.
+    // Round chips overlap as circles: a pointer on the ring but in a corner of the fill's square
+    // is the stroke's.
+    let on_stroke_only = t.nodalia
+        && ui.input(|i| i.pointer.interact_pos().or(i.pointer.hover_pos())).is_some_and(|p| {
+            let inside = |r: Rect| (p - r.center()).length() <= r.width() / 2.0;
+            inside(stroke_r) && !inside(fill_r)
+        });
+    let (stroke_resp, fill_resp) = if on_stroke_only {
+        let fill = ui.interact(fill_r, ui.scope_id().with("fill-proxy"), Sense::click_and_drag());
+        (ui.interact(stroke_r, ui.scope_id().with("stroke-proxy"), Sense::click_and_drag()), fill)
+    } else {
+        let stroke = ui.interact(stroke_r, ui.scope_id().with("stroke-proxy"), Sense::click_and_drag());
+        (stroke, ui.interact(fill_r, ui.scope_id().with("fill-proxy"), Sense::click_and_drag()))
+    };
     let dropped_fill = if mixed.0 { None } else { proxy_paint_drop(ui, &fill_resp) };
     let dropped_stroke = if mixed.1 { None } else { proxy_paint_drop(ui, &stroke_resp) };
     // A proxy drags its paint (onto the Swatches panel or art), unless it shows "?".
@@ -466,5 +487,93 @@ pub fn swatch_tile(ui: &Ui, rect: Rect, paint: &Paint, selected: bool, hovered: 
     if selected || hovered {
         ui.painter().rect_stroke(rect.shrink(1.0), 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
         ui.painter().rect_stroke(rect, 0.0, Stroke::new(1.0, if selected { t.accent } else { t.text }), StrokeKind::Outside);
+    }
+}
+
+#[cfg(test)]
+mod round_chip_tests {
+    use super::*;
+    use crate::theme::{Accent, Brightness, Scheme};
+    use egui::{Event, PointerButton, RawInput};
+
+    const SCREEN: Rect = Rect::from_min_max(egui::Pos2::ZERO, pos2(300.0, 200.0));
+
+    fn nodalia() -> egui::Context {
+        let ctx = egui::Context::default();
+        crate::theme::apply_with(&ctx, Brightness::Dark, Accent::default(), Scheme::Nodalia);
+        ctx
+    }
+
+    /// A gradient chip's colour is blended between its grid points: two points at one distance
+    /// along the gradient get one colour, whatever cell row they fall in.
+    #[test]
+    fn a_sampled_chip_blends_between_its_grid_points() {
+        let (white, black) = (Color32::WHITE, Color32::BLACK);
+        // Three columns by two rows of cells, white to black left to right.
+        let row = [white, Color32::from_gray(170), Color32::from_gray(85), black];
+        let colors: Vec<Color32> = row.iter().chain(&row).chain(&row).copied().collect();
+        let at = |x: f32, y: f32| grid_color(&colors, 3, 2, vec2(x, y));
+        assert_eq!(at(0.0, 0.3), white);
+        assert_eq!(at(1.0, 0.9), black);
+        assert_eq!(at(0.4, 0.1), at(0.4, 0.8), "one distance along the gradient, one colour");
+        let mid = at(0.5, 0.5).r();
+        assert!((120..=135).contains(&mid), "halfway is mid grey, not the nearest stop: {mid}");
+        assert_eq!(at(f32::NAN, f32::INFINITY), at(0.0, 1.0));
+        assert_eq!(grid_color(&[], 3, 2, vec2(0.5, 0.5)), Color32::TRANSPARENT);
+    }
+
+    /// A patterned stroke keeps its hatching on the ring, so it does not read as a plain grey.
+    #[test]
+    fn a_patterned_stroke_ring_is_hatched() {
+        let ctx = nodalia();
+        let paint = Paint::Pattern { pattern: "dots".into(), xf: Default::default() };
+        let lines = |ring: Option<f32>| {
+            let mut out = ctx.run_ui(RawInput { screen_rect: Some(SCREEN), ..Default::default() }, |ui| {
+                proxy_chip(ui, Rect::from_min_size(pos2(20.0, 20.0), vec2(30.0, 30.0)), &paint, false, ring);
+            });
+            out.textures_delta.clear();
+            out.shapes.iter().filter(|s| matches!(s.shape, egui::Shape::LineSegment { .. })).count()
+        };
+        assert!(lines(None) > 0);
+        assert_eq!(lines(Some(8.0)), lines(None));
+    }
+
+    /// Where the two round chips' squares overlap, the pointer goes to the chip whose circle it is
+    /// on: a click on the stroke's ring beside the fill's disc targets the stroke.
+    #[test]
+    fn a_click_on_the_ring_beside_the_fill_disc_is_the_strokes() {
+        let ctx = nodalia();
+        let mut time = 0.0;
+        let origin = std::cell::Cell::new(egui::Pos2::ZERO);
+        let mut frame = |events: Vec<Event>| {
+            time += 1.0 / 60.0;
+            let mut clicks = ProxyClicks::default();
+            let input = RawInput { screen_rect: Some(SCREEN), events, time: Some(time), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                origin.set(ui.cursor().min);
+                clicks = fill_stroke_proxy(ui, &Paint::None, &Paint::None, (false, false), true, ProxyPlace::Toolbar { two: true });
+            });
+            out.textures_delta.clear();
+            clicks
+        };
+        frame(vec![]);
+        let layout = pair::layout(Rect::from_min_size(origin.get(), pair::size(pair::Arrangement::Side)), pair::Arrangement::Side);
+        let inside = |r: Rect, p: egui::Pos2| (p - r.center()).length() <= r.width() / 2.0 - 1.0;
+        // A corner of the fill's square that lies on the stroke's ring.
+        let corner = (0..30)
+            .flat_map(|x| (0..30).map(move |y| (x, y)))
+            .map(|(x, y)| layout.front.min + vec2(x as f32 + 0.5, y as f32 + 0.5))
+            .find(|&p| inside(layout.back, p) && (p - layout.front.center()).length() > layout.front.width() / 2.0 + 1.0)
+            .expect("the chips' squares overlap beside the fill's disc");
+        let click = |pos: egui::Pos2, frame: &mut dyn FnMut(Vec<Event>) -> ProxyClicks| {
+            frame(vec![Event::PointerMoved(pos)]);
+            let press = |pressed| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Default::default() };
+            frame(vec![press(true)]);
+            frame(vec![press(false)])
+        };
+        let on_ring = click(corner, &mut frame);
+        assert!(on_ring.stroke && !on_ring.fill, "{on_ring:?}");
+        let on_disc = click(layout.front.center(), &mut frame);
+        assert!(on_disc.fill && !on_disc.stroke, "{on_disc:?}");
     }
 }

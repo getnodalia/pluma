@@ -318,11 +318,12 @@ fn text(ui: &Ui, pos: egui::Pos2, s: &str, strong: bool) {
 }
 
 /// Paint `p` as a swatch in `r`, with a black edge and a white frame; `mixed` (objects whose
-/// fills differ) shows "?".
-fn chip(ui: &Ui, r: Rect, p: &Paint, mixed: bool) {
+/// fills differ) shows "?". In the Nodalia scheme a `stroke` is the suite's ring and a fill its
+/// disc, as in the toolbar; the other schemes draw the same square for both.
+fn chip(ui: &Ui, r: Rect, p: &Paint, mixed: bool, stroke: bool) {
     // The Nodalia scheme's round chip carries its own rims.
     if Tokens::get(ui.ctx()).nodalia {
-        widgets::proxy_chip(ui, r, p, mixed, None);
+        widgets::proxy_chip(ui, r, p, mixed, stroke.then_some(r.width() * 0.28));
         return;
     }
     ui.painter().rect_filled(r.expand(1.0), 0.0, egui::Color32::BLACK);
@@ -502,7 +503,7 @@ pub fn show(app: &mut PlumaApp, ui: &mut Ui) {
                 Some(n) => n.appearance.fill_paint(),
                 None => app.session.paint.fill.clone(),
             };
-            chip(ui, th, &fill, mix.as_ref().is_some_and(|m| m.fills_differ));
+            chip(ui, th, &fill, mix.as_ref().is_some_and(|m| m.fills_differ), false);
             if let Some(n) = node.as_ref().filter(|_| !mixed) {
                 thumbnail_drag(ui, th, n.id);
             }
@@ -653,7 +654,7 @@ fn default_stack(app: &mut PlumaApp, ui: &mut Ui) {
         // child Ui salted by the row keeps their widget ids apart (and, unlike `push_id`, takes no
         // layout space).
         let mut cells = ui.new_child(egui::UiBuilder::new().id_salt(("ap-def-row", i)).max_rect(r));
-        swatch_button(app, &mut cells, r, it.paint(), Painted::NewArt { fill: it.is_fill() });
+        swatch_button(app, &mut cells, r, it.paint(), !it.is_fill(), Painted::NewArt { fill: it.is_fill() });
         if let AppearanceItem::Stroke(st) = it {
             weight_field(app, &mut cells, r, st, Painted::NewArt { fill: false });
         }
@@ -758,7 +759,7 @@ fn stack(app: &mut PlumaApp, ui: &mut Ui, n: &Node, sel: Sel, object_row: Rect, 
             super::set_row_keys(ui.ctx(), ROW_KEYS, true);
             open_popup(app, ui.ctx(), if is_stroke { "stroke" } else { "color" });
         }
-        swatch_button(app, ui, r, paint, Painted::Item(i));
+        swatch_button(app, ui, r, paint, is_stroke, Painted::Item(i));
         if let AppearanceItem::Stroke(st) = it {
             weight_field(app, ui, r, st, Painted::Item(i));
         }
@@ -902,7 +903,7 @@ fn drag_ghost(app: &PlumaApp, ui: &Ui, n: &Node, what: Dragged, order: &[usize],
             Dragged::Item(i) => {
                 let Some(it) = n.appearance.items.get(i) else { return };
                 text(ui, pos2(r.left() + EYE_W + 24.0, y), if it.is_fill() { tl!("Fill:") } else { tl!("Stroke:") }, false);
-                chip(ui, Rect::from_min_size(pos2(r.left() + EYE_W + 76.0, y - 9.0), vec2(18.0, 18.0)), it.paint(), false);
+                chip(ui, Rect::from_min_size(pos2(r.left() + EYE_W + 76.0, y - 9.0), vec2(18.0, 18.0)), it.paint(), false, !it.is_fill());
                 if let Some(w) = &weight {
                     text(ui, pos2(r.left() + EYE_W + 104.0, y), w, false);
                 }
@@ -1089,7 +1090,7 @@ fn contents_row(app: &mut PlumaApp, ui: &mut Ui, n: &Node, label: &str, sel: Sel
     if characters {
         for (k, stroke) in [false, true].into_iter().enumerate() {
             let cr = Rect::from_min_size(pos2(r.left() + EYE_W + 100.0 + 24.0 * k as f32, r.center().y - 9.0), vec2(18.0, 18.0));
-            chip(ui, cr, n.proxy_paint_only(stroke, None).unwrap_or(&Paint::None), false);
+            chip(ui, cr, n.proxy_paint_only(stroke, None).unwrap_or(&Paint::None), false, stroke);
         }
     }
     // An image's row has no members to target.
@@ -1370,9 +1371,9 @@ enum Painted {
 
 /// The swatch of fill/stroke row `r` showing `paint`: a click opens a popup of the document's
 /// swatches that sets the paint `target`; Shift-click opens the Color panel on it instead.
-fn swatch_button(app: &mut PlumaApp, ui: &mut Ui, r: Rect, paint: &Paint, target: Painted) {
+fn swatch_button(app: &mut PlumaApp, ui: &mut Ui, r: Rect, paint: &Paint, stroke: bool, target: Painted) {
     let cr = Rect::from_min_size(pos2(r.left() + EYE_W + 76.0, r.center().y - 9.0), vec2(18.0, 18.0));
-    chip(ui, cr, paint, false);
+    chip(ui, cr, paint, false, stroke);
     let resp = ui
         .interact(cr.expand(2.0), ui.scope_id().with(("ap-chip", target)), Sense::click())
         .on_hover_text(tl!("Click to choose a swatch, Shift-click to mix a colour"));

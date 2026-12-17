@@ -16,7 +16,7 @@ fn app_with_a_selected_rectangle() -> PlumaApp {
 /// The swatch of a fill row at the top of the window, with the size of its click target.
 fn swatch_button_at_the_top() -> (impl FnMut(&mut PlumaApp, &mut Ui), egui::Vec2) {
     let row = Rect::from_min_size(pos2(0.0, 8.0), vec2(400.0, 22.0));
-    (move |app: &mut PlumaApp, ui: &mut Ui| swatch_button(app, ui, row, &Paint::None, Painted::Item(0)), vec2(22.0, 22.0))
+    (move |app: &mut PlumaApp, ui: &mut Ui| swatch_button(app, ui, row, &Paint::None, false, Painted::Item(0)), vec2(22.0, 22.0))
 }
 
 /// One tile of the swatch picker.
