@@ -45,7 +45,7 @@ nodalia-stream-codecs = { git = "https://github.com/getnodalia/foundation", rev 
 nodalia-jxl = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
 # In-app updates from this app's GitHub releases, with the update windows for egui.
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "7b7497b62b0fb2b0517ed808eae4e084b69c84b2" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a5e24abbf8342c33834726829392159fb416ac1" }
 # internal
 pluma-geom = { path = "crates/geom" }
 pluma-color = { path = "crates/color" }
