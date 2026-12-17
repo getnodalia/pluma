@@ -2018,3 +2018,27 @@ fn the_double_triangle_on_the_tab_strip_cycles_the_display_sizes() {
     assert!(h.app.ui.color_hide_options);
     assert!(cycle_button(&h, "swatches").is_none());
 }
+
+/// In the Nodalia scheme a floating window and an icon panel's flyout are rounded cards with no
+/// outline, as the tool flyouts and the menus; the other schemes keep the square, outlined frame.
+#[test]
+fn nodalia_floating_panels_are_rounded_cards_without_an_outline() {
+    use crate::theme::{Accent, Brightness, Scheme};
+    for b in [Brightness::Dark, Brightness::Light] {
+        let style_of = |scheme| {
+            let ctx = egui::Context::default();
+            crate::theme::apply_with(&ctx, b, Accent::default(), scheme);
+            let mut style = None;
+            let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(SCREEN), ..Default::default() }, |ui| style = Some(dock_style(ui)));
+            out.textures_delta.clear();
+            style.unwrap()
+        };
+        let nodalia = style_of(Scheme::Nodalia);
+        assert_eq!(nodalia.floating_stroke, egui::Stroke::NONE);
+        assert_eq!(nodalia.floating_radius, f32::from(crate::toolbar::FLYOUT_RADIUS));
+        assert_ne!(nodalia.floating_shadow, egui::Shadow::NONE, "only the shadow lifts the card");
+        let modern = style_of(Scheme::Modern);
+        assert_eq!(modern.floating_radius, 0.0);
+        assert_ne!(modern.floating_stroke, egui::Stroke::NONE);
+    }
+}

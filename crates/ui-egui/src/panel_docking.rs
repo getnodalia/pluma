@@ -1414,6 +1414,12 @@ fn dock_style(ui: &egui::Ui) -> nodalia_ui::docking::DockStyle {
         // dimmed, with no grey strip squaring the island's top corners.
         style.tab_background = t.panel;
         style.active_background = t.panel;
+        // A floating window or an icon panel's flyout is a rounded card with no outline, as the
+        // menus and the tool flyouts: its shadow alone lifts it off what is under it.
+        style.floating_background = t.panel;
+        style.floating_stroke = egui::Stroke::NONE;
+        style.floating_radius = f32::from(crate::toolbar::FLYOUT_RADIUS);
+        style.floating_shadow = crate::toolbar::flyout_frame(&t, false).shadow;
     }
     // New docks at the docked area's free sides but no full-height column from the window's left
     // or right edge; a drop on no target (the canvas) floats.
