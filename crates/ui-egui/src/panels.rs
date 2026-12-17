@@ -650,7 +650,12 @@ pub(crate) fn recent_colors_row(app: &PlumaApp, ui: &mut Ui, heading: bool) -> O
     let per_row = (((width - 21.0) / 19.0).floor() as usize + 1).max(1);
     let rows = colors.len().div_ceil(per_row).max(1);
     let (r, _) = ui.allocate_exact_size(vec2(width, 3.0 + rows as f32 * 19.0), Sense::hover());
-    ui.painter().rect_stroke(r, 0.0, egui::Stroke::new(1.0, t.input_border), egui::StrokeKind::Inside);
+    if t.nodalia {
+        // A well a shade off the panel, as the suite's fields: no outline.
+        ui.painter().rect_filled(r, 6.0, t.input);
+    } else {
+        ui.painter().rect_stroke(r, 0.0, egui::Stroke::new(1.0, t.input_border), egui::StrokeKind::Inside);
+    }
     // The chips go in a child `Ui` over the box, so screen readers find them inside its group;
     // their ids stay under the caller's scope.
     let scope = ui.scope_id();
