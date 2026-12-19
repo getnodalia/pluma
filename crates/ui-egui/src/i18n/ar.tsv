@@ -3124,6 +3124,7 @@ digits	Malayalam	المالايالامية
 	Smooths the edges of artwork on the canvas.	ينعّم حواف العمل الفني على اللوحة.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	تحديد › مماثل › لون التعبئة ولون الحد والتعبئة والحد تطابق الدرجة اللونية نفسها فقط من عينة لون عامة أو خاصة، وليس أي درجة منها.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	يعرض الشاشة الرئيسية عند عدم فتح أي مستند؛ وعند الإيقاف تبقى النافذة فارغة حتى تنقر على الرئيسية.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	يعرض كل ملف أخير في الشاشة الرئيسية كصورة صغيرة له، تُحفظ في ذاكرة تخزين مؤقت محدودة الحجم؛ وعند إيقافه تعرض البطاقات أيقونة ملف.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	يقيس الكائنات مع حدودها والتأثيرات المغيّرة للشكل من حيث الحجم والموضع والمحاذاة؛ ولا تُقاس الظلال والتوهجات والتمويهات.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	عند تكبير 100%، تشغل بوصة واحدة من المستند 96 نقطة شاشة بدلًا من 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	النقر المزدوج على مجموعة أو مسار أو صورة بأداة التحديد يفتحه في وضع العزل.
@@ -3639,6 +3640,8 @@ digits	Malayalam	المالايالامية
 	Show Template	إظهار القالب
 	Show Text Threads	إظهار خيوط النص
 	Show The Home Screen When No Documents Are Open	إظهار الشاشة الرئيسية عند عدم وجود مستندات مفتوحة
+	Show Thumbnails of Recent Files	إظهار صور مصغّرة للملفات الأخيرة
+	Clear Thumbnail Cache	مسح ذاكرة الصور المصغّرة
 	Show Thumbnail	إظهار الصورة المصغرة
 	Show Thumbnail View	إظهار عرض الصور المصغرة
 	Show Thumbnails	إظهار الصور المصغرة

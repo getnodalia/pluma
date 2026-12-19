@@ -2633,6 +2633,7 @@ digits	Malayalam	Malaiala
 	Smooths the edges of artwork on the canvas.	Suaviza as bordas da arte na tela.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Seleção › Igual › Cor de Preenchimento, Cor do Traçado e Preenchimento e Traçado encontram apenas o mesmo tom de uma amostra global ou de cor especial, não qualquer tom dela.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Mostra a tela Início quando nenhum documento está aberto; desativada, a janela fica vazia até você clicar em Início.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Desenha cada arquivo recente da tela inicial como uma imagem pequena do próprio arquivo, guardada em um cache de tamanho limitado; desativada, os cartões mostram um ícone de arquivo.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mede os objetos com seus traçados e efeitos que mudam a forma para tamanho, posição e alinhamento; sombras, brilhos e desfoques não são medidos.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Com zoom de 100%, uma polegada do documento ocupa 96 pontos de tela em vez de 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Clicar duas vezes em um grupo, demarcador ou imagem com a ferramenta Seleção o abre no modo de isolamento.
@@ -3088,6 +3089,8 @@ digits	Malayalam	Malaiala
 	Show Template	Mostrar Modelo
 	Show Text Threads	Mostrar Fios de Texto
 	Show The Home Screen When No Documents Are Open	Mostrar a Tela Inicial quando não houver Documentos Abertos
+	Show Thumbnails of Recent Files	Mostrar miniaturas dos arquivos recentes
+	Clear Thumbnail Cache	Limpar o cache de miniaturas
 	Show Thumbnail	Mostrar Miniatura
 	Show Thumbnail View	Mostrar Exibição em Miniatura
 	Show Thumbnails	Mostrar Miniaturas

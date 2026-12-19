@@ -2914,6 +2914,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Tuvaldeki resmin kenarlarını yumuşatır.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Seçim › Aynı › Dolgu Rengi, Kontur Rengi ve Doldur ve Konturla yalnızca genel veya spot renk örneğinin aynı tonunu bulur, herhangi bir tonunu değil.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Hiçbir belge açık değilken Ana Sayfa ekranını gösterir; kapalıyken siz Ana Sayfa'ya tıklayana kadar pencere boş kalır.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Ana ekrandaki her son dosyayı, dosyanın kendisinin küçük bir resmi olarak çizer ve boyutu sınırlı bir önbellekte saklar; kapalıyken kartlar bir dosya simgesi gösterir.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Nesneleri boyut, konum ve hizalama için konturları ve şekil değiştiren efektleriyle birlikte ölçer; gölgeler, parlamalar ve bulanıklaştırmalar ölçülmez.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	%100 yakınlaştırmada belgenin bir inçi 72 yerine 96 ekran noktası kaplar.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Seçim aracıyla bir gruba, yola veya görüntüye çift tıklamak onu yalıtım modunda açar.
@@ -3450,6 +3451,8 @@ digits	Malayalam	Malayalam
 	Show Template	Şablonu Göster
 	Show Text Threads	Metin Konularını Göster
 	Show The Home Screen When No Documents Are Open	Hiçbir Belge Açık Olmadığında Ana Ekranı Göster
+	Show Thumbnails of Recent Files	Son dosyaların küçük resimlerini göster
+	Clear Thumbnail Cache	Küçük resim önbelleğini temizle
 	Show Thumbnail	Küçük Resmi Göster
 	Show Thumbnail View	Küçük Resim Görünümünü Göster
 	Show Thumbnails	Küçük Resimleri Göster

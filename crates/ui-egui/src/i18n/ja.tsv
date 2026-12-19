@@ -3180,6 +3180,7 @@ mark-style	Japanese	日本式
 	Smooths the edges of artwork on the canvas.	カンバス上のアートワークの縁を滑らかにします。
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	選択 › 共通 › カラー (塗り)、カラー (線)、塗りと線は、グローバルスウォッチまたは特色スウォッチの同じ濃度だけを選び、ほかの濃度は選びません。
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	ドキュメントが開いていないときにホーム画面を表示します。オフのときは、ホームをクリックするまでウィンドウは空のままです。
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	ホーム画面の最近使ったファイルを、そのファイル自体の小さな画像として描画します。画像はサイズ制限付きのキャッシュに保存されます。オフの場合、カードにはファイルアイコンが表示されます。
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	サイズ、位置、整列のために、線と形を変える効果を含めてオブジェクトを測ります。ドロップシャドウ、光彩、ぼかしは含めません。
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	100% 表示のとき、ドキュメントの 1 インチを 72 ではなく 96 スクリーンポイントで表示します。
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	選択ツールでグループ、パス、画像をダブルクリックすると、編集モードで開きます。
@@ -3511,6 +3512,8 @@ mark-style	Japanese	日本式
 	Show Swatch Bounds	スウォッチの境界を表示
 	Show Swatch Kinds	スウォッチの種類を表示
 	Show The Home Screen When No Documents Are Open	ドキュメントが開かれていないときにホーム画面を表示
+	Show Thumbnails of Recent Files	最近使ったファイルのサムネールを表示
+	Clear Thumbnail Cache	サムネールのキャッシュを消去
 	Show Thumbnail	サムネールを表示
 	Show Thumbnail View	サムネール表示
 	Show Thumbnails	サムネールを表示

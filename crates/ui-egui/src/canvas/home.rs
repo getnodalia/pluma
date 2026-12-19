@@ -70,10 +70,11 @@ fn recent(app: &mut PlumaApp, ui: &mut Ui, look: &nodalia_theme::creator::Look) 
             (name, p.parent().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default())
         })
         .collect();
+    let thumbnails = app.session.prefs.show_recent_thumbnails;
     let list: Vec<home::Recent> = files
         .iter()
         .zip(&names)
-        .map(|(path, (name, folder))| home::Recent { name, folder, path, thumb: super::home_thumbs::get(ui.ctx(), path) })
+        .map(|(path, (name, folder))| home::Recent { name, folder, path, thumb: super::home_thumbs::get(ui.ctx(), path, thumbnails) })
         .collect();
     let labels = home::RecentLabels {
         heading: tl!("Recent Files"),

@@ -3965,6 +3965,7 @@ digits	Malayalam	Μαλαγιάλαμ
 	Smooths the edges of artwork on the canvas.	Εξομαλύνει τα άκρα του γραφικού στον καμβά.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Τα Επιλογή › Ίδιο › Χρώμα γεμίσματος, Χρώμα περιγράμματος και Γέμισμα και περίγραμμα βρίσκουν μόνο την ίδια απόχρωση ενός καθολικού ή σημειακού δείγματος, όχι οποιαδήποτε απόχρωσή του.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Εμφανίζει την αρχική οθόνη όταν δεν είναι ανοιχτό κανένα έγγραφο· όταν είναι ανενεργό, το παράθυρο μένει κενό μέχρι να κάνετε κλικ στην Αρχική οθόνη.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Σχεδιάζει κάθε πρόσφατο αρχείο στην αρχική οθόνη ως μια μικρή εικόνα του ίδιου του αρχείου, που φυλάσσεται σε μνήμη cache περιορισμένου μεγέθους· όταν είναι ανενεργό, οι κάρτες δείχνουν ένα εικονίδιο αρχείου.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Μετρά τα αντικείμενα μαζί με τα περιγράμματα και τα εφέ που αλλάζουν το σχήμα τους για μέγεθος, θέση και στοίχιση· οι σκιές, οι λάμψεις και οι θολώσεις δεν μετρώνται.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Σε ζουμ 100%, μία ίντσα του εγγράφου καταλαμβάνει 96 στιγμές οθόνης αντί για 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Το διπλό κλικ σε ομάδα, διαδρομή ή εικόνα με το εργαλείο Επιλογή την ανοίγει σε λειτουργία απομόνωσης.
@@ -4336,6 +4337,8 @@ digits	Malayalam	Μαλαγιάλαμ
 	Show Swatch Kinds	Εμφάνιση ειδών δειγμάτων χρωμάτων
 	Show Text Threads	Εμφάνιση συνδέσεων κειμένου
 	Show The Home Screen When No Documents Are Open	Εμφάνιση αρχικής οθόνης όταν δεν υπάρχουν ανοιχτά έγγραφα
+	Show Thumbnails of Recent Files	Εμφάνιση μικρογραφιών των πρόσφατων αρχείων
+	Clear Thumbnail Cache	Εκκαθάριση της μνήμης cache μικρογραφιών
 	Show Thumbnail	Εμφάνιση μικρογραφίας
 	Show Thumbnail View	Εμφάνιση προβολής μικρογραφιών
 	Show Thumbnails	Εμφάνιση μικρογραφιών

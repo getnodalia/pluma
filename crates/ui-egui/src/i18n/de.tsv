@@ -3110,6 +3110,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Glättet die Kanten des Bildmaterials auf der Arbeitsfläche.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	„Auswahl › Gleich › Flächenfarbe“, „Konturfarbe“ und „Fläche und Kontur“ finden nur denselben Farbton eines globalen oder Volltonfarbfelds, nicht jeden Farbton davon.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Zeigt den Startbildschirm, wenn kein Dokument geöffnet ist; ist die Option aus, bleibt das Fenster leer, bis Sie auf „Start“ klicken.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Zeigt jede zuletzt verwendete Datei auf dem Startbildschirm als kleines Bild der Datei selbst, gespeichert in einem größenbegrenzten Cache; ist die Option aus, zeigen die Karten ein Dateisymbol.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Misst Objekte für Größe, Position und Ausrichtung mit ihren Konturen und formverändernden Effekten; Schatten, Schein und Weichzeichnungen werden nicht gemessen.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Bei 100 % Zoom nimmt ein Zoll des Dokuments 96 statt 72 Bildschirmpunkte ein.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Ein Doppelklick mit dem Auswahl-Werkzeug auf eine Gruppe, einen Pfad oder ein Bild öffnet sie im Isolationsmodus.
@@ -3630,6 +3631,8 @@ digits	Malayalam	Malayalam
 	Show Template	Vorlage einblenden
 	Show Text Threads	Textverkettungen einblenden
 	Show The Home Screen When No Documents Are Open	Startbildschirm anzeigen, wenn keine Dokumente geöffnet sind
+	Show Thumbnails of Recent Files	Miniaturen der zuletzt verwendeten Dateien anzeigen
+	Clear Thumbnail Cache	Miniaturen-Cache leeren
 	Show Thumbnail	Miniatur einblenden
 	Show Thumbnail View	Miniaturansicht einblenden
 	Show Thumbnails	Miniaturen einblenden

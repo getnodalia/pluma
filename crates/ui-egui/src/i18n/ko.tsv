@@ -3168,6 +3168,7 @@ mark-style	Japanese	일본식
 	Smooths the edges of artwork on the canvas.	캔버스에 있는 아트웍의 가장자리를 매끄럽게 표시합니다.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	선택 › 동일 › 칠 색상, 선 색상, 칠 및 선은 전역 또는 별색 견본의 같은 색조만 찾고, 다른 색조는 찾지 않습니다.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	열린 문서가 없을 때 홈 화면을 표시합니다. 끄면 홈을 클릭할 때까지 창이 비어 있습니다.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	홈 화면의 각 최근 파일을 파일 자체의 작은 그림으로 그리며, 크기가 제한된 캐시에 저장합니다. 끄면 카드에 파일 아이콘이 표시됩니다.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	크기, 위치, 정렬을 위해 선과 모양을 바꾸는 효과를 포함하여 개체를 측정합니다. 그림자, 광선, 흐림 효과는 측정하지 않습니다.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	100% 확대/축소에서 문서의 1인치가 72가 아닌 96 화면 포인트를 차지합니다.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	선택 도구로 그룹, 패스 또는 이미지를 두 번 클릭하면 격리 모드로 엽니다.
@@ -3501,6 +3502,8 @@ mark-style	Japanese	일본식
 	Show Swatch Bounds	견본 경계 표시
 	Show Swatch Kinds	견본 종류 표시
 	Show The Home Screen When No Documents Are Open	열린 문서가 없을 때 홈 화면 표시
+	Show Thumbnails of Recent Files	최근 파일의 미리보기 표시
+	Clear Thumbnail Cache	미리보기 캐시 지우기
 	Show Thumbnail	축소판 표시
 	Show Thumbnail View	축소판 보기 표시
 	Show Thumbnails	축소판 표시

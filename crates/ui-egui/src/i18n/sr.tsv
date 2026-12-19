@@ -3124,6 +3124,7 @@ digits	Malayalam	Малајалам
 	Smooths the edges of artwork on the canvas.	Глади ивице цртежа на платну.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Изабери › Исто › Боја попуне, Боја обриса и Попуна и обрис поклапају само исти тинт глобалног или спот узорка, а не било који његов тинт.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Приказује почетни екран када ниједан документ није отворен; када је искључено, прозор остаје празан док не кликнете на Почетна.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Свака недавна датотека на почетном екрану приказује се као мала слика саме датотеке, смештена у кеш ограничене величине; када је искључено, картице приказују икону датотеке.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Мери објекте заједно са њиховим обрисима и ефектима који мењају облик ради величине, положаја и поравнања; сенке, сјајеви и замућења се не мере.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	При зуму од 100%, један инч документа заузима 96 тачака екрана уместо 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Двоклик на групу, путању или слику алатком за избор отвара је у режиму изолације.
@@ -3639,6 +3640,8 @@ digits	Malayalam	Малајалам
 	Show Template	Прикажи шаблон
 	Show Text Threads	Прикажи нити текста
 	Show The Home Screen When No Documents Are Open	Прикажи почетни екран када ниједан документ није отворен
+	Show Thumbnails of Recent Files	Прикажи сличице недавних датотека
+	Clear Thumbnail Cache	Очисти кеш сличица
 	Show Thumbnail	Прикажи сличицу
 	Show Thumbnail View	Прикажи приказ сличица
 	Show Thumbnails	Прикажи сличице
