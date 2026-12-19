@@ -700,19 +700,6 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
             }
             // The desktop app only: it sets the window's present mode when it starts, so a note
             // says the change applies at the next start.
-            // General › Show Thumbnails of Recent Files: with the button that empties their cache
-            // and the cache's size (the desktop app only: the web build keeps none).
-            PrefKind::Bool if sp.key == "showRecentThumbnails" => {
-                bool_row(ui, d, sp.key, sp.label);
-                if !cfg!(target_arch = "wasm32") {
-                    ui.horizontal(|ui| {
-                        if widgets::secondary_button(ui, tl!("Clear Thumbnail Cache")).clicked() {
-                            canvas::clear_home_thumbnails();
-                        }
-                        ui.label(egui::RichText::new(nodalia_theme::thumbs::size_text(canvas::home_thumbnail_bytes())).color(t.text_dim).size(11.0));
-                    });
-                }
-            }
             PrefKind::Bool if sp.key == "lowLatencyDrawing" => desktop_startup_bool_row(ui, d, sp.key, sp.label, &t),
             PrefKind::Bool => bool_row(ui, d, sp.key, sp.label),
             PrefKind::Num { min, max, unit } => {
@@ -935,6 +922,24 @@ fn bool_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str) {
     if widgets::check(ui, label, on, ui.is_enabled()) {
         d.fields.insert(key.into(), json!(!on));
     }
+    if key == "showRecentThumbnails" {
+        thumbnail_cache_controls(ui);
+    }
+}
+
+/// General › Show Thumbnails of Recent Files: the button that empties their cache, and the
+/// cache's size (the desktop app only: the web build keeps none).
+fn thumbnail_cache_controls(ui: &mut egui::Ui) {
+    if cfg!(target_arch = "wasm32") {
+        return;
+    }
+    let t = Tokens::get(ui.ctx());
+    ui.horizontal(|ui| {
+        if widgets::secondary_button(ui, tl!("Clear Thumbnail Cache")).clicked() {
+            canvas::clear_home_thumbnails();
+        }
+        ui.label(egui::RichText::new(nodalia_theme::thumbs::size_text(canvas::home_thumbnail_bytes())).color(t.text_dim).size(11.0));
+    });
 }
 
 /// A checkbox the desktop app reads once, when it starts (Performance › Low-Latency Drawing, which
