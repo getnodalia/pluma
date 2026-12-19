@@ -595,6 +595,12 @@ fn layer_row(n: &Node, own: Option<NodeId>) -> NodeId {
     if n.is_ruler_guide() { own.unwrap_or(n.id) } else { n.id }
 }
 
+/// Whether a hidden row draws a crossed eye: in the Nodalia themes an empty cell reads as a
+/// missing icon; the other themes leave it empty.
+pub(super) fn hidden_shows_crossed_eye(nodalia: bool) -> bool {
+    nodalia
+}
+
 /// The eye and lock columns of row `n` at `r`.
 fn eye_and_lock(ui: &mut Ui, view: &View, n: &Node, r: egui::Rect, out: &mut Out) {
     let t = &view.t;
@@ -617,6 +623,9 @@ fn eye_and_lock(ui: &mut Ui, view: &View, n: &Node, r: egui::Rect, out: &mut Out
             icons::paint(ui, "eye", icon, t.text_dim);
             ui.painter().circle_stroke(eye.center(), 7.5, Stroke::new(1.0, t.text_dim));
         }
+    } else if hidden_shows_crossed_eye(t.nodalia) {
+        let icon = egui::Rect::from_center_size(eye.center(), vec2(14.0, 14.0));
+        icons::paint(ui, "eye-off", icon, t.text_disabled);
     }
     let lr = ui.interact(lock, ui.scope_id().with(("lock", n.id.0)), Sense::click_and_drag());
     if n.locked {

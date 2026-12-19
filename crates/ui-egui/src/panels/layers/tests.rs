@@ -2999,3 +2999,9 @@ fn context_menu_others_actions_sublayer_state_enables_all_commands() {
     assert_eq!(lock_cmd, "layer.unlockAll");
     assert!(lock_enabled, "locked sublayer enables Unlock All Layers");
 }
+
+#[test]
+fn a_hidden_row_shows_a_crossed_eye_only_in_the_nodalia_themes() {
+    assert!(super::rows::hidden_shows_crossed_eye(true));
+    assert!(!super::rows::hidden_shows_crossed_eye(false));
+}

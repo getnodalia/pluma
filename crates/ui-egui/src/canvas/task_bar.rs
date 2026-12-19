@@ -755,10 +755,10 @@ fn action_button(ui: &mut Ui, t: &Tokens, label: &str, icon: &str) -> bool {
     let galley = ui.painter().layout_no_wrap(label.to_string(), egui::FontId::proportional(13.0), t.text_strong);
     let (r, resp) = ui.allocate_exact_size(vec2(galley.size().x + 38.0, BAR_ROW), Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
-    if resp.hovered() {
-        ui.painter().rect_filled(r, CornerRadius::same(3), t.hover);
-    }
-    ui.painter().rect_stroke(r, CornerRadius::same(3), Stroke::new(1.0, t.button_border), StrokeKind::Inside);
+    // A fill a shade off the bar, not an outline; the field colour matches the bar in some themes.
+    let rest = if t.input == t.panel { t.hover } else { t.input };
+    let fill = if resp.hovered() && rest != t.hover { t.hover } else { rest };
+    ui.painter().rect_filled(r, CornerRadius::same(3), fill);
     crate::icons::paint(ui, icon, egui::Rect::from_min_size(r.min + vec2(8.0, 7.0), vec2(16.0, 16.0)), t.icon);
     ui.painter().galley(pos2(r.left() + 30.0, r.center().y - galley.size().y / 2.0), galley, t.text_strong);
     resp.clicked()
@@ -829,7 +829,9 @@ fn paint_chip(ui: &mut Ui, t: &Tokens, paint: &pluma_color::Paint, mixed: bool, 
     let (r, resp) = ui.allocate_exact_size(vec2(26.0, 30.0), Sense::click());
     let chip = egui::Rect::from_center_size(r.center(), vec2(16.0, 16.0));
     widgets::proxy_chip(ui, chip, paint, mixed, ring);
-    ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.button_border), StrokeKind::Outside);
+    if !t.nodalia {
+        ui.painter().rect_stroke(chip, 0.0, Stroke::new(1.0, t.button_border), StrokeKind::Outside);
+    }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     resp.on_hover_text(tip).clicked()
 }

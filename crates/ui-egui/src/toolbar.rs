@@ -664,7 +664,7 @@ fn bottom_controls(app: &mut PlumaApp, ui: &mut Ui, t: &Tokens, cols: usize) {
     let two = cols == 2;
     let show = app.ui.toolbar_show;
     if show.fill_stroke {
-        ui.vertical_centered(|ui| crate::panels::proxy(app, ui, if two { 54.0 } else { 36.0 }));
+        ui.vertical_centered(|ui| crate::panels::proxy_at(app, ui, widgets::ProxyPlace::Toolbar { two }));
         ui.add_space(5.0);
     }
     // Color (the last solid colour), Gradient (the last gradient) and None, as commands.
@@ -679,6 +679,15 @@ fn bottom_controls(app: &mut PlumaApp, ui: &mut Ui, t: &Tokens, cols: usize) {
             {
                 let (r, resp) = ui.allocate_exact_size(vec2(chip, chip), Sense::click());
                 match cmd {
+                    // Round like the proxy above them in the Nodalia scheme.
+                    _ if t.nodalia => {
+                        let paint = match cmd {
+                            "paint.lastColor" => Paint::solid(app.session.last_solid),
+                            "paint.lastGradient" => Paint::Gradient(Box::new(app.session.last_gradient.clone())),
+                            _ => Paint::None,
+                        };
+                        widgets::proxy_chip(ui, r, &paint, false, None);
+                    }
                     "paint.lastColor" => widgets::paint_chip(ui, r, &Paint::solid(app.session.last_solid)),
                     "paint.lastGradient" => widgets::gradient_chip(ui, r, &app.session.last_gradient),
                     _ => widgets::paint_chip(ui, r, &Paint::None),
@@ -816,11 +825,17 @@ pub(crate) fn raise_floating(ctx: &egui::Context, toolbar: Option<&str>, key: &s
     ctx.data_mut(|d| d.insert_temp(id, now));
 }
 
-/// A flyout's frame: drop shadow and border (the accent while it flashes).
+/// The corner radius of a flyout in the Nodalia scheme, as the suite's menus.
+pub(crate) const FLYOUT_RADIUS: u8 = 10;
+
+/// A flyout's frame: drop shadow and border (the accent while it flashes). In Nodalia it is a
+/// rounded card with no outline, as the menus: the shadow alone lifts it off the canvas.
 pub(crate) fn flyout_frame(t: &Tokens, flash: bool) -> egui::Frame {
+    let rest = if t.nodalia { Stroke::NONE } else { Stroke::new(1.0, t.input_border) };
     egui::Frame::NONE
         .fill(t.panel)
-        .stroke(if flash { Stroke::new(1.5, t.accent) } else { Stroke::new(1.0, t.input_border) })
+        .corner_radius(if t.nodalia { FLYOUT_RADIUS } else { 0 })
+        .stroke(if flash { Stroke::new(1.5, t.accent) } else { rest })
         .shadow(egui::epaint::Shadow { offset: [0, 3], blur: 10, spread: 0, color: Color32::from_black_alpha(90) })
 }
 
@@ -890,7 +905,10 @@ fn flyout_body(
         };
         (out.chosen, out.located) = rows.inner;
         let (bar, _) = ui.allocate_exact_size(vec2(BAR, rows.response.rect.height()), Sense::hover());
-        ui.painter().rect_filled(bar, 0.0, t.tab_strip);
+        // In Nodalia the bar closes the flyout's rounded right side.
+        let bar_corners =
+            if t.nodalia { egui::CornerRadius { nw: 0, sw: 0, ne: FLYOUT_RADIUS, se: FLYOUT_RADIUS } } else { egui::CornerRadius::ZERO };
+        ui.painter().rect_filled(bar, bar_corners, t.tab_strip);
         let grip = if floating {
             let x = egui::Rect::from_min_size(bar.min, vec2(BAR, CLOSE));
             let xr = ui.interact(x, bar_id.with("close"), Sense::click());
@@ -935,7 +953,11 @@ fn tool_rows(ui: &mut Ui, t: &Tokens, active: &str, tools: &[String], locate: Op
         let is_active = active == tool.id;
         let (r, resp) = ui.allocate_exact_size(vec2(w, ROW_HEIGHT), Sense::click());
         if resp.hovered() {
-            ui.painter().rect_filled(r, 0.0, t.hover);
+            if t.nodalia {
+                ui.painter().rect_filled(r.shrink2(vec2(3.0, 1.0)), 6.0, t.hover);
+            } else {
+                ui.painter().rect_filled(r, 0.0, t.hover);
+            }
         }
         if is_active {
             ui.painter().rect_filled(egui::Rect::from_center_size(r.left_center() + vec2(12.0, 0.0), vec2(5.0, 5.0)), 0.0, t.text);

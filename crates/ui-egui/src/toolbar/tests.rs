@@ -1397,3 +1397,21 @@ fn a_second_learn_link_replaces_the_mark_and_escape_removes_it() {
     assert!(app.ui.learn_locate.is_none());
     assert!(locate_frame(&mut app, &ctx, 2.0, vec![], 1200.0).0.is_empty());
 }
+
+/// In the Nodalia scheme a flyout is a rounded card with no outline, as the suite's menus; the
+/// other schemes keep their square, bordered box, and a flash keeps its accent line everywhere.
+#[test]
+fn the_nodalia_flyout_is_a_rounded_card_without_an_outline() {
+    use crate::theme::{Accent, Brightness, Scheme};
+    for b in [Brightness::Dark, Brightness::Light] {
+        let nodalia = Tokens::for_scheme(Scheme::Nodalia, b, Accent::default());
+        let frame = flyout_frame(&nodalia, false);
+        assert_eq!(frame.stroke, Stroke::NONE);
+        assert_eq!(frame.corner_radius, egui::CornerRadius::same(FLYOUT_RADIUS));
+        assert_eq!(flyout_frame(&nodalia, true).stroke, Stroke::new(1.5, nodalia.accent));
+        let modern = Tokens::for_brightness(b);
+        let frame = flyout_frame(&modern, false);
+        assert_eq!(frame.stroke, Stroke::new(1.0, modern.input_border));
+        assert_eq!(frame.corner_radius, egui::CornerRadius::ZERO);
+    }
+}
