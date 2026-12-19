@@ -3177,6 +3177,7 @@ digits	Malayalam	Малаялам
 	Smooths the edges of artwork on the canvas.	Сглаживает края графики на холсте.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	«Выделение › То же › Цвет заливки», «Цвет обводки» и «Заливка и обводка» находят только тот же оттенок глобального или плашечного образца, а не любой его оттенок.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Показывает начальный экран, когда нет открытых документов; если выключено, окно остаётся пустым, пока вы не нажмёте «Домой».
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Рисует каждый недавний файл на начальном экране в виде маленькой картинки самого файла, хранящейся в кеше ограниченного размера; если выключено, карточки показывают значок файла.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Измеряет объекты с обводками и эффектами, меняющими форму, для размера, положения и выравнивания; тени, свечения и размытия не учитываются.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	При масштабе 100 % один дюйм документа занимает 96 экранных пунктов вместо 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Двойной щелчок по группе, контуру или изображению инструментом «Выделение» открывает их в режиме изоляции.
@@ -3695,6 +3696,8 @@ digits	Malayalam	Малаялам
 	Show Template	Показать шаблон
 	Show Text Threads	Показать связи текста
 	Show The Home Screen When No Documents Are Open	Показывать начальный экран, когда документы не открыты
+	Show Thumbnails of Recent Files	Показывать миниатюры недавних файлов
+	Clear Thumbnail Cache	Очистить кеш миниатюр
 	Show Thumbnail	Показать миниатюру
 	Show Thumbnail View	Показать миниатюры
 	Show Thumbnails	Показать миниатюры

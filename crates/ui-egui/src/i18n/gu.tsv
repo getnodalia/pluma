@@ -3211,6 +3211,7 @@
 	Smooths the edges of artwork on the canvas.	કેનવાસ પરના આર્ટવર્કની કિનારીઓ સુંવાળી કરે છે.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	પસંદ કરો › સમાન › ભરવાનો રંગ, સ્ટ્રોક રંગ અને ભરો અને સ્ટ્રોક ફક્ત ગ્લોબલ કે સ્પોટ સ્વૉચના એ જ ટિન્ટ સાથે મેળ ખાય છે, તેના કોઈપણ ટિન્ટ સાથે નહીં.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	કોઈ દસ્તાવેજ ખુલ્લો ન હોય ત્યારે હોમ સ્ક્રીન બતાવે છે; બંધ હોય ત્યારે તમે હોમ પર ક્લિક ન કરો ત્યાં સુધી વિન્ડો ખાલી રહે છે.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	હોમ સ્ક્રીન પરની દરેક તાજેતરની ફાઇલને તેની જ નાની છબી તરીકે દોરે છે, જે મર્યાદિત કદની કેશમાં સાચવાય છે; બંધ હોય ત્યારે કાર્ડ ફાઇલ આઇકન બતાવે છે.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	કદ, સ્થાન અને ગોઠવણી માટે ઑબ્જેક્ટને તેમના સ્ટ્રોક અને આકાર બદલતી ઇફેક્ટ્સ સાથે માપે છે; છાયા, ગ્લો અને બ્લર માપવામાં આવતા નથી.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	100% ઝૂમ પર દસ્તાવેજનો એક ઇંચ 72 ને બદલે 96 સ્ક્રીન પોઇન્ટ લે છે.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	પસંદગી ટૂલથી ગ્રુપ, પાથ કે છબી પર ડબલ-ક્લિક કરવાથી તે આઇસોલેશન મોડમાં ખુલે છે.
@@ -3780,6 +3781,8 @@
 	Show Template	ટેમ્પ્લેટ બતાવો
 	Show Text Threads	ટેક્સ્ટ થ્રેડ બતાવો
 	Show The Home Screen When No Documents Are Open	કોઈ દસ્તાવેજ ખુલ્લો ન હોય ત્યારે હોમ સ્ક્રીન બતાવો
+	Show Thumbnails of Recent Files	તાજેતરની ફાઇલોની થંબનેલ બતાવો
+	Clear Thumbnail Cache	થંબનેલ કેશ સાફ કરો
 	Show Thumbnail	થંબનેઇલ બતાવો
 	Show Thumbnail View	થંબનેઇલ દૃશ્ય બતાવો
 	Show Thumbnails	થંબનેઇલ બતાવો

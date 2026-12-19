@@ -4100,6 +4100,8 @@ theme	Appearance	Izgled
 	Show Pixel Grid (Above 600% Zoom)	Prikaži mrežu piksela (iznad 600% zumiranja)
 	Show Slice Numbers	Prikaži brojeve isječaka
 	Show The Home Screen When No Documents Are Open	Prikaži početni ekran kad nijedan dokument nije otvoren
+	Show Thumbnails of Recent Files	Prikaži sličice nedavnih datoteka
+	Clear Thumbnail Cache	Očisti keš sličica
 	Show Tool Tips	Prikaži opise alata
 	Size/Leading	Veličina/prored
 	Snapping Tolerance	Tolerancija hvatanja
@@ -4503,6 +4505,7 @@ font-technology	Variable	Varijabilni
 	Smooths the edges of artwork on the canvas.	Izglađuje rubove grafike na platnu.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Odabir › Isto › Boja ispune, Boja poteza i Ispuna i potez pronalaze samo istu nijansu globalnog ili spot uzorka, a ne bilo koju njegovu nijansu.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Prikazuje početni ekran kada nijedan dokument nije otvoren; kada je isključeno, prozor ostaje prazan dok ne kliknete Početna.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Svaku nedavnu datoteku na početnom ekranu crta kao malu sliku nje same, pohranjenu u keš ograničene veličine; kad je isključeno, kartice prikazuju ikonu datoteke.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mjeri objekte zajedno s potezima i efektima koji mijenjaju oblik za veličinu, položaj i poravnanje; sjene, sjaj i zamućenja se ne mjere.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Pri zumu od 100% jedan inč dokumenta zauzima 96 tačaka ekrana umjesto 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Dvostruki klik na grupu, putanju ili sliku alatom Odabir otvara ih u načinu izolacije.

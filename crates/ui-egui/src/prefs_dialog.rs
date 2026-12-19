@@ -8,6 +8,7 @@ use pluma_engine::Prefs;
 use pluma_engine::cmd::prefscmds::{GPU_PREFERENCES, PREF_CATEGORIES, PREF_GROUPS, PREF_SPECS, PrefKind, folder_check};
 use serde_json::{Map, Value, json};
 
+use crate::canvas;
 use crate::state::Dialog;
 use crate::theme::{self, Accent, Brightness, Scheme, Tokens};
 use crate::{PlumaApp, widgets};
@@ -699,6 +700,19 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
             }
             // The desktop app only: it sets the window's present mode when it starts, so a note
             // says the change applies at the next start.
+            // General › Show Thumbnails of Recent Files: with the button that empties their cache
+            // and the cache's size (the desktop app only: the web build keeps none).
+            PrefKind::Bool if sp.key == "showRecentThumbnails" => {
+                bool_row(ui, d, sp.key, sp.label);
+                if !cfg!(target_arch = "wasm32") {
+                    ui.horizontal(|ui| {
+                        if widgets::secondary_button(ui, tl!("Clear Thumbnail Cache")).clicked() {
+                            canvas::clear_home_thumbnails();
+                        }
+                        ui.label(egui::RichText::new(nodalia_theme::thumbs::size_text(canvas::home_thumbnail_bytes())).color(t.text_dim).size(11.0));
+                    });
+                }
+            }
             PrefKind::Bool if sp.key == "lowLatencyDrawing" => desktop_startup_bool_row(ui, d, sp.key, sp.label, &t),
             PrefKind::Bool => bool_row(ui, d, sp.key, sp.label),
             PrefKind::Num { min, max, unit } => {

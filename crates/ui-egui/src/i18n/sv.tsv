@@ -3071,6 +3071,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Jämnar ut kanterna på grafiken på arbetsytan.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Markera › Samma › Fyllnadsfärg, Konturfärg och Fyllning och kontur hittar bara samma nyans av ett globalt färgprov eller en dekorfärg, inte vilken nyans som helst av det.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Visar startskärmen när inget dokument är öppet; när det är av förblir fönstret tomt tills du klickar på Start.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Ritar varje senaste fil på startskärmen som en liten bild av själva filen, sparad i ett cacheminne med begränsad storlek; när den är av visar korten en filikon.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mäter objekt med deras konturer och formändrande effekter för storlek, position och justering; skuggor, glöd och oskärpa mäts inte.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Vid 100 % zoom tar en tum av dokumentet upp 96 skärmpunkter i stället för 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Dubbelklick på en grupp, en bana eller en bild med verktyget Markering öppnar den i isoleringsläge.
@@ -3573,6 +3574,8 @@ digits	Malayalam	Malayalam
 	Show Swatch Kinds	Visa färgrutetyper
 	Show Text Threads	Visa texttrådar
 	Show The Home Screen When No Documents Are Open	Visa startskärmen när inga dokument är öppna
+	Show Thumbnails of Recent Files	Visa miniatyrer av senaste filer
+	Clear Thumbnail Cache	Töm miniatyrcachen
 	Show Thumbnail	Visa miniatyr
 	Show Thumbnail View	Visa miniatyrvy
 	Show Thumbnails	Visa miniatyrer
