@@ -3195,6 +3195,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Smussa i bordi della grafica nell'area di lavoro.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Selezione › Uguale › Colore riempimento, Colore traccia e Riempimento e traccia trovano solo la stessa tinta di un campione globale o di un colore spot, non qualsiasi sua tinta.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Mostra la schermata Home quando nessun documento è aperto; se disattivata, la finestra resta vuota finché non fai clic su Home.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Disegna ogni file recente della schermata iniziale come una piccola immagine del file stesso, conservata in una cache di dimensione limitata; se disattivata, le schede mostrano un'icona di file.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Misura gli oggetti con le tracce e gli effetti che ne cambiano la forma per dimensioni, posizione e allineamento; ombre, bagliori e sfocature non vengono misurati.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Allo zoom del 100%, un pollice del documento occupa 96 punti dello schermo invece di 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Un doppio clic su un gruppo, un tracciato o un'immagine con lo strumento Selezione lo apre in modalità isolamento.
@@ -3715,6 +3716,8 @@ digits	Malayalam	Malayalam
 	Show Template	Mostra modello
 	Show Text Threads	Mostra concatenamenti testo
 	Show The Home Screen When No Documents Are Open	Mostra la schermata iniziale quando non ci sono documenti aperti
+	Show Thumbnails of Recent Files	Mostra le miniature dei file recenti
+	Clear Thumbnail Cache	Svuota la cache delle miniature
 	Show Thumbnail	Mostra miniatura
 	Show Thumbnail View	Mostra vista miniature
 	Show Thumbnails	Mostra miniature

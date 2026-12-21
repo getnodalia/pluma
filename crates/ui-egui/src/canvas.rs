@@ -26,6 +26,16 @@ pub(crate) mod gallery_thumbs;
 mod grid;
 mod home;
 mod home_thumbs;
+
+/// Empty the Home screen's thumbnail cache (Preferences).
+pub(crate) fn clear_home_thumbnails() {
+    home_thumbs::clear();
+}
+
+/// The bytes the Home screen's thumbnail cache holds.
+pub(crate) fn home_thumbnail_bytes() -> u64 {
+    home_thumbs::cache_bytes()
+}
 mod input;
 mod outline;
 mod overlays;

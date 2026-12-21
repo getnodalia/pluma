@@ -1,123 +1,128 @@
-//! Thumbnails of the Home screen's recent files: a Pluma document is read and drawn on a thread of
-//! its own (never the window's), at most [`SIZE`] on its longer side, and kept until the file
-//! changes. Other files (SVG, PDF) and the web build show the card's file glyph.
+//! Thumbnails of the Home screen's recent files, from the shared `nodalia_theme::thumbs`: drawn on
+//! a background thread, cached on disk by path, size and time, and bounded. A Pluma document, an
+//! SVG and a PDF are drawn (its first page); other files and the web build show the card's glyph.
 
 use std::cell::RefCell;
-use std::collections::HashMap;
-#[cfg(not(target_arch = "wasm32"))]
-use std::sync::{Arc, Mutex, PoisonError};
 
-/// The longer side of a thumbnail, in pixels.
-#[cfg(not(target_arch = "wasm32"))]
-const SIZE: f64 = 320.0;
+use nodalia_theme::thumbs::{self, Thumbnail, Thumbs};
 
-/// Files larger than this are not read for a thumbnail.
-#[cfg(not(target_arch = "wasm32"))]
-const MAX_BYTES: u64 = 64 * 1024 * 1024;
-
-/// A file as it was when its thumbnail was drawn: its path and when it was last changed.
-type Key = (String, Option<std::time::SystemTime>);
-
-/// Thumbnails drawn and not uploaded yet (`None`: no thumbnail of that file).
-#[cfg(not(target_arch = "wasm32"))]
-type Finished = Arc<Mutex<Vec<(Key, Option<pluma_render::Rendered>)>>>;
-
-#[derive(Default)]
-struct Store {
-    /// `None`: asked for and not back yet, or no thumbnail.
-    shown: HashMap<Key, Option<egui::TextureHandle>>,
-    #[cfg(not(target_arch = "wasm32"))]
-    done: Finished,
-}
+/// Files larger than this are not read for a thumbnail, by kind: a document and an SVG are read
+/// whole, a PDF is parsed and drawn, which costs more.
+const MAX_DOCUMENT_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_PDF_BYTES: u64 = 24 * 1024 * 1024;
 
 thread_local! {
-    static STORE: RefCell<Store> = RefCell::new(Store::default());
-}
-
-fn key(path: &str) -> Key {
-    #[cfg(not(target_arch = "wasm32"))]
-    let modified = std::fs::metadata(path).and_then(|m| m.modified()).ok();
-    #[cfg(target_arch = "wasm32")]
-    let modified = None;
-    (path.to_string(), modified)
+    static STORE: RefCell<Thumbs> = RefCell::new(Thumbs::new("pluma", std::sync::Arc::new(|path| render(path.to_str()?))));
 }
 
 /// The thumbnail of `path` (its texture and size) once it is drawn; the first call starts it.
-pub(super) fn get(ctx: &egui::Context, path: &str) -> Option<(egui::TextureId, egui::Vec2)> {
-    let key = key(path);
+/// `None` while it is drawing, when the file has none, and with thumbnails off (`enabled`).
+pub(super) fn get(ctx: &egui::Context, path: &str, enabled: bool) -> Option<(egui::TextureId, egui::Vec2)> {
     STORE.with(|store| {
         let mut store = store.borrow_mut();
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            let done: Vec<_> = std::mem::take(&mut *store.done.lock().unwrap_or_else(PoisonError::into_inner));
-            for (k, img) in done {
-                let tex =
-                    img.map(|img| ctx.load_texture(format!("home-thumb {}", k.0), super::raster::color_image(&img), egui::TextureOptions::LINEAR));
-                store.shown.insert(k, tex);
-            }
+        if store.enabled() != enabled {
+            store.set_enabled(enabled);
         }
-        if let Some(tex) = store.shown.get(&key) {
-            return tex.as_ref().map(|t| (t.id(), t.size_vec2()));
-        }
-        // An older thumbnail of the same file is dropped with the new one asked for.
-        store.shown.retain(|k, _| k.0 != key.0);
-        store.shown.insert(key.clone(), None);
-        #[cfg(not(target_arch = "wasm32"))]
-        if pluma_format::is_native_name(path) {
-            let done = Arc::clone(&store.done);
-            let ctx = ctx.clone();
-            let spawned = std::thread::Builder::new().name("home-thumb".into()).spawn(move || {
-                let path = key.0.clone();
-                let img = std::panic::catch_unwind(|| render(&path)).ok().flatten();
-                done.lock().unwrap_or_else(PoisonError::into_inner).push((key, img));
-                ctx.request_repaint();
-            });
-            // No thread: the card keeps its glyph.
-            drop(spawned);
-        }
-        None
+        store.get(ctx, path)
     })
 }
 
-/// Read and draw a Pluma document: its artboards (or its art, without any) on white.
-#[cfg(not(target_arch = "wasm32"))]
-fn render(path: &str) -> Option<pluma_render::Rendered> {
-    if std::fs::metadata(path).ok()?.len() > MAX_BYTES {
+/// Empty the disk cache (Preferences › Clear Thumbnail Cache). Returns the bytes freed.
+pub(crate) fn clear() -> u64 {
+    STORE.with(|store| store.borrow_mut().clear())
+}
+
+/// The bytes of the disk cache.
+pub(crate) fn cache_bytes() -> u64 {
+    STORE.with(|store| store.borrow().cache_bytes())
+}
+
+/// Read and draw a file: its artboards (or its art, without any) on white.
+fn render(path: &str) -> Option<Thumbnail> {
+    let name = path.to_ascii_lowercase();
+    let size = std::fs::metadata(path).ok()?.len();
+    let (doc, first_only) = if pluma_format::is_native_name(&name) {
+        if size > MAX_DOCUMENT_BYTES {
+            return None;
+        }
+        (pluma_format::load(&std::fs::read(path).ok()?).ok()?, false)
+    } else if name.ends_with(".svg") || name.ends_with(".svgz") {
+        if size > MAX_DOCUMENT_BYTES {
+            return None;
+        }
+        let bytes = std::fs::read(path).ok()?;
+        (pluma_svg::import(&pluma_svg::text_of(&bytes).ok()?).ok()?, false)
+    } else if name.ends_with(".pdf") {
+        if size > MAX_PDF_BYTES {
+            return None;
+        }
+        (pluma_pdf::import(&std::fs::read(path).ok()?).ok()?, true)
+    } else {
         return None;
-    }
-    let doc = pluma_format::load(&std::fs::read(path).ok()?).ok()?;
-    let region = doc.artboards.iter().map(|a| a.rect).reduce(|a, b| a.union(b)).or_else(|| doc.art_bounds())?;
+    };
+    let region = if first_only { doc.artboards.first().map(|a| a.rect) } else { doc.artboards.iter().map(|a| a.rect).reduce(|a, b| a.union(b)) }
+        .or_else(|| doc.art_bounds())?;
     let longer = region.width().max(region.height());
     if !longer.is_finite() || longer <= 0.0 {
         return None;
     }
-    Some(pluma_render::Renderer::new().render_region(&doc, region, SIZE / longer, true))
+    let img = pluma_render::Renderer::new().render_region(&doc, region, f64::from(thumbs::SIZE) / longer, true);
+    // `Thumbnail::fit` keeps it within the shared size even when rounding added a pixel.
+    Thumbnail::fit(img.width, img.height, &img.to_straight())
 }
 
-#[cfg(all(test, not(target_arch = "wasm32")))]
+#[cfg(test)]
 mod tests {
     use super::*;
 
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("pluma-home-thumb-{name}-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
     #[test]
     fn a_file_that_is_not_a_document_has_no_thumbnail() {
-        let dir = std::env::temp_dir().join(format!("pluma-home-thumb-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
+        let dir = scratch("junk");
         let junk = dir.join("junk.pluma");
         std::fs::write(&junk, b"\x00\xffnot a document").unwrap();
         assert!(render(junk.to_str().unwrap()).is_none());
         assert!(render(dir.join("missing.pluma").to_str().unwrap()).is_none());
+        let text = dir.join("notes.txt");
+        std::fs::write(&text, b"hello").unwrap();
+        assert!(render(text.to_str().unwrap()).is_none());
+        for bad in ["bad.svg", "bad.pdf"] {
+            let p = dir.join(bad);
+            std::fs::write(&p, b"<<not a file").unwrap();
+            assert!(render(p.to_str().unwrap()).is_none(), "{bad}");
+        }
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
-    fn a_document_is_drawn_at_the_thumbnail_size() {
-        let dir = std::env::temp_dir().join(format!("pluma-home-thumb-doc-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
+    fn a_document_is_drawn_within_the_shared_size() {
+        let dir = scratch("doc");
         let path = dir.join("a.pluma");
         let doc = pluma_doc::Document::new(400.0, 200.0);
         std::fs::write(&path, pluma_format::save_file(&doc)).unwrap();
-        let img = render(path.to_str().unwrap()).expect("a thumbnail");
-        assert!(img.width.max(img.height) <= SIZE as u32 + 1 && img.width.max(img.height) >= SIZE as u32 - 1, "{}×{}", img.width, img.height);
+        let t = render(path.to_str().unwrap()).expect("a thumbnail");
+        assert_eq!(t.width.max(t.height), thumbs::SIZE);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn an_svg_is_drawn() {
+        let dir = scratch("svg");
+        let path = dir.join("a.svg");
+        std::fs::write(
+            &path,
+            r##"<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150"><rect width="300" height="150" fill="#3366cc"/></svg>"##,
+        )
+        .unwrap();
+        let t = render(path.to_str().unwrap()).expect("a thumbnail");
+        assert_eq!((t.width, t.height), (thumbs::SIZE, thumbs::SIZE / 2));
+        let mid = ((t.height / 2 * t.width + t.width / 2) * 4) as usize;
+        assert_eq!(&t.rgba[mid..mid + 3], &[0x33, 0x66, 0xcc]);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

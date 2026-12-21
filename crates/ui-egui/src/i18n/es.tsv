@@ -3147,6 +3147,7 @@ digits	Malayalam	Malayálam
 	Smooths the edges of artwork on the canvas.	Suaviza los bordes de la ilustración en el lienzo.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Selección › Igual › Color de relleno, Color de trazo y Relleno y trazo solo coinciden con el mismo matiz de una muestra global o de tinta plana, no con cualquier matiz de ella.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Muestra la pantalla de inicio cuando no hay ningún documento abierto; desactivada, la ventana queda vacía hasta que hace clic en Inicio.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Dibuja cada archivo reciente de la pantalla de inicio como una imagen pequeña del propio archivo, guardada en una caché de tamaño limitado; desactivada, las tarjetas muestran un icono de archivo.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mide los objetos con sus trazos y los efectos que cambian su forma para el tamaño, la posición y la alineación; las sombras, los resplandores y los desenfoques no se miden.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Con un zoom del 100 %, una pulgada del documento ocupa 96 puntos de pantalla en lugar de 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Al hacer doble clic en un grupo, trazado o imagen con la herramienta Selección, se abre en modo de aislamiento.
@@ -3663,6 +3664,8 @@ digits	Malayalam	Malayálam
 	Show Template	Mostrar plantilla
 	Show Text Threads	Mostrar enlaces de texto
 	Show The Home Screen When No Documents Are Open	Mostrar la pantalla de inicio cuando no haya documentos abiertos
+	Show Thumbnails of Recent Files	Mostrar miniaturas de los archivos recientes
+	Clear Thumbnail Cache	Vaciar la caché de miniaturas
 	Show Thumbnail	Mostrar miniatura
 	Show Thumbnail View	Mostrar vista de miniaturas
 	Show Thumbnails	Mostrar miniaturas

@@ -4392,6 +4392,7 @@ digits	Malayalam	馬來亞拉姆數字
 	Smooths the edges of artwork on the canvas.	使畫布上圖稿的邊緣平滑。
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	選取 › 相同 › 填色顏色、筆畫顏色和填色與筆畫只符合全域色票或特別色色票的相同色調，而不是其任意色調。
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	沒有開啟文件時顯示首頁畫面；關閉時，視窗保持空白，直到你按下首頁。
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	在主畫面上將每個最近檔案繪製為其本身的小圖，並儲存在有大小限制的快取中；關閉後，卡片顯示檔案圖示。
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	在尺寸、位置和對齊中依物件的筆畫和改變形狀的效果測量物件；陰影、光暈和模糊不計入測量。
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	縮放為 100% 時，文件的一英吋佔 96 個螢幕點，而不是 72 個。
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	用選取工具按兩下群組、路徑或影像時，會在隔離模式中開啟它。
@@ -4910,6 +4911,8 @@ digits	Malayalam	馬來亞拉姆數字
 	Show Template	顯示範本
 	Show Text Threads	顯示文字串連
 	Show The Home Screen When No Documents Are Open	沒有開啟文件時顯示首頁
+	Show Thumbnails of Recent Files	顯示最近檔案的縮圖
+	Clear Thumbnail Cache	清除縮圖快取
 	Show Thumbnail	顯示縮圖
 	Show Thumbnail View	顯示縮圖檢視
 	Show Thumbnails	顯示縮圖

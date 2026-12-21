@@ -24,6 +24,10 @@ pub(crate) const DESCRIPTIONS: &[(&str, &str)] = &[
     ),
     ("showHomeScreen", "Shows the Home screen when no document is open; off, the window stays empty until you click Home."),
     (
+        "showRecentThumbnails",
+        "Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.",
+    ),
+    (
         "usePreviewBounds",
         "Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.",
     ),

@@ -3046,6 +3046,7 @@ digits	Malayalam	Малаялам
 	Smooths the edges of artwork on the canvas.	Изглажда ръбовете на графиката върху платното.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	„Селекция › Същото › Цвят на запълване“, „Цвят на щриха“ и „Запълване и щрих“ намират само същия нюанс на глобална или плътна мостра, а не всеки неин нюанс.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Показва началния екран, когато няма отворен документ; ако е изключено, прозорецът остава празен, докато не щракнете „Начало“.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Показва всеки скорошен файл на началния екран като малка картинка на самия него, пазена в кеш с ограничен размер; когато е изключено, картите показват иконка на файл.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Измерва обектите заедно с щрихите и ефектите, които променят формата, за размер, позиция и подравняване; сенките, сиянията и замъгляванията не се измерват.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	При мащаб 100 % един инч от документа заема 96 екранни точки вместо 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Двойно щракване върху група, контур или изображение с инструмента „Селекция“ ги отваря в режим на изолация.
@@ -3548,6 +3549,8 @@ digits	Malayalam	Малаялам
 	Show Swatch Kinds	Показване на видовете образци
 	Show Text Threads	Показване на текстови нишки
 	Show The Home Screen When No Documents Are Open	Показване на начален екран при липса на отворени документи
+	Show Thumbnails of Recent Files	Показване на миниатюри на скорошните файлове
+	Clear Thumbnail Cache	Изчистване на кеша за миниатюри
 	Show Thumbnail	Показване на миниатюра
 	Show Thumbnail View	Показване като миниатюри
 	Show Thumbnails	Показване на миниатюри

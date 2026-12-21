@@ -62,6 +62,8 @@ pub struct Prefs {
     pub anti_aliased_artwork: bool,
     pub select_same_tint_percent: bool,
     pub show_home_screen: bool,
+    /// The Home screen's recent files show a thumbnail of the file, not its glyph.
+    pub show_recent_thumbnails: bool,
     pub use_preview_bounds: bool,
     /// Align panel menu › Align to Glyph Bounds › Point Text: Align and Distribute measure point
     /// type by the ink of its glyphs instead of its em box.
@@ -435,6 +437,7 @@ impl Default for Prefs {
             anti_aliased_artwork: true,
             select_same_tint_percent: false,
             show_home_screen: true,
+            show_recent_thumbnails: true,
             use_preview_bounds: false,
             align_glyph_bounds_point: false,
             align_glyph_bounds_area: false,

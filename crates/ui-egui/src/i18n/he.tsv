@@ -3124,6 +3124,7 @@ digits	Malayalam	מלאיאלאם
 	Smooths the edges of artwork on the canvas.	מחליק את קצוות היצירה על הקנבס.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	בחירה › זהה › צבע מילוי, צבע קו מתאר ומילוי וקו מתאר מתאימים רק לאותו גוון של דוגמית גלובלית או ספוט, ולא לכל גוון שלה.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	מציג את מסך הבית כשאין מסמך פתוח; כשהאפשרות כבויה, החלון נשאר ריק עד שתלחץ על 'בית'.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	מצייר כל קובץ אחרון במסך הבית כתמונה קטנה של הקובץ עצמו, השמורה במטמון בגודל מוגבל; כשהאפשרות כבויה, הכרטיסים מציגים סמל קובץ.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	מודד אובייקטים יחד עם קווי המתאר והאפקטים המשנים צורה שלהם לצורך גודל, מיקום ויישור; צללים, הילות וטשטושים אינם נמדדים.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	בזום של 100%, אינץ' אחד במסמך תופס 96 נקודות מסך במקום 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	לחיצה כפולה על קבוצה, נתיב או תמונה עם כלי הבחירה פותחת אותם במצב בידוד.
@@ -3639,6 +3640,8 @@ digits	Malayalam	מלאיאלאם
 	Show Template	הצג תבנית מסמך
 	Show Text Threads	הצג שרשורי טקסט
 	Show The Home Screen When No Documents Are Open	הצג את מסך הבית כשאין מסמכים פתוחים
+	Show Thumbnails of Recent Files	הצג תמונות ממוזערות של קבצים אחרונים
+	Clear Thumbnail Cache	נקה את מטמון התמונות הממוזערות
 	Show Thumbnail	הצג תמונה ממוזערת
 	Show Thumbnail View	הצג תצוגת תמונות ממוזערות
 	Show Thumbnails	הצג תמונות ממוזערות
