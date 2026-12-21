@@ -3187,6 +3187,7 @@ digits	Malayalam	Малаялам
 	Smooths the edges of artwork on the canvas.	Згладжує краї графіки на полотні.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	«Виділення › Те саме › Колір заливки», «Колір обведення» та «Заливка та обведення» знаходять лише той самий відтінок глобального або плашкового зразка, а не будь-який його відтінок.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Показує початковий екран, коли немає відкритих документів; якщо вимкнено, вікно лишається порожнім, доки ви не натиснете «Додому».
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Малює кожен нещодавній файл на початковому екрані як маленьке зображення самого файлу, що зберігається в кеші обмеженого розміру; якщо вимкнено, картки показують значок файлу.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Вимірює об’єкти з обведеннями та ефектами, що змінюють форму, для розміру, положення й вирівнювання; тіні, світіння та розмиття не враховуються.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	За масштабу 100 % один дюйм документа займає 96 екранних пунктів замість 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Подвійне клацання на групі, контурі або зображенні інструментом «Виділення» відкриває їх у режимі ізоляції.
@@ -3707,6 +3708,8 @@ digits	Malayalam	Малаялам
 	Show Template	Показати шаблон
 	Show Text Threads	Показати зв’язки тексту
 	Show The Home Screen When No Documents Are Open	Показувати початковий екран, коли документи не відкриті
+	Show Thumbnails of Recent Files	Показувати мініатюри нещодавніх файлів
+	Clear Thumbnail Cache	Очистити кеш мініатюр
 	Show Thumbnail	Показати мініатюру
 	Show Thumbnail View	Показати мініатюри
 	Show Thumbnails	Показати мініатюри

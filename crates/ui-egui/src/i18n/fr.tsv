@@ -3135,6 +3135,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Lisse les bords des illustrations sur la zone de travail.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Sélection › Identique › Couleur de fond, Couleur du contour et Fond et contour ne retiennent que la même teinte d’une nuance globale ou d’une couleur d’accompagnement, et non toutes ses teintes.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Affiche l’écran d’accueil quand aucun document n’est ouvert. Désactivée, la fenêtre reste vide jusqu’à ce que vous cliquiez sur Accueil.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Dessine chaque fichier récent de l’écran d’accueil sous la forme d’une petite image du fichier lui-même, conservée dans un cache de taille limitée ; désactivée, les cartes affichent une icône de fichier.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mesure les objets avec leurs contours et leurs effets qui modifient la forme pour la taille, la position et l’alignement. Les ombres, lueurs et flous ne sont pas mesurés.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	À 100 % de zoom, un pouce du document occupe 96 points d’écran au lieu de 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Un double-clic sur un groupe, un tracé ou une image avec l’outil Sélection l’ouvre en mode Isolation.
@@ -3651,6 +3652,8 @@ digits	Malayalam	Malayalam
 	Show Template	Afficher le modèle
 	Show Text Threads	Afficher les liens de texte
 	Show The Home Screen When No Documents Are Open	Afficher l’écran d’accueil lorsqu’aucun document n’est ouvert
+	Show Thumbnails of Recent Files	Afficher les miniatures des fichiers récents
+	Clear Thumbnail Cache	Vider le cache des miniatures
 	Show Thumbnail	Afficher la vignette
 	Show Thumbnail View	Afficher en vignettes
 	Show Thumbnails	Afficher les vignettes

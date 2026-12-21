@@ -4073,6 +4073,8 @@ theme	Appearance	Wygląd
 	Show Pixel Grid (Above 600% Zoom)	Pokaż siatkę pikseli (powyżej 600%)
 	Show Slice Numbers	Pokaż numery plasterków
 	Show The Home Screen When No Documents Are Open	Pokaż ekran startowy, gdy nie ma otwartych dokumentów
+	Show Thumbnails of Recent Files	Pokazuj miniatury ostatnich plików
+	Clear Thumbnail Cache	Wyczyść pamięć podręczną miniatur
 	Show Tool Tips	Pokaż podpowiedzi
 	Size/Leading	Rozmiar/interlinia
 	Snapping Tolerance	Tolerancja przyciągania
@@ -4454,6 +4456,7 @@ font-technology	Variable	Zmienne
 	Smooths the edges of artwork on the canvas.	Wygładza krawędzie kompozycji na obszarze roboczym.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Zaznacz › Taki sam › Kolor wypełnienia, Kolor obrysu oraz Wypełnienie i obrys dopasowują tylko ten sam odcień globalnej lub dodatkowej próbki, a nie dowolny jej odcień.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Pokazuje stronę startową, gdy nie jest otwarty żaden dokument; po wyłączeniu okno pozostaje puste, dopóki nie klikniesz Strona startowa.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Rysuje każdy ostatni plik na ekranie głównym jako mały obraz samego pliku, przechowywany w pamięci podręcznej o ograniczonym rozmiarze; po wyłączeniu karty pokazują ikonę pliku.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Mierzy obiekty razem z obrysami i efektami zmieniającymi kształt na potrzeby rozmiaru, położenia i wyrównania; cienie, poświaty i rozmycia nie są mierzone.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Przy powiększeniu 100% jeden cal dokumentu zajmuje 96 punktów ekranu zamiast 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Dwukrotne kliknięcie grupy, ścieżki lub obrazu narzędziem Zaznaczanie otwiera je w trybie izolacji.

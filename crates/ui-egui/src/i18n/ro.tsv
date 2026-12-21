@@ -3124,6 +3124,7 @@ digits	Malayalam	Malayalam
 	Smooths the edges of artwork on the canvas.	Netezește marginile graficii de pe canava.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Selectare › La fel › Culoare umplere, Culoare trasou și Umplere și trasou potrivesc doar aceeași tentă a unei mostre globale sau spot, nu orice tentă a ei.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Afișează ecranul Acasă când niciun document nu este deschis; dezactivat, fereastra rămâne goală până când faceți clic pe Acasă.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Desenează fiecare fișier recent din ecranul de pornire ca o imagine mică a fișierului însuși, păstrată într-o memorie cache de dimensiune limitată; dezactivată, cardurile afișează o pictogramă de fișier.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Măsoară obiectele împreună cu trasourile și efectele care modifică forma pentru dimensiune, poziție și aliniere; umbrele, strălucirile și neclaritățile nu sunt măsurate.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	La zoom 100%, un inch din document ocupă 96 de puncte de ecran în loc de 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Dublu clic pe un grup, traseu sau imagine cu instrumentul Selecție îl deschide în modul de izolare.
@@ -3639,6 +3640,8 @@ digits	Malayalam	Malayalam
 	Show Template	Afișare șablon
 	Show Text Threads	Afișare lanțuri de text
 	Show The Home Screen When No Documents Are Open	Afișare ecran Acasă când niciun document nu este deschis
+	Show Thumbnails of Recent Files	Afișează miniaturi ale fișierelor recente
+	Clear Thumbnail Cache	Golește memoria cache a miniaturilor
 	Show Thumbnail	Afișare miniatură
 	Show Thumbnail View	Afișare vizualizare miniaturi
 	Show Thumbnails	Afișare miniaturi

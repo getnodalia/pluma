@@ -4516,6 +4516,8 @@ theme	Appearance	Vormgeving
 	Show Pixel Grid (Above 600% Zoom)	Pixelraster weergeven (boven 600% zoom)
 	Show Slice Numbers	Slicenummers weergeven
 	Show The Home Screen When No Documents Are Open	Startscherm tonen als er geen documenten geopend zijn
+	Show Thumbnails of Recent Files	Miniaturen van recente bestanden tonen
+	Clear Thumbnail Cache	Miniaturencache wissen
 	Show Tool Tips	Tooltips tonen
 	Size/Leading	Tekengrootte/Regelafstand
 	Snapping Tolerance	Snapping-tolerantie
@@ -4908,6 +4910,7 @@ font-technology	Variable	Variabel
 	Smooths the edges of artwork on the canvas.	Maakt de randen van illustraties op het canvas vloeiend.
 	Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.	Selecteren › Zelfde › Vulkleur, Contourkleur en Vulling en contour vinden alleen dezelfde tint van een globaal of steunkleurstaal, niet elke tint ervan.
 	Shows the Home screen when no document is open; off, the window stays empty until you click Home.	Toont het startscherm wanneer er geen document open is; uitgeschakeld blijft het venster leeg totdat u op Home klikt.
+	Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.	Tekent elk recent bestand op het startscherm als een klein plaatje van het bestand zelf, bewaard in een cache van beperkte grootte; uitgeschakeld tonen de kaarten een bestandspictogram.
 	Measures objects with their strokes and shape-changing effects for size, position and alignment; shadows, glows and blurs are not measured.	Meet objecten met hun contouren en vormveranderende effecten voor grootte, positie en uitlijning; schaduwen, gloed en vervagingen worden niet gemeten.
 	At 100% zoom, one inch of the document takes 96 screen points instead of 72.	Bij 100% zoom neemt één inch van het document 96 schermpunten in beslag in plaats van 72.
 	Double-clicking a group, path or image with the Selection tool opens it in isolation mode.	Dubbelklikken op een groep, pad of afbeelding met het gereedschap Selectie opent die in de isolatiemodus.

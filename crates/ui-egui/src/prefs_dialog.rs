@@ -8,6 +8,7 @@ use pluma_engine::Prefs;
 use pluma_engine::cmd::prefscmds::{GPU_PREFERENCES, PREF_CATEGORIES, PREF_GROUPS, PREF_SPECS, PrefKind, folder_check};
 use serde_json::{Map, Value, json};
 
+use crate::canvas;
 use crate::state::Dialog;
 use crate::theme::{self, Accent, Brightness, Scheme, Tokens};
 use crate::{PlumaApp, widgets};
@@ -921,6 +922,24 @@ fn bool_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str) {
     if widgets::check(ui, label, on, ui.is_enabled()) {
         d.fields.insert(key.into(), json!(!on));
     }
+    if key == "showRecentThumbnails" {
+        thumbnail_cache_controls(ui);
+    }
+}
+
+/// General › Show Thumbnails of Recent Files: the button that empties their cache, and the
+/// cache's size (the desktop app only: the web build keeps none).
+fn thumbnail_cache_controls(ui: &mut egui::Ui) {
+    if cfg!(target_arch = "wasm32") {
+        return;
+    }
+    let t = Tokens::get(ui.ctx());
+    ui.horizontal(|ui| {
+        if widgets::secondary_button(ui, tl!("Clear Thumbnail Cache")).clicked() {
+            canvas::clear_home_thumbnails();
+        }
+        ui.label(egui::RichText::new(nodalia_theme::thumbs::size_text(canvas::home_thumbnail_bytes())).color(t.text_dim).size(11.0));
+    });
 }
 
 /// A checkbox the desktop app reads once, when it starts (Performance › Low-Latency Drawing, which
