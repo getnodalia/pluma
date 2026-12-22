@@ -3782,6 +3782,14 @@
 	Show Text Threads	ટેક્સ્ટ થ્રેડ બતાવો
 	Show The Home Screen When No Documents Are Open	કોઈ દસ્તાવેજ ખુલ્લો ન હોય ત્યારે હોમ સ્ક્રીન બતાવો
 	Show Thumbnails of Recent Files	તાજેતરની ફાઇલોની થંબનેલ બતાવો
+	Show the Loading Banner	લોડિંગ બેનર બતાવો
+	Keep the banner on screen	બેનરને સ્ક્રીન પર રાખો
+	Until the app is ready	ઍપ તૈયાર થાય ત્યાં સુધી
+	At least 1 s	ઓછામાં ઓછી 1 સે.
+	At least 2 s	ઓછામાં ઓછી 2 સે.
+	At least 3 s	ઓછામાં ઓછી 3 સે.
+	At least 5 s	ઓછામાં ઓછી 5 સે.
+	Starting…	શરૂ થઈ રહ્યું છે…
 	Clear Thumbnail Cache	થંબનેલ કેશ સાફ કરો
 	Show Thumbnail	થંબનેઇલ બતાવો
 	Show Thumbnail View	થંબનેઇલ દૃશ્ય બતાવો

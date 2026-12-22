@@ -3503,6 +3503,14 @@ mark-style	Japanese	일본식
 	Show Swatch Kinds	견본 종류 표시
 	Show The Home Screen When No Documents Are Open	열린 문서가 없을 때 홈 화면 표시
 	Show Thumbnails of Recent Files	최근 파일의 미리보기 표시
+	Show the Loading Banner	로딩 배너 표시
+	Keep the banner on screen	배너를 화면에 유지
+	Until the app is ready	앱이 준비될 때까지
+	At least 1 s	최소 1초
+	At least 2 s	최소 2초
+	At least 3 s	최소 3초
+	At least 5 s	최소 5초
+	Starting…	시작하는 중…
 	Clear Thumbnail Cache	미리보기 캐시 지우기
 	Show Thumbnail	축소판 표시
 	Show Thumbnail View	축소판 보기 표시

@@ -4074,6 +4074,14 @@ theme	Appearance	Wygląd
 	Show Slice Numbers	Pokaż numery plasterków
 	Show The Home Screen When No Documents Are Open	Pokaż ekran startowy, gdy nie ma otwartych dokumentów
 	Show Thumbnails of Recent Files	Pokazuj miniatury ostatnich plików
+	Show the Loading Banner	Pokazuj ekran ładowania
+	Keep the banner on screen	Pozostaw baner na ekranie
+	Until the app is ready	Dopóki aplikacja nie będzie gotowa
+	At least 1 s	Co najmniej 1 s
+	At least 2 s	Co najmniej 2 s
+	At least 3 s	Co najmniej 3 s
+	At least 5 s	Co najmniej 5 s
+	Starting…	Uruchamianie…
 	Clear Thumbnail Cache	Wyczyść pamięć podręczną miniatur
 	Show Tool Tips	Pokaż podpowiedzi
 	Size/Leading	Rozmiar/interlinia

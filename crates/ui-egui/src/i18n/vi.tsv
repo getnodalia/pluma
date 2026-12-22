@@ -4077,6 +4077,14 @@ mark-style	Japanese	Kiểu Nhật
 	Show Text Threads	Hiện chuỗi văn bản
 	Show The Home Screen When No Documents Are Open	Hiện màn hình chính khi không có tài liệu nào mở
 	Show Thumbnails of Recent Files	Hiện hình thu nhỏ của các tệp gần đây
+	Show the Loading Banner	Hiển thị biểu ngữ tải
+	Keep the banner on screen	Giữ biểu ngữ trên màn hình
+	Until the app is ready	Cho đến khi ứng dụng sẵn sàng
+	At least 1 s	Ít nhất 1 giây
+	At least 2 s	Ít nhất 2 giây
+	At least 3 s	Ít nhất 3 giây
+	At least 5 s	Ít nhất 5 giây
+	Starting…	Đang khởi động…
 	Clear Thumbnail Cache	Xóa bộ nhớ đệm hình thu nhỏ
 	Show Thumbnail	Hiện hình thu nhỏ
 	Show Thumbnail View	Hiện dạng xem hình thu nhỏ

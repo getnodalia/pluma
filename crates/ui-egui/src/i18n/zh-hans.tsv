@@ -3527,6 +3527,14 @@ digits	Malayalam	马拉雅拉姆数字
 	Show Text Threads	显示文本串接线
 	Show The Home Screen When No Documents Are Open	没有打开文档时显示主页
 	Show Thumbnails of Recent Files	显示最近文件的缩略图
+	Show the Loading Banner	显示加载横幅
+	Keep the banner on screen	横幅停留时间
+	Until the app is ready	直到应用准备就绪
+	At least 1 s	至少 1 秒
+	At least 2 s	至少 2 秒
+	At least 3 s	至少 3 秒
+	At least 5 s	至少 5 秒
+	Starting…	正在启动…
 	Clear Thumbnail Cache	清除缩略图缓存
 	Show Thumbnail	显示缩略图
 	Show Thumbnail View	显示缩略图视图

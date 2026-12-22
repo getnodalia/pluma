@@ -3513,6 +3513,14 @@ mark-style	Japanese	日本式
 	Show Swatch Kinds	スウォッチの種類を表示
 	Show The Home Screen When No Documents Are Open	ドキュメントが開かれていないときにホーム画面を表示
 	Show Thumbnails of Recent Files	最近使ったファイルのサムネールを表示
+	Show the Loading Banner	読み込みバナーを表示
+	Keep the banner on screen	バナーを表示する時間
+	Until the app is ready	アプリの準備ができるまで
+	At least 1 s	1 秒以上
+	At least 2 s	2 秒以上
+	At least 3 s	3 秒以上
+	At least 5 s	5 秒以上
+	Starting…	起動中…
 	Clear Thumbnail Cache	サムネールのキャッシュを消去
 	Show Thumbnail	サムネールを表示
 	Show Thumbnail View	サムネール表示

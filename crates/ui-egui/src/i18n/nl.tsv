@@ -4517,6 +4517,14 @@ theme	Appearance	Vormgeving
 	Show Slice Numbers	Slicenummers weergeven
 	Show The Home Screen When No Documents Are Open	Startscherm tonen als er geen documenten geopend zijn
 	Show Thumbnails of Recent Files	Miniaturen van recente bestanden tonen
+	Show the Loading Banner	Laadbanner tonen
+	Keep the banner on screen	Banner op het scherm houden
+	Until the app is ready	Tot de app klaar is
+	At least 1 s	Minstens 1 s
+	At least 2 s	Minstens 2 s
+	At least 3 s	Minstens 3 s
+	At least 5 s	Minstens 5 s
+	Starting…	Starten…
 	Clear Thumbnail Cache	Miniaturencache wissen
 	Show Tool Tips	Tooltips tonen
 	Size/Leading	Tekengrootte/Regelafstand

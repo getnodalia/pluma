@@ -64,6 +64,10 @@ pub struct Prefs {
     pub show_home_screen: bool,
     /// The Home screen's recent files show a thumbnail of the file, not its glyph.
     pub show_recent_thumbnails: bool,
+    /// The desktop app shows its loading banner while it gets ready.
+    pub show_loading_banner: bool,
+    /// Seconds the loading banner stays at least: "0", "1", "2", "3" or "5".
+    pub loading_banner_stay: String,
     pub use_preview_bounds: bool,
     /// Align panel menu › Align to Glyph Bounds › Point Text: Align and Distribute measure point
     /// type by the ink of its glyphs instead of its em box.
@@ -438,6 +442,8 @@ impl Default for Prefs {
             select_same_tint_percent: false,
             show_home_screen: true,
             show_recent_thumbnails: true,
+            show_loading_banner: true,
+            loading_banner_stay: "0".into(),
             use_preview_bounds: false,
             align_glyph_bounds_point: false,
             align_glyph_bounds_area: false,

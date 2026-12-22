@@ -147,6 +147,14 @@ pub const PREF_SPECS: &[PrefSpec] = &[
     p!("selectSameTintPercent", "General", "Options", "Select Same Tint %", bool),
     p!("showHomeScreen", "General", "Options", "Show The Home Screen When No Documents Are Open", bool),
     p!("showRecentThumbnails", "General", "Options", "Show Thumbnails of Recent Files", bool),
+    p!("showLoadingBanner", "General", "Options", "Show the Loading Banner", bool),
+    p!(
+        "loadingBannerStay",
+        "General",
+        "Options",
+        "Keep the banner on screen",
+        choice(&[("0", "Until the app is ready"), ("1", "At least 1 s"), ("2", "At least 2 s"), ("3", "At least 3 s"), ("5", "At least 5 s")])
+    ),
     p!("usePreviewBounds", "General", "Options", "Use Preview Bounds", bool),
     p!("displayPrintSize", "General", "Options", "Display Print Size at 100% Zoom", bool),
     p!("doubleClickToIsolate", "General", "Options", "Double Click To Isolate", bool),

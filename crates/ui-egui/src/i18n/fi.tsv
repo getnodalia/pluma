@@ -4131,6 +4131,14 @@ theme	Appearance	Ulkoasu
 	Show Slice Numbers	Näytä viipaleiden numerot
 	Show The Home Screen When No Documents Are Open	Näytä aloitusnäyttö, kun asiakirjoja ei ole avoinna
 	Show Thumbnails of Recent Files	Näytä viimeaikaisten tiedostojen pikkukuvat
+	Show the Loading Banner	Näytä latausbanneri
+	Keep the banner on screen	Pidä banneri näytössä
+	Until the app is ready	Kunnes sovellus on valmis
+	At least 1 s	Vähintään 1 s
+	At least 2 s	Vähintään 2 s
+	At least 3 s	Vähintään 3 s
+	At least 5 s	Vähintään 5 s
+	Starting…	Käynnistetään…
 	Clear Thumbnail Cache	Tyhjennä pikkukuvien välimuisti
 	Show Tool Tips	Näytä työkaluvihjeet
 	Size/Leading	Koko/riviväli

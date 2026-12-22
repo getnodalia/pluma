@@ -4319,6 +4319,14 @@ mark-style	Japanese	Japán
 	Show Text Threads	Szövegláncok megjelenítése
 	Show The Home Screen When No Documents Are Open	Kezdőképernyő megjelenítése, ha nincs nyitott dokumentum
 	Show Thumbnails of Recent Files	A legutóbbi fájlok bélyegképének megjelenítése
+	Show the Loading Banner	Betöltési képernyő megjelenítése
+	Keep the banner on screen	A nyitókép a képernyőn marad
+	Until the app is ready	Amíg az alkalmazás el nem készül
+	At least 1 s	Legalább 1 mp
+	At least 2 s	Legalább 2 mp
+	At least 3 s	Legalább 3 mp
+	At least 5 s	Legalább 5 mp
+	Starting…	Indítás…
 	Clear Thumbnail Cache	Bélyegkép-gyorsítótár törlése
 	Show Thumbnail	Bélyegkép megjelenítése
 	Show Thumbnail View	Bélyegképnézet

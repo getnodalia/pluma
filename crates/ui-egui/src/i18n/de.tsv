@@ -3632,6 +3632,14 @@ digits	Malayalam	Malayalam
 	Show Text Threads	Textverkettungen einblenden
 	Show The Home Screen When No Documents Are Open	Startbildschirm anzeigen, wenn keine Dokumente geöffnet sind
 	Show Thumbnails of Recent Files	Miniaturen der zuletzt verwendeten Dateien anzeigen
+	Show the Loading Banner	Ladebanner anzeigen
+	Keep the banner on screen	Banner auf dem Bildschirm lassen
+	Until the app is ready	Bis die App bereit ist
+	At least 1 s	Mindestens 1 s
+	At least 2 s	Mindestens 2 s
+	At least 3 s	Mindestens 3 s
+	At least 5 s	Mindestens 5 s
+	Starting…	Wird gestartet…
 	Clear Thumbnail Cache	Miniaturen-Cache leeren
 	Show Thumbnail	Miniatur einblenden
 	Show Thumbnail View	Miniaturansicht einblenden
