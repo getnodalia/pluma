@@ -31,14 +31,13 @@ pub(crate) fn adapter_summary(info: &eframe::wgpu::AdapterInfo) -> String {
     format!("{} ({:?}, {:?})", info.name.trim(), info.backend, info.device_type)
 }
 
-/// Whether macOS and Windows draw their own title bar: never. Both keep their native window
-/// controls (macOS its traffic lights over the integrated title strip); only Linux and the BSDs
-/// draw Nodalia's round controls (`pluma_ui_egui::titlebar`).
+/// Whether macOS and Windows draw their own title bar. Windows always does, with Windows-style
+/// buttons in the app bar (`nodalia-caption`); macOS keeps its traffic lights over the integrated
+/// title strip. Linux and the BSDs draw Nodalia's round controls (`pluma_ui_egui::titlebar`).
 ///
-/// Used on macOS and Windows (where Pluma keeps today's frame regardless of the
-/// `nodalia-window` probe) and by the tests; Linux and the BSDs take the decision from the probe.
+/// Used on macOS and Windows (whatever the `nodalia-window` probe says) and by the tests; Linux and the BSDs take the decision from the probe.
 #[cfg_attr(not(any(target_os = "macos", target_os = "windows")), allow(dead_code))]
-pub(crate) const CUSTOM_TITLEBAR: bool = false;
+pub(crate) const CUSTOM_TITLEBAR: bool = nodalia_caption::WANTED;
 
 /// Whether the user asked for the system title bar in Preferences › User Interface › System Title
 /// Bar. Read from the saved preferences before the window opens; a missing or unreadable value is
@@ -147,19 +146,18 @@ pub(crate) fn system_title_bar_applies(opted_into_system: bool, from_env: bool) 
 /// title bar; the preference forces the native frame back on unless `PLUMA_TITLEBAR` is set
 /// to one of those values ([`system_title_bar_applies`]).
 ///
-/// macOS and Windows keep today's behavior and are decided by [`CUSTOM_TITLEBAR`] rather than the
-/// probe: `nodalia-window` returns `Frame::Desktop` for both, and Nodalia Design keeps the native
-/// window controls there. Only Linux and the BSDs take the decision from the probe.
+/// macOS and Windows are decided by [`CUSTOM_TITLEBAR`] rather than the probe, which returns
+/// `Frame::Desktop` for both. Only Linux and the BSDs take the decision from the probe.
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub(crate) fn custom_titlebar_from(frame: &nodalia_window::Frame, opted_into_system: bool) -> bool {
     matches!(frame, nodalia_window::Frame::App(_)) && !opted_into_system
 }
 
-/// macOS and Windows: today's behavior, independent of the `nodalia-window` probe (see
-/// [`custom_titlebar_from`]). Neither draws its own frame (`CUSTOM_TITLEBAR` is `false`).
+/// macOS and Windows: [`CUSTOM_TITLEBAR`], whatever the probe or a preference saved on another
+/// system says (see [`custom_titlebar_from`]).
 #[cfg(any(target_os = "macos", target_os = "windows"))]
-pub(crate) fn custom_titlebar_from(_frame: &nodalia_window::Frame, opted_into_system: bool) -> bool {
-    CUSTOM_TITLEBAR && !opted_into_system
+pub(crate) fn custom_titlebar_from(_frame: &nodalia_window::Frame, _opted_into_system: bool) -> bool {
+    CUSTOM_TITLEBAR
 }
 
 /// Whether this start draws its own title bar, and where its caption buttons go
@@ -201,7 +199,7 @@ pub(crate) fn custom_titlebar(saved: Option<&pluma_ui_egui::UiState>) -> (bool, 
 /// [`nodalia_window::Frame::Desktop`] or the window opens through XWayland (`forced_to_x11`)
 /// ([`app_draws_frame`]). The saved Pluma Title Bar on Every Desktop is left out, so the value
 /// stays `true` on such a desktop while that preference gives the app the frame. Always `false` on
-/// macOS and Windows, where System Title Bar decides the frame by itself.
+/// macOS and Windows, where neither preference applies.
 pub(crate) fn desktop_keeps_frame_from(probed: &nodalia_window::Frame, overridden: Option<bool>, forced_to_x11: bool) -> bool {
     let probed_app = matches!(probed, nodalia_window::Frame::App(_));
     cfg!(not(any(target_os = "macos", target_os = "windows"))) && overridden.is_none() && !app_draws_frame(probed_app, None, forced_to_x11, false)
