@@ -708,7 +708,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                     let mut x = v.as_f64().unwrap_or(min);
                     let new = if sp.key == "uiScaling" {
                         // Without internal text, both slider controls inherit the row's name across focus changes.
-                        let response = widgets::slider(ui, egui::Slider::new(&mut x, min..=max).step_by(0.05)).labelled_by(label_id);
+                        let response = widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut x, min..=max).step_by(0.05)).labelled_by(label_id);
                         ui.add(egui::Label::new(tl!("Smaller ↔ Larger")).wrap_mode(egui::TextWrapMode::Extend));
                         response.changed().then_some(x)
                     } else {
@@ -733,7 +733,8 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                 labeled(ui, sp.label, |ui, label_id| {
                     let mut x = v.as_i64().unwrap_or(min);
                     let new = if sp.key == "anchorSize" {
-                        let response = widgets::slider(ui, egui::Slider::new(&mut x, min..=max).show_value(false)).labelled_by(label_id);
+                        let response =
+                            widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut x, min..=max).show_value(false)).labelled_by(label_id);
                         ui.add(egui::Label::new(tl!("Size")).wrap_mode(egui::TextWrapMode::Extend));
                         response.changed().then_some(x)
                     } else {
