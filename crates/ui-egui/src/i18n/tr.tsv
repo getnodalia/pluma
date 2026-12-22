@@ -10334,3 +10334,11 @@ swatch	[Registration]	[Çakıştırma]
 @msg	{what} has no area and was left out	{what} alana sahip değil ve bırakıldı
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what}, kanama ve işaretleriyle yazdırılabilir alana sığmıyor: her sayfada bir kopya yazdırılır
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what}, kanama ve işaretleriyle yazdırılabilir alandan büyük: bir kısmı yazdırılmaz
+	Emboss	Kabartma
+	Thin	İnce
+	Override Action "Save" Commands	Eylem "Kaydet" Komutlarını Geçersiz Kıl
+	Font Size:	Yazı Tipi Boyutu:
+	Automate	Otomatikleştir
+	Join our Discord	Discord'umuza katılın
+	New Layer	Yeni Katman
+	Nodalia Website	Nodalia Web Sitesi

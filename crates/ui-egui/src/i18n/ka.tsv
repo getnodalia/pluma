@@ -10612,3 +10612,7 @@ font-script	Japanese	იაპონური
 @msg	{what} has no area and was left out	{what}-ს ფართობი არ აქვს და გამოტოვებულია
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} სისხლდენითა და ნიშნებით არ ეტევა დასაბეჭდ არეში: თითო ფურცელზე თითო ასლი იბეჭდება
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} სისხლდენითა და ნიშნებით დასაბეჭდ არეზე დიდია: მისი ნაწილი არ დაიბეჭდება
+	Join Our Discord	შემოგვიერთდით Discord-ზე
+	Join our Discord	შემოგვიერთდით Discord-ზე
+	New Layer	ახალი შრე
+	Nodalia Website	Nodalia-ის ვებსაიტი

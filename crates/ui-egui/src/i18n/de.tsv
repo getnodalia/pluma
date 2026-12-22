@@ -10321,3 +10321,15 @@ effect	Vertical	Vertikal
 @msg	{what} has no area and was left out	{what} hat keine Fläche und wurde ausgelassen
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} mit Anschnitt und Marken passt nicht in den bedruckbaren Bereich: Es wird eine Kopie pro Bogen gedruckt
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} mit Anschnitt und Marken ist größer als der bedruckbare Bereich: Ein Teil wird nicht gedruckt
+	Emboss	Relief
+	Thin	Dünn
+	 on the canvas to create one	 auf der Arbeitsfläche erstellt eine neue
+	Gutter	Steg
+	Override Action "Save" Commands	Aktionsbefehle „Speichern“ überschreiben
+	Font Size:	Schriftgröße:
+	Automate	Automatisieren
+	Gray Gamma 2.2	Grau Gamma 2.2
+	Right-click an item to move it into this group.	Klicken Sie mit der rechten Maustaste auf ein Element, um es in diese Gruppe zu verschieben.
+	Join Our Discord	Unserem Discord beitreten
+	Join our Discord	Unserem Discord beitreten
+	Nodalia Website	Nodalia-Website

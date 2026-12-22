@@ -10306,3 +10306,14 @@ effect	Points	Punti
 @msg	{what} has no area and was left out	{what} non ha area ed è stato escluso
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} con l'abbondanza e i segni di taglio non entra nell'area stampabile: si stampa una copia per foglio
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} con l'abbondanza e i segni di taglio è più grande dell'area stampabile: una parte non viene stampata
+	Emboss	Rilievo
+	Glow	Bagliore
+	Thin	Sottile
+	 on the canvas to create one	 sull'area di disegno per crearne una
+	Override Action "Save" Commands	Sostituisci i comandi "Salva" dell'azione
+	Automate	Automatizza
+	Gray Gamma 2.2	Grigio gamma 2.2
+	Right-click an item to move it into this group.	Fai clic con il pulsante destro su un elemento per spostarlo in questo gruppo.
+	Join Our Discord	Unisciti al nostro Discord
+	Join our Discord	Unisciti al nostro Discord
+	Nodalia Website	Sito web di Nodalia

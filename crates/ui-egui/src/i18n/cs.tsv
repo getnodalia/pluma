@@ -10375,3 +10375,14 @@ swatch	[Registration]	[Pasovací značky]
 @msg	{what} has no area and was left out	přeskočeno, protože {what} nemá plochu
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} se spadávkou a značkami se nevejde do tisknutelné oblasti: vytiskne se jedna kopie na arch
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} se spadávkou a značkami přesahuje tisknutelnou oblast: část se netiskne
+	Emboss	Reliéf
+	Glow	Záře
+	Thin	Tenké
+	 on the canvas to create one	 na plátně vytvoří novou
+	Override Action "Save" Commands	Přepsat příkazy „Uložit“ v akci
+	Font Size:	Velikost písma:
+	Automate	Automatizace
+	Gray Gamma 2.2	Šedá gama 2,2
+	Right-click an item to move it into this group.	Kliknutím pravým tlačítkem na položku ji přesunete do této skupiny.
+	Join Our Discord	Připojit se k našemu Discordu
+	Nodalia Website	Web Nodalia

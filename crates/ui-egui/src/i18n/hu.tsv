@@ -10358,3 +10358,11 @@ swatch	[Registration]	[Illesztés]
 @msg	{what} has no area and was left out	{what} területe nincs, ezért kimaradt
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} a kifutóval és jelekkel nem fér el a nyomtatható területen: lapra egy példány nyomtatódik
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} a kifutóval és jelekkel nagyobb a nyomtatható területnél: egy része nem nyomtatódik ki
+	 on the canvas to create one	 a vásznon – új rajztábla
+	Gutter	Hasábköz
+	Override Action "Save" Commands	A műveletsor „Mentés” parancsainak felülbírálása
+	Font Size:	Betűméret:
+	Automate	Automatizálás
+	Right-click an item to move it into this group.	Egy elemet jobb gombbal kattintva helyezhetsz át ebbe a csoportba.
+	Join Our Discord	Csatlakozz a Discordunkhoz
+	New Layer	Új réteg

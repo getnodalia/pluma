@@ -10295,3 +10295,14 @@ swatch	[Registration]	[Pasowanie]
 @msg	{what} has no area and was left out	Pominięto, bo {what} nie ma obszaru
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} z spadem i znacznikami nie mieści się w obszarze drukowania: drukuje się po jednej kopii na arkusz
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} z spadem i znacznikami przekracza obszar drukowania: część nie zostanie wydrukowana
+	Glow	Poświata
+	 on the canvas to create one	 na płótnie, aby go utworzyć
+	Gutter	Odstęp
+	Override Action "Save" Commands	Zastąp polecenia „Zapisz” w akcji
+	Font Size:	Rozmiar czcionki:
+	Automate	Automatyzacja
+	Gray Gamma 2.2	Szary gamma 2.2
+	Right-click an item to move it into this group.	Kliknij element prawym przyciskiem, aby przenieść go do tej grupy.
+	Join Our Discord	Dołącz do naszego Discorda
+	Join our Discord	Dołącz do naszego Discorda
+	New Layer	Nowa warstwa

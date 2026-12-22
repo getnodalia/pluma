@@ -10440,3 +10440,12 @@ breakText	Glyphs	Glyffer
 @msg	{what} has no area and was left out	{what} har intet areal og blev udeladt
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} med beskæring og markeringer passer ikke inden for det udskrivbare område: der udskrives ét eksemplar pr. ark
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} med beskæring og markeringer er større end det udskrivbare område: en del udskrives ikke
+	Glow	Glød
+	Thin	Tynd
+	 on the canvas to create one	 på canvaset for at oprette et
+	Font Size:	Skriftstørrelse:
+	Right-click an item to move it into this group.	Højreklik på et element for at flytte det til denne gruppe.
+	Join Our Discord	Slut dig til vores Discord
+	Join our Discord	Deltag i vores Discord
+	New Layer	Nyt lag
+	Nodalia Website	Nodalia-websted

@@ -10406,3 +10406,7 @@ shape	Open	Открытый
 @msg	{what} has no area and was left out	Пропущено, так как у {what} нет области
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} с вылетами и метками не помещается в область печати: печатается по одной копии на лист
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} с вылетами и метками больше области печати: часть не печатается
+	Glow	Свечение
+	Join Our Discord	Присоединяйтесь к нашему Discord
+	Join our Discord	Присоединяйтесь к нашему Discord
+	New Layer	Новый слой

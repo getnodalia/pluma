@@ -10285,3 +10285,16 @@ effect	Regular	Звичайний
 @msg	{what} has no area and was left out	Пропущено, бо {what} не має області
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} з вилітом і мітками не вміщується в область друку: друкується по одній копії на аркуш
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} з вилітом і мітками більший за область друку: частина не друкується
+	Emboss	Рельєф
+	Glow	Світіння
+	 on the canvas to create one	 на полотні для створення однієї
+	Gutter	Проміжок
+	Override Action "Save" Commands	Перевизначити команди «Зберегти» в дії
+	Font Size:	Розмір шрифту:
+	Automate	Автоматизація
+	Gray Gamma 2.2	Сіра гама 2.2
+	Right-click an item to move it into this group.	Клацніть елемент правою кнопкою миші, щоб перемістити його в цю групу.
+	Join Our Discord	Приєднуйтесь до нашого Discord
+	Join our Discord	Приєднуйтесь до нашого Discord
+	New Layer	Новий шар
+	Nodalia Website	Вебсайт Nodalia

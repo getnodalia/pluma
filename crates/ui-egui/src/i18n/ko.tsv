@@ -10280,3 +10280,12 @@ effect	Regular	보통
 @msg	{what} has no area and was left out	{what}에는 면적이 없어 제외되었습니다
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	도련과 여백 표시를 포함한 {what}이 인쇄 가능 영역에 맞지 않아 시트마다 한 부씩 인쇄됩니다
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	도련과 여백 표시를 포함한 {what}이 인쇄 가능 영역보다 커서 일부가 인쇄되지 않습니다
+	 on the canvas to create one	 캔버스에서 만들기
+	Override Action "Save" Commands	액션의 "저장" 명령 재정의
+	Font Size:	글꼴 크기:
+	Automate	자동화
+	Gray Gamma 2.2	회색 감마 2.2
+	Right-click an item to move it into this group.	항목을 마우스 오른쪽 버튼으로 클릭해 이 그룹으로 이동하세요.
+	Join Our Discord	Discord 참여하기
+	Join our Discord	Discord 참여하기
+	Nodalia Website	Nodalia 웹사이트

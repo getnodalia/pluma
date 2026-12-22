@@ -10376,3 +10376,10 @@ effect	Regular	常规
 @msg	{what} has no area and was left out	{what} 没有面积，已略去
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	连同出血和标记的 {what} 无法放入可打印区域：每张纸打印一份
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	连同出血和标记的 {what} 大于可打印区域：其中一部分不会打印
+	 on the canvas to create one	在画布上以创建画板
+	Gutter	栏间距
+	Override Action "Save" Commands	覆盖动作中的“存储”命令
+	Font Size:	字号：
+	Automate	自动化
+	Right-click an item to move it into this group.	右键单击项目可将其移到此组。
+	Join Our Discord	加入 Discord

@@ -10321,3 +10321,11 @@ effect	Regular	通常
 @msg	{what} has no area and was left out	{what} は面積がないため除外されました
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	塗り足しとトンボを含む {what} は印刷可能領域に収まらないため、1 シートにつき 1 部ずつ印刷されます
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	塗り足しとトンボを含む {what} は印刷可能領域より大きく、一部が印刷されません
+	 on the canvas to create one	：アートボードを作成
+	Override Action "Save" Commands	アクションの "保存" コマンドを上書き
+	Font Size:	フォントサイズ:
+	Automate	自動処理
+	Gray Gamma 2.2	グレー ガンマ 2.2
+	Right-click an item to move it into this group.	項目を右クリックすると、このグループに移動できます。
+	Join our Discord	Discord に参加
+	New Layer	新規レイヤー

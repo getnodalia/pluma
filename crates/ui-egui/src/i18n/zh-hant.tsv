@@ -10336,3 +10336,13 @@ effect	Regular	標準
 @msg	{what} has no area and was left out	{what} 沒有面積，已略去
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	連同出血與標記的 {what} 無法放入可列印區域：每張紙列印一份
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	連同出血與標記的 {what} 大於可列印區域：其中一部分不會列印
+	Glow	光暈
+	 on the canvas to create one	畫布可建立工作區域
+	Override Action "Save" Commands	覆寫動作中的「儲存」指令
+	Font Size:	字體大小：
+	Automate	自動
+	Gray Gamma 2.2	灰階 Gamma 2.2
+	Right-click an item to move it into this group.	在項目上按一下右鍵，即可將其移至此群組。
+	Join Our Discord	加入我們的 Discord
+	New Layer	新增圖層
+	Nodalia Website	Nodalia 網站

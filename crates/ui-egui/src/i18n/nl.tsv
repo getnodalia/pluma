@@ -10373,3 +10373,11 @@ breakText	Glyphs	Glyphs
 @msg	{what} has no area and was left out	{what} heeft geen oppervlak en is weggelaten
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} met zijn afrulling en snijmerken past niet in het bedrukbare gebied: er wordt één exemplaar per vel afgedrukt
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} met zijn afrulling en snijmerken is groter dan het bedrukbare gebied: een deel wordt niet afgedrukt
+	Emboss	Reliëf
+	Thin	Dun
+	 on the canvas to create one	 op het canvas om er een te maken
+	Font Size:	Lettergrootte:
+	Right-click an item to move it into this group.	Klik met de rechtermuisknop op een item om het naar deze groep te verplaatsen.
+	Join Our Discord	Word lid van onze Discord
+	New Layer	Nieuwe laag
+	Nodalia Website	Nodalia-website

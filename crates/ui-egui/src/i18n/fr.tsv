@@ -10357,3 +10357,17 @@ swatch	[Registration]	[Repérage]
 @msg	{what} has no area and was left out	{what} n’a pas de surface et a été omis
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} avec son fond perdu et ses repères ne tient pas dans la zone imprimable : une copie par feuille est imprimée
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} avec son fond perdu et ses repères dépasse la zone imprimable : une partie n’est pas imprimée
+	Glow	Lueur
+	Thin	Fin
+	 on the canvas to create one	 sur la zone de travail pour en créer un
+	Artboard Options: edit with the Artboard tool	Options de plan de travail : modifier avec l’outil Plan de travail
+	Override Action "Open" Commands	Remplacer les commandes de l’action « Ouvrir »
+	Override Action "Export" Commands	Remplacer les commandes de l’action « Exporter »
+	Stop on Errors	S’arrêter en cas d’erreur
+	Include All Subdirectories	Inclure tous les sous-répertoires
+	Save and Close	Enregistrer et fermer
+	Automate	Automatisation
+	Right-click an item to move it into this group.	Cliquez avec le bouton droit sur un élément pour le placer dans ce groupe.
+	Join Our Discord	Rejoignez notre Discord
+	New Layer	Nouveau calque
+	Nodalia Website	Site web de Nodalia
