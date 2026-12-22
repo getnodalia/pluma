@@ -26,6 +26,7 @@ pluma-ui-egui = { workspace = true }
 pluma-text = { workspace = true }
 # Shared across the Craft suite: decides who draws the window frame per desktop (compositor vs app)
 # so Pluma matches the rest on Linux. `egui` adds `nodalia_window::decorate`. See #217.
+nodalia-caption = { workspace = true }
 nodalia-window = { workspace = true }
 eframe = { workspace = true, features = ["clipboard", "default_fonts", "wayland", "x11"] }
 egui = { workspace = true }

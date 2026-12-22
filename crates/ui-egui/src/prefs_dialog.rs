@@ -66,7 +66,7 @@ pub(crate) struct Setting {
 /// preferences, each category's in the order the dialog lists them.
 fn settings() -> impl Iterator<Item = Setting> {
     let ui_fields = UI_FIELDS.iter().map(|&(key, category, label)| Setting { key, category, section: "", label });
-    const SYSTEM_TITLE_BAR: bool = cfg!(all(not(target_arch = "wasm32"), not(target_os = "macos")));
+    const SYSTEM_TITLE_BAR: bool = APP_TITLE_BAR_SHOWN;
     const DISPLAY_SERVER_CHOICE: bool = cfg!(target_os = "linux");
     let shown = |key: &str| match key {
         "systemTitleBar" => SYSTEM_TITLE_BAR,
@@ -648,8 +648,8 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
             PrefKind::Bool if sp.key == "fontSamplesOnWhite" => {
                 ui.add_enabled_ui(d.bool("fontPreview"), |ui| bool_row(ui, d, sp.key, sp.label));
             }
-            // Linux and the BSDs only: macOS and Windows always have the system's title bar, the
-            // web has none.
+            // Linux and the BSDs only: macOS always has the system's title bar, Windows always has
+            // Pluma's and the web has none.
             PrefKind::Bool if sp.key == "systemTitleBar" => {
                 if APP_TITLE_BAR_SHOWN {
                     // PLUMA_TITLEBAR chooses the frame while it is set: the checkbox is dimmed.

@@ -86,7 +86,7 @@ const WIDGET_H: f32 = 22.0;
 /// ([`titlebar`]): the caption buttons take the ends [`PlumaApp::caption_layout`] names and the
 /// rest of the bar drags the window.
 /// On macOS, under the system's transparent title bar, its empty space drags and zooms the window
-/// too ([`titlebar::drag_area`]). With the system title bar (Windows and Linux, `system_title_bar`) the OS draws its own icon and
+/// too ([`titlebar::drag_area`]). With the system title bar (Linux, `system_title_bar`) the OS draws its own icon and
 /// title, so the in-app bar shows Home, menus and workspace controls only: no brand mark.
 pub fn app_bar(app: &mut PlumaApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
@@ -406,8 +406,7 @@ impl SearchField {
 }
 
 /// Whether the window shows the system's title bar instead of the app drawing its own
-/// ([`PlumaApp::desktop_frame`]): Windows with Preferences › User Interface › System Title
-/// Bar, and Linux whenever the desktop draws the frame, with or without the preference. The
+/// ([`PlumaApp::desktop_frame`]): Linux whenever the desktop draws the frame, with or without the preference. The
 /// preference is read when the app starts, so changing it later does not change this. macOS
 /// always has system decorations, but keeps the in-app brand mark, so it never counts as system
 /// mode here; nor does the web build (the browser tab has no document title), nor an embedder
