@@ -10383,3 +10383,333 @@ effect	Regular	常规
 	Automate	自动化
 	Right-click an item to move it into this group.	右键单击项目可将其移到此组。
 	Join Our Discord	加入 Discord
+	Artboard Options: edit with the Artboard tool	画板选项：使用画板工具编辑
+	High Quality Print	高质量打印
+	Press Quality	印刷质量
+	Smallest File Size	最小文件大小
+	PDF/X-1a:2001	PDF/X-1a:2001
+	PDF/X-3:2002	PDF/X-3:2002
+	PDF/X-4:2010	PDF/X-4:2010
+	Create PDF layers from top-level layers	从顶层图层创建 PDF 图层
+	Scale X	X 比例
+	Scale Y	Y 比例
+@msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), which can't be opened yet: save it as PDF, PDF-compatible .ai or SVG	这是 PostScript 文件（旧格式保存的 .ai、未启用 PDF 兼容的 .ai，或 EPS 文件），目前无法打开：请将其存为 PDF、PDF 兼容的 .ai 或 SVG
+@msg	this kind of brush has no options dialog yet	此类画笔尚无选项对话框
+@msg	give corners of the path: anchors between two straight sides	给出路径的拐角：两条直边之间的锚点
+	Include All Subdirectories	包括所有子目录
+	Override Action "Open" Commands	覆盖动作“打开”命令
+	Override Action "Export" Commands	覆盖动作“导出”命令
+	Stop on Errors	遇到错误时停止
+	Save and Close	保存并关闭
+	Play:	播放：
+	Add as Single Graphic	添加为单个图形
+	Expand as Wireframes	展开为线框
+	Add art with Add as Single Graphic, or drop art here.	使用“添加为单个图形”添加图稿，或将图稿拖放到此处。
+	Face	面
+	Line Gap	行间距
+	Manage Profiles	管理配置文件
+	Mapped graphics	已映射的图形
+	Materials	材质
+	NEW DOCUMENT PROFILES	新建文档配置文件
+	Pick a graphic above to map it onto the object.	请在上方选择一个图形，将其映射到对象上。
+	Remove Graphic	移除图形
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	将所选 3D 对象替换为其面的边缘（描边路径）。
+	Select a 3D object to map the graphic onto it.	选择一个 3D 对象以将图形映射到其上。
+	The selected objects have different graphics.	所选对象的图形不同。
+	Word Gap	字间距
+	Drop Script Engine	删除脚本引擎
+	Edit Paragraph Style	编辑段落样式
+	Edit Profile	编辑配置文件
+	List Script Engines	列出脚本引擎
+	Map Graphic	映射图形
+	Move Object on Path	沿路径移动对象
+	New Document Profiles	新建文档配置文件
+	Reset Profile	重置配置文件
+	Select Object on Path	沿路径选择对象
+	Weather Icons	天气图标
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` 必须是由轴标签和值组成的对象，例如 {{"wght": 650}}
+@msg	`index` must be a whole number	`index` 必须是整数
+@msg	`items` is a list of {{kind, item}}	`items` 为 {{kind, item}} 的列表
+@msg	`items` must be a list of {{id, points}}	`items` 必须是 {{id, points}} 的列表
+@msg	`items` must be an array of {{id, anchors}}	`items` 必须是 {{id, anchors}} 的数组
+@msg	angle and roundness must be finite	角度和圆度必须是有限值
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout 必须为 {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	第 {column} 列：`{cell}` 是图形数据文件的 `%` 列，不会被读取
+@msg	composer must be "singleLine" or "everyLine"	composer 必须为 "singleLine" 或 "everyLine"
+@msg	each format is an object {{format, scale?, suffix?}}	每种格式都是对象 {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	`fonts` 中每项为 {{family, style?}}，共 1 到 1000 项
+@msg	each of `items` is {{kind, item}}	`items` 中每项为 {{kind, item}}
+@msg	files must be {{name, dataBase64}}	files 必须为 {{name, dataBase64}}
+@msg	give `matches`: [{{kind, name, target}}]	请提供 `matches`：[{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	请提供要更改的设置，例如 {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	请提供 {{key, value}} 或 {{values}}
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	缺少 `map`（行 [{{from, to}}] 或 {{current: new}}）
+@msg	quotes must be {{double?, single?}}	quotes 必须为 {{double?, single?}}
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text 必须为 {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage：请提供图像文件的 {{path}} 或 {{name, dataBase64}}，或 effect.list 给出的纹理
+@msg	{k} has control characters{_1}	{k} 含有控制字符{_1}
+@msg	`style` must be "pencil" or "brush", not {v}	`style` 必须为 "pencil" 或 "brush"，不能为 {v}
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]：`prefs.import` 单独运行，不能作为批处理步骤
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	重叠的半透明元素过多的挖空组会以 PDF 挖空组形式写入：其半透明元素会完全挖空其所覆盖的部分
+@msg	no pattern `{pat}`	没有图案 `{pat}`
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove：{_1}：{e}：未删除任何内容
+@msg	the plug-in store can't be locked	无法锁定插件存储
+@msg	{C}: {_1}: {e}: nothing was installed	{C}：{_1}：{e}：未安装任何内容
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} 必须为 true 或 false，不能为 {v}
+	Automatic Plane Positioning	自动平面定位
+	Emboss	浮雕
+	Glow	发光
+	Hard Shadow	硬阴影
+	Heavy Blur	强模糊
+	Rough Edges	粗糙边缘
+	Soft Blur	柔和模糊
+	Soft Shadow	柔和阴影
+	Thicken	加粗
+	Thin	变细
+	Anchor Point of Perspective Artwork	透视图稿的锚点
+	Intersection of Gridlines	网格线交点
+@msg	`artboard` must be a whole number	`artboard` 必须为整数
+@msg	`artboard` must be an artboard's index	`artboard` 必须为画板索引
+@msg	`artboards` must contain whole numbers	`artboards` 必须包含整数
+@msg	`glyphForm` must be one of {_1}	`glyphForm` 必须为 {_1} 之一
+@msg	`index` must be the index of an applied SVG filter	`index` 必须为已应用 SVG 滤镜的索引
+@msg	`{key}` must be a list of artboard indices	`{key}` 必须为画板索引列表
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` 必须为非空的画板索引列表
+@msg	`{key}` must be from 0 to {max} pt	`{key}` 必须在 0 到 {max} pt 之间
+@msg	`{key}` must contain whole numbers	`{key}` 必须包含整数
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` 不是导出设置：{_1}、openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	文档最多可包含 {_1} 个 SVG 滤镜，应用默认滤镜会增加一个
+@msg	a new document has no artboard	新文档没有画板
+@msg	can't open `{_1}`: not a PDF	无法打开 `{_1}`：不是 PDF
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages 不能与 textAs: outlines 一起使用：链接页面将显示文件本身的类型
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages 无法打开带密码的文件：链接页面将在无密码的情况下重新读取
+@msg	linkPages must be true or false	linkPages 必须为 true 或 false
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages 需要文件路径：链接页面将从该路径读取
+@msg	linkPages: `{file}` is over {_1} MB	linkPages：`{file}` 超过 {_1} MB
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages：`{file}` 不是 PDF 或兼容 PDF 的 .ai 文件
+@msg	no selected object fits on the sheet	所选对象均无法放入图纸
+@msg	select at most {MAX_SHAPES} objects to nest	最多选择 {MAX_SHAPES} 个对象进行嵌套
+@msg	sort `{x}`: name, kind, status or size	排序 `{x}`：应为 name、kind、status 或 size
+@msg	the margin leaves no room on the sheet	页边距过大，图纸上没有空间
+@msg	the selection has nothing to nest	所选内容没有可嵌套的对象
+@msg	the {_1} file holds no records	{_1} 文件不包含任何记录
+@msg	the {_1} header is damaged	{_1} 文件头已损坏
+@msg	there is no artboard for the sheet	图纸没有可用的画板
+@msg	there is no artboard {i}	没有画板 {i}
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} 是默认 SVG 滤镜，文档中没有可删除的副本
+@msg	`{key}` must be a number from 0 to 1	`{key}` 必须为 0 到 1 之间的数字
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	数据集 `{name}` 中 `{var}` 的图表值包含 {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	数据集 `{name}` 中 `{var}` 的图表值没有行或系列
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	数据集 `{name}` 中 `{var}` 的图像值不是文件的绝对路径
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	数据集 `{set}` 中 `{var}` 的图表值超过 {MAX_GRAPH_CSV} 字节
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	数据集 `{set}` 中 `{var}` 的图表值包含 {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	数据集 `{set}` 中 `{_1}` 的值不是 {what}
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	数据集 `{set}` 中 `{var}` 的值不是图表的 `data` 元素
+@msg	match applies only with scope {scopes}	match 仅适用于范围 {scopes}
+@msg	match must be a paint as the document stores it	match 必须是文档保存的颜色（填充）形式
+@msg	scope applies to a click: leave out points	scope 适用于单击：请省略 points
+@msg	scope must be "one", "connected" or "samePaint"	scope 必须为 "one"、"connected" 或 "samePaint"
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	变量 `{_1}` 以空白开头或结尾，或包含控制字符，变量库无法保存
+	Set Panel View	设置面板视图
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` 为 swatches、graphicStyles 或 symbols
+@msg	`showImportOptions` must be true or false	`showImportOptions` 必须为 true 或 false
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` 为不超过 1 的数字（小于 0：位于开放路径起点之前）
+@msg	the character at byte {start} is not drawn: it falls before its path's start	字节 {start} 处的字符不会被绘制：它位于路径起点之前
+@msg	unknown `by` "{name}": expected one of {_1}	未知的 `by` "{name}"：应为 {_1} 之一
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} 为 {ERASER_MODES} 之一，而不是 `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} 为 {ERASER_MODES} 之一，而不是 {other}
+@msg	{var_key} must be 0 or more	{var_key} 必须大于或等于 0
+@msg	{var_key} must be at most {most}	{var_key} 必须不超过 {most}
+	Neon & Glow	霓虹与发光
+	Show Hidden Panels at Edge	在边缘显示隐藏的面板
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` 必须是 [subpath, anchor] 对
+@msg	`anchor` needs `id`, the path the point is on	`anchor` 需要 `id`，即该点所在的路径
+@msg	`side` must be left, right or null	`side` 必须为 left、right 或 null
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`：U+{_2} 是控制字符或超出 U+FFFF
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`：字符集最多保留 {CUSTOM_CHARS_MAX} 个字符
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` 不是 U+0000 到 U+FFFF 范围内的代码
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`：`{name}`：字符集最多保留 {CUSTOM_CHARS_MAX} 个字符
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`：`{name}`：characters 必须是字符串
+@msg	`{font}`: `{name}`: {e}	`{font}`：`{name}`：{e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`：每个字符集必须为 {{name, characters, font…}}
+@msg	`{font}`: each character set needs a name	`{font}`：每个字符集都需要名称
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`：字符集中有未知键 `{k}`
+@msg	`{name}` can't name a character set	`{name}` 不能作为字符集名称
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`：U+{code} 是控制字符或超出 U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`：U+{code} 被列出两次
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`：字符集最多保留 {CUSTOM_CHARS_MAX} 个字符
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`：复合字体最多保留 {CUSTOM_SETS_MAX} 个字符集
+@msg	`{name}`: custom must be a list of character sets	`{name}`：custom 必须是字符集列表
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` 不能作为字符集名称（1 到 {COMPOSITE_NAME_MAX} 个字符，不含控制字符）
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	复合字体最多保留 {CUSTOM_SETS_MAX} 个字符集
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	对象 {id} 的锚点 [{_1}, {_2}] 不是所选锚点
+@msg	give `anchor` or `guide`, not both	`anchor` 与 `guide` 不能同时指定
+@msg	missing `newName` or `kind`	缺少 `newName` 或 `kind`
+@msg	no character set	没有字符集
+@msg	no panels are docked on the {_1} side	{_1} 侧没有停靠的面板
+@msg	select another anchor point to align to the key anchor	请选择另一个锚点以与关键锚点对齐
+@msg	the RGB policy can't be {_1}	RGB 策略不能为 {_1}
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	复合字体使文件超过 4 MB，导入无法读取；请减少导出数量
+@msg	the panels are not hidden	面板未隐藏
+@msg	the place cursor that asked for these import options is no longer loaded	请求这些导入选项的放置光标已不再加载
+@msg	two character sets are named `{name}`	两个字符集都命名为 `{name}`
+@msg	unknown key `{k}`; a font takes name, parts and custom	未知键 `{k}`；字体接受 name、parts 和 custom
+@msg	{label} failed: {e}	{label} 失败：{e}
+	Glyph Categories	字形类别
+	Import Metadata Template…	导入元数据模板…
+	Metadata Templates	元数据模板
+	PSD Info	PSD 信息
+	Convert Layers to Objects	将图层转换为对象
+	Flatten Layers to a Single Image	将图层拼合为单个图像
+	Import Hidden Layers	导入隐藏图层
+	Import Slices	导入切片
+	Limit to Library	仅限库
+	PSD Import Options	PSD 导入选项
+	Pick from Swatches	从色板中选取
+	Place PSD	置入 PSD
+@msg	`baseAlong` must be one of x, y	`baseAlong` 必须为 x 或 y
+@msg	`family` is required	`family` 为必填项
+@msg	`family` must be a string	`family` 必须为字符串
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` 超出了 {id} 文本的末尾
+@msg	`from.byte` must be a whole number	`from.byte` 必须为整数
+@msg	`from.id` must be a type object's id	`from.id` 必须是文字对象的 id
+@msg	`from.id` {id} is not a type object	`from.id` {id} 不是文字对象
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} 不是所检查的文字对象之一
+@msg	`from` must be {{id, byte}}	`from` 必须为 {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` 接受 id 和 byte，不接受 `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` 必须为 1 到 {MAX_SIMILAR} 之间的整数
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` 必须为数字，不能为 {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` 必须在 {min} 到 {max} pt 之间，不能为 {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` 必须为 1 到 {MAX_WORDS}
+@msg	`reference` must be a whole number from 0 to 8	`reference` 必须为 0 到 8 之间的整数
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` 必须小于 2^53，不能为 {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` 是图形组 `target` 所代表的唯一路径、线条或标签
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` 必须在 {_1} 到 {_2} pt 之间
+@msg	`words` must be a list of {{id, start, end}}	`words` 必须为 {{id, start, end}} 的列表
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` 必须为 {min} 到 {max} 之间的整数（实际为 {n}）
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` 必须为至少 0 的整数，不能为 {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` 必须在 0 到 {max} 之间，不能为 {n}
+@msg	`{name}` already carries the {_1} role	`{name}` 已具有 {_1} 角色
+@msg	`{name}` isn't a global or spot color	`{name}` 不是全局色或专色
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` 必须在 {_1} 到 {most} 之间
+@msg	a slice in the slices' descriptor has no bounds	切片描述中的一个切片没有边界
+@msg	a slice's bounds in the slices' descriptor aren't numbers	切片描述中切片的边界不是数字
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	切片的文本超过了 PSD 文件可容纳的 {MAX_SLICE_TEXT} 个字符
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	切片中的文本超过了可读取的 {MAX_TEXT} 个字符
+@msg	a word's `id` must be a type object's id	单词的 `id` 必须是文字对象的 id
+@msg	a word's `{k}` must be a whole number	单词的 `{k}` 必须为整数
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid 必须为 true 或 false
+@msg	an image is too large to draw	图像过大，无法绘制
+@msg	an image of {sw} × {sh} pixels is too large to resample	{sw} × {sh} 像素的图像过大，无法重新采样
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor 需要每条路径下方都有接缝填充组：请将其移至底部或删除
+@msg	cannot apply brush `{name}`: path has no stroke	无法应用画笔 `{name}`：路径没有描边
+@msg	could not decode image: {_1}	无法解码图像：{_1}
+@msg	duplicate attribute `{key}`	属性 `{key}` 重复
+@msg	duplicate expanded attribute `{key}`	展开后的属性 `{key}` 重复
+@msg	each of `words` must be {{id, start, end}}	`words` 中的每一项必须为 {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	`words` 中的每一项接受 id、start 和 end，不接受 `{k}`
+@msg	give `points` or `rect`, not both	`points` 与 `rect` 不能同时指定
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers 适用于以 layers: true 置入的 PSD 文件
+@msg	image is too large to draw	图像过大，无法绘制
+@msg	importSlices must be true or false	importSlices 必须为 true 或 false
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices：链接的 PSD 文件将作为平面图像置入；若要连同切片一起嵌入，请设置 link: false
+@msg	invalid 16-bit pixel buffer	16 位像素缓冲区无效
+@msg	invalid 8-bit pixel buffer	8 位像素缓冲区无效
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers：链接的 PSD 文件将作为平面图像置入；请省略 link 或设置 link: false
+@msg	missing `role`	缺少 `role`
+@msg	missing `swatch`	缺少 `swatch`
+@msg	mode must be replace or append	mode 必须为 replace 或 append
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs 的 `single` 会将画板写为一个 PDF 的页面；assets、layers 和 selection 的 `each` 则各写为一个 PDF
+@msg	preserveText writes type layers: it needs layers: true	preserveText 会写入文字图层：需要 layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect 为 [x, y, width, height]（单位：pt），宽和高必须大于 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	请选择未锁定且未隐藏的路径：文本、图像和符号实例不能具有折线角色
+@msg	slice {number} has no finite bounds and can't be written to PSD	切片 {number} 没有有限的边界，无法写入 PSD
+@msg	style `{style}` of `{family}` is not available	`{family}` 的样式 `{style}` 不可用
+@msg	the decoded samples don't fit the image	解码的样本无法放入图像
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	文档包含 {count} 个切片，超过了 PSD 文件可容纳的 {MAX_SLICES} 个
+@msg	the document it was dropped on was closed	放置到的文档已关闭
+@msg	the document it was dropped on was reverted	放置到的文档已还原
+@msg	the document was switched	文档已切换
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	文件包含 {_1} 个切片，超过了可读取的 {MAX_SLICES} 个
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	文件包含 {count} 个切片，超过了可读取的 {MAX_SLICES} 个
+@msg	the file is no longer loaded	文件已不再加载
+@msg	the image is too large to change	图像过大，无法更改
+@msg	the image is too large to draw	图像过大，无法绘制
+@msg	the image's size can't be read	无法读取图像的尺寸
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	图形组 {_1} 中的线条和标签具有不同的外观行：请传入 `aligned: true` 或它们的 id
+@msg	the slices are stored in version {v}, which isn't read	切片以版本 {v} 存储，无法读取
+@msg	the slices are too large for PSD (at most 4 GB)	切片对 PSD 而言过大（最多 4 GB）
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	切片描述包含未知类型的引用（{_1}）
+@msg	the slices' descriptor has a value of an unknown type ({_1})	切片描述包含未知类型的值（{_1}）
+@msg	the slices' descriptor has a version other than 16	切片描述的版本不是 16
+@msg	the slices' descriptor has no list of slices	切片描述中没有切片列表
+@msg	the slices' descriptor holds too many values	切片描述包含的值过多
+@msg	the slices' descriptor lists something other than a slice	切片描述中列出的不是切片
+@msg	the slices' descriptor nests too deep	切片描述嵌套过深
+@msg	through applies to scope "connected"	through 适用于范围 "connected"
+@msg	through must be an array of at most 4096 edge ids	through 必须是最多 4096 个边 id 的数组
+@msg	through: {id} is not an edge of {g}, or is given twice	through：{id} 不是 {g} 的边，或被重复指定
+@msg	too many in-scope namespace declarations	范围内的命名空间声明过多
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	未知角色 `{id}`：应为 cut、crease、partialCut 或 perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	未知角色 `{id}`：应为 cut、crease、partialCut、perforation 或 none
+@msg	words of {_1} overlap at byte {a}	{_1} 中的文字在字节 {a} 处重叠
+@msg	{_1} is not a type object	{_1} 不是文字对象
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} 不是 {_1} 文本中的词
+@msg	{label}: the clipping masks hide the selected art	{label}：剪切蒙版遮住了所选图稿
+@msg	{path}: invalid pixel buffer	{path}：像素缓冲区无效
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why}（{_1} 角色的色板；addon.packaging.setRoleSwatch 可选择其他色板）
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} 像素以 RGBA 格式占用 {rgba} 字节
+	Kaku #2	角2号
+	Kaku #3	角3号
+	Yonroku-ban	四六版
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	当“鼠标滚轮缩放”关闭时，按住 Cmd/Ctrl 滚动鼠标滚轮会使画布横向滚动。
+	List Installed Scripts	列出已安装的脚本
+	Units & Scale	单位与比例
+	Dimension Lines	尺寸线
+	Extension Lines	延伸线
+	Dimension Text	尺寸文字
+	Arrow Scale:	箭头比例：
+	Arrow Style:	箭头样式：
+	Extension:	延伸：
+	Hide Extension Lines	隐藏延伸线
+	Hide Units	隐藏单位
+	Line Type:	线型：
+	Line Weight:	线宽：
+	Load Variable Library	加载变量库
+shape	Open	打开
+	Japanese Postcard	日本明信片
+	Japanese Double Postcard	日本双折明信片
+	Japanese Envelope #3	日本信封 3 号
+	Japanese Envelope #4	日本信封 4 号
+@msg	image '{key}' has no pixels and was left out	图像 '{key}' 没有像素，已忽略
+@msg	not an RTF file: it doesn't start with {{\\rtf	不是 RTF 文件：不以 {{\\rtf 开头
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	未找到相似对象（不匹配旋转或镜像的副本）；请更改全局编辑选项后重试
+@msg	Script file writing is not available	无法写入脚本文件
+@msg	Script file dialogs are not available	无法使用脚本文件对话框
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	图形映射到平面：请使用拉伸或平面对象类型
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	未知的 OpenType 功能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom、aalt；前缀 - 表示关闭；swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom 和 aalt 可用 `tag=N` 指定替代字形编号，N 为 0 到 {_1}，如 `salt=2`）
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` 的面必须为 front 或 back
+	Brush Options	画笔选项
+	Clean Up	清理
+	Create Gradient Mesh	创建渐变网格
+	Create Object Mosaic	创建对象马赛克
+	Join our Discord	加入我们的 Discord
+	Join the Nodalia community on Discord (discord.gg/artcraft)	加入 Discord 上的 Nodalia 社区（discord.gg/artcraft）
+	New Layer	新建图层
+	New Sublayer	新建子图层
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia 的一部分。MIT OR Apache-2.0。字体：Source Sans 3、Inter、JetBrains Mono（OFL）。图标：Lucide（ISC）+ Pluma。
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia 的一部分。MIT OR Apache-2.0。字体：Source Sans 3、Inter、JetBrains Mono、Noto Sans SC（OFL）。图标：Lucide（ISC）+ Pluma。
+@msg	`in` must be [x, y]	`in` 必须为 [x, y]
+@msg	give `char` or `text`	请提供 `char` 或 `text`
+@msg	not a gradient mesh or mesh envelope	不是渐变网格或网格封套
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	未知的 OpenType 功能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom；前缀 - 表示关闭）
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	与其他半透明元素重叠的带画笔描边的挖空组会以 PDF 挖空组形式写入：其半透明元素会完全挖空其所覆盖的部分
+	Load All Styles	加载所有样式
+	Load Character Styles	加载字符样式
+	Load Paragraph Styles	加载段落样式
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	图形映射到平面：请选择平面或拉伸对象类型。
+	Nodalia Website	Nodalia 网站
+	Nodalia website	Nodalia 网站
+	Pluma on getnodalia.com	getnodalia.com 上的 Pluma
+	Devanagari	梵文天城体
+	Gurmukhi	果鲁穆奇文

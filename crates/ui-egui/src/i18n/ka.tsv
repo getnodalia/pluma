@@ -10616,3 +10616,56 @@ font-script	Japanese	იაპონური
 	Join our Discord	შემოგვიერთდით Discord-ზე
 	New Layer	ახალი შრე
 	Nodalia Website	Nodalia-ის ვებსაიტი
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	მსგავსი ობიექტები ვერ მოიძებნა (ბრუნული ან არეკლილი ასლები არ ემთხვევა); შეცვალეთ გლობალური რედაქტირების პარამეტრები და სცადეთ ხელახლა
+@msg	`fontAxes` must be an object of axis tags and values, such as {"wght"}	`fontAxes` უნდა იყოს ობიექტი ღერძის თეგებითა და მნიშვნელობებით, მაგალითად {"wght"}
+@msg	`items` is a list of {kind, item}	`items` არის სია {kind, item}-ით
+@msg	`items` must be a list of {id, points}	`items` უნდა იყოს სია {id, points}-ით
+@msg	`items` must be an array of {id, anchors}	`items` უნდა იყოს მასივი {id, anchors}-ით
+@msg	artboardLayout must be {layout?, columns?, spacing?, rightToLeft?}	artboardLayout უნდა იყოს {layout?, columns?, spacing?, rightToLeft?}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` ფარდობითი გზაა: მიუთითეთ `base`, ან აბსოლუტური გზა
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი ვერ იკითხება: {e}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილის `{path}` ბმული არ გამოიყენება: {r}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` აღემატება {MAX_GRAPH_DATA_FILE} ბაიტს
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` იძლევა გრაფიკის მნიშვნელობას, რომელიც {MAX_GRAPH_CSV} ბაიტზე გრძელია
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	ხაზი {line}, სვეტი {column}: გრაფიკის მონაცემთა ფაილები სულ {MAX_GRAPH_FILES_TOTAL} ბაიტზე მეტს შეიცავს
+@msg	`base` is empty	`base` ცარიელია
+@msg	each format is an object {format, scale?, suffix?}	ყოველი ფორმატი არის ობიექტი {format, scale?, suffix?}
+@msg	each of `fonts` is {family, style?}; 1 to 1000 of them	`fonts`-ის ყოველი ელემენტი არის {family, style?}; მათგან 1-დან 1000-მდე
+@msg	each of `items` is {kind, item}	`items`-ის ყოველი ელემენტი არის {kind, item}
+@msg	files must be {name, dataBase64}	ფაილები უნდა იყოს {name, dataBase64}
+@msg	give `matches`: [{kind, name, target}]	მიუთითეთ `matches`: [{kind, name, target}]
+@msg	give the settings to change, e.g. {"formats"}]}	მიუთითეთ შესაცვლელი პარამეტრები, მაგალითად {"formats"}]}
+@msg	give {key, value} or {values}	მიუთითეთ {key, value} ან {values}
+@msg	missing `map` (rows [{from, to}] or {current})	აკლია `map` (მწკრივები [{from, to}] ან {current})
+@msg	quotes must be {double?, single?}	quotes უნდა იყოს {double?, single?}
+@msg	text must be {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}	text უნდა იყოს {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}
+@msg	textureImage: give {path} or {name, dataBase64} of an image file, or a texture as effect.list gives it	textureImage: მიუთითეთ {path} ან {name, dataBase64} სურათის ფაილისთვის, ან ტექსტურა, როგორც effect.list გვაძლევს
+@msg	this is a binary DXF file, which can't be read: save it from the CAD app as an ASCII DXF and open that	ეს ორობითი DXF ფაილია, რომლის წაკითხვა შეუძლებელია: შეინახეთ CAD პროგრამიდან ASCII DXF-ად და გახსენით ის
+@msg	{saving} failed: {e}	{saving} ვერ შესრულდა: {e}
+@msg	Script file writing is not available	სკრიპტის ფაილის ჩაწერა მიუწვდომელია
+@msg	Script file dialogs are not available	სკრიპტის ფაილის დიალოგები მიუწვდომელია
+@msg	not an RTF file: it doesn't start with {\\rtf	ეს არ არის RTF ფაილი: ის არ იწყება {\\rtf-ით
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	გრაფიკა სიბრტყის წახნაგებზე ნაპროეცირდება: გამოიყენეთ ობიექტის ტიპი ექსტრუზია ან სიბრტყე
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	უცნობი OpenType ფუნქცია `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; პრეფიქსი - გამორთვისთვის; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom და aalt იღებს ალტერნატივის ნომერს როგორც `tag=N`, სადაც N არის 0-დან {_1}-მდე, მაგალითად `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` წახნაგი უნდა იყოს front ან back
+	Brush Options	ბრუშის პარამეტრები
+	Clean Up	გასუფთავება
+	Create Gradient Mesh	გრადიენტის ბადის შექმნა
+	Create Object Mosaic	ობიექტის მოზაიკის შექმნა
+	Join the Nodalia community on Discord (discord.gg/artcraft)	შემოუერთდით Nodalia-ს საზოგადოებას Discord-ზე (discord.gg/artcraft)
+	New Sublayer	ახალი ქვეფენა
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia-ს ნაწილი. MIT OR Apache-2.0. შრიფტები: Source Sans 3, Inter, JetBrains Mono (OFL). ხატულები: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia-ს ნაწილი. MIT OR Apache-2.0. შრიფტები: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). ხატულები: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` უნდა იყოს [x, y]
+@msg	give `char` or `text`	მიუთითეთ `char` ან `text`
+@msg	not a gradient mesh or mesh envelope	არ არის გრადიენტის ბადე ან ბადის გარსი
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	უცნობი OpenType ფუნქცია `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; პრეფიქსი - გამორთვისთვის)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	knockout ჯგუფები ბრუშის ხაზებით სხვა გამჭვირვალე ელემენტებზე იწერება PDF knockout ჯგუფებად: მათი გამჭვირვალე ელემენტები მთლიანად შლიან იმას, რასაც ფარავენ
+	Load All Styles	ყველა სტილის ჩატვირთვა
+	Load Character Styles	სიმბოლოს სტილების ჩატვირთვა
+	Load Paragraph Styles	აბზაცის სტილების ჩატვირთვა
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	გრაფიკა სიბრტყის წახნაგებზე ნაპროეცირდება: აირჩიეთ ობიექტის ტიპი სიბრტყე ან ექსტრუზია
+	Nodalia website	Nodalia-ს ვებსაიტი
+	Pluma on getnodalia.com	Pluma getnodalia.com-ზე
+	Devanagari	დევანაგარი
+	Gurmukhi	გურმუხი

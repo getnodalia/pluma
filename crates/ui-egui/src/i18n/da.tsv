@@ -10449,3 +10449,231 @@ breakText	Glyphs	Glyffer
 	Join our Discord	Deltag i vores Discord
 	New Layer	Nyt lag
 	Nodalia Website	Nodalia-websted
+	Add as Single Graphic	Tilføj som enkelt grafik
+	Expand as Wireframes	Udvid som trådmodeller
+	Add art with Add as Single Graphic, or drop art here.	Tilføj illustration med Tilføj som enkelt grafik, eller slip illustrationen her.
+	Face	Flade
+	Line Gap	Linjemellemrum
+	Manage Profiles	Administrér profiler
+	Mapped graphics	Tilknyttede grafikker
+	Materials	Materialer
+	NEW DOCUMENT PROFILES	PROFILER TIL NYT DOKUMENT
+	Pick a graphic above to map it onto the object.	Vælg en grafik ovenfor for at tilknytte den til objektet.
+	Remove Graphic	Fjern grafik
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Erstat de valgte 3D-objekter med kanterne af deres flader som optegnede stier.
+	Select a 3D object to map the graphic onto it.	Vælg et 3D-objekt for at tilknytte grafikken til det.
+	The selected objects have different graphics.	De valgte objekter har forskellige grafikker.
+	Word Gap	Mellemrum mellem ord
+	Drop Script Engine	Smid skriptmotor
+	Edit Paragraph Style	Redigér afsnitsstil
+	Edit Profile	Redigér profil
+	List Script Engines	Vis skriptmotorer
+	Map Graphic	Tilknyt grafik
+	Move Object on Path	Flyt objekt på sti
+	New Document Profiles	Nye dokumentprofiler
+	Reset Profile	Nulstil profil
+	Select Object on Path	Vælg objekt på sti
+	Weather Icons	Vejrikoner
+@msg	`{k}` isn't an export setting: {_1}	`{k}` er ikke en eksportindstilling: {_1}
+@msg	composer must be "singleLine" or "everyLine"	composer skal være "singleLine" eller "everyLine"
+@msg	no such artboard {v}	ingen sådan tegneflade {v}
+@msg	sort `{x}`: name, kind or status	sortering `{x}`: name, kind eller status
+@msg	variable `{name}` has no `trait`	variablen `{name}` har ingen `trait`
+@msg	{k} has control characters{_1}	{k} indeholder styretegn{_1}
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	knockout-grupper med for mange overlappende gennemsigtige elementer skrives som PDF-knockout-grupper: deres gennemsigtige elementer udsletter fuldt det, de dækker
+	Automatic Plane Positioning	Automatisk planpositionering
+	Emboss	Prægning
+	Hard Shadow	Hård skygge
+	Heavy Blur	Kraftig sløring
+	Rough Edges	Ujævne kanter
+	Soft Blur	Blød sløring
+	Soft Shadow	Blød skygge
+	Thicken	Forstærk
+	Anchor Point of Perspective Artwork	Ankerpunkt for perspektivillustration
+	Intersection of Gridlines	Skæringspunkt for gitterlinjer
+	Set Panel View	Angiv panelvisning
+	Neon & Glow	Neon og glød
+	Show Hidden Panels at Edge	Vis skjulte paneler ved kanten
+	Glyph Categories	Glyfkategorier
+	Import Metadata Template…	Importér metadataskabelon…
+	Metadata Templates	Metadataskabeloner
+	PSD Info	PSD-oplysninger
+	Convert Layers to Objects	Konvertér lag til objekter
+	Flatten Layers to a Single Image	Flad lag ud til ét billede
+	Import Hidden Layers	Importér skjulte lag
+	Import Slices	Importér udsnit
+	Limit to Library	Begræns til bibliotek
+	PSD Import Options	PSD-importindstillinger
+	Pick from Swatches	Vælg fra farveprøver
+	Place PSD	Placér PSD
+@msg	`baseAlong` must be one of x, y	`baseAlong` skal være en af x, y
+@msg	`family` is required	`family` er påkrævet
+@msg	`family` must be a string	`family` skal være en streng
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` ligger efter slutningen af teksten i {id}
+@msg	`from.byte` must be a whole number	`from.byte` skal være et helt tal
+@msg	`from.id` must be a type object's id	`from.id` skal være id'et for et tekstobjekt
+@msg	`from.id` {id} is not a type object	`from.id` {id} er ikke et tekstobjekt
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} er ikke et af de kontrollerede tekstobjekter
+@msg	`from` must be {{id, byte}}	`from` skal være {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` tager id og byte, ikke `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` skal være et helt tal fra 1 til {MAX_SIMILAR}
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` skal være et tal, ikke {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` skal være fra {min} til {max} pt, ikke {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` skal være 1 til {MAX_WORDS}
+@msg	`reference` must be a whole number from 0 to 8	`reference` skal være et helt tal fra 0 til 8
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` skal være under 2^53, ikke {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` er den eneste sti, linje eller etiket, som gruppen `target` står for
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` skal være fra {_1} til {_2} pt
+@msg	`words` must be a list of {{id, start, end}}	`words` skal være en liste med {{id, start, end}}
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` skal være et helt tal mellem {min} og {max} (fik {n})
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` skal være et helt tal på mindst 0, ikke {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` skal være fra 0 til {max}, ikke {n}
+@msg	`{name}` already carries the {_1} role	`{name}` har allerede rollen {_1}
+@msg	`{name}` isn't a global or spot color	`{name}` er ikke en global farve eller en spotfarve
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` skal være fra {_1} til {most}
+@msg	a slice in the slices' descriptor has no bounds	et udsnit i udsnitsbeskrivelsen har ingen grænser
+@msg	a slice's bounds in the slices' descriptor aren't numbers	et udsnits grænser i udsnitsbeskrivelsen er ikke tal
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	et udsnits tekst har flere end de {MAX_SLICE_TEXT} tegn, som en PSD-fil kan rumme
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	en tekst i udsnittene har flere end de {MAX_TEXT} læste tegn
+@msg	a word's `id` must be a type object's id	et ords `id` skal være id'et for et tekstobjekt
+@msg	a word's `{k}` must be a whole number	et ords `{k}` skal være et helt tal
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid skal være true eller false
+@msg	an image is too large to draw	et billede er for stort til at tegne
+@msg	an image of {sw} × {sh} pixels is too large to resample	et billede på {sw} × {sh} pixels er for stort til at omsample
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor kræver gruppen med sømfyldninger under hver sti: flyt den nederst eller slet den
+@msg	cannot apply brush `{name}`: path has no stroke	kan ikke anvende pensel `{name}`: stien har ingen streg
+@msg	could not decode image: {_1}	billedet kunne ikke afkodes: {_1}
+@msg	duplicate attribute `{key}`	dobbelt attribut `{key}`
+@msg	duplicate expanded attribute `{key}`	dobbelt udvidet attribut `{key}`
+@msg	each of `words` must be {{id, start, end}}	hver af `words` skal være {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	hver af `words` tager id, start og end, ikke `{k}`
+@msg	give `points` or `rect`, not both	angiv `points` eller `rect`, ikke begge
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers gælder for en PSD-fil placeret med layers: true
+@msg	image is too large to draw	billedet er for stort til at tegne
+@msg	importSlices must be true or false	importSlices skal være true eller false
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: en tilknyttet PSD-fil placeres som sit fladtrykte billede; angiv link: false for at indlejre den med dens udsnit
+@msg	invalid 16-bit pixel buffer	ugyldig 16-bit pixelbuffer
+@msg	invalid 8-bit pixel buffer	ugyldig 8-bit pixelbuffer
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: en tilknyttet PSD-fil placeres som sit fladtrykte billede; udelad link eller angiv link: false
+@msg	missing `role`	mangler `role`
+@msg	missing `swatch`	mangler `swatch`
+@msg	mode must be replace or append	mode skal være replace eller append
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` skriver tegnefladerne som sider i én PDF; assets, layers og selection `each` skriver én PDF hver
+@msg	preserveText writes type layers: it needs layers: true	preserveText skriver tekstlag: det kræver layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect er [x, y, width, height] i punkter, med en bredde og en højde over 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	vælg en sti, der hverken er låst eller skjult: tekst, billeder og symbolforekomster kan ikke have en foldelinjerolle
+@msg	slice {number} has no finite bounds and can't be written to PSD	udsnit {number} har ingen endelige grænser og kan ikke skrives til PSD
+@msg	style `{style}` of `{family}` is not available	typografien `{style}` i `{family}` er ikke tilgængelig
+@msg	the decoded samples don't fit the image	de afkodede samples passer ikke til billedet
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	dokumentet har {count} udsnit, flere end de {MAX_SLICES} en PSD-fil kan rumme
+@msg	the document it was dropped on was closed	dokumentet, det blev sluppet på, blev lukket
+@msg	the document it was dropped on was reverted	dokumentet, det blev sluppet på, blev gendannet
+@msg	the document was switched	dokumentet blev skiftet
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	filen har {_1} udsnit, flere end de {MAX_SLICES} læst
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	filen har {count} udsnit, flere end de {MAX_SLICES} læst
+@msg	the file is no longer loaded	filen er ikke længere indlæst
+@msg	the image is too large to change	billedet er for stort til at ændre
+@msg	the image is too large to draw	billedet er for stort til at tegne
+@msg	the image's size can't be read	billedets størrelse kan ikke læses
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	linjerne og etiketterne i graf-gruppen {_1} har forskellige udseende-rækker: angiv `aligned: true` eller deres id'er
+@msg	the slices are stored in version {v}, which isn't read	udsnittene er gemt i version {v}, som ikke læses
+@msg	the slices are too large for PSD (at most 4 GB)	udsnittene er for store til PSD (højst 4 GB)
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	udsnitsbeskrivelsen har en reference af ukendt type ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	udsnitsbeskrivelsen har en værdi af ukendt type ({_1})
+@msg	the slices' descriptor has a version other than 16	udsnitsbeskrivelsen har en anden version end 16
+@msg	the slices' descriptor has no list of slices	udsnitsbeskrivelsen har ingen liste over udsnit
+@msg	the slices' descriptor holds too many values	udsnitsbeskrivelsen indeholder for mange værdier
+@msg	the slices' descriptor lists something other than a slice	udsnitsbeskrivelsen angiver noget andet end et udsnit
+@msg	the slices' descriptor nests too deep	udsnitsbeskrivelsen er indlejret for dybt
+@msg	through applies to scope "connected"	through gælder for omfanget "connected"
+@msg	through must be an array of at most 4096 edge ids	through skal være et array med højst 4096 kant-id'er
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} er ikke en kant i {g}, eller den er angivet to gange
+@msg	too many in-scope namespace declarations	for mange navneområdedeklarationer i omfanget
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	ukendt rolle `{id}`: cut, crease, partialCut eller perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	ukendt rolle `{id}`: cut, crease, partialCut, perforation eller none
+@msg	words of {_1} overlap at byte {a}	ord i {_1} overlapper ved byte {a}
+@msg	{_1} is not a type object	{_1} er ikke et tekstobjekt
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} er ikke et ord i teksten i {_1}
+@msg	{label}: the clipping masks hide the selected art	{label}: udklipsmaskerne skjuler den valgte kunst
+@msg	{path}: invalid pixel buffer	{path}: ugyldig pixelbuffer
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} (farveprøven for rollen {_1}; addon.packaging.setRoleSwatch vælger en anden)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} pixels fylder {rgba} bytes som RGBA
+@msg	ppi can't be more than {max} for this image	ppi kan ikke være mere end {max} for dette billede
+@msg	trim keeps the image's pixels as they are: leave out ppi	trim beholder billedets pixels, som de er: udelad ppi
+	Kaku #2	Kaku #2
+	Kaku #3	Kaku #3
+	Yonroku-ban	Yonroku-ban
+digits	Hindi	Hindi-cifre
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Når zoom med musehjul er slået fra, scroller musehjulet med Cmd/Ctrl holdt nede lærredet vandret.
+	List Installed Scripts	Vis installerede scripts
+	Units & Scale	Enheder og skala
+	Dimension Lines	Målelinjer
+	Extension Lines	Hjælpelinjer
+	Dimension Text	Måltekst
+	Arrow Scale:	Pilskala:
+	Arrow Style:	Pilstil:
+	Extension:	Forlængelse:
+	Hide Extension Lines	Skjul hjælpelinjer
+	Hide Units	Skjul enheder
+	Line Type:	Linjetype:
+	Line Weight:	Linjetykkelse:
+	Load Variable Library	Indlæs variabelbibliotek
+shape	Open	Åbn
+font-script	Japanese	Japansk
+	Japanese Postcard	Japansk postkort
+	Japanese Double Postcard	Japansk dobbelt postkort
+	Japanese Envelope #3	Japansk kuvert nr. 3
+	Japanese Envelope #4	Japansk kuvert nr. 4
+@msg	image '{key}' has no pixels and was left out	billedet '{key}' har ingen pixels og blev udeladt
+@msg	`fontAxes` must be an object of axis tags and values, such as {"wght"}	`fontAxes` skal være et objekt med aksekoder og værdier, fx {"wght"}
+@msg	`items` is a list of {kind, item}	`items` er en liste med {kind, item}
+@msg	`items` must be a list of {id, points}	`items` skal være en liste med {id, points}
+@msg	`items` must be an array of {id, anchors}	`items` skal være et array med {id, anchors}
+@msg	artboardLayout must be {layout?, columns?, spacing?, rightToLeft?}	artboardLayout skal være {layout?, columns?, spacing?, rightToLeft?}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	linje {line}, kolonne {column}: graf-datafilen `{path}` for `{var}` er en relativ sti; angiv `base` eller en absolut sti
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	linje {line}, kolonne {column}: graf-datafilen for `{var}` kan ikke læses: {e}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	linje {line}, kolonne {column}: graf-datafilen `{path}` for `{var}` følges ikke: {r}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	linje {line}, kolonne {column}: graf-datafilen `{path}` for `{var}` er større end {MAX_GRAPH_DATA_FILE} bytes
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	linje {line}, kolonne {column}: graf-datafilen `{path}` for `{var}` giver en grafværdi, der er længere end {MAX_GRAPH_CSV} bytes
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	linje {line}, kolonne {column}: graf-datafilerne indeholder i alt mere end {MAX_GRAPH_FILES_TOTAL} bytes
+@msg	`base` is empty	`base` er tom
+@msg	each format is an object {format, scale?, suffix?}	hvert format er et objekt {format, scale?, suffix?}
+@msg	each of `fonts` is {family, style?}; 1 to 1000 of them	hver af `fonts` er {family, style?}; 1 til 1000 af dem
+@msg	each of `items` is {kind, item}	hver af `items` er {kind, item}
+@msg	files must be {name, dataBase64}	filer skal være {name, dataBase64}
+@msg	give `matches`: [{kind, name, target}]	angiv `matches`: [{kind, name, target}]
+@msg	give the settings to change, e.g. {"formats"}]}	angiv de indstillinger, der skal ændres, fx {"formats"}]}
+@msg	give {key, value} or {values}	angiv {key, value} eller {values}
+@msg	missing `map` (rows [{from, to}] or {current})	mangler `map` (rækker [{from, to}] eller {current})
+@msg	quotes must be {double?, single?}	citationstegn skal være {double?, single?}
+@msg	text must be {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}	text skal være {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}
+@msg	textureImage: give {path} or {name, dataBase64} of an image file, or a texture as effect.list gives it	textureImage: angiv {path} eller {name, dataBase64} for en billedfil, eller en tekstur som effect.list returnerer den
+@msg	this is a binary DXF file, which can't be read: save it from the CAD app as an ASCII DXF and open that	dette er en binær DXF-fil, som ikke kan læses: gem den fra CAD-programmet som ASCII-DXF og åbn den
+@msg	{saving} failed: {e}	{saving} mislykkedes: {e}
+@msg	Script file writing is not available	Skrivning af scriptfiler er ikke tilgængelig
+@msg	Script file dialogs are not available	Dialoger for scriptfiler er ikke tilgængelige
+@msg	not an RTF file: it doesn't start with {\\rtf	ikke en RTF-fil: den starter ikke med {\\rtf
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	Grafik knyttes til plane flader: brug objekttypen Ekstruder eller Plan
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	ukendt OpenType-funktion `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; præfiks - for at slå fra; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom og aalt tager et alternativs nummer som `tag=N` med N fra 0 til {_1}, fx `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}`-siden skal være front eller back
+	Brush Options	Pensel-indstillinger
+	Clean Up	Ryd op
+	Create Gradient Mesh	Opret gradientmesh
+	Create Object Mosaic	Opret objektmosaik
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Deltag i Nodalia-fællesskabet på Discord (discord.gg/artcraft)
+	New Sublayer	Nyt undelag
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Del af Nodalia. MIT OR Apache-2.0. Skrifttyper: Source Sans 3, Inter, JetBrains Mono (OFL). Ikoner: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Del af Nodalia. MIT OR Apache-2.0. Skrifttyper: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Ikoner: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` skal være [x, y]
+@msg	give `char` or `text`	angiv `char` eller `text`
+@msg	not a gradient mesh or mesh envelope	hverken gradientmesh eller mesh-indhylling
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	ukendt OpenType-funktion `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; præfiks - for at slå fra)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	knockout-grupper med penselstreger over andre gennemsigtige elementer skrives som PDF-knockout-grupper: deres gennemsigtige elementer udsletter fuldt det, de dækker
+	Load All Styles	Indlæs alle typografier
+	Load Character Styles	Indlæs tegnstile
+	Load Paragraph Styles	Indlæs afsnitsstile
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Grafik kan knyttes til plane flader: vælg objekttypen Plan eller Ekstruder.
+	Nodalia website	Nodalia-websted
+	Pluma on getnodalia.com	Pluma på getnodalia.com
+	Devanagari	Devanagari
+	Gurmukhi	Gurmukhi

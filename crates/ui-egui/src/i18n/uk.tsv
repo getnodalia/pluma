@@ -10298,3 +10298,379 @@ effect	Regular	Звичайний
 	Join our Discord	Приєднуйтесь до нашого Discord
 	New Layer	Новий шар
 	Nodalia Website	Вебсайт Nodalia
+	Reset Automation	Скинути автоматизацію
+	Reset Essentials Classic	Скинути «Основне (класичне)»
+	Reset Layout	Скинути макет
+	Reset Painting	Скинути малювання
+	Reset Printing and Proofing	Скинути друк і пробний друк
+	Reset Tracing	Скинути трасування
+	Reset Typography	Скинути типографіку
+	Reset Web	Скинути веб
+	Graphic Styles (4)	Графічні стилі (4)
+	1 Layer	1 шар
+	▾ Default Actions	▾ Типові дії
+	Artboard Options: edit with the Artboard tool	Параметри монтажної області: редагуйте інструментом «Монтажна область»
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Nodalia Design (MIT).	Частина Nodalia. MIT OR Apache-2.0. Шрифти: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Значки: Nodalia Design (MIT).
+	RECENT (1)	ОСТАННІ (1)
+	Differences from [Default]:	Відмінності від [За замовчуванням]:
+	Differences from Pluma Default:	Відмінності від стандартного Pluma:
+	Current Colors (0)	Поточні кольори (0)
+	Color Table (4 colors)	Таблиця кольорів (4 кольори)
+	High Quality Print	Друк високої якості
+	[High Quality Print]	[Друк високої якості]
+	Press Quality	Якість для друкарні
+	[Press Quality]	[Якість друкарні]
+	Smallest File Size	Найменший розмір файлу
+	[Smallest File Size]	[Найменший розмір файлу]
+	PDF/X-1a:2001	PDF/X-1a:2001
+	[PDF/X-1a:2001]	[PDF/X-1a:2001]
+	PDF/X-3:2002	PDF/X-3:2002
+	[PDF/X-3:2002]	[PDF/X-3:2002]
+	PDF/X-4:2010	PDF/X-4:2010
+	[PDF/X-4:2010]	[PDF/X-4:2010]
+	Selected Styles Only (0)	Лише вибрані стилі (0)
+	Selected Swatches Only (0)	Лише вибрані зразки (0)
+	Spot Colors (0)	Спотові кольори (0)
+	[Pluma Default]	[Pluma за замовчуванням]
+	Create PDF layers from top-level layers	Створити шари PDF з верхніх шарів
+	Scale X	Масштаб X
+	Scale X:	Масштаб X:
+	Scale Y	Масштаб Y
+	Scale Y:	Масштаб Y:
+	Drag art, colors and text styles here to reuse them across documents. Libraries are stored on this machine — no account required.	Перетягніть сюди ілюстрації, кольори та стилі тексту, щоб повторно використовувати їх у різних документах. Бібліотеки зберігаються на цьому комп'ютері — обліковий запис не потрібен.
+@msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), which can't be opened yet: save it as PDF, PDF-compatible .ai or SVG	це файл PostScript (.ai, збережений у старішому форматі або без сумісності з PDF, чи файл EPS), який поки що не можна відкрити: збережіть його як PDF, сумісний з PDF .ai, або SVG
+@msg	this kind of brush has no options dialog yet	для цього виду пензлів ще немає діалогу параметрів
+	[High Resolution]	[Висока роздільна здатність]
+	[Medium Resolution]	[Середня роздільна здатність]
+	[Low Resolution]	[Низька роздільна здатність]
+	Art and Bright Colors	Ілюстрація та яскраві кольори
+	Dot Gain 15%	Збільшення точки 15%
+	Expand 1 Selected	Розгорнути 1 вибране
+	Expand Object	Розгорнути об'єкт
+	Phone 375×812	Телефон 375×812
+	Photo Low Fidelity	Фото, низька точність
+	Print & Proof	Друк та пробний друк
+	Printing & Proofing	Друк і пробний друк
+	Restricted Colors	Обмежені кольори
+	Simplified Chinese	Спрощена китайська
+	Tablet 1024×768	Планшет 1024×768
+	Video 1920×1080	Відео 1920×1080
+	Video 3840×2160	Відео 3840×2160
+	Web 1280×720	Веб 1280×720
+@msg	give corners of the path: anchors between two straight sides	вкажіть кути контуру: опорні точки між двома прямими сторонами
+	Include All Subdirectories	Включити всі підкаталоги
+	Override Action "Open" Commands	Перевизначити команди дії «Відкрити»
+	Override Action "Export" Commands	Перевизначити команди дії «Експорт»
+	Stop on Errors	Зупиняти у разі помилок
+	Save and Close	Зберегти та закрити
+	Play:	Відтворити:
+	Add as Single Graphic	Додати як одну графіку
+	Expand as Wireframes	Розгорнути як каркаси
+	Add art with Add as Single Graphic, or drop art here.	Додайте ілюстрацію командою «Додати як одну графіку» або перетягніть її сюди.
+	Face	Грань
+	Line Gap	Міжрядковий проміжок
+	Manage Profiles	Керувати профілями
+	Mapped graphics	Призначена графіка
+	Materials	Матеріали
+	NEW DOCUMENT PROFILES	ПРОФІЛІ НОВИХ ДОКУМЕНТІВ
+	Pick a graphic above to map it onto the object.	Виберіть графіку вище, щоб призначити її об'єкту.
+	Remove Graphic	Видалити графіку
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Замінити вибрані 3D-об'єкти ребрами їхніх граней як контурними лініями.
+	Select a 3D object to map the graphic onto it.	Виберіть 3D-об'єкт, щоб призначити йому графіку.
+	The selected objects have different graphics.	У вибраних об'єктів різна графіка.
+	Word Gap	Міжсловний проміжок
+	Drop Script Engine	Вилучити рушій сценаріїв
+	Edit Paragraph Style	Редагувати стиль абзацу
+	Edit Profile	Редагувати профіль
+	List Script Engines	Список рушіїв сценаріїв
+	Map Graphic	Призначити графіку
+	Move Object on Path	Перемістити об'єкт по контуру
+	New Document Profiles	Профілі нових документів
+	Reset Profile	Скинути профіль
+	Select Object on Path	Вибрати об'єкт на контурі
+	Weather Icons	Погодні значки
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` має бути об'єктом із мітками осей і значеннями, наприклад {{"wght": 650}}
+@msg	`index` must be a whole number	`index` має бути цілим числом
+@msg	`items` is a list of {{kind, item}}	`items` — це список {{kind, item}}
+@msg	`items` must be a list of {{id, points}}	`items` має бути списком {{id, points}}
+@msg	`items` must be an array of {{id, anchors}}	`items` має бути масивом {{id, anchors}}
+@msg	angle and roundness must be finite	кут і округлення мають бути скінченними
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout має бути {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	стовпець {column}: `{cell}` — це стовпець `%` файлів даних графіка, які не читаються
+@msg	composer must be "singleLine" or "everyLine"	composer має бути "singleLine" або "everyLine"
+@msg	each format is an object {{format, scale?, suffix?}}	кожен формат — об'єкт {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	кожен елемент `fonts` — {{family, style?}}; від 1 до 1000 з них
+@msg	each of `items` is {{kind, item}}	кожен елемент `items` — {{kind, item}}
+@msg	files must be {{name, dataBase64}}	files має бути {{name, dataBase64}}
+@msg	give `matches`: [{{kind, name, target}}]	вкажіть `matches`: [{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	вкажіть параметри для зміни, наприклад {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	вкажіть {{key, value}} або {{values}}
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	бракує `map` (рядки [{{from, to}}] або {{current: new}})
+@msg	quotes must be {{double?, single?}}	quotes має бути {{double?, single?}}
+@msg	select a compound shape	виберіть складену фігуру
+@msg	select members of a compound shape	виберіть частини складеної фігури
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text має бути {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: вкажіть {{path}} або {{name, dataBase64}} файлу зображення чи текстуру, як її подає effect.list
+@msg	{k} has control characters{_1}	{k} містить керівні символи{_1}
+@msg	`style` must be "pencil" or "brush", not {v}	`style` має бути "pencil" або "brush", а не {v}
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` виконується окремо, а не як крок пакета
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	групи knockout із великою кількістю перекритих напівпрозорих елементів записуються як групи knockout PDF: їхні напівпрозорі елементи повністю вирізають те, що перекривають
+@msg	no pattern `{pat}`	немає шаблону `{pat}`
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: нічого не вилучено
+@msg	the plug-in store can't be locked	сховище модулів неможливо заблокувати
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: нічого не встановлено
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} має бути true або false, а не {v}
+	Automatic Plane Positioning	Автоматичне позиціонування площини
+	Hard Shadow	Жорстка тінь
+	Heavy Blur	Сильне розмиття
+	Rough Edges	Нерівні краї
+	Soft Blur	М'яке розмиття
+	Soft Shadow	М'яка тінь
+	Thicken	Потовщити
+	Thin	Витончити
+	Anchor Point of Perspective Artwork	Опорна точка перспективної ілюстрації
+	Intersection of Gridlines	Перетин ліній сітки
+@msg	`artboard` must be a whole number	`artboard` має бути цілим числом
+@msg	`artboard` must be an artboard's index	`artboard` має бути індексом монтажної області
+@msg	`artboards` must contain whole numbers	`artboards` має містити цілі числа
+@msg	`glyphForm` must be one of {_1}	`glyphForm` має бути одним із {_1}
+@msg	`index` must be the index of an applied SVG filter	`index` має бути індексом застосованого SVG-фільтра
+@msg	`{key}` must be a list of artboard indices	`{key}` має бути списком індексів монтажних областей
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` має бути непорожнім списком індексів монтажних областей
+@msg	`{key}` must be from 0 to {max} pt	`{key}` має бути від 0 до {max} пт
+@msg	`{key}` must contain whole numbers	`{key}` має містити цілі числа
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` не є параметром експорту: {_1}, openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	документ містить щонайбільше {_1} SVG-фільтрів, а застосування фільтра за замовчуванням додає його
+@msg	a new document has no artboard	у новому документі немає монтажної області
+@msg	can't open `{_1}`: not a PDF	не вдається відкрити `{_1}`: це не PDF
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages не можна використовувати з textAs: outlines: пов'язані сторінки показують власний тип файлу
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages не може відкрити файл із паролем: пов'язані сторінки читаються знову без нього
+@msg	linkPages must be true or false	linkPages має бути true або false
+@msg	linkPages needs the file's path: linked pages are read from it	для linkPages потрібен шлях до файлу: пов'язані сторінки читаються з нього
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` більший за {_1} МБ
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` не є PDF або сумісним з PDF файлом .ai
+@msg	no selected object fits on the sheet	жоден вибраний об'єкт не вміщується на аркуш
+@msg	select at most {MAX_SHAPES} objects to nest	виберіть не більше {MAX_SHAPES} об'єктів для вкладання
+@msg	sort `{x}`: name, kind, status or size	сортування `{x}`: name, kind, status або size
+@msg	the margin leaves no room on the sheet	поля не залишають місця на аркуші
+@msg	the selection has nothing to nest	у виділенні немає чого вкладати
+@msg	the {_1} file holds no records	файл {_1} не містить записів
+@msg	the {_1} header is damaged	заголовок {_1} пошкоджено
+@msg	there is no artboard for the sheet	для аркуша немає монтажної області
+@msg	there is no artboard {i}	немає монтажної області {i}
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} — фільтр SVG за замовчуванням, і в документі немає його копії для вилучення
+@msg	`{key}` must be a number from 0 to 1	`{key}` має бути числом від 0 до 1
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	набір даних `{name}` містить значення графіка для `{var}` з {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	набір даних `{name}` містить значення графіка для `{var}` без рядків або серій
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	набір даних `{name}` містить значення зображення для `{var}`, яке не є абсолютним шляхом до файлу
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	набір даних `{set}` містить значення графіка для `{var}` довше {MAX_GRAPH_CSV} байтів
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	набір даних `{set}` містить значення графіка для `{var}` з {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	набір даних `{set}` містить значення для `{_1}`, яке не є {what}
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	набір даних `{set}` містить значення для `{var}`, яке не є елементом `data` графіка
+@msg	match applies only with scope {scopes}	match застосовується лише з областю {scopes}
+@msg	match must be a paint as the document stores it	match має бути заливкою у тому вигляді, як її зберігає документ
+@msg	scope applies to a click: leave out points	scope застосовується до клацання: вилучіть points
+@msg	scope must be "one", "connected" or "samePaint"	scope має бути "one", "connected" або "samePaint"
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	змінна `{_1}` починається або закінчується пробілом чи містить керівний символ, що бібліотека змінних не може зберігати
+	Set Panel View	Установити вигляд панелі
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` — це swatches, graphicStyles або symbols
+@msg	`showImportOptions` must be true or false	`showImportOptions` має бути true або false
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` — число до 1 (нижче 0: до початку відкритого контуру)
+@msg	the character at byte {start} is not drawn: it falls before its path's start	символ у байті {start} не малюється: він опиняється перед початком контуру
+@msg	unknown `by` "{name}": expected one of {_1}	невідоме значення `by` "{name}": очікувалося одне з {_1}
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} — одне з {ERASER_MODES}, а не `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} — одне з {ERASER_MODES}, а не {other}
+@msg	{var_key} must be 0 or more	{var_key} має бути 0 або більше
+@msg	{var_key} must be at most {most}	{var_key} має бути не більше {most}
+	Neon & Glow	Неон і сяйво
+	Show Hidden Panels at Edge	Показувати приховані панелі біля краю
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` має бути парою [subpath, anchor]
+@msg	`anchor` needs `id`, the path the point is on	`anchor` потребує `id` контуру, на якому лежить точка
+@msg	`side` must be left, right or null	`side` має бути left, right або null
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} — керівний символ або за межами U+FFFF
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: набір символів містить щонайбільше {CUSTOM_CHARS_MAX} символів
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` — не код від U+0000 до U+FFFF
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: набір символів містить щонайбільше {CUSTOM_CHARS_MAX} символів
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters має бути рядком
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: кожен набір символів має бути {{name, characters, font…}}
+@msg	`{font}`: each character set needs a name	`{font}`: кожен набір символів потребує назви
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: невідомий ключ `{k}` у наборі символів
+@msg	`{name}` can't name a character set	`{name}` не може бути назвою набору символів
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} — керівний символ або за межами U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} вказано двічі
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: набір символів містить щонайбільше {CUSTOM_CHARS_MAX} символів
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: складений шрифт містить щонайбільше {CUSTOM_SETS_MAX} наборів символів
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom має бути списком наборів символів
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` не може бути назвою набору символів (від 1 до {COMPOSITE_NAME_MAX} символів, без керівних символів)
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	складений шрифт містить щонайбільше {CUSTOM_SETS_MAX} наборів символів
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	опорна точка [{_1}, {_2}] об'єкта {id} не є вибраною опорною точкою
+@msg	give `anchor` or `guide`, not both	вкажіть `anchor` або `guide`, але не обидва
+@msg	missing `newName` or `kind`	бракує `newName` або `kind`
+@msg	no character set	немає набору символів
+@msg	no panels are docked on the {_1} side	з боку {_1} не прикріплено жодної панелі
+@msg	select another anchor point to align to the key anchor	виберіть іншу опорну точку для вирівнювання за ключовою
+@msg	the RGB policy can't be {_1}	політика RGB не може бути {_1}
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	складені шрифти роблять файл більшим за 4 МБ, який «Імпорт» не може прочитати; експортуйте менше з них
+@msg	the panels are not hidden	панелі не приховані
+@msg	the place cursor that asked for these import options is no longer loaded	курсор розміщення, що запросив ці параметри імпорту, більше не завантажено
+@msg	two character sets are named `{name}`	два набори символів називаються `{name}`
+@msg	unknown key `{k}`; a font takes name, parts and custom	невідомий ключ `{k}`; шрифт приймає name, parts і custom
+@msg	{label} failed: {e}	{label} не виконано: {e}
+	Glyph Categories	Категорії гліфів
+	Import Metadata Template…	Імпортувати шаблон метаданих…
+	Metadata Templates	Шаблони метаданих
+	PSD Info	Відомості про PSD
+	Convert Layers to Objects	Перетворити шари на об'єкти
+	Flatten Layers to a Single Image	Звести шари до одного зображення
+	Import Hidden Layers	Імпортувати приховані шари
+	Import Slices	Імпортувати фрагменти
+	Limit to Library	Обмежити бібліотекою
+	PSD Import Options	Параметри імпорту PSD
+	Pick from Swatches	Вибрати зі зразків
+	Place PSD	Розмістити PSD
+@msg	`baseAlong` must be one of x, y	`baseAlong` має бути x або y
+@msg	`family` is required	`family` є обов'язковим
+@msg	`family` must be a string	`family` має бути рядком
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` виходить за межі тексту {id}
+@msg	`from.byte` must be a whole number	`from.byte` має бути цілим числом
+@msg	`from.id` must be a type object's id	`from.id` має бути ідентифікатором об'єкта типу
+@msg	`from.id` {id} is not a type object	`from.id` {id} — не об'єкт типу
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} — не один із перевірених об'єктів типу
+@msg	`from` must be {{id, byte}}	`from` має бути {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` приймає id і byte, а не `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` має бути цілим числом від 1 до {MAX_SIMILAR}
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` має бути числом, а не {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` має бути від {min} до {max} пт, а не {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` має бути від 1 до {MAX_WORDS}
+@msg	`reference` must be a whole number from 0 to 8	`reference` має бути цілим числом від 0 до 8
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` має бути меншим за 2^53, а не {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` — єдиний контур, лінія або мітка, яку представляє група графіка `target`
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` має бути від {_1} до {_2} пт
+@msg	`words` must be a list of {{id, start, end}}	`words` має бути списком {{id, start, end}}
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` має бути цілим числом між {min} і {max} (отримано {n})
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` має бути цілим числом не менше 0, а не {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` має бути від 0 до {max}, а не {n}
+@msg	`{name}` already carries the {_1} role	`{name}` уже має роль {_1}
+@msg	`{name}` isn't a global or spot color	`{name}` не є глобальним або спотовим кольором
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` має бути від {_1} до {most}
+@msg	a slice in the slices' descriptor has no bounds	у фрагмента в дескрипторі фрагментів немає меж
+@msg	a slice's bounds in the slices' descriptor aren't numbers	межі фрагмента в дескрипторі фрагментів не є числами
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	текст фрагмента містить більше {MAX_SLICE_TEXT} символів, які може зберігати файл PSD
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	текст у фрагментах містить більше {MAX_TEXT} прочитаних символів
+@msg	a word's `id` must be a type object's id	`id` слова має бути ідентифікатором об'єкта типу
+@msg	a word's `{k}` must be a whole number	`{k}` слова має бути цілим числом
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid має бути true або false
+@msg	an image is too large to draw	зображення занадто велике для малювання
+@msg	an image of {sw} × {sh} pixels is too large to resample	зображення {sw} × {sh} пікселів занадто велике для передискретизації
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor потребує групи заливок шва під кожним контуром: перемістіть її вниз або вилучіть
+@msg	cannot apply brush `{name}`: path has no stroke	не вдається застосувати пензель `{name}`: у контуру немає обводки
+@msg	could not decode image: {_1}	не вдалося декодувати зображення: {_1}
+@msg	duplicate attribute `{key}`	повторюваний атрибут `{key}`
+@msg	duplicate expanded attribute `{key}`	повторюваний розгорнутий атрибут `{key}`
+@msg	each of `words` must be {{id, start, end}}	кожен елемент `words` має бути {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	кожен елемент `words` приймає id, start і end, а не `{k}`
+@msg	give `points` or `rect`, not both	вкажіть `points` або `rect`, але не обидва
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers застосовується до файлу PSD, розміщеного з layers: true
+@msg	image is too large to draw	зображення занадто велике для малювання
+@msg	importSlices must be true or false	importSlices має бути true або false
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: пов'язаний файл PSD розміщується як пласке зображення; вкажіть link: false, щоб вбудувати його разом із фрагментами
+@msg	invalid 16-bit pixel buffer	неправильний 16-бітний буфер пікселів
+@msg	invalid 8-bit pixel buffer	неправильний 8-бітний буфер пікселів
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: пов'язаний файл PSD розміщується як пласке зображення; не вказуйте link або вкажіть link: false
+@msg	missing `role`	бракує `role`
+@msg	missing `swatch`	бракує `swatch`
+@msg	mode must be replace or append	mode має бути replace або append
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` записує монтажні області як сторінки одного PDF: assets, layers і selection `each` записують по одному PDF на кожну
+@msg	preserveText writes type layers: it needs layers: true	preserveText записує текстові шари: потрібно layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect — це [x, y, width, height] у пунктах, ширина і висота мають бути більшими за 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	виберіть контур, який не заблоковано і не приховано: текст, зображення та екземпляри символів не можуть мати роль лінії згину
+@msg	slice {number} has no finite bounds and can't be written to PSD	фрагмент {number} не має скінченних меж і не може бути записаний у PSD
+@msg	style `{style}` of `{family}` is not available	стиль `{style}` гарнітури `{family}` недоступний
+@msg	the decoded samples don't fit the image	декодовані відліки не вміщуються в зображення
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	документ має {count} фрагментів, більше ніж {MAX_SLICES}, які може зберігати файл PSD
+@msg	the document it was dropped on was closed	документ, на який це перетягнули, було закрито
+@msg	the document it was dropped on was reverted	документ, на який це перетягнули, було повернуто до збереженої версії
+@msg	the document was switched	документ було переключено
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	файл має {_1} фрагментів, більше ніж {MAX_SLICES} прочитаних
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	файл має {count} фрагментів, більше ніж {MAX_SLICES} прочитаних
+@msg	the file is no longer loaded	файл більше не завантажено
+@msg	the image is too large to change	зображення занадто велике для зміни
+@msg	the image is too large to draw	зображення занадто велике для малювання
+@msg	the image's size can't be read	розмір зображення неможливо прочитати
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	лінії та підписи в групі графіка {_1} мають різні рядки оформлення: передайте `aligned: true` або їхні ідентифікатори
+@msg	the slices are stored in version {v}, which isn't read	фрагменти збережено у версії {v}, яка не читається
+@msg	the slices are too large for PSD (at most 4 GB)	фрагменти занадто великі для PSD (щонайбільше 4 ГБ)
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	дескриптор фрагментів містить посилання невідомого виду ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	дескриптор фрагментів містить значення невідомого типу ({_1})
+@msg	the slices' descriptor has a version other than 16	дескриптор фрагментів має версію, відмінну від 16
+@msg	the slices' descriptor has no list of slices	дескриптор фрагментів не містить списку фрагментів
+@msg	the slices' descriptor holds too many values	дескриптор фрагментів містить забагато значень
+@msg	the slices' descriptor lists something other than a slice	дескриптор фрагментів перелічує не фрагмент
+@msg	the slices' descriptor nests too deep	дескриптор фрагментів вкладено занадто глибоко
+@msg	through applies to scope "connected"	through застосовується до області "connected"
+@msg	through must be an array of at most 4096 edge ids	through має бути масивом щонайбільше з 4096 ідентифікаторів ребер
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} не є ребром {g} або вказано двічі
+@msg	too many in-scope namespace declarations	забагато оголошень просторів імен в області
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	невідома роль `{id}`: cut, crease, partialCut або perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	невідома роль `{id}`: cut, crease, partialCut, perforation або none
+@msg	words of {_1} overlap at byte {a}	слова {_1} перекриваються у байті {a}
+@msg	{_1} is not a type object	{_1} — не об'єкт типу
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} — не слово тексту {_1}
+@msg	{label}: the clipping masks hide the selected art	{label}: маски обтиснення приховують вибрану ілюстрацію
+@msg	{path}: invalid pixel buffer	{path}: неправильний буфер пікселів
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} (зразок ролі {_1}; addon.packaging.setRoleSwatch вибирає інший)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} пікселів займають {rgba} байтів як RGBA
+	Kaku #2	Kaku #2
+	Kaku #3	Kaku #3
+	Yonroku-ban	Yonroku-ban
+digits	Hindi	Хінді
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Коли масштабування колесом миші вимкнено, колесо миші із затиснутими Cmd/Ctrl прокручує полотно по горизонталі.
+	List Installed Scripts	Список встановлених сценаріїв
+	Units & Scale	Одиниці та масштаб
+	Dimension Lines	Лінії розмірів
+	Extension Lines	Допоміжні лінії
+	Dimension Text	Текст розмірів
+	Arrow Scale:	Масштаб стрілки:
+	Arrow Style:	Стиль стрілки:
+	Extension:	Виступ:
+	Hide Extension Lines	Приховати допоміжні лінії
+	Hide Units	Приховати одиниці
+	Line Type:	Тип лінії:
+	Line Weight:	Товщина лінії:
+	Load Variable Library	Завантажити бібліотеку змінних
+shape	Open	Відкрити
+font-script	Japanese	японська
+	Japanese Postcard	Японська листівка
+	Japanese Double Postcard	Японська подвійна листівка
+	Japanese Envelope #3	Японський конверт №3
+	Japanese Envelope #4	Японський конверт №4
+@msg	image '{key}' has no pixels and was left out	зображення '{key}' не містить пікселів і його пропущено
+@msg	not an RTF file: it doesn't start with {{\\rtf	це не файл RTF: він не починається з {{\\rtf
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	схожих об'єктів не знайдено (повернуті або відображені копії не зіставляються); змініть глобальні параметри редагування й спробуйте знову
+@msg	Script file writing is not available	Запис файлів сценаріїв недоступний
+@msg	Script file dialogs are not available	Діалоги файлів сценаріїв недоступні
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	Графіка проєктується на плоскі грані: використовуйте тип об'єкта «Видавлювання» або «Площина»
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	невідома функція OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; префікс - для вимкнення; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom і aalt приймають номер альтернативи як `tag=N`, де N від 0 до {_1}, наприклад `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	грань `{GRAPHICS}` має бути front або back
+	Brush Options	Параметри пензля
+	Clean Up	Очистити
+	Create Gradient Mesh	Створити градієнтну сітку
+	Create Object Mosaic	Створити мозаїку об'єкта
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Приєднуйтеся до спільноти Nodalia в Discord (discord.gg/artcraft)
+	New Sublayer	Новий підшар
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Частина Nodalia. MIT OR Apache-2.0. Шрифти: Source Sans 3, Inter, JetBrains Mono (OFL). Значки: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Частина Nodalia. MIT OR Apache-2.0. Шрифти: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Значки: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` має бути [x, y]
+@msg	give `char` or `text`	вкажіть `char` або `text`
+@msg	not a gradient mesh or mesh envelope	не градієнтна сітка й не оболонка сітки
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	невідома функція OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; префікс - для вимкнення)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	групи knockout із мазками пензля поверх інших напівпрозорих елементів записуються як групи knockout PDF: їхні напівпрозорі елементи повністю вирізають те, що перекривають
+	Load All Styles	Завантажити всі стилі
+	Load Character Styles	Завантажити стилі символів
+	Load Paragraph Styles	Завантажити стилі абзаців
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Графіка проєктується на плоскі грані: виберіть тип об'єкта «Площина» або «Видавлювання».
+	Nodalia website	Вебсайт Nodalia
+	Pluma on getnodalia.com	Pluma на getnodalia.com
+	Devanagari	Деванагарі
+	Gurmukhi	Гурмукхі
