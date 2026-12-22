@@ -10272,3 +10272,137 @@ shape	Open	Открытый
 	Start from a template	Начать с шаблона
 	Browse all templates	Просмотреть все шаблоны
 	Choose a template first.	Сначала выберите шаблон.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Окружность через точки
+	Convert Units	Преобразовать единицы
+	List Script File Permissions	Список разрешений файлов скриптов
+	Revoke Script File Permissions	Отозвать разрешения файлов скриптов
+	Selection Size in Units	Размер выделения в единицах
+	Three Point Arc	Дуга по трём точкам
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Разрешение растра: {line_ppi} ppi для линейной графики и текста, {grad_ppi} ppi для градиентов и сеток
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 связанное изображение выведено как превью: его файл не найден или не читается (перепривяжите или обновите его)
+@msg	1 slice would lie outside the canvas and was left out	1 фрагмент выходил бы за пределы холста и был пропущен
+@msg	File.length: the length must be a finite number, 0 or more	File.length: длина должна быть конечным числом, 0 или больше
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Сохранение редактируемости пропущено: файл .ai с границами графики заменил бы монтажные области документа при повторном открытии
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Печать как растра предназначена для составного вывода: цветоделения печатают графику как есть
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG-изображения пропущены: вложенных SVG-изображений больше {MAX_NESTED_SVG_IMAGES}
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG-изображения пропущены: вложенные SVG-изображения, корректные или нет, читаются не более {MAX_NESTED_SVG_READS} раз и {_1} МБ текста
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG-изображения пропущены: вместе с окружающими SVG их элементы вложены глубже {MAX_ELEMENT_DEPTH}
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ-изображения пропущены: после распаковки вместе они занимают более {_1} МБ
+@msg	`all` must be true	`all` должен быть true
+@msg	`amount` must be from 0 to 1	`amount` должен быть от 0 до 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` не может быть {angle}: углы ±90 и ±270 градусов не дают наклона
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` должен быть от -359 до 359 градусов, а не {angle}
+@msg	`base` is in no panel	`base` не находится ни в одной панели
+@msg	`base` must be a point: [x, y]	`base` должен быть точкой: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` должен быть точкой: [x, y] или null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` требует один из параметров `pieStart` и `pieEnd` без `invertPie`
+@msg	`from` must be a graphic style name	`from` должен быть именем графического стиля
+@msg	`group` must be a color group name, not {v}	`group` должен быть именем цветовой группы, а не {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` должен быть #rrggbb, именем образца с простым цветом или пустым значением (белый), а не {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` применяется только к новому символу
+@msg	`lang` must be a string (`en` or `es`)	`lang` должен быть строкой (`en` или `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` должен состоять из трёх пар чисел [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` должен быть true или false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` в `colors` должен быть именем образца, а не {name}
+@msg	`value` must be a number, not {v}	`value` должен быть числом, а не {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` требует `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` должен быть одним из: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` должен быть "save", "new" или "delete", а не {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` должен быть true или false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` должен быть числом от {lo} до {hi}
+@msg	`{key}` must be a path	`{key}` должен быть путём к файлу
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` должен быть целым числом пикселей от {lo} до {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	фиксированная плоскостность пока не записывается: выходное устройство выравнивает кривые
+@msg	an object lies past what the cross-reference table holds	объект лежит за пределами того, что содержит таблица перекрёстных ссылок
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	текст в области, в рамках которого для строки шрифта, которым он показан, слишком мало места, получил более высокие рамки ({taller}): иначе его текст не был бы виден
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	текст в области, последние строки которого файл задаёт в слишком низких для них рамках, получил более высокие рамки ({deeper}): иначе эти строки не были бы видны
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	ось должна быть «horizontal», «vertical» или углом в градусах {range}, а не `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	цветовая группа `{g}` содержит образцы, которые не являются цветами, а «Сохранить изменения» их не может сохранить
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	пользовательские наборы kinsoku пропущены: их абзацы берут набор из своего стиля абзаца
+@msg	direct-select three anchor points, or give `points`	выделите напрямую три опорные точки или задайте `points`
+@msg	edits too large	слишком большие изменения
+@msg	entities of these types are left out: {_1}	объекты этих типов пропущены: {_1}
+@msg	give `all`, or `script` and `path` or one of them	задайте `all`, либо `script` и `path`, либо одно из них
+@msg	give the template's id (see file.templates)	укажите id шаблона (см. file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	изображения, связанные из связанных SVG-файлов, пропущены: после чтения {MAX_NESTED_SVG_READS} SVG-файлов или {_1} МБ для их ссылок файлы, на которые они ссылаются, не читаются
+@msg	images were left out: together their data URLs decode to more than {_1} MB	изображения пропущены: их URL данных после декодирования дают более {_1} МБ
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	частоты и углы красок пока не записываются как растровые растры: применяются растры выходного устройства
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	старые файлы .ai содержат одну монтажную область: каждая сохраняется в отдельный файл
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	связанное изображение «{h}» {why}: заполнитель сохраняет место, пока изображение не будет привязано заново
+@msg	missing name (the style `from` replaces)	нет имени (его заменяет `from` стиля)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	связано больше {MAX_SVG_SCRIPTS} файлов JavaScript: сохранены только первые {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	нет категории `{id}` ({_1})
+@msg	no circle passes through these points	через эти точки не проходит ни одна окружность
+@msg	no symbol named `{name}` in the document it came from	в документе, из которого он взят, нет символа с именем `{name}`
+@msg	no template called `{id}` (see file.templates)	нет шаблона с именем `{id}` (см. file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	в `{other}` нет шаблонов (используйте `en` или `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	на большом холсте не записываются художественные стили и графические стили: объекты с живыми эффектами записываются с геометрическими эффектами, примёненными к графике, которую уже нельзя редактировать, а их прочие эффекты пропускаются в данных редактирования для других приложений
+@msg	orientation must be page or path	ориентация должна быть page или path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order для {label} проигнорирован: обводки их символов различаются
+@msg	pass `id` or `from`, not both	укажите `id` или `from`, но не оба
+@msg	quality must be a whole number from 0 to 100, not {v}	качество должно быть целым числом от 0 до 100, а не {v}
+@msg	quality {q}: WebP quality is 0–100	качество {q}: качество WebP составляет 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	масштаб: укажите один процент или одинаковые ширину и высоту, пока включено scale.linked (linked: false масштабирует их раздельно)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	масштаб: ширина ({_1}%) и высота ({_2}%) должны быть равны, пока включено scale.linked
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	цветоделения разделяются с профилем CMYK: профиль принтера RGB пропущен
+@msg	some of the page's type has no text object in the layers, so it is left out	часть текста страницы не имеет текстового объекта в слоях, поэтому пропущена
+@msg	tab stops past Pluma's limits were left out	табуляторы за пределами ограничений Pluma пропущены
+@msg	texture too large	текстура слишком большая
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	профиль CMYK {_1} нельзя встроить: цвета CMYK записываются без метки
+@msg	the art of hidden layers couldn't be read and was left out	графику скрытых слоёв не удалось прочитать, и она пропущена
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	документ в RGB: цветоделения преобразуют его цвета в CMYK согласно настройкам цвета
+@msg	the document the symbol came from is no longer open	документ, из которого взят символ, больше не открыт
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	цветовые профили документа не могут быть использованы ({e}): его цвета записываются в рабочие пространства
+@msg	the document's swatch `{name}` is kept: it is a different color	образец `{name}` документа сохранён: это другой цвет
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	профиль {label} «{name}» документа недоступен: его цвета {label} записываются в рабочее пространство {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	монтажная область данных редактирования больше страницы PDF: полная монтажная область берётся из этих данных
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	файл не задаёт процессного эквивалента для краски {name}: она показывается как чёрная
+@msg	the file has an output intent already: the one asked for is left out	файл уже имеет назначение вывода: запрошенное пропущено
+@msg	the file's variable data wasn't read: {e}	вариативные данные файла не прочитаны: {e}
+@msg	the graphics could not be drawn	графику не удалось нарисовать
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	графике нужно более {MAX_TEXTURE_PIXELS} пикселей текстур: уменьшите textureSize (сейчас {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	изображение «{key}» восстановленного документа не удалось прочитать: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	слои не удалось прочитать ({e}): файл помещён как объединённое изображение
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	текст страницы не сверен с текстовыми объектами, так как его слишком много: часть может не иметь текстового объекта
+@msg	the preview was left out: nothing was rendered for it	превью пропущено: для него ничего не отрисовано
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	профиль принтера преобразует цвета вывода PDF: PostScript печатает цвета документа
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	таблица стилей слишком велика для сопоставления с каждым элементом: селекторы атрибутов могут не применяться к связанным объектам
+@msg	the swatch at place {i} of groupColors is not a colour to keep	образец на месте {i} в groupColors не является цветом для сохранения
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	текст находится на слоях в порядке, в котором страница его рисует, поэтому текстовый объект может оказаться в другой группе, чем был
+@msg	the texture's opacity could not be drawn	непрозрачность текстуры не удалось нарисовать
+@msg	the thumbnail was left out: {e}	миниатюра пропущена: {e}
+@msg	the {_1} layout has no art	макет {_1} не содержит графики
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	цвета {label} преобразованы из профиля «{tag}», которым помечен файл, в рабочее пространство «{working}»
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	профиль {label} «{tag}», которым помечен файл, недоступен, поэтому его цвета не преобразованы
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	профиль {label} «{tag}», которым помечен файл, не использован: правило {label} в настройках цвета — {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	нет краски с именем {_1} для печати (краски: {inks})
+@msg	three points are needed	нужны три точки
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	прозрачность выравнивается в непрозрачную графику и изображения (EPS её не поддерживает): см. пресет выравнивания
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	прозрачность выравнивается в непрозрачную графику и изображения (PostScript её не поддерживает): см. flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	текст в оболочке попадает как нарисованная графика оболочки, а не как редактируемый текст
+@msg	unknown parameter `{key}`; the command takes: {_1}	неизвестный параметр `{key}`; команда принимает: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	скрытые слои содержат графику, которую не удаётся прочитать ({_1}), она из них пропущена
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	слои файла не прочитаны ({why}): он попадает как своя страница, в один слой
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	слои файла не прочитаны ({why}): он попадает как своя страница, на слое над слоями, которые попадают пустыми
+@msg	{_1} files have no links: the objects' URLs aren't clickable	файлы {_1} не содержат ссылок: URL объектов не кликабельны
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} уже печатаются составными красками: преобразуются только плашечные краски
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	текстовые объекты страницы ({as_outlines}) — это контуры на слоях, так как их сохраняют данные редактирования файла
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; его данные редактирования тоже не удалось прочитать ({why})
+@msg	{label} in a clip path ignored	{label} в контуре обтравки проигнорирован
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: текст по потоку (flowRoot) с областью, слишком большой для размещения, пропущен
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: текст по потоку (flowRoot) без прямоугольной области пропущен
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: импортировано как объекты точечного текста в группе (количество: {_1}), так как один объект не может задать каждому символу собственную координату x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" у вертикального текста вместо этого разряжает символы
+@msg	{label}: textPath has no usable path; imported as point type	{label}: у textPath нет пригодного контура; импортирован как точечный текст
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Обтравки ({n}) не удалось применить, так как файл задаёт их иначе: то, что нарисовано после них, может выглядеть больше или меньше, чем в файле
+@msg	images or pattern brushes that couldn't be read were left out ({n})	Изображения или кисти узора, которые не удалось прочитать, пропущены: {n}
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Инструкции видов, которые Pluma не читает, пропущены: {n}
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	Связанные изображения ({n}) выведены как превью: их файлы не найдены или не читаются (перепривяжите или обновите их)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	Растровые операции, кроме простого копирования (маски, инверсии) ({n}), нарисованы как простое копирование или пропущены
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Записи видов, которые Pluma не читает, пропущены: {n}
+@msg	{n} slices would lie outside the canvas and were left out	Фрагменты ({n}) выходили бы за пределы холста и пропущены
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	Текстовые объекты ({short}) хранят текст так, как его рисует страница, без символов, которые страница имеет только как контуры
+@msg	{what} has no area and was left out	Пропущено, так как у {what} нет области
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} с вылетами и метками не помещается в область печати: печатается по одной копии на лист
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} с вылетами и метками больше области печати: часть не печатается

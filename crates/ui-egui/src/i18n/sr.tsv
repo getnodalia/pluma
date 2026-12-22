@@ -8259,3 +8259,137 @@ swatch	[Registration]	[Пасер]
 	Start from a template	Почни од шаблона
 	Browse all templates	Прегледај све шаблоне
 	Choose a template first.	Прво изаберите шаблон.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Кружница кроз тачке
+	Convert Units	Претвори јединице
+	List Script File Permissions	Испиши дозволе скрипт датотека
+	Revoke Script File Permissions	Укини дозволе скрипт датотека
+	Selection Size in Units	Величина избора у јединицама
+	Three Point Arc	Лук кроз три тачке
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Растерска резолуција: {line_ppi} ppi за линијску графику и текст, {grad_ppi} ppi за градијенте и мреже
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 повезана слика извезена је као преглед: датотека не може да се нађе или прочита (поново је повежите или ажурирајте)
+@msg	1 slice would lie outside the canvas and was left out	1 исечак би био ван платна и изостављен је
+@msg	File.length: the length must be a finite number, 0 or more	File.length: дужина мора бити коначан број, 0 или већи
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Очување могућности уређивања је изостављено: .ai датотека са границама графике заменила би радне табле документа при поновном отварању
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Штампа као битмапа намењена је сложеном излазу: раздвојене боје штампају графику онако како јесте
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG слике су изостављене: има више од {MAX_NESTED_SVG_IMAGES} угнежђених SVG слика
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG слике су изостављене: угнежђене SVG слике, исправне или не, читају се највише {MAX_NESTED_SVG_READS} пута и {_1} MB текста
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG слике су изостављене: заједно са SVG датотекама око њих њихови елементи се угнежђују дубље од {MAX_ELEMENT_DEPTH}
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ слике су изостављене: распаковане заједно имају више од {_1} MB
+@msg	`all` must be true	`all` мора бити true
+@msg	`amount` must be from 0 to 1	`amount` мора бити од 0 до 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` не може бити {angle}: углови од ±90 и ±270 степени немају искошење
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` мора бити од -359 до 359 степени, а не {angle}
+@msg	`base` is in no panel	`base` није ни у једном панелу
+@msg	`base` must be a point: [x, y]	`base` мора бити тачка: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` мора бити тачка: [x, y] или null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` захтева једно од `pieStart` и `pieEnd`, без `invertPie`
+@msg	`from` must be a graphic style name	`from` мора бити назив графичког стила
+@msg	`group` must be a color group name, not {v}	`group` мора бити назив групе боја, а не {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` мора бити #rrggbb, назив узорка с обичном бојом или празно за белу, а не {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` се односи само на нови симбол
+@msg	`lang` must be a string (`en` or `es`)	`lang` мора бити низ (`en` или `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` морају бити три пара бројева [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` мора бити true или false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` у `colors` мора бити назив узорка, а не {name}
+@msg	`value` must be a number, not {v}	`value` мора бити број, а не {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` захтева `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` мора бити једно од: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` мора бити "save", "new" или "delete", а не {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` мора бити true или false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` мора бити број од {lo} до {hi}
+@msg	`{key}` must be a path	`{key}` мора бити путања
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` мора бити цео број пиксела од {lo} до {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	фиксна равност још се не уписује: излазни уређај заглађује криве
+@msg	an object lies past what the cross-reference table holds	објекат је ван оног што табела унакрсних референци садржи
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	текст у области у оквирима прекратким за ред фонта у којем се приказује добио је веће оквире ({taller}): иначе његов текст не би био приказан
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	текст у области чије последње редове датотека поставља у оквирима прекратким за њих добио је веће оквире ({deeper}): иначе ти редови не би били приказани
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	оса мора бити „horizontal“, „vertical“ или угао у степенима {range}, а не `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	група боја `{g}` садржи узорке који нису боје, а Сачувај промене их не може задржати
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	прилагођени Kinsoku скупови су изостављени: њихови пасуси преузимају скуп из свог стила пасуса
+@msg	direct-select three anchor points, or give `points`	директно изаберите три сидрене тачке или дајте `points`
+@msg	edits too large	измене су превелике
+@msg	entities of these types are left out: {_1}	ентитети ових врста су изостављени: {_1}
+@msg	give `all`, or `script` and `path` or one of them	дајте `all`, или `script` и `path`, или једно од њих
+@msg	give the template's id (see file.templates)	дајте ИД шаблона (видети file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	слике повезане из повезаних SVG датотека су изостављене: када је за њихове везе прочитано {MAX_NESTED_SVG_READS} SVG датотека или {_1} MB, датотеке на које воде се не читају
+@msg	images were left out: together their data URLs decode to more than {_1} MB	слике су изостављене: њихови URL-ови података након декодирања имају укупно више од {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	фреквенције и углови мастила још се не уписују као растерске мреже: примењују се растери излазног уређаја
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	стари .ai фајлови имају једну радну таблу: свака радна табла се снима у своју датотеку
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	повезана слика „{h}“ {why}: замена чува њено место док се поново не повеже
+@msg	missing name (the style `from` replaces)	недостаје назив (замењује га `from` стила)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	повезано је више од {MAX_SVG_SCRIPTS} JavaScript датотека: задржано је само првих {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	нема категорије `{id}` ({_1})
+@msg	no circle passes through these points	кроз ове тачке не пролази ниједна кружница
+@msg	no symbol named `{name}` in the document it came from	у документу из којег потиче нема симбола назива `{name}`
+@msg	no template called `{id}` (see file.templates)	нема шаблона под називом `{id}` (видети file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	нема шаблона у `{other}` (користите `en` или `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	на великом платну не уписују се стилови уметности ни графички стилови: објекти са живим ефектима уписују се са геометријским ефектима примењеним на графику која се више не може уређивати, а остали ефекти се изостављају из података за уређивање за друге апликације
+@msg	orientation must be page or path	оријентација мора бити page или path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order на {label} занемарен: обриси његових знакова се разликују
+@msg	pass `id` or `from`, not both	дајте `id` или `from`, не оба
+@msg	quality must be a whole number from 0 to 100, not {v}	квалитет мора бити цео број од 0 до 100, а не {v}
+@msg	quality {q}: WebP quality is 0–100	квалитет {q}: квалитет WebP-а је 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	размера: дајте један проценат или једнаку ширину и висину док је scale.linked укључено (linked: false их размерава одвојено)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	размера: ширина ({_1}%) и висина ({_2}%) морају бити једнаке док је scale.linked укључено
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	раздвојене боје се раздвајају CMYK профилом: RGB профил штампача је изостављен
+@msg	some of the page's type has no text object in the layers, so it is left out	део текста стране нема текстуални објекат у слојевима, па је изостављен
+@msg	tab stops past Pluma's limits were left out	табулатори ван Pluma ограничења су изостављени
+@msg	texture too large	текстура је превелика
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK профил {_1} не може да се угради: CMYK боје се уписују без ознаке
+@msg	the art of hidden layers couldn't be read and was left out	графика скривених слојева није могла да се прочита и изостављена је
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	документ је RGB: раздвојене боје претварају његове боје у CMYK према подешавањима боја
+@msg	the document the symbol came from is no longer open	документ из којег потиче симбол више није отворен
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	профили боја документа не могу да се користе ({e}): његове боје се уписују у радне просторе
+@msg	the document's swatch `{name}` is kept: it is a different color	узорак `{name}` документа се задржава: то је друга боја
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	профил {label} „{name}“ документа није доступан: његове {label} боје уписују се у радни {label} простор, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	радна табла података за уређивање већа је од PDF странице: цела радна табла долази из њених података за уређивање
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	датотека не даје процесни еквивалент за мастило {name}: приказује се као црно
+@msg	the file has an output intent already: the one asked for is left out	датотека већ има намену излаза: тражена је изостављена
+@msg	the file's variable data wasn't read: {e}	променљиви подаци датотеке нису прочитани: {e}
+@msg	the graphics could not be drawn	графика није могла да се исцрта
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	графика захтева више од {MAX_TEXTURE_PIXELS} пиксела текстура: смањите textureSize (сада {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	слика „{key}“ опорављеног документа није могла да се прочита: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	слојеви не могу да се прочитају ({e}): датотека је уметнута као спојена слика
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	текст стране није проверен у односу на текстуалне објекте јер га има превише: део може да нема текстуални објекат
+@msg	the preview was left out: nothing was rendered for it	преглед је изостављен: за њега ништа није исцртано
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	профил штампача претвара боје PDF излаза: PostScript штампа боје документа
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	стилски лист је превелик да би се упоредио са сваким елементом: атрибутни селектори можда се неће примењивати на повезане објекте
+@msg	the swatch at place {i} of groupColors is not a colour to keep	узорак на месту {i} у groupColors није боја за задржавање
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	текст је на слојевима оним редом којим га страна исцртава, па текстуални објекат може бити у другој групи него раније
+@msg	the texture's opacity could not be drawn	непровидност текстуре није могла да се исцрта
+@msg	the thumbnail was left out: {e}	минијатура је изостављена: {e}
+@msg	the {_1} layout has no art	распоред {_1} нема графике
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	боје {label} претворене су из профила „{tag}“ којим је датотека означена у радни простор „{working}“
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	профил {label} „{tag}“ којим је датотека означена није доступан, па његове боје нису претворене
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	профил {label} „{tag}“ којим је датотека означена није коришћен: правило за {label} у Подешавањима боја је {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	нема мастила под називом {_1} за штампу (мастила: {inks})
+@msg	three points are needed	потребне су три тачке
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	провидност је спљоштена у непровидну графику и слике (EPS је нема): видите претходно подешавање спљоштавања
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	провидност је спљоштена у непровидну графику и слике (PostScript је нема): видите flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	текст у омотачу долази као исцртана графика омотача, а не као текст за уређивање
+@msg	unknown parameter `{key}`; the command takes: {_1}	непознат параметар `{key}`; наредба прима: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	скривени слојеви имају графику коју не могу да прочитају ({_1}), изостављену из њих
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	слојеви датотеке нису прочитани ({why}): долази као своја страна, у једном слоју
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	слојеви датотеке нису прочитани ({why}): долази као своја страна, на слоју изнад својих слојева, који долазе празни
+@msg	{_1} files have no links: the objects' URLs aren't clickable	датотеке {_1} немају везе: URL-ови објеката нису кликабилни
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} већ штампају процесним мастилима: претварају се само спот боје
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	текстуални објекти странице ({as_outlines}) су контуре на слојевима, како их чувају подаци за уређивање датотеке
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; ни њени подаци за уређивање нису могли да се прочитају ({why})
+@msg	{label} in a clip path ignored	{label} у путањи исецања занемарено
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: текст који тече (flowRoot) са превеликом облашћу за постављање је изостављен
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: текст који тече (flowRoot) без правоугаоне области је изостављен
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: увезено као тачкасти текстуални објекти у групи (број: {_1}), јер један објекат не може ставити сваки знак на свој x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" на вертикалном тексту уместо тога размиче знакове
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath нема употребљиву путању; увезено као тачкасти текст
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Исецања ({n}) нису могла да се примене јер их датотека поставља другачије: оно што се исцрта после њих може изгледати више или мање него у датотеци
+@msg	images or pattern brushes that couldn't be read were left out ({n})	Слике или четке узорка које није било могуће прочитати изостављене су: {n}
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Инструкције врста које Pluma не чита прескочене су: {n}
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	Повезане слике ({n}) извезене су као прегледи: њихове датотеке не могу да се нађу или прочитају (поново их повежите или ажурирајте)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	Растерске операције осим обичног копирања (маске, инверзије) ({n}) исцртане су као обично копирање или изостављене
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Записи врста које Pluma не чита прескочени су: {n}
+@msg	{n} slices would lie outside the canvas and were left out	Исечци ({n}) би били ван платна и изостављени су
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	Текстуални објекти ({short}) чувају свој текст онако како га страна исцртава, без знакова које страна има само као контуре
+@msg	{what} has no area and was left out	Изостављено је јер {what} нема површину
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} са препустом и ознакама не стаје у област штампе: штампа се по један примерак по листу
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} са препустом и ознакама прелази област штампе: део се не штампа

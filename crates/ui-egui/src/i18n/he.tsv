@@ -8261,3 +8261,137 @@ swatch	[Registration]	[רישום]
 	Start from a template	התחלה מתבנית
 	Browse all templates	עיון בכל התבניות
 	Choose a template first.	יש לבחור תבנית קודם.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	מעגל דרך נקודות
+	Convert Units	המרת יחידות
+	List Script File Permissions	הצגת הרשאות קובץ סקריפט
+	Revoke Script File Permissions	ביטול הרשאות קובץ סקריפט
+	Selection Size in Units	גודל הבחירה ביחידות
+	Three Point Arc	קשת בשלוש נקודות
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	רזולוציית רסטר: עבודת קו וטקסט {line_ppi} ppi, מעברי צבע ורשתות {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	תמונה מקושרת אחת יוצאה כתצוגה המקדימה שלה: הקובץ שלה לא נמצא או לא ניתן לקריאה (קשרו מחדש או עדכנו אותה)
+@msg	1 slice would lie outside the canvas and was left out	פרוסה אחת הייתה נמצאת מחוץ לקנבס ולכן הושמטה
+@msg	File.length: the length must be a finite number, 0 or more	File.length: האורך חייב להיות מספר סופי, 0 או יותר
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	שמירת עריכה הושמטה: קובץ .ai של גבולות העבודה היה מחליף את לוחות העבודה של המסמך בפתיחה מחדש
+@msg	Print as Bitmap is for composite output: separations print the art as it is	הדפסה כמפת סיביות מיועדת לפלט מורכב: הפרדות מדפיסות את העבודה כפי שהיא
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	תמונות SVG הושמטו: יש יותר מ-{MAX_NESTED_SVG_IMAGES} תמונות SVG מקוננות
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	תמונות SVG הושמטו: תמונות SVG מקוננות, תקינות או לא, נקראות לכל היותר {MAX_NESTED_SVG_READS} פעמים ו-{_1} MB של טקסט
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	תמונות SVG הושמטו: יחד עם ה-SVG שסביבן, האלמנטים שלהן מקוננים יותר מ-{MAX_ELEMENT_DEPTH} רמות
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	תמונות SVGZ הושמטו: כשהן נפתחות, סך הגודל שלהן חורג מ-{_1} MB
+@msg	`all` must be true	הערך של `all` חייב להיות true
+@msg	`amount` must be from 0 to 1	`amount` חייב להיות בין 0 ל-1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` לא יכול להיות {angle}: בזוויות ±90 ו-±270 מעלות אין הטיה
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` חייב להיות בין -359 ל-359 מעלות, ולא {angle}
+@msg	`base` is in no panel	`base` לא נמצא באף פאנל
+@msg	`base` must be a point: [x, y]	`base` חייב להיות נקודה: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` חייב להיות נקודה: [x, y], או null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` דורש אחד מהערכים `pieStart` או `pieEnd`, ללא `invertPie`
+@msg	`from` must be a graphic style name	`from` חייב להיות שם של סגנון גרפי
+@msg	`group` must be a color group name, not {v}	`group` חייב להיות שם של קבוצת צבעים, ולא {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` חייב להיות #rrggbb, שם של דגימת צבע בצבע אחיד, או ריק עבור לבן, ולא {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` חל רק על סמל חדש
+@msg	`lang` must be a string (`en` or `es`)	`lang` חייב להיות מחרוזת (`en` או `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` חייב להיות שלושה זוגות מספרים [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` חייב להיות true או false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` ב-`colors` חייב להיות שם של דגימת צבע, ולא {name}
+@msg	`value` must be a number, not {v}	`value` חייב להיות מספר, ולא {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` דורש `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` חייב להיות אחד מ: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` חייב להיות "save", "new" או "delete", ולא {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` חייב להיות true או false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` חייב להיות מספר מ-{lo} עד {hi}
+@msg	`{key}` must be a path	`{key}` חייב להיות נתיב
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` חייב להיות מספר שלם של פיקסלים מ-{lo} עד {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	שטיחות קבועה עדיין לא נכתבת: התקן הפלט משטח את העקומות
+@msg	an object lies past what the cross-reference table holds	אובייקט חורג ממה שטבלת ההפניות הצולבות יכולה להכיל
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	אזורי טקסט במסגרות נמוכות מדי לשורה של הגופן שבו הם מוצגים קיבלו מסגרות גבוהות יותר ({taller}): אחרת הטקסט שלהם לא היה מוצג
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	אזורי טקסט שהקובץ קובע את שורותיהם האחרונות במסגרות נמוכות מדי עבורן כאן קיבלו מסגרות גבוהות יותר ({deeper}): אחרת השורות האלה לא היו מוצגות
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	הציר חייב להיות "horizontal", "vertical" או זווית במעלות {range}, ולא `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	קבוצת הצבעים `{g}` מכילה דגימות שאינן צבעים, ו"שמור שינויים" לא יכול לשמור אותן
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	קבוצות Kinsoku מותאמות אישית הושמטו: הפסקאות שלהן לוקחות את הקבוצה שמוגדרת בסגנון הפסקה שלהן
+@msg	direct-select three anchor points, or give `points`	בחרו ישירות שלוש נקודות עוגן, או ספקו `points`
+@msg	edits too large	העריכות גדולות מדי
+@msg	entities of these types are left out: {_1}	ישויות מסוגים אלה הושמטו: {_1}
+@msg	give `all`, or `script` and `path` or one of them	ספקו `all`, או `script` ו-`path`, או אחד מהם
+@msg	give the template's id (see file.templates)	ספקו את המזהה של התבנית (ראו file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	תמונות שמקושרות מקבצי SVG מקושרים הושמטו: לאחר שנקראו {MAX_NESTED_SVG_READS} קבצי SVG או {_1} MB לצורך הקישורים שלהם, הקבצים שהם מקשרים אליהם לא נקראים
+@msg	images were left out: together their data URLs decode to more than {_1} MB	תמונות הושמטו: פענוח כתובות ה-URL של הנתונים שלהן מסתכם ביותר מ-{_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	תדירויות וזוויות דיו עדיין לא נכתבות כמסכי הדפסת חצי טון: יחולו המסכים של התקן הפלט
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	לקבצי .ai ישנים יש לוח עבודה אחד: כל לוח עבודה נשמר לקובץ משלו
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	תמונה מקושרת '{h}' {why}: מציין מיקום שומר על מקומו עד שיקשרו אותה מחדש
+@msg	missing name (the style `from` replaces)	שם חסר (הסגנון `from` מחליף אותו)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	יותר מ-{MAX_SVG_SCRIPTS} קבצי JavaScript מקושרים: נשמרו רק {MAX_SVG_SCRIPTS} הראשונים
+@msg	no category `{id}` ({_1})	אין קטגוריה `{id}` ({_1})
+@msg	no circle passes through these points	אין מעגל שעובר דרך הנקודות האלה
+@msg	no symbol named `{name}` in the document it came from	אין סמל בשם `{name}` במסמך שממנו הוא הגיע
+@msg	no template called `{id}` (see file.templates)	אין תבנית בשם `{id}` (ראו file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	אין תבניות ב-`{other}` (השתמשו ב-`en` או ב-`es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	בקנבס גדול לא נכתבים סגנונות עבודה או סגנונות גרפיים: אובייקטים עם אפקטים חיים נכתבים עם אפקטי הגיאומטריה שלהם מוחלים על העבודה, ואז אי אפשר לערוך אותם עוד, ואפקטים אחרים מושמטים מנתוני העריכה ליישומים אחרים
+@msg	orientation must be page or path	הערך של orientation חייב להיות page או path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order על {label} הוזנח: קווי המתאר של התווים שונים
+@msg	pass `id` or `from`, not both	העבירו `id` או `from`, לא את שניהם
+@msg	quality must be a whole number from 0 to 100, not {v}	quality חייב להיות מספר שלם מ-0 עד 100, ולא {v}
+@msg	quality {q}: WebP quality is 0–100	איכות {q}: איכות WebP היא 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: ציינו אחוז אחד, או אותו רוחב וגובה כל עוד scale.linked פעיל (עם linked: false הם מוקטנים או מוגדלים בנפרד)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: הרוחב ({_1}%) והגובה ({_2}%) חייבים להיות שווים כל עוד scale.linked פעיל
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	הפרדות מופרדות בעזרת פרופיל CMYK: פרופיל המדפסת RGB הושמט
+@msg	some of the page's type has no text object in the layers, so it is left out	חלק מהטקסט של העמוד אין לו אובייקט טקסט בשכבות, ולכן הוא הושמט
+@msg	tab stops past Pluma's limits were left out	עצירות טאב מעבר לגבולות של Pluma הושמטו
+@msg	texture too large	המרקם גדול מדי
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	לא ניתן להטמיע את פרופיל ה-CMYK {_1}: צבעי CMYK נכתבים ללא תיוג
+@msg	the art of hidden layers couldn't be read and was left out	לא ניתן לקרוא את העבודה של שכבות מוסתרות, ולכן היא הושמטה
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	המסמך הוא RGB: הפרדות ממירות את צבעיו ל-CMYK לפי הגדרות הצבע
+@msg	the document the symbol came from is no longer open	המסמך שממנו הגיע הסמל כבר אינו פתוח
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	לא ניתן להשתמש בפרופילי הצבע של המסמך ({e}): צבעיו נכתבים במרחבי העבודה
+@msg	the document's swatch `{name}` is kept: it is a different color	דגימת הצבע `{name}` של המסמך נשמרת: זה צבע אחר
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	הפרופיל "{name}" של המסמך, מסוג {label}, אינו זמין: צבעי ה-{label} שלו נכתבים במרחב ה-{label} של העבודה, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	לוח העבודה של נתוני העריכה גדול מעמוד ה-PDF: לוח העבודה המלא מגיע מנתוני העריכה שלו
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	לקובץ אין שווה ערך של תהליך לדיו {name}: הדיו מוצג כשחור
+@msg	the file has an output intent already: the one asked for is left out	לקובץ כבר יש כוונת פלט: זו שביקשתם הושמטה
+@msg	the file's variable data wasn't read: {e}	נתוני המשתנים של הקובץ לא נקראו: {e}
+@msg	the graphics could not be drawn	לא ניתן היה לצייר את הגרפיקה
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	הגרפיקה צריכה יותר מ-{MAX_TEXTURE_PIXELS} פיקסלים של מרקמים: הקטינו את textureSize (כעת {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	התמונה “{key}” של המסמך שהוחזר לא נקראה: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	השכבות לא נקראו ({e}): הקובץ הוטמע כתמונה הממוזגת שלו
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	הטקסט של העמוד לא נבדק מול אובייקטי הטקסט כי יש ממנו יותר מדי: חלק ממנו עשוי לא להיות לו אובייקט טקסט
+@msg	the preview was left out: nothing was rendered for it	התצוגה המקדימה הושמטה: לא עובד עבורה כלום
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	פרופיל המדפסת ממיר את צבעי פלט ה-PDF: PostScript מדפיס את צבעי המסמך
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	גיליון הסגנונות גדול מדי כדי להתאים לכל אלמנט: בוררי מאפיינים עשויים לא לחול על אובייקטים מקושרים
+@msg	the swatch at place {i} of groupColors is not a colour to keep	הדגימה במקום {i} של groupColors אינה צבע שאפשר לשמור
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	הטקסט נמצא בשכבות לפי הסדר שבו העמוד מצייר אותו, ולכן אובייקט טקסט עשוי להיות בקבוצה אחרת מזו שהייתה לו
+@msg	the texture's opacity could not be drawn	לא ניתן היה לצייר את האטימות של המרקם
+@msg	the thumbnail was left out: {e}	התמונה הממוזערת הושמטה: {e}
+@msg	the {_1} layout has no art	לפריסה {_1} אין עבודה
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	הצבעים ב-{label} הומרו מהפרופיל “{tag}” שהקובץ מתויג בו למרחב העבודה “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	הפרופיל “{tag}” שהקובץ מתויג בו, מסוג {label}, אינו זמין, ולכן צבעיו לא הומרו
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	הפרופיל “{tag}” שהקובץ מתויג בו, מסוג {label}, לא נעשה בו שימוש: המדיניות של {label} בהגדרות הצבע היא {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	אין דיו בשם {_1} להדפסה (דיו: {inks})
+@msg	three points are needed	נדרשות שלוש נקודות
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	השקיפות משוטחת לעבודה ולתמונות אטומות (ל-EPS אין שקיפות): ראו את קביעת המשטוח
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	השקיפות משוטחת לעבודה ולתמונות אטומות (ל-PostScript אין שקיפות): ראו את flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	טקסט במעטפת נכנס כעבודה המצוירת של המעטפת, לא כטקסט הניתן לעריכה
+@msg	unknown parameter `{key}`; the command takes: {_1}	פרמטר לא מוכר `{key}`; הפקודה מקבלת: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	לשכבות מוסתרות יש עבודה שלא ניתן לקרוא ({_1}), והיא הושמטה מהן
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	השכבות של הקובץ לא נקראו ({why}): הוא נכנס כעמוד שלו, בשכבה אחת
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	השכבות של הקובץ לא נקראו ({why}): הוא נכנס כעמוד שלו, על שכבה שמעל לשכבות שלו, שנכנסות ריקות
+@msg	{_1} files have no links: the objects' URLs aren't clickable	ב-{_1} אין קישורים: כתובות ה-URL של האובייקטים אינן לחיצות
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} כבר מודפסים כדיו תהליך: רק דיו ספוט מומר לתהליך
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} אובייקטי טקסט של העמוד הם מתארים על השכבות, כפי שנתוני העריכה של הקובץ שומרים אותם
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; נתוני העריכה שלו לא נקראו גם הם ({why})
+@msg	{label} in a clip path ignored	{label} בנתיב חיתוך הוזנח
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: טקסט זורם (flowRoot) עם אזור גדול מדי למיקום הושמט
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: טקסט זורם (flowRoot) ללא אזור מלבני הושמט
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: יובא כ-{_1} אובייקטי טקסט נקודתי בקבוצה, מפני שאובייקט אחד לא יכול לתת לכל תו x משלו
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" בטקסט אנכי מרווח את התווים במקום זאת
+@msg	{label}: textPath has no usable path; imported as point type	{label}: ל-textPath אין נתיב שמיש; יובא כטקסט נקודתי
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	לא ניתן היה להחיל {n} חיתוכים כי הקובץ מגדיר זאת כך: מה שמצויר אחריהם עשוי להופיע יותר או פחות ממה שהקובץ מציג
+@msg	images or pattern brushes that couldn't be read were left out ({n})	{n} תמונות או מברשות תבנית שלא ניתן היה לקרוא הושמטו
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	{n} הוראות מסוגים ש-Pluma לא קורא דולגו
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} תמונות מקושרות יוצאו כתצוגות המקדימות שלהן: לא נמצאו הקבצים שלהן או לא ניתן לקרוא אותם (קשרו אותן מחדש או עדכנו)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} פעולות רסטר שאינן העתקה פשוטה (מסכות, היפוכים) צוירו כהעתקה פשוטה או הושמטו
+@msg	records of kinds Pluma doesn't read were skipped ({n})	{n} רשומות מסוגים ש-Pluma לא קורא דולגו
+@msg	{n} slices would lie outside the canvas and were left out	{n} פרוסות היו נמצאות מחוץ לקנבס ולכן הושמטו
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} אובייקטי טקסט שומרים את הסוג שלהם כפי שהעמוד מצייר אותו, בלי התווים שהעמוד מציג רק כקווי מתאר
+@msg	{what} has no area and was left out	ל-{what} אין שטח ולכן הוא הושמט
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} עם הגלישה ותווי הסימון שלו לא נכנס לאזור הניתן להדפסה: הוא יודפס עותק אחד לכל דף
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} עם הגלישה ותווי הסימון שלו גדול מאזור הניתן להדפסה: חלק ממנו לא יודפס

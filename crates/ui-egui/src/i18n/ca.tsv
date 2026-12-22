@@ -8411,3 +8411,137 @@ breakText	Glyphs	Glifs
 	Auto-Overlap	Automàtic superposat
 	Auto-Sliced	Automàticament dividit
 	Expand Appearance first (Object › Expand Appearance)	Expandiu primer l'aparença (Objecte › Expandeix l'aparença)
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Cercle per punts
+	Convert Units	Converteix unitats
+	List Script File Permissions	Llista els permisos dels fitxers d’script
+	Revoke Script File Permissions	Revoca els permisos dels fitxers d’script
+	Selection Size in Units	Mida de la selecció en unitats
+	Three Point Arc	Arc de tres punts
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Resolució del ràster: {line_ppi} ppp per a línies i text, {grad_ppi} ppp per a degradats i malles
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 imatge enllaçada s’exporta amb la seva previsualització: el fitxer no es troba o no es pot llegir (torna’l a enllaçar o actualitza’l)
+@msg	1 slice would lie outside the canvas and was left out	1 tall quedaria fora del llenç i s’ha deixat de banda
+@msg	File.length: the length must be a finite number, 0 or more	File.length: la longitud ha de ser un nombre finit, 0 o més
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	S’ha deixat de banda l’edició preservada: un fitxer .ai amb els límits de l’obra substituiria els taulers de dibuix del document en tornar-lo a obrir
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Imprimeix com a mapa de bits és per a la sortida composta: les separacions imprimeixen l’obra tal com és
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	S’han deixat de banda les imatges SVG: hi ha més de {MAX_NESTED_SVG_IMAGES} imatges SVG imbricades
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	S’han deixat de banda les imatges SVG: les imatges SVG imbricades, siguin vàlides o no, es llegeixen com a màxim {MAX_NESTED_SVG_READS} vegades i {_1} MB de text
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	S’han deixat de banda les imatges SVG: amb els SVG que les envolten, els seus elements s’imbriquen més de {MAX_ELEMENT_DEPTH} nivells de profunditat
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	S’han deixat de banda les imatges SVGZ: juntes es descomprimeixen a més de {_1} MB
+@msg	`all` must be true	`all` ha de ser true
+@msg	`amount` must be from 0 to 1	`amount` ha d’estar entre 0 i 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` no pot ser {angle}: ±90 i ±270 graus no tenen inclinació
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` ha d’estar entre -359 i 359 graus, no {angle}
+@msg	`base` is in no panel	`base` no és a cap panell
+@msg	`base` must be a point: [x, y]	`base` ha de ser un punt: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` ha de ser un punt: [x, y], o null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` necessita un de `pieStart` i `pieEnd`, sense `invertPie`
+@msg	`from` must be a graphic style name	`from` ha de ser el nom d’un estil gràfic
+@msg	`group` must be a color group name, not {v}	`group` ha de ser el nom d’un grup de colors, no {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` ha de ser #rrggbb, el nom d’una mostra de color pla, o buit per al blanc, no {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` només s’aplica a un símbol nou
+@msg	`lang` must be a string (`en` or `es`)	`lang` ha de ser una cadena (`en` o `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` ha de ser tres parells [x, y] de nombres
+@msg	`showFoldLines` must be true or false	`showFoldLines` ha de ser true o false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` a `colors` ha de ser el nom d’una mostra, no {name}
+@msg	`value` must be a number, not {v}	`value` ha de ser un nombre, no {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` necessita `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` ha de ser un de {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` ha de ser "save", "new" o "delete", no {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` ha de ser true o false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` ha de ser un nombre de {lo} a {hi}
+@msg	`{key}` must be a path	`{key}` ha de ser un camí
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` ha de ser un nombre enter de píxels de {lo} a {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	encara no s’escriu una planor fixa: el dispositiu de sortida aplana les corbes
+@msg	an object lies past what the cross-reference table holds	un objecte és més enllà del que conté la taula de referències encreuades
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	el text d’àrea en marcs massa baixos per a una línia del tipus de lletra en què es mostra ha rebut marcs més alts ({taller}): altrament el text no es veuria
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	el text d’àrea les últimes línies del qual el fitxer fixa en marcs massa baixos per a elles ha rebut marcs més profunds ({deeper}): altrament aquestes línies no es veurien
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis ha de ser "horizontal", "vertical" o un angle en graus {range}, no `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	el grup de colors `{g}` conté mostres que no són colors, cosa que Desa els canvis no pot conservar
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	s’han deixat de banda els conjunts Kinsoku personalitzats: els seus paràgrafs usen el conjunt del seu estil de paràgraf
+@msg	direct-select three anchor points, or give `points`	seleccioneu directament tres punts d’ancoratge, o indiqueu `points`
+@msg	edits too large	edicions massa grans
+@msg	entities of these types are left out: {_1}	s’han deixat de banda entitats d’aquests tipus: {_1}
+@msg	give `all`, or `script` and `path` or one of them	indiqueu `all`, o `script` i `path`, o un dels dos
+@msg	give the template's id (see file.templates)	indiqueu l’identificador de la plantilla (vegeu file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	s’han deixat de banda les imatges enllaçades des de fitxers SVG enllaçats: un cop llegits {MAX_NESTED_SVG_READS} fitxers SVG o {_1} MB per als seus enllaços, els fitxers als quals apunten no es llegeixen
+@msg	images were left out: together their data URLs decode to more than {_1} MB	s’han deixat de banda imatges: juntes, les seves URL de dades es descodifiquen a més de {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	les freqüències i els angles de tinta encara no s’escriuen com a trames: s’apliquen les del dispositiu de sortida
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	els fitxers .ai antics tenen un sol tauler de dibuix: cada tauler es desa en un fitxer propi
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	imatge enllaçada '{h}' {why}: un marcador manté el seu lloc fins que es torni a enllaçar
+@msg	missing name (the style `from` replaces)	falta el nom (l’estil `from` el substitueix)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	hi ha més de {MAX_SVG_SCRIPTS} fitxers JavaScript enllaçats: només es van conservar els primers {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	no hi ha cap categoria `{id}` ({_1})
+@msg	no circle passes through these points	cap cercle passa per aquests punts
+@msg	no symbol named `{name}` in the document it came from	no hi ha cap símbol anomenat `{name}` al document d’origen
+@msg	no template called `{id}` (see file.templates)	no hi ha cap plantilla anomenada `{id}` (vegeu file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	no hi ha plantilles a `{other}` (useu `en` o `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	en un llenç gran no s’escriuen estils artístics ni estils gràfics: els objectes amb efectes en viu s’escriuen amb els seus efectes geomètrics aplicats a l’obra, on ja no es poden editar, i la resta dels seus efectes es deixen fora de les dades d’edició per a altres aplicacions
+@msg	orientation must be page or path	l’orientació ha de ser page o path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order a {label} ignorat: els traços dels seus caràcters difereixen
+@msg	pass `id` or `from`, not both	useu `id` o `from`, no tots dos
+@msg	quality must be a whole number from 0 to 100, not {v}	la qualitat ha de ser un nombre enter de 0 a 100, no {v}
+@msg	quality {q}: WebP quality is 0–100	qualitat {q}: la qualitat WebP és de 0 a 100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	escala: indiqueu un percentatge, o la mateixa amplada i alçada mentre scale.linked estigui activat (linked: false escala cada una per separat)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	escala: l’amplada ({_1}%) i l’alçada ({_2}%) han de ser iguals mentre scale.linked estigui activat
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	les separacions se separen amb un perfil CMYK: s’ha deixat de banda el perfil RGB de la impressora
+@msg	some of the page's type has no text object in the layers, so it is left out	part del text de la pàgina no té objecte de text a les capes, així que s’ha deixat de banda
+@msg	tab stops past Pluma's limits were left out	s’han deixat de banda les tabulacions fora dels límits de Pluma
+@msg	texture too large	textura massa gran
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	el perfil CMYK {_1} no es pot incrustar: els colors CMYK s’escriuen sense etiqueta
+@msg	the art of hidden layers couldn't be read and was left out	no s’ha pogut llegir l’obra de les capes ocultes i s’ha deixat de banda
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	el document és RGB: les separacions converteixen els seus colors a CMYK amb la configuració de color
+@msg	the document the symbol came from is no longer open	el document d’origen del símbol ja no és obert
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	no es poden usar els perfils de color del document ({e}): els seus colors s’escriuen als espais de treball
+@msg	the document's swatch `{name}` is kept: it is a different color	la mostra `{name}` del document es conserva: és un color diferent
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	el perfil de {label} “{name}” del document no està disponible: els seus colors de {label} s’escriuen a l’espai de treball de {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	el tauler de dibuix de les dades d’edició és més gran que la pàgina PDF: el tauler complet ve de les seves dades d’edició
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	el fitxer no dona equivalent de procés per a la tinta {name}: es mostra en negre
+@msg	the file has an output intent already: the one asked for is left out	el fitxer ja té una intenció de sortida: la que es demanava s’ha deixat de banda
+@msg	the file's variable data wasn't read: {e}	les dades variables del fitxer no s’han llegit: {e}
+@msg	the graphics could not be drawn	no s’han pogut dibuixar els gràfics
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	els gràfics necessiten més de {MAX_TEXTURE_PIXELS} píxels de textures: reduïu textureSize (ara {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	no s’ha pogut llegir la imatge “{key}” del document recuperat: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	les capes no es poden llegir ({e}): el fitxer s’ha col·locat com a imatge combinada
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	el text de la pàgina no s’ha comprovat amb els objectes de text perquè n’hi ha massa: part pot no tenir objecte de text
+@msg	the preview was left out: nothing was rendered for it	s’ha deixat de banda la previsualització: no s’ha renderitzat res per a ella
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	el perfil de la impressora converteix els colors de la sortida PDF: el PostScript imprimeix els colors del document
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	la full d’estils és massa gran per comparar-la amb cada element: els selectors d’atributs potser no s’apliquen als objectes enllaçats
+@msg	the swatch at place {i} of groupColors is not a colour to keep	la mostra a la posició {i} de groupColors no és un color a conservar
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	el text és a les capes en l’ordre en què la pàgina el pinta, així que un objecte de text pot estar en un altre grup del que estava
+@msg	the texture's opacity could not be drawn	no s’ha pogut dibuixar l’opacitat de la textura
+@msg	the thumbnail was left out: {e}	s’ha deixat de banda la miniatura: {e}
+@msg	the {_1} layout has no art	el disseny {_1} no té obra
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	els colors {label} s’han convertit des del perfil “{tag}” amb què el fitxer està etiquetat a l’espai de treball “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	el perfil {label} “{tag}” amb què el fitxer està etiquetat no està disponible, així que els seus colors no s’han convertit
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	el perfil {label} “{tag}” amb què el fitxer està etiquetat no s’ha usat: la política {label} de la Configuració de color és {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	no hi ha cap tinta anomenada {_1} per imprimir (tintes: {inks})
+@msg	three points are needed	calen tres punts
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	la transparència s’aplana en obra i imatges opaques (l’EPS no en té): vegeu la predefinició de l’aplanador
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	la transparència s’aplana en obra i imatges opaques (el PostScript no en té): vegeu flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	el text dins d’un embolcall entra com l’obra dibuixada de l’embolcall, no com a text editable
+@msg	unknown parameter `{key}`; the command takes: {_1}	paràmetre desconegut `{key}`; l’ordre accepta: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	les capes ocultes tenen obra que no es pot llegir ({_1}), deixada de banda d’elles
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	no s’han llegit les capes del fitxer ({why}): entra com la seva pàgina, en una sola capa
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	no s’han llegit les capes del fitxer ({why}): entra com la seva pàgina, en una capa per sobre de les seves capes, que entren buides
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} fitxers no tenen enllaços: les URL dels objectes no són clicables
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} ja s’imprimeixen com a tintes de procés: només les tintes planes es converteixen a procés
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} objectes de text de la pàgina són contorns a les capes, tal com els conserven les dades d’edició del fitxer
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; tampoc s’han pogut llegir les seves dades d’edició ({why})
+@msg	{label} in a clip path ignored	{label} en un camí de retall ignorat
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: text fluid (flowRoot) amb una regió massa gran per col·locar-lo s’ha deixat de banda
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: text fluid (flowRoot) sense una regió rectangular s’ha deixat de banda
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: importat com a {_1} objectes de text puntual en un grup, perquè un objecte no pot posar cada caràcter a la seva pròpia x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" en text vertical espaia els caràcters en lloc d’això
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath no té cap camí utilitzable; importat com a text puntual
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	no s’han pogut aplicar alguns retalls tal com els defineix el fitxer: el que es dibuixa després pot mostrar més o menys del que mostra el fitxer ({n})
+@msg	images or pattern brushes that couldn't be read were left out ({n})	s’han deixat de banda {n} imatge(s) o pinzell(s) de patró que no s’han pogut llegir
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	s’han saltat {n} instrucció(ns) de tipus que Pluma no llegeix
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} imatges enllaçades s’exporten amb les seves previsualitzacions: els seus fitxers no es troben o no es poden llegir (torneu-les a enllaçar o actualitzeu-les)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} operació(ns) de ràster diferent(s) d’una còpia simple (màscares, inversions) s’han dibuixat com a còpia simple o s’han deixat de banda
+@msg	records of kinds Pluma doesn't read were skipped ({n})	s’han saltat {n} registre(s) de tipus que Pluma no llegeix
+@msg	{n} slices would lie outside the canvas and were left out	{n} talls quedarien fora del llenç i s’han deixat de banda
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} objectes de text tenen el seu tipus tal com el dibuixa la pàgina, sense els caràcters que la pàgina té només com a contorns
+@msg	{what} has no area and was left out	{what} no té àrea i s’ha deixat de banda
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} amb el seu sagnat i les seves marques no cap a l’àrea imprimible: s’imprimeix una còpia per full
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} amb el seu sagnat i les seves marques és més gran que l’àrea imprimible: part no s’imprimeix

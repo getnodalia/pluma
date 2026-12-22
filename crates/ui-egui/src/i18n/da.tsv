@@ -10306,3 +10306,137 @@ breakText	Glyphs	Glyffer
 	Start from a template	Start fra en skabelon
 	Browse all templates	Gennemse alle skabeloner
 	Choose a template first.	Vælg først en skabelon.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Cirkel gennem punkter
+	Convert Units	Konvertér enheder
+	List Script File Permissions	Vis tilladelser for scriptfiler
+	Revoke Script File Permissions	Tilbagekald tilladelser for scriptfiler
+	Selection Size in Units	Markeringens størrelse i enheder
+	Three Point Arc	Bue gennem tre punkter
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Rasteropløsning: {line_ppi} ppi til linjekunst og tekst, {grad_ppi} ppi til gradienter og meshes
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 linket billede udlæses med sin forhåndsvisning: dets fil kan ikke findes eller læses (genlink eller opdatér det)
+@msg	1 slice would lie outside the canvas and was left out	1 udsnit ville ligge uden for lærredet og blev udeladt
+@msg	File.length: the length must be a finite number, 0 or more	File.length: længden skal være et endeligt tal, 0 eller derover
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Bevar redigerbarhed blev udeladt: en .ai-fil med kunstværkets grænser ville erstatte dokumentets kunstplader, når den åbnes igen
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Udskriv som bitmap gælder for sammensat output: separationer udskriver kunstværket, som det er
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG-billeder blev udeladt: mere end {MAX_NESTED_SVG_IMAGES} indlejrede SVG-billeder
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG-billeder blev udeladt: indlejrede SVG-billeder, gyldige eller ej, læses højst {MAX_NESTED_SVG_READS} gange og {_1} MB tekst
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG-billeder blev udeladt: med SVG'erne omkring sig er deres elementer indlejret mere end {MAX_ELEMENT_DEPTH} niveauer dybt
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ-billeder blev udeladt: sammen pakkes de ud til mere end {_1} MB
+@msg	`all` must be true	`all` skal være true
+@msg	`amount` must be from 0 to 1	`amount` skal være fra 0 til 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` kan ikke være {angle}: ±90 og ±270 grader har ingen forskydning
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` skal være fra -359 til 359 grader, ikke {angle}
+@msg	`base` is in no panel	`base` er i ingen palet
+@msg	`base` must be a point: [x, y]	`base` skal være et punkt: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` skal være et punkt: [x, y], eller null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` kræver én af `pieStart` og `pieEnd`, uden `invertPie`
+@msg	`from` must be a graphic style name	`from` skal være navnet på en grafisk stil
+@msg	`group` must be a color group name, not {v}	`group` skal være navnet på en farvegruppe, ikke {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` skal være #rrggbb, navnet på en farveprøve med en ensfarvet farve, eller tom for hvid, ikke {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` gælder kun for et nyt symbol
+@msg	`lang` must be a string (`en` or `es`)	`lang` skal være en streng (`en` eller `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` skal være tre par [x, y] af tal
+@msg	`showFoldLines` must be true or false	`showFoldLines` skal være true eller false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` i `colors` skal være navnet på en farveprøve, ikke {name}
+@msg	`value` must be a number, not {v}	`value` skal være et tal, ikke {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` kræver `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` skal være en af {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` skal være "save", "new" eller "delete", ikke {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` skal være true eller false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` skal være et tal fra {lo} til {hi}
+@msg	`{key}` must be a path	`{key}` skal være en sti
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` skal være et heltal af pixels fra {lo} til {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	en fast flathed skrives ikke endnu: outputenheden udjævner kurverne
+@msg	an object lies past what the cross-reference table holds	et objekt ligger ud over, hvad krydsreferencetabellen indeholder
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	områdetekst i rammer, der er for lave til en linje i den skrifttype, den vises i, fik højere rammer ({taller}): ellers ville teksten ikke vises
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	områdetekst, hvis sidste linjer filen fastsætter i rammer, der er for lave til dem, fik dybere rammer ({deeper}): ellers ville de linjer ikke vises
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis skal være "horizontal", "vertical" eller en vinkel i grader {range}, ikke `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	farvegruppen `{g}` indeholder farveprøver, som ikke er farver, og som Gem ændringer ikke kan bevare
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	brugerdefinerede Kinsoku-sæt blev udeladt: deres afsnit bruger sættet fra deres afsnitstypografi
+@msg	direct-select three anchor points, or give `points`	vælg direkte tre ankerpunkter, eller angiv `points`
+@msg	edits too large	redigeringerne er for store
+@msg	entities of these types are left out: {_1}	entiteter af disse typer blev udeladt: {_1}
+@msg	give `all`, or `script` and `path` or one of them	angiv `all`, eller `script` og `path`, eller en af dem
+@msg	give the template's id (see file.templates)	angiv skabelonens id (se file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	billeder linket fra linkede SVG-filer blev udeladt: når {MAX_NESTED_SVG_READS} SVG-filer eller {_1} MB er læst for deres links, læses de filer, de peger på, ikke
+@msg	images were left out: together their data URLs decode to more than {_1} MB	billeder blev udeladt: sammen afkoder deres data-URL'er til mere end {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	blækfrekvenser og -vinkler skrives ikke som rasterskærme endnu: outputenhedens skærme gælder
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	ældre .ai-filer har én kunstplade: hver kunstplade gemmes i sin egen fil
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	linket billede '{h}' {why}: en pladsholder holder sin plads, indtil det genlinkes
+@msg	missing name (the style `from` replaces)	navn mangler (stilen `from` erstatter det)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	der er linket mere end {MAX_SVG_SCRIPTS} JavaScript-filer: kun de første {MAX_SVG_SCRIPTS} blev beholdt
+@msg	no category `{id}` ({_1})	ingen kategori `{id}` ({_1})
+@msg	no circle passes through these points	ingen cirkel går gennem disse punkter
+@msg	no symbol named `{name}` in the document it came from	intet symbol ved navn `{name}` i dokumentet, det kom fra
+@msg	no template called `{id}` (see file.templates)	ingen skabelon ved navn `{id}` (se file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	ingen skabeloner i `{other}` (brug `en` eller `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	på et stort lærred skrives ingen kunststile eller grafiske stile: objekter med levende effekter skrives med deres geometrieffekter anvendt på kunstværket, hvor de ikke længere kan redigeres, og deres øvrige effekter udelades fra redigeringsdata til andre apps
+@msg	orientation must be page or path	orientering skal være page eller path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order på {label} ignoreret: deres tegns streger er forskellige
+@msg	pass `id` or `from`, not both	angiv `id` eller `from`, ikke begge
+@msg	quality must be a whole number from 0 to 100, not {v}	kvalitet skal være et heltal fra 0 til 100, ikke {v}
+@msg	quality {q}: WebP quality is 0–100	kvalitet {q}: WebP-kvalitet er 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	skalering: angiv én procentsats, eller samme bredde og højde, mens scale.linked er til (linked: false skalerer dem hver for sig)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	skalering: bredde ({_1} %) og højde ({_2} %) skal være ens, mens scale.linked er til
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	separationer separeres med en CMYK-profil: RGB-printerprofilen blev udeladt
+@msg	some of the page's type has no text object in the layers, so it is left out	noget af sidens tekst har ingen tekstobjekt på lagene og blev derfor udeladt
+@msg	tab stops past Pluma's limits were left out	tabulatorstop uden for Plumas grænser blev udeladt
+@msg	texture too large	tekstur for stor
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK-profilen {_1} kan ikke indlejres: CMYK-farver skrives uden mærkning
+@msg	the art of hidden layers couldn't be read and was left out	kunstværket på skjulte lag kunne ikke læses og blev udeladt
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	dokumentet er RGB: separationer konverterer dets farver til CMYK med farveindstillingerne
+@msg	the document the symbol came from is no longer open	dokumentet, symbolet kom fra, er ikke længere åbent
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	dokumentets farveprofiler kan ikke bruges ({e}): dets farver skrives i arbejdsfarverummene
+@msg	the document's swatch `{name}` is kept: it is a different color	dokumentets farveprøve `{name}` bevares: den er en anden farve
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	dokumentets {label}-profil “{name}” er ikke tilgængelig: dets {label}-farver skrives i det arbejdende {label}-farverum, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	kunstpladen i redigeringsdataene er større end PDF-siden: hele kunstpladen kommer fra dens redigeringsdata
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	filen giver ingen procesækvivalent for blækket {name}: det vises som sort
+@msg	the file has an output intent already: the one asked for is left out	filen har allerede en outputintention: den, der blev bedt om, blev udeladt
+@msg	the file's variable data wasn't read: {e}	filens variable data blev ikke læst: {e}
+@msg	the graphics could not be drawn	grafikken kunne ikke tegnes
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafikken kræver mere end {MAX_TEXTURE_PIXELS} pixels teksturer: sænk textureSize (nu {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	billedet “{key}” i det gendannede dokument kunne ikke læses: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	lagene kan ikke læses ({e}): filen blev placeret som sit sammenlagte billede
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	sidens tekst blev ikke tjekket mod tekstobjekterne, fordi der er for meget af den: noget af den har muligvis intet tekstobjekt
+@msg	the preview was left out: nothing was rendered for it	forhåndsvisningen blev udeladt: der blev ikke gengivet noget til den
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	printerprofilen konverterer farverne i PDF-output: PostScript udskriver dokumentets farver
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	typografiarket er for stort til at blive matchet mod hvert element: attributvælgere gælder muligvis ikke for linkede objekter
+@msg	the swatch at place {i} of groupColors is not a colour to keep	farveprøven på plads {i} i groupColors er ikke en farve, der skal bevares
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	teksten ligger på lagene i den rækkefølge, siden tegner den i, så et tekstobjekt kan være i en anden gruppe, end det var
+@msg	the texture's opacity could not be drawn	teksturens dæksevne kunne ikke tegnes
+@msg	the thumbnail was left out: {e}	miniaturen blev udeladt: {e}
+@msg	the {_1} layout has no art	layoutet {_1} har ingen kunst
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label}-farverne blev konverteret fra profilen “{tag}”, som filen er mærket med, til arbejdsrummet “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	{label}-profilen “{tag}”, som filen er mærket med, er ikke tilgængelig, så dens farver blev ikke konverteret
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	{label}-profilen “{tag}”, som filen er mærket med, blev ikke brugt: Farveindstillingernes {label}-politik er {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	der findes ingen farve ved navn {_1} at udskrive (farver: {inks})
+@msg	three points are needed	der skal bruges tre punkter
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	transparens udfladiges til uigennemsigtig kunst og billeder (EPS har ingen): se udfladningsforudindstillingen
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	transparens udfladiges til uigennemsigtig kunst og billeder (PostScript har ingen): se flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	tekst i en kuvert kommer ind som kuvertens tegnede kunst, ikke som redigerbar tekst
+@msg	unknown parameter `{key}`; the command takes: {_1}	ukendt parameter `{key}`; kommandoen tager: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	skjulte lag har kunst, som dette ikke kan læse ({_1}), udeladt fra dem
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	filens lag blev ikke læst ({why}): den kommer ind som sin side i ét lag
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	filens lag blev ikke læst ({why}): den kommer ind som sin side i et lag over dens lag, som kommer ind tomme
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} filer har ingen links: objekternes URL'er kan ikke klikkes
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} udskrives allerede som procesfarver: kun spotfarver konverteres til proces
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} tekstobjekter på siden er konturer på lagene, som filens redigeringsdata bevarer dem
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; dets redigeringsdata kunne heller ikke læses ({why})
+@msg	{label} in a clip path ignored	{label} i en klippesti ignoreret
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: flydende tekst (flowRoot) med et område, der er for stort til at blive placeret, blev udeladt
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: flydende tekst (flowRoot) uden et rektangulært område blev udeladt
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: importeret som {_1} punkttekstobjekter i en gruppe, fordi ét objekt ikke kan placere hvert tegn på sin egen x-værdi
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" på lodret tekst sprer i stedet tegnene ud
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath har ingen brugbar sti; importeret som punkttekst
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	nogle udklip kunne ikke anvendes, som filen angiver dem: det, der tegnes efter dem, kan vise mere eller mindre, end filen gør ({n})
+@msg	images or pattern brushes that couldn't be read were left out ({n})	{n} billede(r) eller mønsterpensel(er), der ikke kunne læses, blev udeladt
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	{n} instruktion(er) af typer, som Pluma ikke læser, blev sprunget over
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} linkede billeder udlæses med deres forhåndsvisninger: deres filer kan ikke findes eller læses (genlink eller opdatér dem)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} rasteroperation(er) ud over en simpel kopi (masker, inverteringer) blev tegnet som en simpel kopi eller udeladt
+@msg	records of kinds Pluma doesn't read were skipped ({n})	{n} post(er) af typer, som Pluma ikke læser, blev sprunget over
+@msg	{n} slices would lie outside the canvas and were left out	{n} udsnit ville ligge uden for lærredet og blev udeladt
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} tekstobjekter holder deres type, som siden tegner den, uden de tegn, siden kun har som konturer
+@msg	{what} has no area and was left out	{what} har intet areal og blev udeladt
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} med beskæring og markeringer passer ikke inden for det udskrivbare område: der udskrives ét eksemplar pr. ark
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} med beskæring og markeringer er større end det udskrivbare område: en del udskrives ikke

@@ -8261,3 +8261,137 @@ swatch	[Registration]	[Înregistrare]
 	Start from a template	Începe de la un șablon
 	Browse all templates	Răsfoiește toate șabloanele
 	Choose a template first.	Alege mai întâi un șablon.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Cerc prin puncte
+	Convert Units	Conversie unități
+	List Script File Permissions	Listează permisiunile fișierelor de script
+	Revoke Script File Permissions	Revocă permisiunile fișierelor de script
+	Selection Size in Units	Dimensiunea selecției în unități
+	Three Point Arc	Arc prin trei puncte
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Rezoluție raster: {line_ppi} ppi pentru desen în linii și text, {grad_ppi} ppi pentru degrade și plase
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 imagine legată a fost exportată ca previzualizare: fișierul ei nu poate fi găsit sau citit (reconectați-o sau actualizați-o)
+@msg	1 slice would lie outside the canvas and was left out	1 felie ar fi ieșit în afara pânzei și a fost omisă
+@msg	File.length: the length must be a finite number, 0 or more	File.length: lungimea trebuie să fie un număr finit, 0 sau mai mare
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Editarea păstrată a fost omisă: un fișier .ai cu limitele grafică ar înlocui planșele documentului la redeschidere
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Tipărirea ca bitmap este pentru ieșirea compusă: separațiile tipăresc grafica așa cum este
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Imaginile SVG au fost omise: sunt mai mult de {MAX_NESTED_SVG_IMAGES} imagini SVG imbricate
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Imaginile SVG au fost omise: imaginile SVG imbricate, valide sau nu, sunt citite de cel mult {MAX_NESTED_SVG_READS} ori și {_1} MB de text
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Imaginile SVG au fost omise: împreună cu SVG-urile din jur, elementele lor se imbrică mai adânc de {MAX_ELEMENT_DEPTH}
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Imaginile SVGZ au fost omise: împreună se decomprimă la mai mult de {_1} MB
+@msg	`all` must be true	`all` trebuie să fie true
+@msg	`amount` must be from 0 to 1	`amount` trebuie să fie între 0 și 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` nu poate fi {angle}: unghiurile de ±90 și ±270 de grade nu au înclinare
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` trebuie să fie între -359 și 359 de grade, nu {angle}
+@msg	`base` is in no panel	`base` nu se află în niciun panou
+@msg	`base` must be a point: [x, y]	`base` trebuie să fie un punct: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` trebuie să fie un punct: [x, y] sau null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` are nevoie de unul dintre `pieStart` și `pieEnd`, fără `invertPie`
+@msg	`from` must be a graphic style name	`from` trebuie să fie un nume de stil grafic
+@msg	`group` must be a color group name, not {v}	`group` trebuie să fie un nume de grup de culori, nu {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` trebuie să fie #rrggbb, numele unei mostre cu culoare simplă sau gol pentru alb, nu {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` se aplică doar unui simbol nou
+@msg	`lang` must be a string (`en` or `es`)	`lang` trebuie să fie un șir (`en` sau `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` trebuie să fie trei perechi [x, y] de numere
+@msg	`showFoldLines` must be true or false	`showFoldLines` trebuie să fie true sau false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` din `colors` trebuie să fie numele unei mostre, nu {name}
+@msg	`value` must be a number, not {v}	`value` trebuie să fie un număr, nu {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` are nevoie de `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` trebuie să fie una dintre: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` trebuie să fie "save", "new" sau "delete", nu {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` trebuie să fie true sau false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` trebuie să fie un număr de la {lo} la {hi}
+@msg	`{key}` must be a path	`{key}` trebuie să fie o cale
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` trebuie să fie un număr întreg de pixeli de la {lo} la {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	o planeitate fixă nu se scrie încă: dispozitivul de ieșire aplatizează curbele
+@msg	an object lies past what the cross-reference table holds	un obiect se află dincolo de ce păstrează tabela de referințe încrucișate
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	textul de zonă din cadre prea scurte pentru un rând din fontul în care se afișează a primit cadre mai înalte ({taller}): altfel textul lui nu s-ar vedea
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	textul de zonă ale cărui ultime rânduri fișierul le stabilește în cadre prea scurte pentru ele a primit cadre mai înalte ({deeper}): altfel rândurile acelea nu s-ar vedea
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axa trebuie să fie „horizontal”, „vertical” sau un unghi în grade {range}, nu `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	grupul de culori `{g}` conține mostre care nu sunt culori, pe care Salvează modificările nu le poate păstra
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	seturile Kinsoku personalizate au fost omise: paragrafele lor iau setul din stilul de paragraf
+@msg	direct-select three anchor points, or give `points`	selectați direct trei puncte de ancoră sau dați `points`
+@msg	edits too large	modificări prea mari
+@msg	entities of these types are left out: {_1}	entități de aceste tipuri au fost omise: {_1}
+@msg	give `all`, or `script` and `path` or one of them	dați `all`, sau `script` și `path` sau unul dintre ele
+@msg	give the template's id (see file.templates)	dați ID-ul șablonului (vezi file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	imaginile legate din fișiere SVG legate au fost omise: după ce au fost citite {MAX_NESTED_SVG_READS} fișiere SVG sau {_1} MB pentru legăturile lor, fișierele către care duc nu mai sunt citite
+@msg	images were left out: together their data URLs decode to more than {_1} MB	imaginile au fost omise: URL-urile lor de date se decodifică la mai mult de {_1} MB în total
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	frecvențele și unghiurile de cerneală nu se scriu încă drept trame de semitonuri: se aplică trama dispozitivului de ieșire
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	fișierele .ai vechi au o singură planșă: fiecare planșă se salvează într-un fișier propriu
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	imaginea legată „{h}” {why}: un substituent își păstrează locul până la reconectare
+@msg	missing name (the style `from` replaces)	lipsește numele (înlocuit de `from` al stilului)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	sunt legate mai mult de {MAX_SVG_SCRIPTS} fișiere JavaScript: au fost păstrate doar primele {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	nicio categorie `{id}` ({_1})
+@msg	no circle passes through these points	niciun cerc nu trece prin aceste puncte
+@msg	no symbol named `{name}` in the document it came from	niciun simbol numit `{name}` în documentul din care provine
+@msg	no template called `{id}` (see file.templates)	niciun șablon numit `{id}` (vezi file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	niciun șablon în `{other}` (folosiți `en` sau `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	pe o pânză mare nu se scriu stiluri de grafică sau stiluri grafice: obiectele cu efecte live se scriu cu efectele geometrice aplicate grafică, unde nu mai pot fi editate, iar celelalte efecte sunt omise din datele de editare pentru alte aplicații
+@msg	orientation must be page or path	orientarea trebuie să fie page sau path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order la {label} ignorat: traseele caracterelor sale diferă
+@msg	pass `id` or `from`, not both	dați `id` sau `from`, nu amândouă
+@msg	quality must be a whole number from 0 to 100, not {v}	calitatea trebuie să fie un număr întreg de la 0 la 100, nu {v}
+@msg	quality {q}: WebP quality is 0–100	calitatea {q}: calitatea WebP este 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scală: dați un procent sau aceeași lățime și înălțime, cât timp scale.linked este activ (linked: false le scalează separat)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scală: lățimea ({_1}%) și înălțimea ({_2}%) trebuie să fie egale cât timp scale.linked este activ
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	separațiile se fac cu un profil CMYK: profilul de imprimantă RGB a fost omis
+@msg	some of the page's type has no text object in the layers, so it is left out	o parte din textul paginii nu are niciun obiect text în straturi, așa că a fost omisă
+@msg	tab stops past Pluma's limits were left out	taburile care depășesc limitele Pluma au fost omise
+@msg	texture too large	textură prea mare
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	profilul CMYK {_1} nu poate fi încorporat: culorile CMYK se scriu fără etichetă
+@msg	the art of hidden layers couldn't be read and was left out	grafica din straturile ascunse nu a putut fi citită și a fost omisă
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	documentul este RGB: separațiile convertesc culorile lui în CMYK cu setările de culoare
+@msg	the document the symbol came from is no longer open	documentul din care provine simbolul nu mai este deschis
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	profilurile de culoare ale documentului nu pot fi folosite ({e}): culorile lui se scriu în spațiile de lucru
+@msg	the document's swatch `{name}` is kept: it is a different color	mostra `{name}` a documentului este păstrată: este o culoare diferită
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	profilul {label} „{name}” al documentului nu este disponibil: culorile lui {label} se scriu în spațiul de lucru {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	planșa datelor de editare este mai mare decât pagina PDF: planșa completă vine din datele ei de editare
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	fișierul nu oferă un echivalent de proces pentru cerneala {name}: apare ca negru
+@msg	the file has an output intent already: the one asked for is left out	fișierul are deja o intenție de ieșire: cea cerută a fost omisă
+@msg	the file's variable data wasn't read: {e}	datele variabile ale fișierului nu au fost citite: {e}
+@msg	the graphics could not be drawn	grafica nu a putut fi desenată
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafica are nevoie de mai mult de {MAX_TEXTURE_PIXELS} pixeli de texturi: micșorați textureSize (acum {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	imaginea „{key}” a documentului recuperat nu a putut fi citită: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	straturile nu pot fi citite ({e}): fișierul a fost plasat ca imagine combinată
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	textul paginii nu a fost verificat față de obiectele text, fiindcă este prea mult: o parte poate să nu aibă un obiect text
+@msg	the preview was left out: nothing was rendered for it	previzualizarea a fost omisă: nu s-a randat nimic pentru ea
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	profilul imprimantei convertește culorile ieșirii PDF: PostScript tipărește culorile documentului
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	foaia de stiluri este prea mare ca să fie comparată cu fiecare element: selectorii de atribute s-ar putea să nu se aplice obiectelor legate
+@msg	the swatch at place {i} of groupColors is not a colour to keep	mostra de la poziția {i} din groupColors nu este o culoare de păstrat
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	textul se află pe straturi în ordinea în care îl pictează pagina, așa că un obiect text poate fi într-un alt grup decât era
+@msg	the texture's opacity could not be drawn	opacitatea texturii nu a putut fi desenată
+@msg	the thumbnail was left out: {e}	miniatura a fost omisă: {e}
+@msg	the {_1} layout has no art	aspectul {_1} nu are grafică
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	culorile {label} au fost convertite din profilul „{tag}” cu care este etichetat fișierul în spațiul de lucru „{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	profilul {label} „{tag}” cu care este etichetat fișierul nu este disponibil, deci culorile lui nu au fost convertite
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	profilul {label} „{tag}” cu care este etichetat fișierul nu a fost folosit: politica {label} din Setări de culoare este {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	nu există nicio cerneală numită {_1} de tipărit (cerneluri: {inks})
+@msg	three points are needed	sunt necesare trei puncte
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	transparența este aplatizată în grafică și imagini opace (EPS nu are): vezi presetarea de aplatizare
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	transparența este aplatizată în grafică și imagini opace (PostScript nu are): vezi flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	textul dintr-un plic intră ca grafica desenată a plicului, nu ca text editabil
+@msg	unknown parameter `{key}`; the command takes: {_1}	parametru necunoscut `{key}`; comanda acceptă: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	straturile ascunse au grafică pe care nu o poate citi ({_1}), omisă din ele
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	straturile fișierului nu au fost citite ({why}): fișierul intră ca pagina lui, într-un singur strat
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	straturile fișierului nu au fost citite ({why}): fișierul intră ca pagina lui, pe un strat deasupra straturilor sale, care intră goale
+@msg	{_1} files have no links: the objects' URLs aren't clickable	fișierele {_1} nu au legături: adresele URL ale obiectelor nu se pot da clic
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} se tipăresc deja în culori de proces: se convertesc doar culorile spot
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} obiecte text ale paginii sunt contururi pe straturi, cum le păstrează datele de editare ale fișierului
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; nici datele lui de editare nu au putut fi citite ({why})
+@msg	{label} in a clip path ignored	{label} dintr-o cale de tăiere ignorat
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: text curgător (flowRoot) cu o regiune prea mare ca să fie plasată a fost omis
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: text curgător (flowRoot) fără regiune dreptunghiulară a fost omis
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: importat ca obiecte de text punctual într-un grup, fiindcă un singur obiect nu poate pune fiecare caracter pe propriul x (număr: {_1})
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" pe text vertical distanțează în schimb caracterele
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath nu are o cale utilizabilă; importat ca text punctual
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	tăierile ({n}) nu au putut fi aplicate fiindcă fișierul le setează altfel: ce se desenează după ele poate arăta mai mult sau mai puțin decât în fișier
+@msg	images or pattern brushes that couldn't be read were left out ({n})	imaginile sau pensulele de model care nu au putut fi citite au fost omise: {n}
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	instrucțiunile de tipuri pe care Pluma nu le citește au fost sărite: {n}
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	imaginile legate ({n}) au fost exportate ca previzualizări: fișierele lor nu pot fi găsite sau citite (reconectați-le sau actualizați-le)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	operațiile raster altele decât o simplă copiere (măști, inversări) ({n}) au fost desenate ca simplă copiere sau omise
+@msg	records of kinds Pluma doesn't read were skipped ({n})	înregistrările de tipuri pe care Pluma nu le citește au fost sărite: {n}
+@msg	{n} slices would lie outside the canvas and were left out	felii ({n}) ar fi ieșit în afara pânzei și au fost omise
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	obiectele text ({short}) își păstrează tipul așa cum îl desenează pagina, fără caracterele pe care pagina le are doar ca contururi
+@msg	{what} has no area and was left out	{what} nu are arie și a fost omis
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} cu fundul pierdut și marcajele nu încape în zona de imprimare: se tipărește câte o copie pe coală
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} cu fundul pierdut și marcajele depășește zona de imprimare: o parte nu se tipărește

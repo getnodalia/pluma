@@ -10200,3 +10200,137 @@ swatch	[Registration]	[Çakıştırma]
 	Start from a template	Bir şablonla başla
 	Browse all templates	Tüm şablonlara göz at
 	Choose a template first.	Önce bir şablon seçin.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Noktalardan geçen çember
+	Convert Units	Birimleri dönüştür
+	List Script File Permissions	Komut dosyası dosyalarının izinlerini listele
+	Revoke Script File Permissions	Komut dosyası dosyalarının izinlerini iptal et
+	Selection Size in Units	Seçim boyutu birimlerle
+	Three Point Arc	Üç noktalı yay
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Raster çözünürlüğü: çizgi sanatı ve metin için {line_ppi} ppi, degrade ve ağlar için {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 bağlantılı resim önizleme olarak çıktı alındı: dosyası bulunamıyor ya da okunamıyor (yeniden bağlayın veya güncelleyin)
+@msg	1 slice would lie outside the canvas and was left out	1 dilim tuvalin dışında kalacaktı ve bırakıldı
+@msg	File.length: the length must be a finite number, 0 or more	File.length: uzunluk sonlu bir sayı olmalı, 0 veya daha büyük
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Düzenlenebilirliği koru bırakıldı: sanatın sınırlarını içeren bir .ai dosyası yeniden açıldığında belgenin çalışma yüzeylerinin yerini alırdı
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Bitmap olarak yazdırma birleşik çıktı içindir: ayrımlar sanatı olduğu gibi yazdırır
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG resimler bırakıldı: {MAX_NESTED_SVG_IMAGES} sayısını aşan iç içe SVG resim var
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG resimler bırakıldı: iç içe SVG resimler, geçerli olsun ya da olmasın en fazla {MAX_NESTED_SVG_READS} kez ve {_1} MB metin olarak okunur
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG resimler bırakıldı: çevrelerindeki SVG'lerle birlikte öğeleri {MAX_ELEMENT_DEPTH} derinliğini aşıyor
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ resimler bırakıldı: açıldıklarında birlikte {_1} MB'ı aşıyor
+@msg	`all` must be true	`all` true olmalı
+@msg	`amount` must be from 0 to 1	`amount` 0 ile 1 arasında olmalı
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` {angle} olamaz: ±90 ve ±270 derece eğim vermez
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` {angle} değil, -359 ile 359 derece arasında olmalı
+@msg	`base` is in no panel	`base` hiçbir panelde değil
+@msg	`base` must be a point: [x, y]	`base` bir nokta olmalı: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` bir nokta olmalı: [x, y] veya null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie`, `invertPie` olmadan `pieStart` ve `pieEnd` değerlerinden birini gerektirir
+@msg	`from` must be a graphic style name	`from` bir grafik stili adı olmalı
+@msg	`group` must be a color group name, not {v}	`group` bir renk grubu adı olmalı, {v} değil
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` #rrggbb, düz renkli bir renk örneğinin adı veya beyaz için boş olmalı, {v} değil
+@msg	`keepArt` applies only to a new symbol	`keepArt` yalnızca yeni bir sembol için geçerlidir
+@msg	`lang` must be a string (`en` or `es`)	`lang` bir metin olmalı (`en` veya `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` üç adet [x, y] sayı çifti olmalı
+@msg	`showFoldLines` must be true or false	`showFoldLines` true veya false olmalı
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` içindeki `swatch` bir renk örneği adı olmalı, {name} değil
+@msg	`value` must be a number, not {v}	`value` bir sayı olmalı, {v} değil
+@msg	`value` needs `spacing` (steps|distance)	`value` için `spacing` (steps|distance) gerekir
+@msg	`view` must be one of {_1}	`view` şunlardan biri olmalı: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` "save", "new" veya "delete" olmalı, {action} değil
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` true veya false olmalı
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` {lo} ile {hi} arasında bir sayı olmalı
+@msg	`{key}` must be a path	`{key}` bir yol olmalı
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` {lo} ile {hi} arasında bir tam piksel sayısı olmalı
+@msg	a fixed flatness is not written yet: the output device flattens curves	sabit düzlük henüz yazılmıyor: çıktı aygıtı eğrileri düzleştirir
+@msg	an object lies past what the cross-reference table holds	bir nesne çapraz başvuru tablosunun tuttuğu aralığın dışında
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	gösterildiği yazı tipinin bir satırına yetmeyecek kadar kısa çerçevelerdeki alan türü daha yüksek çerçeveler aldı ({taller}): aksi halde metni görünmezdi
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	dosyanın son satırlarını burada yetmeyecek kadar kısa çerçevelere yerleştirdiği alan türü daha yüksek çerçeveler aldı ({deeper}): aksi halde bu satırlar görünmezdi
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	eksen "horizontal", "vertical" veya {range} derece cinsinden bir açı olmalı, `{given}` değil
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	`{g}` renk grubu renk olmayan örnekler içeriyor ve Değişiklikleri Kaydet bunları koruyamaz
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	özel Kinsoku kümeleri bırakıldı: paragrafları, paragraf stillerinin kümesini alır
+@msg	direct-select three anchor points, or give `points`	doğrudan üç bağlantı noktası seçin veya `points` verin
+@msg	edits too large	düzenlemeler çok büyük
+@msg	entities of these types are left out: {_1}	bu türlerdeki varlıklar bırakıldı: {_1}
+@msg	give `all`, or `script` and `path` or one of them	`all` verin ya da `script` ve `path` değerlerini veya birini verin
+@msg	give the template's id (see file.templates)	şablonun kimliğini verin (bkz. file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	bağlantılı SVG dosyalarından bağlanan resimler bırakıldı: bağlantıları için {MAX_NESTED_SVG_READS} SVG dosyası veya {_1} MB okunduktan sonra, bağlandıkları dosyalar okunmaz
+@msg	images were left out: together their data URLs decode to more than {_1} MB	resimler bırakıldı: veri URL'leri çözüldüğünde toplam {_1} MB'ı aşıyor
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	mürekkep frekansları ve açıları henüz raster ekran olarak yazılmıyor: çıktı aygıtının ekranları uygulanır
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	eski .ai dosyalarında bir çalışma yüzeyi vardır: her çalışma yüzeyi kendi dosyasına kaydedilir
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	bağlantılı resim '{h}' {why}: yeniden bağlanana kadar bir yer tutucu yerini korur
+@msg	missing name (the style `from` replaces)	ad eksik (stilin `from` değerinin yerini alır)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	{MAX_SVG_SCRIPTS} sayısını aşan JavaScript dosyası bağlı: yalnızca ilk {MAX_SVG_SCRIPTS} tutuldu
+@msg	no category `{id}` ({_1})	`{id}` kategorisi yok ({_1})
+@msg	no circle passes through these points	bu noktalardan geçen çember yok
+@msg	no symbol named `{name}` in the document it came from	geldiği belgede `{name}` adlı bir sembol yok
+@msg	no template called `{id}` (see file.templates)	`{id}` adlı şablon yok (bkz. file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` içinde şablon yok (`en` veya `es` kullanın)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	büyük bir tuvalde sanat stilleri ve grafik stilleri yazılmaz: canlı efektli nesneler, artık düzenlenemeyecek sanat üzerine uygulanmış geometri efektleriyle yazılır, diğer efektleri ise diğer uygulamalar için düzenleme verisinden çıkarılır
+@msg	orientation must be page or path	yön page veya path olmalı
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label} için paint-order yok sayıldı: karakterlerinin konturları farklı
+@msg	pass `id` or `from`, not both	`id` veya `from` verin, ikisini birden değil
+@msg	quality must be a whole number from 0 to 100, not {v}	kalite 0 ile 100 arasında bir tam sayı olmalı, {v} değil
+@msg	quality {q}: WebP quality is 0–100	{q} kalitesi: WebP kalitesi 0–100 arasındadır
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	ölçek: scale.linked açıkken bir yüzde ya da aynı genişlik ve yükseklik verin (linked: false bunları ayrı ölçekler)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	ölçek: scale.linked açıkken genişlik ({_1}%) ve yükseklik ({_2}%) eşit olmalı
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	ayrımlar CMYK profiliyle ayrılır: RGB yazıcı profili bırakıldı
+@msg	some of the page's type has no text object in the layers, so it is left out	sayfanın metninin bir kısmının katmanlarda metin nesnesi yok, bu yüzden bırakıldı
+@msg	tab stops past Pluma's limits were left out	Pluma sınırlarının dışındaki tab durakları bırakıldı
+@msg	texture too large	doku çok büyük
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	{_1} CMYK profili gömülemez: CMYK renkler etiketsiz yazılır
+@msg	the art of hidden layers couldn't be read and was left out	gizli katmanların sanatı okunamadı ve bırakıldı
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	belge RGB: ayrımlar renklerini renk ayarlarıyla CMYK'ye dönüştürür
+@msg	the document the symbol came from is no longer open	sembolün geldiği belge artık açık değil
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	belgenin renk profilleri kullanılamıyor ({e}): renkleri çalışma alanlarına yazılır
+@msg	the document's swatch `{name}` is kept: it is a different color	belgenin `{name}` renk örneği korunuyor: bu farklı bir renk
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	belgenin {label} profili “{name}” kullanılamıyor: {label} renkleri {label} çalışma alanına, {space} yazılır
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	düzenleme verisinin çalışma yüzeyi PDF sayfasından büyük: tam çalışma yüzeyi düzenleme verisinden gelir
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	dosya {name} mürekkebi için bir proses karşılığı vermiyor: siyah olarak görünür
+@msg	the file has an output intent already: the one asked for is left out	dosyanın zaten bir çıkış amacı var: istenen bırakıldı
+@msg	the file's variable data wasn't read: {e}	dosyanın değişken verisi okunamadı: {e}
+@msg	the graphics could not be drawn	grafikler çizilemedi
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafikler {MAX_TEXTURE_PIXELS} pikselden fazla doku gerektiriyor: textureSize değerini düşürün (şu an {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	kurtarılan belgenin “{key}” resmi okunamadı: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	katmanlar okunamadı ({e}): dosya birleştirilmiş resim olarak yerleştirildi
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	sayfanın metni metin nesneleriyle karşılaştırılmadı, çünkü çok fazla: bir kısmının metin nesnesi olmayabilir
+@msg	the preview was left out: nothing was rendered for it	önizleme bırakıldı: bunun için bir şey çizilmedi
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	yazıcı profili PDF çıktısının renklerini dönüştürür: PostScript belgenin renklerini yazdırır
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	stil sayfası her öğeyle eşleştirilemeyecek kadar büyük: özellik seçicileri bağlı nesnelere uygulanmayabilir
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors'ın {i}. konumundaki renk örneği korunacak bir renk değil
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	metin katmanlarda sayfanın boyadığı sırada, bu yüzden bir metin nesnesi önceki grubundan başka bir grupta olabilir
+@msg	the texture's opacity could not be drawn	dokunun opaklığı çizilemedi
+@msg	the thumbnail was left out: {e}	küçük resim bırakıldı: {e}
+@msg	the {_1} layout has no art	{_1} yerleşiminde sanat yok
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	dosyanın etiketlendiği “{tag}” profilinden {label} renkler “{working}” çalışma alanına dönüştürüldü
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	dosyanın etiketlendiği “{tag}” {label} profili kullanılamıyor, bu yüzden renkleri dönüştürülmedi
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	dosyanın etiketlendiği “{tag}” {label} profili kullanılmadı: Renk Ayarları'ndaki {label} politikası {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	yazdırılacak {_1} adlı mürekkep yok (mürekkepler: {inks})
+@msg	three points are needed	üç nokta gerekli
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	saydamlık opak sanata ve resimlere düzleştirilir (EPS'nin saydamlığı yok): düzleştirici ön ayara bakın
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	saydamlık opak sanata ve resimlere düzleştirilir (PostScript'in saydamlığı yok): bkz. flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	zarf içindeki metin düzenlenebilir metin olarak değil, zarfın çizilmiş sanatı olarak gelir
+@msg	unknown parameter `{key}`; the command takes: {_1}	bilinmeyen parametre `{key}`; komut şunları alır: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	gizli katmanlarda okunamayan sanat var ({_1}), bunlar dışarıda bırakıldı
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	dosyanın katmanları okunamadı ({why}): sayfası olarak, tek bir katmanda gelir
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	dosyanın katmanları okunamadı ({why}): sayfası olarak, boş gelen katmanlarının üstündeki bir katmanda gelir
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} dosyalarında bağlantı yok: nesnelerin URL'leri tıklanabilir değil
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} zaten proses mürekkepleriyle yazdırılır: yalnızca nokta mürekkepler prosese dönüştürülür
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	sayfanın {as_outlines} metin nesnesi, dosyanın düzenleme verisinin koruduğu şekilde katmanlarda anahat olarak yer alır
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; düzenleme verisi de okunamadı ({why})
+@msg	{label} in a clip path ignored	kırpma yolundaki {label} yok sayıldı
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: yerleştirilemeyecek kadar büyük bir bölgesi olan akan metin (flowRoot) bırakıldı
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: dikdörtgen bölgesi olmayan akan metin (flowRoot) bırakıldı
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: her karaktere kendi x değerini veremeyeceği için bir grupta nokta türü metin nesneleri olarak içe aktarıldı (sayı: {_1})
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: dikey metinde lengthAdjust="spacingAndGlyphs" bunun yerine karakterleri aralıklandırır
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath kullanılabilir bir yola sahip değil; nokta türü olarak içe aktarıldı
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Dosya kırpmaları farklı ayarladığı için {n} kırpma uygulanamadı: onlardan sonra çizilenler dosyadakinden fazla ya da az görünebilir
+@msg	images or pattern brushes that couldn't be read were left out ({n})	okunamayan {n} resim veya desen fırçası bırakıldı
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma'nın okumadığı türlerdeki {n} yönerge atlandı
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	Önizleme olarak çıktı alınan bağlantılı resimler ({n}): dosyaları bulunamıyor ya da okunamıyor (yeniden bağlayın veya güncelleyin)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	Düz kopyalama dışındaki (maskeler, ters çevirmeler) {n} raster işlem düz kopya olarak çizildi ya da bırakıldı
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma'nın okumadığı türlerdeki {n} kayıt atlandı
+@msg	{n} slices would lie outside the canvas and were left out	{n} dilim tuvalin dışında kalacaktı ve bırakıldı
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} metin nesnesi, sayfanın çizdiği biçimde türünü tutar; sayfanın yalnızca anahat olarak sahip olduğu karakterler olmadan
+@msg	{what} has no area and was left out	{what} alana sahip değil ve bırakıldı
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what}, kanama ve işaretleriyle yazdırılabilir alana sığmıyor: her sayfada bir kopya yazdırılır
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what}, kanama ve işaretleriyle yazdırılabilir alandan büyük: bir kısmı yazdırılmaz

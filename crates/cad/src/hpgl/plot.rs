@@ -1320,11 +1320,7 @@ impl Plot {
         }
         if self.unknown > 0 {
             let n = self.unknown;
-            self.warnings.push(format!(
-                "{n} instruction{} of kinds Pluma doesn't read {} skipped",
-                if n == 1 { "" } else { "s" },
-                if n == 1 { "was" } else { "were" }
-            ));
+            self.warnings.push(format!("instructions of kinds Pluma doesn't read were skipped ({n})"));
         }
         self
     }

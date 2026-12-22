@@ -8400,3 +8400,137 @@ swatch	[Registration]	[Registro]
 	Start from a template	Empieza desde una plantilla
 	Browse all templates	Ver todas las plantillas
 	Choose a template first.	Elige primero una plantilla.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Círculo por puntos
+	Convert Units	Convertir unidades
+	List Script File Permissions	Listar permisos de archivos de script
+	Revoke Script File Permissions	Revocar permisos de archivos de script
+	Selection Size in Units	Tamaño de la selección en unidades
+	Three Point Arc	Arco de tres puntos
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Resolución del ráster: {line_ppi} ppp para trazos y texto, {grad_ppi} ppp para degradados y mallas
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 imagen vinculada se emite como su vista previa: su archivo no se encuentra o no se puede leer (volver a vincularla o actualizarla)
+@msg	1 slice would lie outside the canvas and was left out	1 sector quedaría fuera del lienzo y se omitió
+@msg	File.length: the length must be a finite number, 0 or more	File.length: la longitud debe ser un número finito, igual o mayor que 0
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Se omitió la edición conservada: un archivo .ai con los límites del arte reemplazaría las mesas de trabajo del documento al reabrirlo
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Imprimir como mapa de bits es para salida compuesta: las separaciones imprimen el arte tal como está
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Se omitieron las imágenes SVG: hay más de {MAX_NESTED_SVG_IMAGES} imágenes SVG anidadas
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Se omitieron las imágenes SVG: las imágenes SVG anidadas, sean válidas o no, se leen como máximo {MAX_NESTED_SVG_READS} veces y {_1} MB de texto
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Se omitieron las imágenes SVG: con los SVG que las rodean, sus elementos se anidan más de {MAX_ELEMENT_DEPTH} niveles de profundidad
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Se omitieron las imágenes SVGZ: juntas se descomprimen en más de {_1} MB
+@msg	`all` must be true	`all` debe ser true
+@msg	`amount` must be from 0 to 1	`amount` debe estar entre 0 y 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` no puede ser {angle}: ±90 y ±270 grados no tienen sesgo
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` debe estar entre -359 y 359 grados, no {angle}
+@msg	`base` is in no panel	`base` no está en ningún panel
+@msg	`base` must be a point: [x, y]	`base` debe ser un punto: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` debe ser un punto: [x, y], o null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` necesita uno de `pieStart` y `pieEnd`, sin `invertPie`
+@msg	`from` must be a graphic style name	`from` debe ser el nombre de un estilo gráfico
+@msg	`group` must be a color group name, not {v}	`group` debe ser el nombre de un grupo de colores, no {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` debe ser #rrggbb, el nombre de una muestra de color plano, o estar vacío para blanco, no {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` solo se aplica a un símbolo nuevo
+@msg	`lang` must be a string (`en` or `es`)	`lang` debe ser una cadena (`en` o `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` debe ser tres pares [x, y] de números
+@msg	`showFoldLines` must be true or false	`showFoldLines` debe ser true o false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` en `colors` debe ser el nombre de una muestra, no {name}
+@msg	`value` must be a number, not {v}	`value` debe ser un número, no {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` necesita `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` debe ser uno de {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` debe ser "save", "new" o "delete", no {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` debe ser true o false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` debe ser un número de {lo} a {hi}
+@msg	`{key}` must be a path	`{key}` debe ser una ruta
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` debe ser un número entero de píxeles de {lo} a {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	todavía no se escribe una planitud fija: el dispositivo de salida aplana las curvas
+@msg	an object lies past what the cross-reference table holds	un objeto está más allá de lo que contiene la tabla de referencias cruzadas
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	las áreas de texto en marcos demasiado bajos para una línea de la fuente en que se muestran recibieron marcos más altos ({taller}): de lo contrario, su texto no se vería
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	las áreas de texto cuyas últimas líneas el archivo fija en marcos demasiado bajos para ellas recibieron marcos más profundos ({deeper}): de lo contrario, esas líneas no se verían
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis debe ser "horizontal", "vertical" o un ángulo en grados {range}, no `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	el grupo de colores `{g}` contiene muestras que no son colores, y Guardar cambios no puede conservarlas
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	se omitieron los conjuntos Kinsoku personalizados: sus párrafos usan el conjunto de su estilo de párrafo
+@msg	direct-select three anchor points, or give `points`	seleccione directamente tres puntos de ancla, o indique `points`
+@msg	edits too large	ediciones demasiado grandes
+@msg	entities of these types are left out: {_1}	se omiten entidades de estos tipos: {_1}
+@msg	give `all`, or `script` and `path` or one of them	indique `all`, o `script` y `path`, o uno de ellos
+@msg	give the template's id (see file.templates)	indique el id de la plantilla (vea file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	se omitieron las imágenes vinculadas desde archivos SVG vinculados: tras leer {MAX_NESTED_SVG_READS} archivos SVG o {_1} MB para sus vínculos, no se leen los archivos a los que enlazan
+@msg	images were left out: together their data URLs decode to more than {_1} MB	se omitieron imágenes: juntas, sus URL de datos se decodifican en más de {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	las frecuencias y ángulos de tinta aún no se escriben como tramas de medios tonos: aplican las tramas del dispositivo de salida
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	los archivos .ai antiguos tienen una sola mesa de trabajo: cada mesa de trabajo se guarda en un archivo propio
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	la imagen vinculada '{h}' {why}: un marcador conserva su lugar hasta que se vuelva a vincular
+@msg	missing name (the style `from` replaces)	falta el nombre (el estilo `from` lo reemplaza)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	hay más de {MAX_SVG_SCRIPTS} archivos JavaScript vinculados: solo se conservaron los primeros {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	no hay categoría `{id}` ({_1})
+@msg	no circle passes through these points	ningún círculo pasa por estos puntos
+@msg	no symbol named `{name}` in the document it came from	no hay ningún símbolo llamado `{name}` en el documento de origen
+@msg	no template called `{id}` (see file.templates)	no hay ninguna plantilla llamada `{id}` (vea file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	no hay plantillas en `{other}` (use `en` o `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	en un lienzo grande no se escriben estilos artísticos ni estilos gráficos: los objetos con efectos en vivo se escriben con sus efectos geométricos aplicados al arte, donde ya no se pueden editar, y sus demás efectos se omiten de los datos de edición para otras aplicaciones
+@msg	orientation must be page or path	la orientación debe ser page o path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order en {label} ignorado: los trazos de sus caracteres difieren
+@msg	pass `id` or `from`, not both	indique `id` o `from`, no ambos
+@msg	quality must be a whole number from 0 to 100, not {v}	la calidad debe ser un número entero de 0 a 100, no {v}
+@msg	quality {q}: WebP quality is 0–100	calidad {q}: la calidad de WebP va de 0 a 100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	escala: indique un porcentaje, o la misma anchura y altura mientras scale.linked esté activo (linked: false escala cada una por separado)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	escala: la anchura ({_1}%) y la altura ({_2}%) deben ser iguales mientras scale.linked esté activo
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	las separaciones se separan con un perfil CMYK: se omite el perfil de impresora RGB
+@msg	some of the page's type has no text object in the layers, so it is left out	parte del texto de la página no tiene objeto de texto en las capas, así que se omite
+@msg	tab stops past Pluma's limits were left out	se omitieron las tabulaciones fuera de los límites de Pluma
+@msg	texture too large	textura demasiado grande
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	el perfil CMYK {_1} no se puede incrustar: los colores CMYK se escriben sin etiqueta
+@msg	the art of hidden layers couldn't be read and was left out	no se pudo leer el arte de las capas ocultas y se omitió
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	el documento es RGB: las separaciones convierten sus colores a CMYK con los ajustes de color
+@msg	the document the symbol came from is no longer open	el documento de origen del símbolo ya no está abierto
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	no se pueden usar los perfiles de color del documento ({e}): sus colores se escriben en los espacios de trabajo
+@msg	the document's swatch `{name}` is kept: it is a different color	la muestra `{name}` del documento se conserva: es un color distinto
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	el perfil de {label} “{name}” del documento no está disponible: sus colores {label} se escriben en el espacio de trabajo {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	la mesa de trabajo de los datos de edición es más grande que la página PDF: la mesa de trabajo completa procede de sus datos de edición
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	el archivo no da equivalente de proceso para la tinta {name}: se muestra en negro
+@msg	the file has an output intent already: the one asked for is left out	el archivo ya tiene un perfil de salida: se omite el que se pidió
+@msg	the file's variable data wasn't read: {e}	no se pudieron leer los datos variables del archivo: {e}
+@msg	the graphics could not be drawn	no se pudieron dibujar los gráficos
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	los gráficos necesitan más de {MAX_TEXTURE_PIXELS} píxeles de texturas: reduzca textureSize (ahora {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	no se pudo leer la imagen “{key}” del documento recuperado: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	no se pueden leer las capas ({e}): el archivo se colocó como su imagen combinada
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	no se comprobó el texto de la página con los objetos de texto porque hay demasiado: parte puede no tener objeto de texto
+@msg	the preview was left out: nothing was rendered for it	se omitió la vista previa: no se generó nada para ella
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	el perfil de impresora convierte los colores de la salida PDF: PostScript imprime los colores del documento
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	la hoja de estilos es demasiado grande para compararla con cada elemento: los selectores de atributos pueden no aplicarse a los objetos vinculados
+@msg	the swatch at place {i} of groupColors is not a colour to keep	la muestra en la posición {i} de groupColors no es un color que conservar
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	el texto está en las capas en el orden en que la página lo pinta, así que un objeto de texto puede quedar en otro grupo del que tenía
+@msg	the texture's opacity could not be drawn	no se pudo dibujar la opacidad de la textura
+@msg	the thumbnail was left out: {e}	se omitió la miniatura: {e}
+@msg	the {_1} layout has no art	la disposición {_1} no tiene arte
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	los colores {label} se convirtieron desde el perfil “{tag}” con que está etiquetado el archivo al espacio de trabajo “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	el perfil {label} “{tag}” con que está etiquetado el archivo no está disponible, así que sus colores no se convirtieron
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	no se usó el perfil {label} “{tag}” con que está etiquetado el archivo: la política {label} de Ajustes de color es {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	no hay ninguna tinta llamada {_1} para imprimir (tintas: {inks})
+@msg	three points are needed	se necesitan tres puntos
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	la transparencia se aplana en arte e imágenes opacas (EPS no la admite): vea el preajuste del aplanador
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	la transparencia se aplana en arte e imágenes opacas (PostScript no la admite): vea flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	el texto dentro de una envolvente entra como el arte dibujado de la envolvente, no como texto editable
+@msg	unknown parameter `{key}`; the command takes: {_1}	parámetro desconocido `{key}`; el comando acepta: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	las capas ocultas tienen arte que no se puede leer ({_1}), que se omitió de ellas
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	no se leyeron las capas del archivo ({why}): entra como su página, en una sola capa
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	no se leyeron las capas del archivo ({why}): entra como su página, en una capa situada encima de sus capas, que entran vacías
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} archivos no tienen vínculos: las URL de los objetos no son clicables
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} ya se imprimen con tintas de proceso: solo las tintas planas se convierten a proceso
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} objetos de texto de la página son contornos en las capas, como los conservan los datos de edición del archivo
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; tampoco se pudieron leer sus datos de edición ({why})
+@msg	{label} in a clip path ignored	{label} en una ruta de recorte ignorado
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: se omitió el texto fluido (flowRoot) con una región demasiado grande para colocarlo
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: se omitió el texto fluido (flowRoot) sin una región rectangular
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: se importó como {_1} objetos de texto puntual en un grupo, porque un solo objeto no puede dar a cada carácter su propia x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" en texto vertical separa los caracteres en su lugar
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath no tiene una ruta utilizable; se importó como texto puntual
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	no se pudieron aplicar recortes tal como los define el archivo: lo que se dibuja después puede mostrar más o menos que el archivo ({n})
+@msg	images or pattern brushes that couldn't be read were left out ({n})	se omitieron {n} imagen(es) o pincel(es) de motivo que no se pudieron leer
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	se omitieron {n} instrucción(es) de tipos que Pluma no lee
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} imágenes vinculadas se emiten como sus vistas previas: sus archivos no se encuentran o no se pueden leer (volver a vincularlas o actualizarlas)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} operación(es) de ráster distinta(s) de una copia simple (máscaras, inversiones) se dibujaron como copia simple o se omitieron
+@msg	records of kinds Pluma doesn't read were skipped ({n})	se omitieron {n} registro(s) de tipos que Pluma no lee
+@msg	{n} slices would lie outside the canvas and were left out	{n} sectores quedarían fuera del lienzo y se omitieron
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} objetos de texto tienen su tipo tal como lo dibuja la página, sin los caracteres que la página tiene solo como contornos
+@msg	{what} has no area and was left out	{what} no tiene área y se omitió
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} con su sangrado y marcas no cabe en el área imprimible: se imprime una copia por hoja
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} con su sangrado y marcas es más grande que el área imprimible: parte no se imprime

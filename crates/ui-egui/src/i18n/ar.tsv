@@ -8260,3 +8260,137 @@ swatch	[Registration]	[تسجيل]
 	Start from a template	البدء بقالب
 	Browse all templates	تصفح كل القوالب
 	Choose a template first.	اختر قالبًا أولًا.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	دائرة عبر النقاط
+	Convert Units	تحويل الوحدات
+	List Script File Permissions	عرض أذونات ملف النص البرمجي
+	Revoke Script File Permissions	سحب أذونات ملف النص البرمجي
+	Selection Size in Units	حجم التحديد بالوحدات
+	Three Point Arc	قوس بثلاث نقاط
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	دقة النقطية: رسوم الخطوط والنص {line_ppi} ppi، والتدرجات والشبكات {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	صورة مرتبطة واحدة مُخرجة كمعاينتها: تعذّر العثور على ملفها أو قراءته (أعد ربطها أو تحديثها)
+@msg	1 slice would lie outside the canvas and was left out	شريحة واحدة تقع خارج اللوحة وتم استبعادها
+@msg	File.length: the length must be a finite number, 0 or more	File.length: يجب أن يكون الطول رقمًا منتهيًا، 0 أو أكبر
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	تم استبعاد «الحفاظ على إمكانية التحرير»: سيستبدل ملف .ai لحدود العمل لوحات عمل المستند عند إعادة فتحه
+@msg	Print as Bitmap is for composite output: separations print the art as it is	الطباعة كصورة نقطية مخصصة للإخراج المركّب: تطبع عمليات الفصل العمل كما هو
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	تم استبعاد صور SVG: أكثر من {MAX_NESTED_SVG_IMAGES} صورة SVG متداخلة
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	تم استبعاد صور SVG: تُقرأ صور SVG المتداخلة، الصالحة منها وغير الصالحة، ما لا يزيد على {MAX_NESTED_SVG_READS} مرة و{_1} ميغابايت من النص
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	تم استبعاد صور SVG: مع ملفات SVG المحيطة بها، تتداخل عناصرها أكثر من {MAX_ELEMENT_DEPTH} مستويات
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	تم استبعاد صور SVGZ: يتجاوز حجمها بعد فك الضغط {_1} ميغابايت مجتمعةً
+@msg	`all` must be true	يجب أن تكون `all` قيمة true
+@msg	`amount` must be from 0 to 1	يجب أن تكون `amount` بين 0 و1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	لا يمكن أن تكون `angle` بقيمة {angle}: الزاويتان ±90 و±270 درجة لا تحتويان على ميل
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	يجب أن تكون `angle` بين -359 و359 درجة، وليس {angle}
+@msg	`base` is in no panel	`base` غير موجودة في أي لوحة
+@msg	`base` must be a point: [x, y]	يجب أن تكون `base` نقطة: [x, y]
+@msg	`base` must be a point: [x, y], or null	يجب أن تكون `base` نقطة: [x, y]، أو null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	تتطلب `constrainPie` إحدى القيمتين `pieStart` أو `pieEnd`، دون `invertPie`
+@msg	`from` must be a graphic style name	يجب أن تكون `from` اسم نمط رسومي
+@msg	`group` must be a color group name, not {v}	يجب أن تكون `group` اسم مجموعة ألوان، وليس {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	يجب أن تكون `inside` بصيغة #rrggbb أو اسم عينة لون بلون سادة، أو فارغة للون الأبيض، وليس {v}
+@msg	`keepArt` applies only to a new symbol	تنطبق `keepArt` على الرمز الجديد فقط
+@msg	`lang` must be a string (`en` or `es`)	يجب أن تكون `lang` سلسلة نصية (`en` أو `es`)
+@msg	`points` must be three [x, y] pairs of numbers	يجب أن تكون `points` ثلاثة أزواج أرقام [x, y]
+@msg	`showFoldLines` must be true or false	يجب أن تكون `showFoldLines` إما true أو false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	يجب أن تكون `swatch` في `colors` اسم عينة لون، وليس {name}
+@msg	`value` must be a number, not {v}	يجب أن تكون `value` رقمًا، وليس {v}
+@msg	`value` needs `spacing` (steps|distance)	تحتاج `value` إلى `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	يجب أن تكون `view` إحدى القيم: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	يجب أن تكون `{GROUP_ACTION}` إحدى القيم "save" أو "new" أو "delete"، وليس {action}
+@msg	`{GROUP_STORAGE}` must be true or false	يجب أن تكون `{GROUP_STORAGE}` إما true أو false
+@msg	`{key}` must be a number from {lo} to {hi}	يجب أن تكون `{key}` رقمًا بين {lo} و{hi}
+@msg	`{key}` must be a path	يجب أن تكون `{key}` مسارًا
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	يجب أن تكون `{key}` عددًا صحيحًا من البكسلات بين {lo} و{hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	الاستواء الثابت غير مدعوم بعد: جهاز الإخراج يسوّي المنحنيات
+@msg	an object lies past what the cross-reference table holds	يقع كائن خارج نطاق ما يحتويه جدول المراجع المتقاطعة
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	الأنواع النصية للمناطق في إطارات أقصر من سطر من الخط الذي تُعرض به حصلت على إطارات أطول ({taller}): لن تظهر نصوصها خلاف ذلك
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	الأسطر الأخيرة من النص في المنطقة التي يحددها الملف، في إطارات أقصر منها هنا، حصلت على إطارات أطول ({deeper}): لن تظهر تلك الأسطر خلاف ذلك
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	يجب أن يكون المحور "horizontal" أو "vertical" أو زاوية بالدرجات {range}، وليس `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	تحتوي مجموعة الألوان `{g}` على عينات ليست ألوانًا، ولا يستطيع «حفظ التغييرات» الاحتفاظ بها
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	تم استبعاد مجموعات Kinsoku المخصصة: تأخذ فقراتها المجموعة المحددة في نمط الفقرة
+@msg	direct-select three anchor points, or give `points`	حدّد ثلاث نقاط ارتساء مباشرةً، أو مرّر `points`
+@msg	edits too large	التعديلات كبيرة جدًا
+@msg	entities of these types are left out: {_1}	تم استبعاد الكيانات من هذه الأنواع: {_1}
+@msg	give `all`, or `script` and `path` or one of them	مرّر `all`، أو `script` و`path` أو إحداهما
+@msg	give the template's id (see file.templates)	مرّر معرّف القالب (انظر file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	تم استبعاد الصور المرتبطة من ملفات SVG المرتبطة: بعد قراءة {MAX_NESTED_SVG_READS} ملف SVG أو {_1} ميغابايت لاستخراج روابطها، لا تُقرأ الملفات التي تربطها
+@msg	images were left out: together their data URLs decode to more than {_1} MB	تم استبعاد الصور: تتجاوز عناوين البيانات بعد فك ترميزها {_1} ميغابايت مجتمعةً
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	لم تُكتب ترددات الأحبار وزواياها كشاشات نصف تدرج بعد: تُطبَّق شاشات جهاز الإخراج
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	ملفات .ai القديمة لها لوحة عمل واحدة: تُحفظ كل لوحة عمل في ملف خاص بها
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	الصورة المرتبطة '{h}' {why}: يحتفظ العنصر النائب بمكانه حتى تُعاد إعادة ربطها
+@msg	missing name (the style `from` replaces)	الاسم مفقود (النمط `from` يحل محله)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	أكثر من {MAX_SVG_SCRIPTS} ملفات JavaScript مرتبطة: تم الاحتفاظ بأول {MAX_SVG_SCRIPTS} فقط
+@msg	no category `{id}` ({_1})	لا توجد فئة `{id}` ({_1})
+@msg	no circle passes through these points	لا توجد دائرة تمر بهذه النقاط
+@msg	no symbol named `{name}` in the document it came from	لا يوجد رمز اسمه `{name}` في المستند الذي أُخذ منه
+@msg	no template called `{id}` (see file.templates)	لا يوجد قالب اسمه `{id}` (انظر file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	لا توجد قوالب في `{other}` (استخدم `en` أو `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	على اللوحة الكبيرة لا تُكتب أنماط العمل ولا الأنماط الرسومية: تُكتب الكائنات التي لها تأثيرات حية مع تطبيق تأثيراتها الهندسية على العمل، حيث لا يمكن تحريرها بعد ذلك، وتُستبعد تأثيراتها الأخرى من بيانات التحرير للتطبيقات الأخرى
+@msg	orientation must be page or path	يجب أن تكون orientation القيمة page أو path
+@msg	paint-order on {label} ignored: its characters' strokes differ	تم تجاهل paint-order على {label}: خطوط الحروف مختلفة
+@msg	pass `id` or `from`, not both	مرّر `id` أو `from`، وليس كليهما
+@msg	quality must be a whole number from 0 to 100, not {v}	يجب أن تكون quality عددًا صحيحًا بين 0 و100، وليس {v}
+@msg	quality {q}: WebP quality is 0–100	الجودة {q}: جودة WebP هي من 0 إلى 100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: أعطِ نسبة مئوية واحدة، أو العرض والارتفاع نفسهما عند تفعيل scale.linked (مع linked: false تُقاس كلٌّ منهما على حدة)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: يجب أن يتساوى العرض ({_1}%) والارتفاع ({_2}%) عند تفعيل scale.linked
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	تُفصل عمليات الفصل بملف تعريف CMYK: تم استبعاد ملف تعريف طابعة RGB
+@msg	some of the page's type has no text object in the layers, so it is left out	بعض نصوص الصفحة ليس لها كائن نص في الطبقات، لذلك تم استبعادها
+@msg	tab stops past Pluma's limits were left out	تم استبعاد توقفات الجدولة التي تتجاوز حدود Pluma
+@msg	texture too large	الملمس كبير جدًا
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	لا يمكن تضمين ملف التعريف CMYK {_1}: تُكتب ألوان CMYK بدون وسم
+@msg	the art of hidden layers couldn't be read and was left out	تعذّرت قراءة عمل الطبقات المخفية فتم استبعاده
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	المستند بتنسيق RGB: تحوّل عمليات الفصل ألوانه إلى CMYK وفق إعدادات الألوان
+@msg	the document the symbol came from is no longer open	لم يعد المستند الذي جاء منه الرمز مفتوحًا
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	تعذّر استخدام ملفات تعريف ألوان المستند ({e}): تُكتب ألوانه في مساحات العمل
+@msg	the document's swatch `{name}` is kept: it is a different color	عينة اللون `{name}` في المستند محفوظة: إنها لون مختلف
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	ملف التعريف “{name}” للمستند، وهو من نوع {label}، غير متاح: تُكتب ألوان {label} الخاصة به في مساحة {label} العاملة، {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	لوحة العمل في بيانات التحرير أكبر من صفحة PDF: تأتي اللوحة الكاملة من بيانات التحرير
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	لا يوفّر الملف مكافئًا للحبر {name} بالطباعة الرباعية: يظهر أسود
+@msg	the file has an output intent already: the one asked for is left out	للملف بالفعل نية إخراج: تم استبعاد النية المطلوبة
+@msg	the file's variable data wasn't read: {e}	لم تُقرأ البيانات المتغيرة للملف: {e}
+@msg	the graphics could not be drawn	تعذّر رسم الرسومات
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تحتاج الرسومات إلى أكثر من {MAX_TEXTURE_PIXELS} بكسل من الأنسجة: خفّض textureSize (الحالي {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	تعذّرت قراءة الصورة “{key}” من المستند المستعاد: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	تعذّرت قراءة الطبقات ({e}): تم وضع الملف كصورته المدمجة
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	لم تُقارن نصوص الصفحة بكائنات النص لكثرتها: قد لا يكون لبعضها كائن نص
+@msg	the preview was left out: nothing was rendered for it	تم استبعاد المعاينة: لم يُعرض لها شيء
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	يحوّل ملف تعريف الطابعة ألوان إخراج PDF: تطبع PostScript ألوان المستند
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	ورقة الأنماط كبيرة جدًا لمطابقتها مع كل عنصر: قد لا تنطبق محددات السمات على الكائنات المرتبطة
+@msg	the swatch at place {i} of groupColors is not a colour to keep	العينة في الموضع {i} من groupColors ليست لونًا يمكن الاحتفاظ به
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	النص موجود على الطبقات بالترتيب الذي ترسم به الصفحة، لذلك قد يكون أحد كائنات النص في مجموعة مختلفة عن السابق
+@msg	the texture's opacity could not be drawn	تعذّر رسم شفافية النسيج
+@msg	the thumbnail was left out: {e}	تم استبعاد الصورة المصغّرة: {e}
+@msg	the {_1} layout has no art	تخطيط {_1} لا يحتوي على عمل
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	تم تحويل ألوان {label} من ملف التعريف “{tag}” الذي وُسم به الملف إلى مساحة العمل “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	ملف التعريف “{tag}” الذي وُسم به الملف، وهو من نوع {label}، غير متاح، لذلك لم تُحوَّل ألوانه
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	لم يُستخدم ملف التعريف “{tag}” الذي وُسم به الملف، وهو من نوع {label}: سياسة {label} في إعدادات الألوان هي {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	لا يوجد حبر اسمه {_1} للطباعة (الأحبار: {inks})
+@msg	three points are needed	مطلوب ثلاث نقاط
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	تُسطَّح الشفافية إلى أعمال وصور معتمة (لا تدعمها EPS): راجع إعداد المسطِّح
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	تُسطَّح الشفافية إلى أعمال وصور معتمة (لا تدعمها PostScript): راجع flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	يُستورد النص داخل الغلاف كعمل مرسوم للغلاف، لا كنص قابل للتحرير
+@msg	unknown parameter `{key}`; the command takes: {_1}	معامل `{key}` غير معروف؛ يقبل الأمر: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	تحتوي الطبقات المخفية على أعمال لا يمكن قراءتها ({_1})، فاستُبعدت منها
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	تعذّرت قراءة طبقات الملف ({why}): يُستورد الملف كصفحته، في طبقة واحدة
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	تعذّرت قراءة طبقات الملف ({why}): يُستورد الملف كصفحته، على طبقة فوق طبقاته، التي تُستورد فارغة
+@msg	{_1} files have no links: the objects' URLs aren't clickable	ليس لملفات {_1} روابط: عناوين URL للكائنات غير قابلة للنقر
+@msg	{_1} print as process inks already: only spot inks convert to process	تُطبع {_1} بالفعل بأحبار العملية: تتحول الأحبار النقطية فقط إلى أحبار عملية
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	كائنات النص الـ{as_outlines} في الصفحة هي مخططات على الطبقات، كما تحفظها بيانات تحرير الملف
+@msg	{e}; its editing data couldn't be read either ({why})	{e}؛ تعذّرت قراءة بيانات تحريره أيضًا ({why})
+@msg	{label} in a clip path ignored	تم تجاهل {label} في مسار القص
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	استُبعد النص المتدفق (flowRoot) الذي تتجاوز منطقته الحد الذي يمكن وضعه فيه: {label}
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	استُبعد النص المتدفق (flowRoot) الذي لا يحتوي على منطقة مستطيلة: {label}
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: استُورد ككائنات نص نقطي عددها {_1} في مجموعة، لأن كائنًا واحدًا لا يستطيع وضع كل حرف عند إحداثيات x خاصة به
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: تؤدي lengthAdjust="spacingAndGlyphs" في النص العمودي إلى تباعد الحروف بدلًا من ذلك
+@msg	{label}: textPath has no usable path; imported as point type	{label}: لا يحتوي textPath على مسار صالح؛ استُورد كنص نقطي
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	تعذّر تطبيق {n} من القص لأن الملف يحدد ذلك بهذه الطريقة: قد يظهر ما يُرسم بعدها أكثر من الملف أو أقل منه
+@msg	images or pattern brushes that couldn't be read were left out ({n})	تم استبعاد {n} من الصور أو فرش الأنماط التي تعذّرت قراءتها
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	تم تخطي {n} من التعليمات من أنواع لا يقرأها Pluma
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	أُخرجت {n} من الصور المرتبطة كمعاينات: تعذّر العثور على ملفاتها أو قراءتها (أعد ربطها أو تحديثها)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} من عمليات النقطية غير النسخ البسيط (الأقنعة، والعكس) رُسمت كنسخ بسيط أو استُبعدت
+@msg	records of kinds Pluma doesn't read were skipped ({n})	تم تخطي {n} من السجلات من أنواع لا يقرأها Pluma
+@msg	{n} slices would lie outside the canvas and were left out	{n} من الشرائح تقع خارج اللوحة وتم استبعادها
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	تحتفظ كائنات النص الـ{short} بأنواع خطوطها كما ترسمها الصفحة، دون الحروف التي تظهر في الصفحة كمخططات فقط
+@msg	{what} has no area and was left out	{what} ليس له مساحة، فتم استبعاده
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	لا يتسع {what} مع النزف وعلامات القطع في منطقة الطباعة: يُطبع نسخة واحدة في كل ورقة
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} مع النزف وعلامات القطع أكبر من منطقة الطباعة: لن يُطبع جزء منه

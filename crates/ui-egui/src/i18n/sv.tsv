@@ -9827,3 +9827,137 @@ digits	Hindi	Hindi
 	Start from a template	Börja från en mall
 	Browse all templates	Bläddra bland alla mallar
 	Choose a template first.	Välj en mall först.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Cirkel genom punkter
+	Convert Units	Konvertera enheter
+	List Script File Permissions	Visa behörigheter för skriptfiler
+	Revoke Script File Permissions	Återkalla behörigheter för skriptfiler
+	Selection Size in Units	Markeringsstorlek i enheter
+	Three Point Arc	Tre punkters båge
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Rasterupplösning: {line_ppi} ppi för linjekonst och text, {grad_ppi} ppi för gradienter och nät
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 länkad bild matas ut med sin förhandsgranskning: filen går inte att hitta eller läsa (länka om eller uppdatera den)
+@msg	1 slice would lie outside the canvas and was left out	1 skiva skulle hamna utanför arbetsytan och utelämnades
+@msg	File.length: the length must be a finite number, 0 or more	File.length: längden måste vara ett ändligt tal, 0 eller större
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Redigerbarhet bevarades inte: en .ai-fil med illustrationens gränser skulle ersätta dokumentets ritytor när den öppnas igen
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Skriv ut som bitmapp gäller sammansatt utdata: separationer skriver ut illustrationen som den är
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG-bilder utelämnades: fler än {MAX_NESTED_SVG_IMAGES} inbäddade SVG-bilder
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG-bilder utelämnades: inbäddade SVG-bilder, giltiga eller inte, läses högst {MAX_NESTED_SVG_READS} gånger och {_1} MB text
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG-bilder utelämnades: tillsammans med SVG:erna runt omkring är deras element inbäddade mer än {MAX_ELEMENT_DEPTH} nivåer djupt
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ-bilder utelämnades: tillsammans packas de upp till mer än {_1} MB
+@msg	`all` must be true	`all` måste vara true
+@msg	`amount` must be from 0 to 1	`amount` måste vara från 0 till 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` kan inte vara {angle}: ±90 och ±270 grader har ingen skevning
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` måste vara från -359 till 359 grader, inte {angle}
+@msg	`base` is in no panel	`base` finns i ingen panel
+@msg	`base` must be a point: [x, y]	`base` måste vara en punkt: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` måste vara en punkt: [x, y], eller null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` behöver ett av `pieStart` och `pieEnd`, utan `invertPie`
+@msg	`from` must be a graphic style name	`from` måste vara namnet på en grafikstil
+@msg	`group` must be a color group name, not {v}	`group` måste vara namnet på en färggrupp, inte {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` måste vara #rrggbb, namnet på en färgruta med platt färg, eller tomt för vitt, inte {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` gäller bara för en ny symbol
+@msg	`lang` must be a string (`en` or `es`)	`lang` måste vara en sträng (`en` eller `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` måste vara tre par [x, y] av tal
+@msg	`showFoldLines` must be true or false	`showFoldLines` måste vara true eller false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` i `colors` måste vara namnet på en färgruta, inte {name}
+@msg	`value` must be a number, not {v}	`value` måste vara ett tal, inte {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` behöver `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` måste vara en av {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` måste vara "save", "new" eller "delete", inte {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` måste vara true eller false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` måste vara ett tal från {lo} till {hi}
+@msg	`{key}` must be a path	`{key}` måste vara en bana
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` måste vara ett heltal med pixlar från {lo} till {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	en fast planhet skrivs inte än: utdataenheten plattar till kurvorna
+@msg	an object lies past what the cross-reference table holds	ett objekt ligger bortom vad korsreferenstabellen innehåller
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	områdestext i ramar som är för låga för en rad i typsnittet den visas i fick högre ramar ({taller}): annars skulle texten inte synas
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	områdestext vars sista rader filen anger i ramar som är för låga för dem fick djupare ramar ({deeper}): annars skulle de raderna inte synas
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis måste vara "horizontal", "vertical" eller en vinkel i grader {range}, inte `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	färggruppen `{g}` innehåller rutor som inte är färger, vilket Spara ändringar inte kan behålla
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	anpassade Kinsoku-uppsättningar utelämnades: deras stycken använder uppsättningen från deras styckeformat
+@msg	direct-select three anchor points, or give `points`	markera tre ankarpunkter direkt, eller ange `points`
+@msg	edits too large	för stora redigeringar
+@msg	entities of these types are left out: {_1}	entiteter av dessa typer utelämnades: {_1}
+@msg	give `all`, or `script` and `path` or one of them	ange `all`, eller `script` och `path`, eller ett av dem
+@msg	give the template's id (see file.templates)	ange mallens id (se file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	bilder som länkats från länkade SVG-filer utelämnades: när {MAX_NESTED_SVG_READS} SVG-filer eller {_1} MB har lästs för deras länkar läses inte filerna de länkar till
+@msg	images were left out: together their data URLs decode to more than {_1} MB	bilder utelämnades: tillsammans avkodas deras data-URL:er till mer än {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	bläckfrekvenser och -vinklar skrivs inte som rastervinklar än: utdataenhetens rastrar gäller
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	äldre .ai-filer har en rityta: varje rityta sparas i en egen fil
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	länkad bild '{h}' {why}: en platshållare behåller sin plats tills bilden länkas om
+@msg	missing name (the style `from` replaces)	namn saknas (stilen `from` ersätter det)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	fler än {MAX_SVG_SCRIPTS} JavaScript-filer är länkade: bara de första {MAX_SVG_SCRIPTS} behölls
+@msg	no category `{id}` ({_1})	ingen kategori `{id}` ({_1})
+@msg	no circle passes through these points	ingen cirkel går genom dessa punkter
+@msg	no symbol named `{name}` in the document it came from	ingen symbol med namnet `{name}` i dokumentet den kom från
+@msg	no template called `{id}` (see file.templates)	ingen mall med namnet `{id}` (se file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	inga mallar i `{other}` (använd `en` eller `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	på en stor arbetsyta skrivs inga konststilar eller grafikstilar: objekt med levande effekter skrivs med sina geometrieffekter tillämpade på illustrationen, där de inte längre kan redigeras, och deras övriga effekter utelämnas från redigeringsdata för andra appar
+@msg	orientation must be page or path	orientering måste vara page eller path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order på {label} ignoreras: deras tecken har olika streck
+@msg	pass `id` or `from`, not both	ange `id` eller `from`, inte båda
+@msg	quality must be a whole number from 0 to 100, not {v}	kvalitet måste vara ett heltal från 0 till 100, inte {v}
+@msg	quality {q}: WebP quality is 0–100	kvalitet {q}: WebP-kvaliteten är 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	skalning: ange en procentsats, eller samma bredd och höjd medan scale.linked är på (linked: false skalar dem separat)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	skalning: bredd ({_1} %) och höjd ({_2} %) måste vara lika medan scale.linked är på
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	separationer separeras med en CMYK-profil: skrivarprofilen för RGB utelämnades
+@msg	some of the page's type has no text object in the layers, so it is left out	en del av sidans text har inget textobjekt i lagren och utelämnades därför
+@msg	tab stops past Pluma's limits were left out	tabbstopp utanför Pluma-gränserna utelämnades
+@msg	texture too large	texturen är för stor
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK-profilen {_1} kan inte bäddas in: CMYK-färger skrivs utan märkning
+@msg	the art of hidden layers couldn't be read and was left out	illustrationen på dolda lager kunde inte läsas och utelämnades
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	dokumentet är RGB: separationer konverterar dess färger till CMYK med färginställningarna
+@msg	the document the symbol came from is no longer open	dokumentet som symbolen kommer från är inte längre öppet
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	dokumentets färgprofiler kan inte användas ({e}): dess färger skrivs i arbetsrymderna
+@msg	the document's swatch `{name}` is kept: it is a different color	dokumentets färgruta `{name}` behålls: den är en annan färg
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	dokumentets {label}-profil “{name}” är inte tillgänglig: dess {label}-färger skrivs i den arbetande {label}-rymden, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	redigeringsdatans rityta är större än PDF-sidan: hela ritytan kommer från dess redigeringsdata
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	filen anger ingen processmotsvarighet för bläcket {name}: det visas som svart
+@msg	the file has an output intent already: the one asked for is left out	filen har redan en utdataavsikt: den som begärdes utelämnades
+@msg	the file's variable data wasn't read: {e}	filens variabla data lästes inte: {e}
+@msg	the graphics could not be drawn	grafiken kunde inte ritas
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafiken behöver mer än {MAX_TEXTURE_PIXELS} pixlar av texturer: sänk textureSize (nu {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	bilden “{key}” i det återställda dokumentet kunde inte läsas: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	lagren kan inte läsas ({e}): filen placerades som sin sammanslagna bild
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	sidans text kontrollerades inte mot textobjekten eftersom det finns för mycket av den: en del av den kanske saknar textobjekt
+@msg	the preview was left out: nothing was rendered for it	förhandsgranskningen utelämnades: ingenting renderades för den
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	skrivarprofilen konverterar färgerna i PDF-utdata: PostScript skriver ut dokumentets färger
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	formatmallen är för stor för att matchas mot varje element: attributväljare kanske inte tillämpas på länkade objekt
+@msg	the swatch at place {i} of groupColors is not a colour to keep	rutan på plats {i} i groupColors är inte en färg att behålla
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	texten ligger på lagren i den ordning sidan ritar den, så ett textobjekt kan hamna i en annan grupp än förut
+@msg	the texture's opacity could not be drawn	texturens opacitet kunde inte ritas
+@msg	the thumbnail was left out: {e}	miniatyren utelämnades: {e}
+@msg	the {_1} layout has no art	layouten {_1} har ingen grafik
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	färgerna {label} konverterades från profilen “{tag}” som filen är märkt med till den arbetande rymden “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	{label}-profilen “{tag}” som filen är märkt med är inte tillgänglig, så dess färger konverterades inte
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	{label}-profilen “{tag}” som filen är märkt med användes inte: Färginställningarnas {label}-policy är {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	det finns ingen färg som heter {_1} att skriva ut (färger: {inks})
+@msg	three points are needed	tre punkter behövs
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	transparens plattas till ogenomskinlig grafik och bilder (EPS saknar det): se plattaren-förinställningen
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	transparens plattas till ogenomskinlig grafik och bilder (PostScript saknar det): se flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	text i ett kuvert kommer in som kuvertets ritade grafik, inte som redigerbar text
+@msg	unknown parameter `{key}`; the command takes: {_1}	okänd parameter `{key}`; kommandot tar: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	dolda lager har grafik som inte kan läsas ({_1}), som utelämnades från dem
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	filens lager lästes inte ({why}): den kommer in som sin sida, i ett lager
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	filens lager lästes inte ({why}): den kommer in som sin sida, i ett lager ovanför dess lager, som kommer in tomma
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} filer har inga länkar: objektens URL:er går inte att klicka på
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} skrivs redan ut som processfärger: bara punktfärger konverteras till process
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} textobjekt på sidan är konturer i lagren, som filens redigeringsdata behåller dem
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; dess redigeringsdata kunde inte heller läsas ({why})
+@msg	{label} in a clip path ignored	{label} i en klippbana ignorerades
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: flödande text (flowRoot) med ett område som är för stort för att placeras utelämnades
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: flödande text (flowRoot) utan ett rektangulärt område utelämnades
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: importerades som {_1} punkttextobjekt i en grupp, eftersom ett objekt inte kan placera varje tecken på sitt eget x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" på vertikal text spärrar i stället ut tecknen
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath har ingen användbar bana; importerades som punkttext
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	klipp kunde inte tillämpas så som filen anger dem: det som ritas efter dem kan visa mer eller mindre än filen gör ({n})
+@msg	images or pattern brushes that couldn't be read were left out ({n})	{n} bild(er) eller mönsterpensel(ar) som inte kunde läsas utelämnades
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	{n} instruktion(er) av typer som Pluma inte läser hoppades över
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} länkade bilder matas ut med sina förhandsgranskningar: filerna går inte att hitta eller läsa (länka om eller uppdatera dem)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} rasteråtgärd(er) som inte är en enkel kopia (masker, inverteringar) ritades som en enkel kopia eller utelämnades
+@msg	records of kinds Pluma doesn't read were skipped ({n})	{n} post(er) av typer som Pluma inte läser hoppades över
+@msg	{n} slices would lie outside the canvas and were left out	{n} skivor skulle hamna utanför arbetsytan och utelämnades
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} textobjekt har sin typ som sidan ritar den, utan de tecken som sidan bara har som konturer
+@msg	{what} has no area and was left out	{what} har ingen yta och utelämnades
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} med utfall och beskärningsmärken ryms inte i det utskrivbara området: det skrivs ut ett exemplar per ark
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} med utfall och beskärningsmärken är större än det utskrivbara området: en del skrivs inte ut

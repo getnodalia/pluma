@@ -10224,3 +10224,137 @@ swatch	[Registration]	[Illesztés]
 	Start from a template	Indítás sablonból
 	Browse all templates	Az összes sablon böngészése
 	Choose a template first.	Először válassz sablont.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Kör pontokon át
+	Convert Units	Mértékegységek átalakítása
+	List Script File Permissions	Szkriptfájl-engedélyek listázása
+	Revoke Script File Permissions	Szkriptfájl-engedélyek visszavonása
+	Selection Size in Units	Kijelölés mérete mértékegységben
+	Three Point Arc	Ív három ponton át
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Raszterfelbontás: {line_ppi} ppi a vonalas rajzhoz és szöveghez, {grad_ppi} ppi a színátmenetekhez és hálókhoz
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 csatolt kép előnézetként lett kiadva: a fájlja nem található vagy nem olvasható (csatolja újra vagy frissítse)
+@msg	1 slice would lie outside the canvas and was left out	1 szelet a vásznon kívül esne, ezért kimaradt
+@msg	File.length: the length must be a finite number, 0 or more	File.length: a hossz véges szám legyen, 0 vagy nagyobb
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	A szerkeszthetőség megőrzése kimaradt: a grafika határait tartalmazó .ai fájl újranyitáskor felülírná a dokumentum rajztábláit
+@msg	Print as Bitmap is for composite output: separations print the art as it is	A Bitképként nyomtatás összetett kimenetre szolgál: a színkivonatok a grafikát úgy nyomtatják, ahogy van
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Az SVG-képek kimaradtak: több mint {MAX_NESTED_SVG_IMAGES} egymásba ágyazott SVG-kép van
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Az SVG-képek kimaradtak: az egymásba ágyazott SVG-képeket, érvényesek vagy sem, legfeljebb {MAX_NESTED_SVG_READS} alkalommal és {_1} MB szövegnyi terjedelemben olvassák be
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Az SVG-képek kimaradtak: a körülöttük lévő SVG-kkel együtt elemeik {MAX_ELEMENT_DEPTH} szintnél mélyebben ágyazódnak
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Az SVGZ-képek kimaradtak: kicsomagolva összesen {_1} MB-nál többet tesznek ki
+@msg	`all` must be true	A(z) `all` értéke csak true lehet
+@msg	`amount` must be from 0 to 1	A(z) `amount` értéke 0 és 1 közötti lehet
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	A(z) `angle` nem lehet {angle}: a ±90 és ±270 fok nem ferdít
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	A(z) `angle` értéke -359 és 359 fok között lehet, nem {angle}
+@msg	`base` is in no panel	A(z) `base` egyik panelen sincs
+@msg	`base` must be a point: [x, y]	A(z) `base` pont legyen: [x, y]
+@msg	`base` must be a point: [x, y], or null	A(z) `base` pont legyen: [x, y], vagy null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	A(z) `constrainPie` a `pieStart` és `pieEnd` egyikét kéri, `invertPie` nélkül
+@msg	`from` must be a graphic style name	A(z) `from` grafikai stílusnév legyen
+@msg	`group` must be a color group name, not {v}	A(z) `group` színcsoport neve legyen, nem {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	A(z) `inside` #rrggbb, egyszerű színű színminta neve vagy üres (fehér) legyen, nem {v}
+@msg	`keepArt` applies only to a new symbol	A(z) `keepArt` csak új szimbólumra vonatkozik
+@msg	`lang` must be a string (`en` or `es`)	A(z) `lang` szöveg legyen (`en` vagy `es`)
+@msg	`points` must be three [x, y] pairs of numbers	A(z) `points` három [x, y] számpár legyen
+@msg	`showFoldLines` must be true or false	A(z) `showFoldLines` értéke true vagy false legyen
+@msg	`swatch` in `colors` must be a swatch name, not {name}	A(z) `colors` `swatch` értéke színminta neve legyen, nem {name}
+@msg	`value` must be a number, not {v}	A(z) `value` szám legyen, nem {v}
+@msg	`value` needs `spacing` (steps|distance)	A(z) `value`-hoz `spacing` (steps|distance) kell
+@msg	`view` must be one of {_1}	A(z) `view` értéke ez legyen: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	A(z) `{GROUP_ACTION}` értéke "save", "new" vagy "delete" legyen, nem {action}
+@msg	`{GROUP_STORAGE}` must be true or false	A(z) `{GROUP_STORAGE}` értéke true vagy false legyen
+@msg	`{key}` must be a number from {lo} to {hi}	A(z) `{key}` {lo} és {hi} közötti szám legyen
+@msg	`{key}` must be a path	A(z) `{key}` útvonal legyen
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	A(z) `{key}` {lo} és {hi} közötti egész pixelszám legyen
+@msg	a fixed flatness is not written yet: the output device flattens curves	rögzített síkság még nincs írva: a kimeneti eszköz lapítja a görbéket
+@msg	an object lies past what the cross-reference table holds	egy objektum a keresztreferencia-tábla határán túl esik
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	területszöveg, amely olyan rövid keretekben van, hogy nem fér el benne a betűtípus egy sora, magasabb kereteket kapott ({taller}): különben a szövege nem látszana
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	területszöveg, amelynek utolsó sorait a fájl túl rövid keretekben állítja be, magasabb kereteket kapott ({deeper}): különben ezek a sorok nem látszanának
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	a tengelynek „horizontal”, „vertical” vagy {range} fokban megadott szögnek kell lennie, nem `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	a(z) `{g}` színcsoport olyan mintákat tartalmaz, amelyek nem színek, és a Módosítások mentése ezeket nem tudja megtartani
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	az egyéni Kinsoku-készletek kimaradtak: bekezdéseik a bekezdésstílusuk készletét kapják
+@msg	direct-select three anchor points, or give `points`	közvetlenül jelöljön ki három horgonypontot, vagy adja meg a(z) `points` értéket
+@msg	edits too large	túl nagy módosítások
+@msg	entities of these types are left out: {_1}	ezeknek a típusoknak az elemei kimaradtak: {_1}
+@msg	give `all`, or `script` and `path` or one of them	adja meg a(z) `all` értéket, vagy a `script` és `path` értékeket, vagy az egyiket
+@msg	give the template's id (see file.templates)	adja meg a sablon azonosítóját (lásd: file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	a csatolt SVG-fájlokból csatolt képek kimaradtak: miután a hivatkozásukhoz {MAX_NESTED_SVG_READS} SVG-fájl vagy {_1} MB be lett olvasva, a belőlük hivatkozott fájlok már nem olvasódnak be
+@msg	images were left out: together their data URLs decode to more than {_1} MB	a képek kimaradtak: adat-URL-jeik dekódolva összesen {_1} MB-nál többet tesznek ki
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	a festékgyakoriságokat és -szögeket még nem írja rasztersűrűségként: a kimeneti eszköz rasztere érvényesül
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	a régi .ai fájlok egy rajztáblát tartalmaznak: minden rajztábla külön fájlba mentődik
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	a(z) „{h}” csatolt kép {why}: a helykitöltő a helyén marad, amíg újra nem csatolják
+@msg	missing name (the style `from` replaces)	hiányzó név (a stílus `from` értéke pótolja)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	több mint {MAX_SVG_SCRIPTS} JavaScript-fájl van csatolva: csak az első {MAX_SVG_SCRIPTS} maradt meg
+@msg	no category `{id}` ({_1})	nincs `{id}` kategória ({_1})
+@msg	no circle passes through these points	ezeken a pontokon nem megy át kör
+@msg	no symbol named `{name}` in the document it came from	a forrásdokumentumban nincs `{name}` nevű szimbólum
+@msg	no template called `{id}` (see file.templates)	nincs `{id}` nevű sablon (lásd: file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	a(z) `{other}` helyen nincsenek sablonok (használja `en` vagy `es` értéket)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	nagy vásznon nem íródnak művészeti stílusok vagy grafikai stílusok: az élő effektusos objektumok úgy íródnak, hogy a geometriai effektusok a grafikára vannak alkalmazva, ahol már nem szerkeszthetők, a többi effektjük pedig kimarad a más alkalmazásoknak szánt szerkesztési adatokból
+@msg	orientation must be page or path	a tájolás csak page vagy path lehet
+@msg	paint-order on {label} ignored: its characters' strokes differ	a(z) {label} paint-order beállítása figyelmen kívül maradt: karaktereinek körvonalai eltérnek
+@msg	pass `id` or `from`, not both	`id` vagy `from` adható meg, nem mindkettő
+@msg	quality must be a whole number from 0 to 100, not {v}	a minőség 0 és 100 közötti egész szám legyen, nem {v}
+@msg	quality {q}: WebP quality is 0–100	{q} minőség: a WebP minősége 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	méretezés: adjon meg egy százalékot, vagy azonos szélességet és magasságot, amíg a scale.linked be van kapcsolva (linked: false külön méretezi őket)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	méretezés: a szélességnek ({_1}%) és a magasságnak ({_2}%) egyenlőnek kell lennie, amíg a scale.linked be van kapcsolva
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	a színkivonatok CMYK-profillal válnak szét: az RGB nyomtatóprofil kimaradt
+@msg	some of the page's type has no text object in the layers, so it is left out	az oldal szövegének egy része nincs szövegobjektumként a rétegekben, ezért kimaradt
+@msg	tab stops past Pluma's limits were left out	a Pluma határain túli tabulátorok kimaradtak
+@msg	texture too large	a textúra túl nagy
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	a(z) {_1} CMYK-profil nem ágyazható be: a CMYK-színek jelölés nélkül íródnak
+@msg	the art of hidden layers couldn't be read and was left out	a rejtett rétegek grafikáját nem sikerült beolvasni, ezért kimaradt
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	a dokumentum RGB: a színkivonatok a színbeállítások szerint CMYK-ra konvertálják a színeit
+@msg	the document the symbol came from is no longer open	a szimbólum forrásdokumentuma már nincs megnyitva
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	a dokumentum színprofiljai nem használhatók ({e}): színei a munkaterekben íródnak
+@msg	the document's swatch `{name}` is kept: it is a different color	a dokumentum `{name}` színmintája megmarad: más színt jelöl
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	a dokumentum „{name}” {label} profilja nem érhető el: a {label} színek a(z) {label} munkaterében íródnak, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	a szerkesztési adatok rajztáblája nagyobb, mint a PDF-oldal: a teljes rajztábla a szerkesztési adataiból származik
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	a fájl nem ad folyamatszín-megfelelőt a(z) {name} festékhez: feketeként jelenik meg
+@msg	the file has an output intent already: the one asked for is left out	a fájlnak már van kimeneti célja: a kért kimaradt
+@msg	the file's variable data wasn't read: {e}	a fájl változó adatai nem lettek beolvasva: {e}
+@msg	the graphics could not be drawn	a grafikát nem lehetett kirajzolni
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	a grafika több mint {MAX_TEXTURE_PIXELS} textúra-pixelt igényel: csökkentse a textureSize értékét (jelenleg {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	a helyreállított dokumentum „{key}” képét nem lehetett beolvasni: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	a rétegeket nem lehet beolvasni ({e}): a fájl összevont képként lett elhelyezve
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	az oldal szövegét nem lehetett ellenőrizni a szövegobjektumokkal szemben, mert túl sok van belőle: egy része nem biztos, hogy szövegobjektumhoz tartozik
+@msg	the preview was left out: nothing was rendered for it	az előnézet kimaradt: nem készült hozzá kép
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	a nyomtatóprofil a PDF-kimenet színeit konvertálja: a PostScript a dokumentum színeit nyomtatja
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	a stíluslap túl nagy ahhoz, hogy minden elemmel egyeztessék: előfordulhat, hogy az attribútumszelektorok nem érvényesülnek a csatolt objektumokra
+@msg	the swatch at place {i} of groupColors is not a colour to keep	a groupColors {i}. helyén lévő színminta nem megtartandó szín
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	a szöveg a rétegeken abban a sorrendben van, ahogy az oldal festi, így egy szövegobjektum más csoportba kerülhet, mint korábban
+@msg	the texture's opacity could not be drawn	a textúra átlátszatlanságát nem lehetett kirajzolni
+@msg	the thumbnail was left out: {e}	a bélyegkép kimaradt: {e}
+@msg	the {_1} layout has no art	a(z) {_1} elrendezésben nincs grafika
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	a(z) {label} színeket a fájl által jelölt „{tag}” profilból a „{working}” munkatérbe konvertáltuk
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	a fájl által jelölt {label} „{tag}” profil nem érhető el, ezért színei nem lettek konvertálva
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	a fájl által jelölt {label} „{tag}” profil nem lett használva: a Színbeállítások {label} szabálya ez: {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	nincs `{_1}` nevű festék a nyomtatáshoz (festékek: {inks})
+@msg	three points are needed	három pontra van szükség
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	az átlátszóság lapított, átlátszatlan grafikává és képekké alakul (az EPS-nek nincs): lásd a lapítási előbeállítást
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	az átlátszóság lapított, átlátszatlan grafikává és képekké alakul (a PostScriptnek nincs): lásd flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	a burkolóban lévő szöveg a burkoló rajzolt grafikájaként érkezik, nem szerkeszthető szövegként
+@msg	unknown parameter `{key}`; the command takes: {_1}	ismeretlen paraméter: `{key}`; a parancs ezeket fogadja el: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	a rejtett rétegekben olyan grafika van, amelyet nem lehet beolvasni ({_1}), ezért kimaradt
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	a fájl rétegeit nem sikerült beolvasni ({why}): oldalként, egyetlen rétegen érkezik
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	a fájl rétegeit nem sikerült beolvasni ({why}): oldalként, a rétegei fölötti rétegen érkezik, a rétegek pedig üresen
+@msg	{_1} files have no links: the objects' URLs aren't clickable	a(z) {_1} fájlokban nincsenek hivatkozások: az objektumok URL-jei nem kattinthatók
+@msg	{_1} print as process inks already: only spot inks convert to process	a(z) {_1} már folyamatszínekkel nyomtat: csak a direktszínek alakulnak folyamatszínné
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	az oldal {as_outlines} szövegobjektuma körvonal a rétegeken, ahogy a fájl szerkesztési adatai megőrzik
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; a szerkesztési adatait sem sikerült beolvasni ({why})
+@msg	{label} in a clip path ignored	a(z) {label} a vágóútvonalban figyelmen kívül maradt
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: folyó szöveg (flowRoot) túl nagy tartománnyal, amelyet nem lehet elhelyezni, kimaradt
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: folyó szöveg (flowRoot) téglalap alakú tartomány nélkül kimaradt
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: pontszövegként, {_1} objektumként importálva egy csoportba, mert egyetlen objektum nem adhat minden karakternek saját x-koordinátát
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: a lengthAdjust="spacingAndGlyphs" függőleges szövegnél a karaktereket ritkítja
+@msg	{label}: textPath has no usable path; imported as point type	{label}: a textPath nem tartalmaz használható útvonalat; pontszövegként importálva
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	{n} vágás nem alkalmazható, mert a fájl másképp állítja be: az utána rajzoltak a fájlnál többet vagy kevesebbet mutathatnak
+@msg	images or pattern brushes that couldn't be read were left out ({n})	{n} olyan kép vagy mintaecset, amelyet nem lehetett beolvasni, kimaradt
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	{n} olyan utasítás, amelynek típusát a Pluma nem olvassa, kimaradt
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} csatolt kép előnézetként lett kiadva: fájljaik nem találhatók vagy nem olvashatók (csatolja újra vagy frissítse őket)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} nem egyszerű másolású raszteres művelet (maszkok, invertálások) egyszerű másolásként lett kirajzolva vagy kimaradt
+@msg	records of kinds Pluma doesn't read were skipped ({n})	{n} olyan rekord, amelynek típusát a Pluma nem olvassa, kimaradt
+@msg	{n} slices would lie outside the canvas and were left out	{n} szelet a vásznon kívül esne, ezért kimaradt
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	a {short} szövegobjektum a típusát úgy tartja, ahogy az oldal rajzolja, az oldal körvonalként tartalmazó karakterei nélkül
+@msg	{what} has no area and was left out	{what} területe nincs, ezért kimaradt
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} a kifutóval és jelekkel nem fér el a nyomtatható területen: lapra egy példány nyomtatódik
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} a kifutóval és jelekkel nagyobb a nyomtatható területnél: egy része nem nyomtatódik ki

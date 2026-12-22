@@ -10242,3 +10242,137 @@ effect	Regular	常规
 	Start from a template	从模板开始
 	Browse all templates	浏览所有模板
 	Choose a template first.	请先选择模板。
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	过点画圆
+	Convert Units	转换单位
+	List Script File Permissions	列出脚本文件权限
+	Revoke Script File Permissions	撤销脚本文件权限
+	Selection Size in Units	按单位显示选区大小
+	Three Point Arc	三点弧形
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	栅格分辨率：线稿和文本 {line_ppi} ppi，渐变和网格 {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 个链接图像以其预览输出：找不到或无法读取其文件（请重新链接或更新）
+@msg	1 slice would lie outside the canvas and was left out	有 1 个切片位于画布之外，已略去
+@msg	File.length: the length must be a finite number, 0 or more	File.length：长度必须是有限数字，且不小于 0
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	未包含“保留编辑”：重新打开时，按图稿边界生成的 .ai 文件会替换文档的画板
+@msg	Print as Bitmap is for composite output: separations print the art as it is	“以位图打印”仅适用于合成输出：分色时按原样打印图稿
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	已略去 SVG 图像：嵌套的 SVG 图像超过 {MAX_NESTED_SVG_IMAGES} 个
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	已略去 SVG 图像：嵌套的 SVG 图像（无论是否有效）最多读取 {MAX_NESTED_SVG_READS} 次，文本最多 {_1} MB
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	已略去 SVG 图像：连同周围的 SVG，其元素嵌套深度超过 {MAX_ELEMENT_DEPTH} 层
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	已略去 SVGZ 图像：解压后总计超过 {_1} MB
+@msg	`all` must be true	`all` 必须为 true
+@msg	`amount` must be from 0 to 1	`amount` 必须在 0 到 1 之间
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` 不能为 {angle}：±90 度和 ±270 度没有倾斜
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` 必须在 -359 到 359 度之间，不能为 {angle}
+@msg	`base` is in no panel	`base` 不在任何面板中
+@msg	`base` must be a point: [x, y]	`base` 必须是一个点：[x, y]
+@msg	`base` must be a point: [x, y], or null	`base` 必须是一个点：[x, y]，或 null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` 需要 `pieStart` 和 `pieEnd` 之一，且不能有 `invertPie`
+@msg	`from` must be a graphic style name	`from` 必须是图形样式名称
+@msg	`group` must be a color group name, not {v}	`group` 必须是颜色组名称，不能为 {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` 必须是 #rrggbb、纯色色板的名称，或留空表示白色，不能为 {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` 仅适用于新建符号
+@msg	`lang` must be a string (`en` or `es`)	`lang` 必须是字符串（`en` 或 `es`）
+@msg	`points` must be three [x, y] pairs of numbers	`points` 必须是三组数字对 [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` 必须为 true 或 false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` 中的 `swatch` 必须是色板名称，不能为 {name}
+@msg	`value` must be a number, not {v}	`value` 必须是数字，不能为 {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` 需要 `spacing`（steps|distance）
+@msg	`view` must be one of {_1}	`view` 必须是 {_1} 之一
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` 必须是 "save"、"new" 或 "delete"，不能为 {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` 必须为 true 或 false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` 必须是 {lo} 到 {hi} 之间的数字
+@msg	`{key}` must be a path	`{key}` 必须是路径
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` 必须是 {lo} 到 {hi} 之间的整数像素
+@msg	a fixed flatness is not written yet: the output device flattens curves	暂不写入固定平坦度：输出设备会对曲线进行平坦化
+@msg	an object lies past what the cross-reference table holds	有对象超出了交叉引用表所能容纳的范围
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	区域文字所在文本框的高度不足以容纳其字体的一行，已改用更高的文本框（{taller}）：否则文字无法显示
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	文件中区域文字的末几行在此处的文本框高度不足，已改用更高的文本框（{deeper}）：否则这些行无法显示
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	轴必须是 "horizontal"、"vertical" 或 {range} 度之间的角度，不能为 `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	颜色组 `{g}` 包含非颜色的色板，“保存更改”无法保留这些色板
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	已略去自定义禁则集：这些段落采用其段落样式所设的禁则集
+@msg	direct-select three anchor points, or give `points`	请直接选择三个锚点，或提供 `points`
+@msg	edits too large	编辑内容过大
+@msg	entities of these types are left out: {_1}	已略去以下类型的实体：{_1}
+@msg	give `all`, or `script` and `path` or one of them	请提供 `all`，或提供 `script` 与 `path`（或其中之一）
+@msg	give the template's id (see file.templates)	请提供模板的 id（参见 file.templates）
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	已略去从链接的 SVG 文件中链接的图像：读取链接时一旦已读取 {MAX_NESTED_SVG_READS} 个 SVG 文件或 {_1} MB，它们链接的文件将不再读取
+@msg	images were left out: together their data URLs decode to more than {_1} MB	已略去图像：其数据 URL 解码后总计超过 {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	油墨频率和角度尚未写入为网点网屏：将应用输出设备的网屏
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	旧版 .ai 文件只有一个画板：每个画板将分别保存为单独的文件
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	链接图像 '{h}' {why}：在重新链接之前，占位符会保留其位置
+@msg	missing name (the style `from` replaces)	缺少名称（样式 `from` 将替换它）
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	链接的 JavaScript 文件超过 {MAX_SVG_SCRIPTS} 个：只保留了前 {MAX_SVG_SCRIPTS} 个
+@msg	no category `{id}` ({_1})	没有类别 `{id}`，可选类别：{_1}
+@msg	no circle passes through these points	没有圆能经过这些点
+@msg	no symbol named `{name}` in the document it came from	其来源文档中没有名为 `{name}` 的符号
+@msg	no template called `{id}` (see file.templates)	没有名为 `{id}` 的模板（参见 file.templates）
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` 中没有模板（请使用 `en` 或 `es`）
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	在大画布上不写入图稿样式或图形样式：带有实时效果的对象会将其几何效果应用到图稿上（之后无法再编辑），其他效果则不会写入供其他应用使用的编辑数据
+@msg	orientation must be page or path	方向必须为 page 或 path
+@msg	paint-order on {label} ignored: its characters' strokes differ	已忽略 {label} 上的 paint-order：其字符的描边不同
+@msg	pass `id` or `from`, not both	请传入 `id` 或 `from`，不能同时传入
+@msg	quality must be a whole number from 0 to 100, not {v}	质量必须是 0 到 100 之间的整数，不能为 {v}
+@msg	quality {q}: WebP quality is 0–100	质量 {q}：WebP 质量范围为 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale：开启 scale.linked 时，请给出一个百分比，或给出相同的宽度和高度（linked: false 可分别缩放）
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale：开启 scale.linked 时，宽度（{_1}%）与高度（{_2}%）必须相等
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	分色使用 CMYK 配置文件进行分离：已略去 RGB 打印机配置文件
+@msg	some of the page's type has no text object in the layers, so it is left out	页面上的部分文字在图层中没有文本对象，因此已略去
+@msg	tab stops past Pluma's limits were left out	已略去超出 Pluma 限制的制表位
+@msg	texture too large	纹理过大
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK 配置文件 {_1} 无法嵌入：CMYK 颜色将以无标记方式写入
+@msg	the art of hidden layers couldn't be read and was left out	无法读取隐藏图层的图稿，已略去
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	文档为 RGB：分色将按颜色设置把其颜色转换为 CMYK
+@msg	the document the symbol came from is no longer open	符号的来源文档已不再打开
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	文档的颜色配置文件无法使用（{e}）：其颜色将以工作空间写入
+@msg	the document's swatch `{name}` is kept: it is a different color	文档中的色板 `{name}` 已保留：它是另一种颜色
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	文档的 {label} 配置文件“{name}”不可用：其 {label} 颜色将以工作 {label} 空间写入，{space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	编辑数据中的画板大于 PDF 页面：完整画板来自其编辑数据
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	文件未提供 {name} 油墨的印刷色等效值：将显示为黑色
+@msg	the file has an output intent already: the one asked for is left out	文件已有输出意图：所请求的输出意图已略去
+@msg	the file's variable data wasn't read: {e}	未读取文件的可变数据：{e}
+@msg	the graphics could not be drawn	无法绘制图形
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	图形需要超过 {MAX_TEXTURE_PIXELS} 像素的纹理：请降低 textureSize（当前为 {size}）
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	无法读取已恢复文档中的图像“{key}”，错误为：{e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	无法读取图层（{e}）：该文件已以其合并图像的形式置入
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	页面文字过多，未与文本对象进行核对：其中部分文字可能没有文本对象
+@msg	the preview was left out: nothing was rendered for it	已略去预览：未为其渲染任何内容
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	打印机配置文件会转换 PDF 输出的颜色：PostScript 按文档颜色打印
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	样式表过大，无法与每个元素匹配：属性选择器可能不适用于链接对象
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors 中第 {i} 位的色板不是可保留的颜色
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	文本按页面绘制顺序位于图层上，因此文本对象可能位于与原来不同的组中
+@msg	the texture's opacity could not be drawn	无法绘制纹理的不透明度
+@msg	the thumbnail was left out: {e}	已略去缩略图：{e}
+@msg	the {_1} layout has no art	{_1} 版式没有图稿
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} 颜色已从文件所标记的配置文件“{tag}”转换为工作空间“{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	文件所标记的 {label} 配置文件“{tag}”不可用，因此未转换其颜色
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	未使用文件所标记的 {label} 配置文件“{tag}”：颜色设置的 {label} 策略为 {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	没有可打印的名为 {_1} 的油墨（油墨：{inks}）
+@msg	three points are needed	需要三个点
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	透明度会被拼合为不透明的图稿和图像（EPS 不支持透明度）：请参见拼合预设
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	透明度会被拼合为不透明的图稿和图像（PostScript 不支持透明度）：请参见 flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	封套中的文字将作为封套的绘制图稿导入，而非可编辑文字
+@msg	unknown parameter `{key}`; the command takes: {_1}	未知参数 `{key}`；该命令接受：{_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	隐藏图层中包含无法读取的图稿（{_1}），已从中略去
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	未能读取文件的图层（{why}）：文件将以其页面形式导入，置于一个图层中
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	未能读取文件的图层（{why}）：文件将以其页面形式导入，置于其图层之上的一个图层中，原有图层将为空
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} 文件没有链接：对象的 URL 不可点击
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} 已使用印刷色油墨打印：仅专色油墨会转换为印刷色
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	页面上的 {as_outlines} 个文本对象在图层上以轮廓形式存在，这是文件编辑数据的保存方式
+@msg	{e}; its editing data couldn't be read either ({why})	{e}；其编辑数据也无法读取（{why}）
+@msg	{label} in a clip path ignored	已忽略剪切路径中的 {label}
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}：区域过大而无法放置的流式文本（flowRoot）已略去
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}：没有矩形区域的流式文本（flowRoot）已略去
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}：已作为组中的 {_1} 个点文字对象导入，因为单个对象无法为每个字符设置独立的 x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}：竖排文字上的 lengthAdjust="spacingAndGlyphs" 改为拉开字符间距
+@msg	{label}: textPath has no usable path; imported as point type	{label}：textPath 没有可用路径；已作为点文字导入
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	无法应用 {n} 个剪切，因为文件中的设置使其之后绘制的内容可能比文件中显示的或多或少
+@msg	images or pattern brushes that couldn't be read were left out ({n})	已略去 {n} 个无法读取的图像或图案画笔
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	已跳过 {n} 条 Pluma 不读取类型的指令
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} 个链接图像以预览形式输出：找不到或无法读取其文件（请重新链接或更新它们）
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} 个非普通复制的栅格操作（蒙版、反相）已按普通复制绘制或已略去
+@msg	records of kinds Pluma doesn't read were skipped ({n})	已跳过 {n} 条 Pluma 不读取类型的记录
+@msg	{n} slices would lie outside the canvas and were left out	{n} 个切片位于画布之外，已略去
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} 个文本对象按页面绘制方式保存文字，不包含页面中仅以轮廓形式存在的字符
+@msg	{what} has no area and was left out	{what} 没有面积，已略去
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	连同出血和标记的 {what} 无法放入可打印区域：每张纸打印一份
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	连同出血和标记的 {what} 大于可打印区域：其中一部分不会打印

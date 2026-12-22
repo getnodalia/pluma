@@ -260,7 +260,7 @@ fn hand_built_emf_plays_like_gdi() {
     let back = import(&hand_emf(5000, 3000, &records)).unwrap();
     let mm = 72.0 / 25.4;
     assert!(near(back.document.artboards[0].rect, Rect::new(0.0, 0.0, 50.0 * mm, 30.0 * mm), 0.01));
-    assert_eq!(back.warnings, vec!["2 records of kinds Pluma doesn't read were skipped".to_string()]);
+    assert_eq!(back.warnings, vec!["records of kinds Pluma doesn't read were skipped (2)".to_string()]);
     let layer = back.document.layers[0].children().unwrap().clone();
     // The rectangle outside the clip; the lines and the text in a clipping group.
     assert_eq!(layer.len(), 2);
@@ -347,7 +347,7 @@ fn hand_built_wmf_plays_like_gdi() {
     ];
     let back = import(&hand_wmf(1440, 1440, &records)).unwrap();
     assert!(near(back.document.artboards[0].rect, Rect::new(0.0, 0.0, 72.0, 72.0), 1e-9));
-    assert_eq!(back.warnings, vec!["1 record of kinds Pluma doesn't read was skipped".to_string()]);
+    assert_eq!(back.warnings, vec!["records of kinds Pluma doesn't read were skipped (1)".to_string()]);
     let p = paths(&back.document);
     assert_eq!(p.len(), 2);
     assert_eq!(fill_rgb(&p[0]), Some([0, 0, 255]));
@@ -555,9 +555,9 @@ fn a_file_cut_short_by_another_limit_says_so() {
 fn images_the_reader_does_not_read_are_counted() {
     let records = vec![(81, png_stretch_dibits(&png_claiming(1 << 13, 1 << 13))); 2];
     let back = import(&hand_emf(5000, 3000, &records)).unwrap();
-    assert_eq!(back.warnings, vec!["2 images or pattern brushes that couldn't be read were left out".to_string()]);
+    assert_eq!(back.warnings, vec!["images or pattern brushes that couldn't be read were left out (2)".to_string()]);
     let back = import(&hand_emf(5000, 3000, &records[..1])).unwrap();
-    assert_eq!(back.warnings, vec!["1 image or pattern brush that couldn't be read was left out".to_string()]);
+    assert_eq!(back.warnings, vec!["images or pattern brushes that couldn't be read were left out (1)".to_string()]);
 }
 
 #[test]
@@ -573,8 +573,8 @@ fn a_wmf_reports_unread_pattern_brushes_and_raster_operations() {
     assert_eq!(
         back.warnings,
         vec![
-            "1 image or pattern brush that couldn't be read was left out".to_string(),
-            "1 raster operation other than a plain copy (masks, inversions) was drawn as a plain copy or left out".to_string(),
+            "images or pattern brushes that couldn't be read were left out (1)".to_string(),
+            "raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out (1)".to_string(),
         ]
     );
 }
@@ -587,7 +587,7 @@ fn clips_that_are_not_applied_are_counted() {
     assert_eq!(paths(&back.document).len(), 1);
     assert_eq!(
         back.warnings,
-        vec!["1 clip couldn't be applied as the file sets it: what is drawn after it may show more or less than the file does".to_string()]
+        vec!["clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does (1)".to_string()]
     );
     // RGN_AND (1) is applied.
     let mut records = records;
@@ -614,7 +614,7 @@ fn raster_operations_that_are_not_played_are_counted() {
     let back = import(&hand_emf(5000, 3000, &records)).unwrap();
     assert_eq!(
         back.warnings,
-        vec!["2 raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out".to_string()]
+        vec!["raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out (2)".to_string()]
     );
     // WHITENESS is played.
     let back = import(&hand_emf(5000, 3000, &[(76, bitblt(0x00FF_0062))])).unwrap();

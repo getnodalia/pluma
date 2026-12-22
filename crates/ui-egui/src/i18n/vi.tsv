@@ -8374,3 +8374,137 @@ effect	Regular	Thường
 	Start from a template	Bắt đầu từ một mẫu
 	Browse all templates	Duyệt tất cả mẫu
 	Choose a template first.	Hãy chọn một mẫu trước.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Vẽ đường tròn qua các điểm
+	Convert Units	Chuyển đổi đơn vị
+	List Script File Permissions	Liệt kê quyền của tệp tập lệnh
+	Revoke Script File Permissions	Thu hồi quyền của tệp tập lệnh
+	Selection Size in Units	Kích thước vùng chọn theo đơn vị
+	Three Point Arc	Cung ba điểm
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Độ phân giải raster: nét vẽ và văn bản {line_ppi} ppi, chuyển màu và lưới {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 hình ảnh được liên kết được xuất dưới dạng xem trước: không tìm thấy hoặc không đọc được tệp của nó (liên kết lại hoặc cập nhật)
+@msg	1 slice would lie outside the canvas and was left out	1 lát cắt sẽ nằm ngoài canvas nên đã bị bỏ qua
+@msg	File.length: the length must be a finite number, 0 or more	File.length: độ dài phải là một số hữu hạn, từ 0 trở lên
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Đã bỏ qua “Giữ khả năng chỉnh sửa”: một tệp .ai theo vùng giới hạn của tác phẩm sẽ thay thế các bảng vẽ của tài liệu khi mở lại
+@msg	Print as Bitmap is for composite output: separations print the art as it is	In dưới dạng bitmap dành cho đầu ra tổng hợp: các bản tách màu in tác phẩm đúng như hiện có
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Đã bỏ qua hình ảnh SVG: có hơn {MAX_NESTED_SVG_IMAGES} hình ảnh SVG lồng nhau
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Đã bỏ qua hình ảnh SVG: các hình ảnh SVG lồng nhau, dù hợp lệ hay không, được đọc tối đa {MAX_NESTED_SVG_READS} lần và {_1} MB văn bản
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Đã bỏ qua hình ảnh SVG: cùng với các SVG xung quanh, phần tử của chúng lồng nhau sâu hơn {MAX_ELEMENT_DEPTH} cấp
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Đã bỏ qua hình ảnh SVGZ: khi giải nén, tổng cộng vượt quá {_1} MB
+@msg	`all` must be true	`all` phải là true
+@msg	`amount` must be from 0 to 1	`amount` phải nằm trong khoảng từ 0 đến 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` không thể là {angle}: ±90 và ±270 độ không có độ nghiêng
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` phải nằm trong khoảng từ -359 đến 359 độ, không phải {angle}
+@msg	`base` is in no panel	`base` không nằm trong bảng điều khiển nào
+@msg	`base` must be a point: [x, y]	`base` phải là một điểm: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` phải là một điểm: [x, y], hoặc null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` cần một trong hai `pieStart` hoặc `pieEnd`, và không có `invertPie`
+@msg	`from` must be a graphic style name	`from` phải là tên kiểu đồ họa
+@msg	`group` must be a color group name, not {v}	`group` phải là tên nhóm màu, không phải {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` phải là #rrggbb, tên của mẫu màu có màu trơn, hoặc để trống cho màu trắng, không phải {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` chỉ áp dụng cho ký hiệu mới
+@msg	`lang` must be a string (`en` or `es`)	`lang` phải là chuỗi (`en` hoặc `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` phải là ba cặp số [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` phải là true hoặc false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` trong `colors` phải là tên mẫu màu, không phải {name}
+@msg	`value` must be a number, not {v}	`value` phải là số, không phải {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` cần `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` phải là một trong các giá trị: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` phải là "save", "new" hoặc "delete", không phải {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` phải là true hoặc false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` phải là số từ {lo} đến {hi}
+@msg	`{key}` must be a path	`{key}` phải là một đường dẫn
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` phải là số nguyên pixel từ {lo} đến {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	Độ phẳng cố định chưa được ghi: thiết bị xuất sẽ làm phẳng đường cong
+@msg	an object lies past what the cross-reference table holds	Có một đối tượng nằm ngoài phạm vi mà bảng tham chiếu chéo chứa được
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	Các khung vùng văn bản quá thấp so với một dòng của phông chữ đang hiển thị đã được thay bằng khung cao hơn ({taller}): nếu không, văn bản sẽ không hiển thị
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	Các dòng cuối của vùng văn bản do tệp thiết lập, trong khung quá thấp so với chúng ở đây, đã được thay bằng khung cao hơn ({deeper}): nếu không, các dòng đó sẽ không hiển thị
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis phải là "horizontal", "vertical" hoặc một góc tính bằng độ {range}, không phải `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	Nhóm màu `{g}` chứa các mẫu không phải màu, mà Lưu thay đổi không thể giữ lại
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	Đã bỏ qua các bộ Kinsoku tùy chỉnh: đoạn văn sẽ dùng bộ được thiết lập trong kiểu đoạn của nó
+@msg	direct-select three anchor points, or give `points`	Hãy chọn trực tiếp ba điểm neo, hoặc truyền `points`
+@msg	edits too large	Chỉnh sửa quá lớn
+@msg	entities of these types are left out: {_1}	Đã bỏ qua các thực thể thuộc loại sau: {_1}
+@msg	give `all`, or `script` and `path` or one of them	Hãy truyền `all`, hoặc `script` và `path`, hoặc một trong hai
+@msg	give the template's id (see file.templates)	Hãy truyền id của mẫu (xem file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	Đã bỏ qua hình ảnh được liên kết từ các tệp SVG được liên kết: khi đã đọc {MAX_NESTED_SVG_READS} tệp SVG hoặc {_1} MB để lấy liên kết, các tệp chúng liên kết tới sẽ không được đọc
+@msg	images were left out: together their data URLs decode to more than {_1} MB	Đã bỏ qua hình ảnh: khi giải mã URL dữ liệu, tổng cộng vượt quá {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	Tần số và góc mực chưa được ghi thành lưới bán sắc: lưới của thiết bị xuất sẽ được áp dụng
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	Tệp .ai cũ chỉ có một bảng vẽ: mỗi bảng vẽ được lưu thành một tệp riêng
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	Hình ảnh liên kết '{h}' {why}: một ảnh giữ chỗ sẽ giữ vị trí cho đến khi được liên kết lại
+@msg	missing name (the style `from` replaces)	Thiếu tên (kiểu `from` thay thế)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	Có hơn {MAX_SVG_SCRIPTS} tệp JavaScript được liên kết: chỉ giữ {MAX_SVG_SCRIPTS} tệp đầu tiên
+@msg	no category `{id}` ({_1})	Không có danh mục `{id}` ({_1})
+@msg	no circle passes through these points	Không có đường tròn nào đi qua các điểm này
+@msg	no symbol named `{name}` in the document it came from	Không có ký hiệu nào tên `{name}` trong tài liệu mà nó được lấy ra
+@msg	no template called `{id}` (see file.templates)	Không có mẫu nào tên `{id}` (xem file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	Không có mẫu nào trong `{other}` (dùng `en` hoặc `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	Trên canvas lớn, không ghi kiểu tác phẩm hoặc kiểu đồ họa: các đối tượng có hiệu ứng trực tiếp được ghi với hiệu ứng hình học áp dụng lên tác phẩm, khi đó không còn chỉnh sửa được, và các hiệu ứng khác bị bỏ khỏi dữ liệu chỉnh sửa cho ứng dụng khác
+@msg	orientation must be page or path	orientation phải là page hoặc path
+@msg	paint-order on {label} ignored: its characters' strokes differ	Đã bỏ qua paint-order trên {label}: nét của các ký tự khác nhau
+@msg	pass `id` or `from`, not both	Hãy truyền `id` hoặc `from`, không truyền cả hai
+@msg	quality must be a whole number from 0 to 100, not {v}	quality phải là số nguyên từ 0 đến 100, không phải {v}
+@msg	quality {q}: WebP quality is 0–100	Chất lượng {q}: chất lượng WebP là 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: hãy đưa một phần trăm, hoặc cùng chiều rộng và chiều cao khi scale.linked đang bật (linked: false sẽ co giãn riêng)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: chiều rộng ({_1}%) và chiều cao ({_2}%) phải bằng nhau khi scale.linked đang bật
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	Các bản tách màu được phân tách bằng hồ sơ CMYK: hồ sơ máy in RGB đã bị bỏ qua
+@msg	some of the page's type has no text object in the layers, so it is left out	Một phần chữ của trang không có đối tượng văn bản trên các lớp nên đã bị bỏ qua
+@msg	tab stops past Pluma's limits were left out	Các điểm dừng tab vượt giới hạn của Pluma đã bị bỏ qua
+@msg	texture too large	Kết cấu quá lớn
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	Không thể nhúng hồ sơ CMYK {_1}: màu CMYK được ghi không gắn thẻ
+@msg	the art of hidden layers couldn't be read and was left out	Không đọc được tác phẩm trên các lớp ẩn nên đã bị bỏ qua
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	Tài liệu là RGB: khi tách màu, màu sẽ được chuyển sang CMYK theo cài đặt màu
+@msg	the document the symbol came from is no longer open	Tài liệu chứa ký hiệu không còn được mở
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	Không dùng được hồ sơ màu của tài liệu ({e}): màu được ghi theo không gian làm việc
+@msg	the document's swatch `{name}` is kept: it is a different color	Mẫu màu `{name}` của tài liệu được giữ lại: đó là một màu khác
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	Hồ sơ {label} của tài liệu “{name}” không có sẵn: màu {label} của nó được ghi theo không gian {label} làm việc, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	Vùng tác phẩm của dữ liệu chỉnh sửa lớn hơn trang PDF: toàn bộ vùng tác phẩm lấy từ dữ liệu chỉnh sửa
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	Tệp không cung cấp tương đương quy trình cho mực {name}: mực này hiển thị là đen
+@msg	the file has an output intent already: the one asked for is left out	Tệp đã có mục đích đầu ra: mục đích được yêu cầu đã bị bỏ qua
+@msg	the file's variable data wasn't read: {e}	Không đọc được dữ liệu biến của tệp: {e}
+@msg	the graphics could not be drawn	Không vẽ được đồ họa
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	Đồ họa cần hơn {MAX_TEXTURE_PIXELS} pixel kết cấu: hãy giảm textureSize (hiện là {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	Không đọc được hình ảnh “{key}” của tài liệu đã khôi phục: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	Không đọc được các lớp ({e}): tệp đã được đặt dưới dạng hình ảnh gộp của nó
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	Chữ của trang quá nhiều nên không được đối chiếu với các đối tượng văn bản: một phần có thể không có đối tượng văn bản
+@msg	the preview was left out: nothing was rendered for it	Đã bỏ qua xem trước: không có nội dung nào được kết xuất cho nó
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	Hồ sơ máy in chuyển đổi màu của đầu ra PDF: PostScript in theo màu của tài liệu
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	Bảng kiểu quá lớn để đối chiếu với mọi phần tử: bộ chọn thuộc tính có thể không áp dụng cho các đối tượng được liên kết
+@msg	the swatch at place {i} of groupColors is not a colour to keep	Mẫu màu tại vị trí {i} của groupColors không phải là màu để giữ lại
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	Văn bản nằm trên các lớp theo thứ tự trang vẽ, nên một đối tượng văn bản có thể thuộc nhóm khác với trước đây
+@msg	the texture's opacity could not be drawn	Không vẽ được độ mờ của kết cấu
+@msg	the thumbnail was left out: {e}	Đã bỏ qua ảnh thu nhỏ: {e}
+@msg	the {_1} layout has no art	Bố cục {_1} không có tác phẩm
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	Màu {label} đã được chuyển từ hồ sơ “{tag}” mà tệp được gắn thẻ thành không gian làm việc “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	Hồ sơ {label} mà tệp được gắn thẻ là “{tag}” không có sẵn, nên màu của nó không được chuyển đổi
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	Hồ sơ {label} mà tệp được gắn thẻ là “{tag}” không được dùng: chính sách {label} trong Cài đặt màu là {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	Không có mực nào tên {_1} để in (các mực: {inks})
+@msg	three points are needed	Cần ba điểm
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	Độ trong suốt được làm phẳng thành tác phẩm và hình ảnh đục (EPS không hỗ trợ): xem preset bộ làm phẳng
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	Độ trong suốt được làm phẳng thành tác phẩm và hình ảnh đục (PostScript không hỗ trợ): xem flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	Chữ trong phong bì được nhập dưới dạng tác phẩm đã vẽ của phong bì, không phải chữ có thể chỉnh sửa
+@msg	unknown parameter `{key}`; the command takes: {_1}	Tham số không xác định `{key}`; lệnh nhận: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	Các lớp ẩn có tác phẩm không đọc được ({_1}), đã bị bỏ khỏi chúng
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	Không đọc được các lớp của tệp ({why}): tệp được nhập như trang của nó, trong một lớp
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	Không đọc được các lớp của tệp ({why}): tệp được nhập như trang của nó, trên một lớp nằm phía trên các lớp của nó, và các lớp này được nhập trống
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} không có liên kết: URL của các đối tượng không nhấp được
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} đã in dưới dạng mực quy trình: chỉ mực đốm mới chuyển sang quy trình
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} đối tượng văn bản của trang là đường viền trên các lớp, theo dữ liệu chỉnh sửa của tệp lưu giữ chúng
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; dữ liệu chỉnh sửa của nó cũng không đọc được ({why})
+@msg	{label} in a clip path ignored	Đã bỏ qua {label} trong đường dẫn cắt
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: văn bản chảy (flowRoot) có vùng quá lớn để đặt nên đã bị bỏ qua
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: văn bản chảy (flowRoot) không có vùng hình chữ nhật nên đã bị bỏ qua
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: được nhập thành {_1} đối tượng chữ điểm trong một nhóm, vì một đối tượng không thể đặt vị trí x riêng cho từng ký tự
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" trên văn bản dọc thay vào đó sẽ giãn khoảng cách giữa các ký tự
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath không có đường dẫn dùng được; đã nhập thành chữ điểm
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Không áp dụng được {n} cắt vì tệp đặt chúng như sau: nội dung vẽ sau đó có thể hiển thị nhiều hơn hoặc ít hơn so với tệp
+@msg	images or pattern brushes that couldn't be read were left out ({n})	Đã bỏ qua {n} hình ảnh hoặc cọ mẫu không đọc được
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Đã bỏ qua {n} lệnh thuộc loại Pluma không đọc
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} hình ảnh được liên kết được xuất dưới dạng xem trước: không tìm thấy hoặc không đọc được tệp của chúng (liên kết lại hoặc cập nhật chúng)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} thao tác raster không phải sao chép đơn giản (mặt nạ, đảo ngược) được vẽ như sao chép đơn giản hoặc đã bị bỏ qua
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Đã bỏ qua {n} bản ghi thuộc loại Pluma không đọc
+@msg	{n} slices would lie outside the canvas and were left out	{n} lát cắt sẽ nằm ngoài canvas nên đã bị bỏ qua
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} đối tượng văn bản giữ kiểu chữ như trang vẽ, không kèm các ký tự mà trang chỉ có dưới dạng đường viền
+@msg	{what} has no area and was left out	{what} không có diện tích nên đã bị bỏ qua
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} cùng với vùng tràn và dấu cắt không vừa vùng có thể in: sẽ in một bản cho mỗi tờ
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} cùng với vùng tràn và dấu cắt lớn hơn vùng có thể in: một phần sẽ không được in

@@ -10146,3 +10146,137 @@ effect	Regular	보통
 	Start from a template	템플릿으로 시작
 	Browse all templates	모든 템플릿 찾아보기
 	Choose a template first.	먼저 템플릿을 선택하세요.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	원을 세 점 지나도록 그리기
+	Convert Units	단위 변환
+	List Script File Permissions	스크립트 파일 권한 나열
+	Revoke Script File Permissions	스크립트 파일 권한 취소
+	Selection Size in Units	단위로 선택 영역 크기
+	Three Point Arc	세 점 호
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	래스터 해상도: 선 아트 및 텍스트 {line_ppi} ppi, 그레이디언트 및 메시 {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	링크된 이미지 1개는 미리 보기로 출력됩니다: 파일을 찾거나 읽을 수 없습니다(다시 연결하거나 업데이트하세요)
+@msg	1 slice would lie outside the canvas and was left out	캔버스 밖에 있는 분할 1개는 제외되었습니다
+@msg	File.length: the length must be a finite number, 0 or more	File.length: 길이는 0 이상의 유한한 숫자여야 합니다
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	편집 기능 유지가 제외되었습니다: 다시 열 때 아트의 경계로 만든 .ai 파일이 문서의 아트보드를 대체합니다
+@msg	Print as Bitmap is for composite output: separations print the art as it is	비트맵으로 인쇄는 합성 출력용입니다: 분판은 아트를 그대로 인쇄합니다
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG 이미지가 제외되었습니다: 중첩된 SVG 이미지가 {MAX_NESTED_SVG_IMAGES}개를 넘습니다
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG 이미지가 제외되었습니다: 중첩된 SVG 이미지는 유효 여부와 관계없이 최대 {MAX_NESTED_SVG_READS}회, 텍스트 {_1} MB까지 읽습니다
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG 이미지가 제외되었습니다: 주변 SVG와 함께 요소의 중첩 깊이가 {MAX_ELEMENT_DEPTH} 단계를 넘습니다
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ 이미지가 제외되었습니다: 압축을 풀면 모두 합쳐 {_1} MB를 넘습니다
+@msg	`all` must be true	`all`은 true여야 합니다
+@msg	`amount` must be from 0 to 1	`amount`는 0에서 1 사이여야 합니다
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle`은 {angle}일 수 없습니다: ±90도와 ±270도에는 기울이기가 없습니다
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle`은 -359에서 359도 사이여야 하며, {angle}은 허용되지 않습니다
+@msg	`base` is in no panel	`base`가 어떤 패널에도 없습니다
+@msg	`base` must be a point: [x, y]	`base`는 점이어야 합니다: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base`는 점이거나 null이어야 합니다: [x, y]
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie`에는 `pieStart`와 `pieEnd` 중 하나가 필요하며, `invertPie`는 없어야 합니다
+@msg	`from` must be a graphic style name	`from`은 그래픽 스타일 이름이어야 합니다
+@msg	`group` must be a color group name, not {v}	`group`은 색상 그룹 이름이어야 합니다({v}은(는) 허용되지 않습니다)
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside`는 #rrggbb, 단색 견본의 이름, 또는 흰색을 나타내는 빈 값이어야 합니다({v}은(는) 허용되지 않습니다)
+@msg	`keepArt` applies only to a new symbol	`keepArt`는 새 심볼에만 적용됩니다
+@msg	`lang` must be a string (`en` or `es`)	`lang`은 문자열이어야 합니다(`en` 또는 `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points`는 숫자 쌍 [x, y] 세 개여야 합니다
+@msg	`showFoldLines` must be true or false	`showFoldLines`는 true 또는 false여야 합니다
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors`의 `swatch`는 견본 이름이어야 합니다({name}은(는) 허용되지 않습니다)
+@msg	`value` must be a number, not {v}	`value`는 숫자여야 합니다({v}은(는) 허용되지 않습니다)
+@msg	`value` needs `spacing` (steps|distance)	`value`에는 `spacing`(steps|distance)이 필요합니다
+@msg	`view` must be one of {_1}	`view`는 {_1} 중 하나여야 합니다
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}`은 "save", "new", "delete" 중 하나여야 합니다({action}은(는) 허용되지 않습니다)
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}`는 true 또는 false여야 합니다
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}`는 {lo}에서 {hi} 사이의 숫자여야 합니다
+@msg	`{key}` must be a path	`{key}`는 경로여야 합니다
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}`는 {lo}에서 {hi} 사이의 픽셀 정수여야 합니다
+@msg	a fixed flatness is not written yet: the output device flattens curves	고정 평탄도는 아직 기록되지 않습니다: 출력 장치가 곡선을 평탄화합니다
+@msg	an object lies past what the cross-reference table holds	개체가 상호 참조 테이블이 담을 수 있는 범위를 벗어났습니다
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	표시될 글꼴의 한 줄을 담기에 프레임이 너무 짧은 영역 문자는 더 높은 프레임({taller})을 받았습니다: 그렇지 않으면 글자가 표시되지 않습니다
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	파일이 설정한 영역 문자의 마지막 줄을 여기서 담기에는 프레임이 너무 짧아 더 높은 프레임({deeper})을 받았습니다: 그렇지 않으면 이 줄들이 표시되지 않습니다
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	축은 "horizontal", "vertical" 또는 {range}도 범위의 각도여야 합니다(`{given}`은 허용되지 않습니다)
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	색상 그룹 `{g}`에 색상이 아닌 견본이 있어 변경 사항 저장에서 유지할 수 없습니다
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	사용자 지정 금칙 세트가 제외되었습니다: 각 단락은 단락 스타일에 설정된 세트를 사용합니다
+@msg	direct-select three anchor points, or give `points`	앵커 포인트 세 개를 직접 선택하거나 `points`를 지정하세요
+@msg	edits too large	편집 내용이 너무 큽니다
+@msg	entities of these types are left out: {_1}	다음 유형의 엔티티가 제외되었습니다: {_1}
+@msg	give `all`, or `script` and `path` or one of them	`all`을 지정하거나, `script`와 `path`(또는 그중 하나)를 지정하세요
+@msg	give the template's id (see file.templates)	템플릿의 id를 지정하세요(file.templates 참고)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	연결된 SVG 파일에서 링크된 이미지가 제외되었습니다: 링크를 읽기 위해 SVG 파일 {MAX_NESTED_SVG_READS}개 또는 {_1} MB를 읽은 뒤에는 링크된 파일을 읽지 않습니다
+@msg	images were left out: together their data URLs decode to more than {_1} MB	이미지가 제외되었습니다: 데이터 URL을 디코딩하면 모두 합쳐 {_1} MB를 넘습니다
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	잉크 빈도와 각도는 아직 해프톤 스크린으로 기록되지 않습니다: 출력 장치의 스크린이 적용됩니다
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	이전 형식의 .ai 파일은 아트보드가 하나뿐입니다: 각 아트보드는 별도의 파일로 저장됩니다
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	링크된 이미지 '{h}' {why}: 다시 연결할 때까지 자리 표시자가 위치를 유지합니다
+@msg	missing name (the style `from` replaces)	이름이 없습니다(`from` 스타일이 대체합니다)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	연결된 JavaScript 파일이 {MAX_SVG_SCRIPTS}개를 넘습니다: 처음 {MAX_SVG_SCRIPTS}개만 보관했습니다
+@msg	no category `{id}` ({_1})	범주 `{id}`가 없습니다({_1})
+@msg	no circle passes through these points	이 점들을 모두 지나는 원이 없습니다
+@msg	no symbol named `{name}` in the document it came from	가져온 원본 문서에 `{name}`이라는 이름의 심볼이 없습니다
+@msg	no template called `{id}` (see file.templates)	`{id}`라는 이름의 템플릿이 없습니다(file.templates 참고)
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}`에 템플릿이 없습니다(`en` 또는 `es`를 사용하세요)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	큰 캔버스에서는 아트 스타일과 그래픽 스타일이 기록되지 않습니다: 라이브 효과가 있는 개체는 기하 효과가 아트에 적용된 상태로 기록되며, 이후 편집할 수 없습니다. 그 밖의 효과는 다른 앱용 편집 데이터에서 제외됩니다
+@msg	orientation must be page or path	방향은 page 또는 path여야 합니다
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label}의 paint-order는 무시되었습니다: 문자마다 획이 다릅니다
+@msg	pass `id` or `from`, not both	`id`와 `from` 중 하나만 전달하세요(둘 다는 불가)
+@msg	quality must be a whole number from 0 to 100, not {v}	품질은 0에서 100 사이의 정수여야 합니다({v}은(는) 허용되지 않습니다)
+@msg	quality {q}: WebP quality is 0–100	품질 {q}: WebP 품질은 0–100입니다
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: scale.linked가 켜져 있는 동안에는 백분율 하나 또는 같은 너비와 높이를 지정하세요(linked: false이면 따로 배율을 지정할 수 있습니다)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: scale.linked가 켜져 있는 동안 너비({_1}%)와 높이({_2}%)는 같아야 합니다
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	분판은 CMYK 프로필로 분리됩니다: RGB 프린터 프로필은 제외되었습니다
+@msg	some of the page's type has no text object in the layers, so it is left out	페이지의 일부 문자는 레이어에 텍스트 개체가 없어서 제외되었습니다
+@msg	tab stops past Pluma's limits were left out	Pluma의 한계를 넘는 탭 정지점은 제외되었습니다
+@msg	texture too large	텍스처가 너무 큽니다
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK 프로필 {_1}을(를) 포함할 수 없습니다: CMYK 색상은 태그 없이 기록됩니다
+@msg	the art of hidden layers couldn't be read and was left out	숨김 레이어의 아트를 읽을 수 없어 제외되었습니다
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	문서가 RGB입니다: 분판할 때 색상 설정에 따라 문서의 색상을 CMYK로 변환합니다
+@msg	the document the symbol came from is no longer open	심볼의 원본 문서가 더 이상 열려 있지 않습니다
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	문서의 색상 프로필을 사용할 수 없습니다({e}): 색상은 작업 공간으로 기록됩니다
+@msg	the document's swatch `{name}` is kept: it is a different color	문서의 견본 `{name}`은 유지됩니다: 다른 색상입니다
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	문서의 {label} 프로필 “{name}”을 사용할 수 없습니다: 해당 {label} 색상은 작업용 {label} 공간인 {space}(으)로 기록됩니다
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	편집 데이터의 아트보드가 PDF 페이지보다 커서, 전체 아트보드는 편집 데이터에서 가져옵니다
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	파일에 {name} 잉크의 프로세스 대응 값이 없어 검은색으로 표시됩니다
+@msg	the file has an output intent already: the one asked for is left out	파일에 이미 출력 의도가 있어 요청한 출력 의도는 제외되었습니다
+@msg	the file's variable data wasn't read: {e}	파일의 가변 데이터를 읽지 못했습니다: {e}
+@msg	the graphics could not be drawn	그래픽을 그릴 수 없습니다
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	그래픽에 {MAX_TEXTURE_PIXELS}픽셀을 넘는 텍스처가 필요합니다: textureSize를 낮추세요(현재 {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	복구된 문서의 이미지 “{key}”을(를) 읽을 수 없습니다: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	레이어를 읽을 수 없습니다({e}): 이 파일은 병합된 이미지로 배치되었습니다
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	페이지의 문자가 너무 많아 텍스트 개체와 대조하지 않았습니다: 일부는 텍스트 개체가 없을 수 있습니다
+@msg	the preview was left out: nothing was rendered for it	미리 보기가 제외되었습니다: 렌더링된 내용이 없습니다
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	프린터 프로필은 PDF 출력의 색상을 변환합니다: PostScript는 문서의 색상으로 인쇄합니다
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	스타일 시트가 너무 커서 모든 요소와 대조할 수 없습니다: 속성 선택자가 연결된 개체에 적용되지 않을 수 있습니다
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors의 {i}번째 위치에 있는 견본은 유지할 수 있는 색상이 아닙니다
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	텍스트는 페이지가 그리는 순서대로 레이어에 놓이므로, 텍스트 개체가 원래와 다른 그룹에 들어갈 수 있습니다
+@msg	the texture's opacity could not be drawn	텍스처의 불투명도를 그릴 수 없습니다
+@msg	the thumbnail was left out: {e}	미리 보기 이미지가 제외되었습니다: {e}
+@msg	the {_1} layout has no art	{_1} 레이아웃에는 아트가 없습니다
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} 색상은 파일에 태그된 프로필 “{tag}”에서 작업 공간 “{working}”(으)로 변환되었습니다
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	파일에 태그된 {label} 프로필 “{tag}”을(를) 사용할 수 없어 색상을 변환하지 않았습니다
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	파일에 태그된 {label} 프로필 “{tag}”은(는) 사용되지 않았습니다: 색상 설정의 {label} 정책이 {_1}입니다
+@msg	there is no ink named {_1} to print (inks: {inks})	인쇄할 이름이 {_1}인 잉크가 없습니다(잉크: {inks})
+@msg	three points are needed	점 세 개가 필요합니다
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	투명도는 불투명한 아트와 이미지로 평면화됩니다(EPS에는 투명도가 없습니다): 평면화 프리셋을 참고하세요
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	투명도는 불투명한 아트와 이미지로 평면화됩니다(PostScript에는 투명도가 없습니다): flattenerPreset을 참고하세요
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	엔벨로프의 문자는 편집 가능한 문자가 아니라 엔벨로프가 그린 아트로 가져와집니다
+@msg	unknown parameter `{key}`; the command takes: {_1}	알 수 없는 매개변수 `{key}`: 이 명령이 받는 값은 {_1}입니다
+@msg	hidden layers have art this can't read ({_1}), left out of them	숨김 레이어에 읽을 수 없는 아트({_1})가 있어 그 부분은 제외되었습니다
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	파일의 레이어를 읽지 못해({why}) 페이지가 한 레이어에 담긴 상태로 가져와집니다
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	파일의 레이어를 읽지 못해({why}) 페이지가 비어 있는 레이어들 위의 한 레이어에 담긴 상태로 가져와집니다
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} 파일에는 링크가 없어서 개체의 URL을 클릭할 수 없습니다
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1}은(는) 이미 프로세스 잉크로 인쇄됩니다: 스폿 잉크만 프로세스로 변환됩니다
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	페이지의 텍스트 개체 {as_outlines}개는 파일의 편집 데이터가 보관한 대로 레이어에서 윤곽선입니다
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; 편집 데이터도 읽을 수 없었습니다({why})
+@msg	{label} in a clip path ignored	클리핑 패스의 {label}은(는) 무시되었습니다
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: 배치하기에 너무 큰 영역의 흐름 텍스트(flowRoot)가 제외되었습니다
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: 직사각형 영역이 없는 흐름 텍스트(flowRoot)가 제외되었습니다
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: 개체 하나로는 각 문자에 개별 x를 줄 수 없어, 그룹 안의 점 문자 개체 {_1}개로 가져왔습니다
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: 세로 텍스트의 lengthAdjust="spacingAndGlyphs"는 대신 문자 간격을 넓힙니다
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath에 쓸 수 있는 경로가 없어 점 문자로 가져왔습니다
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	파일의 설정 때문에 클립 {n}개를 적용할 수 없었습니다: 그 이후에 그려지는 내용은 파일에서 보이는 것보다 많거나 적게 보일 수 있습니다
+@msg	images or pattern brushes that couldn't be read were left out ({n})	읽을 수 없었던 이미지 또는 패턴 브러시 {n}개가 제외되었습니다
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma가 읽지 않는 종류의 명령 {n}개를 건너뛰었습니다
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n}개의 링크된 이미지는 파일을 찾거나 읽을 수 없어 미리 보기로 출력됩니다(다시 연결하거나 업데이트하세요)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	단순 복사가 아닌(마스크, 반전) 래스터 작업 {n}개는 단순 복사로 그려졌거나 제외되었습니다
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma가 읽지 않는 종류의 기록 {n}개를 건너뛰었습니다
+@msg	{n} slices would lie outside the canvas and were left out	캔버스 밖에 있는 분할 {n}개가 제외되었습니다
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	텍스트 개체 {short}개는 페이지가 그리는 대로 글자를 보관하며, 페이지에서 윤곽선으로만 있는 문자는 포함하지 않습니다
+@msg	{what} has no area and was left out	{what}에는 면적이 없어 제외되었습니다
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	도련과 여백 표시를 포함한 {what}이 인쇄 가능 영역에 맞지 않아 시트마다 한 부씩 인쇄됩니다
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	도련과 여백 표시를 포함한 {what}이 인쇄 가능 영역보다 커서 일부가 인쇄되지 않습니다
