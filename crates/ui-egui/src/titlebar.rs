@@ -24,7 +24,13 @@ pub const NDL_WIDTH: f32 = 3.0 * NDL_SIZE + 2.0 * NDL_GAP + NDL_EDGE;
 
 /// The width the caption buttons take at their end of the bar with tokens `t`.
 pub fn width(t: &Tokens) -> f32 {
-    if t.nodalia { NDL_WIDTH } else { WIDTH }
+    if nodalia_caption::WANTED {
+        nodalia_caption::WIDTH
+    } else if t.nodalia {
+        NDL_WIDTH
+    } else {
+        WIDTH
+    }
 }
 
 /// The side Nodalia's window controls are on: where the platform keeps them (the right on Windows,
@@ -121,6 +127,18 @@ fn handed_to_os(ctx: &egui::Context) {
 /// maximized window's corner hits the outermost button. Close runs `app.quit`, which asks about
 /// unsaved documents first.
 pub fn caption_buttons(app: &mut PlumaApp, ui: &mut Ui, bar: Rect) {
+    if nodalia_caption::WANTED {
+        // Windows: the shared Windows-style buttons, whose Maximize offers the snap layouts.
+        let labels = nodalia_caption::Labels { minimize: tl!("Minimize"), maximize: tl!("Maximize"), restore: tl!("Restore"), close: tl!("Close") };
+        match nodalia_caption::show(ui, bar, labels) {
+            Some(ViewportCommand::Close) => {
+                app.run("app.quit", json!({})).ok();
+            }
+            Some(command) => ui.ctx().send_viewport_cmd(command),
+            None => {}
+        }
+        return;
+    }
     let t = Tokens::get(ui.ctx());
     let max = maximized(ui.ctx());
     let mut clicked = None;
