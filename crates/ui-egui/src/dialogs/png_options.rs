@@ -252,7 +252,7 @@ fn quality_row(ui: &mut egui::Ui, d: &mut Dialog, label: &dyn Fn(&mut egui::Ui, 
     label(ui, tl!("Quality:"));
     let mut q = (d.f64("quality", 90.0) / 10.0).round().clamp(0.0, 10.0) as u8;
     ui.horizontal(|ui| {
-        if widgets::slider(ui, egui::Slider::new(&mut q, 0..=10)).changed() {
+        if widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut q, 0..=10)).changed() {
             d.fields.insert("quality".into(), json!(u32::from(q) * 10));
         }
         label(ui, QUALITY_BANDS[q as usize]);
@@ -273,7 +273,7 @@ fn webp_rows(ui: &mut egui::Ui, d: &mut Dialog, label: &dyn Fn(&mut egui::Ui, &s
     label(ui, tl!("Quality:"));
     let mut q = d.f64("quality", f64::from(WEBP_QUALITY)).round().clamp(0.0, 100.0) as u8;
     ui.add_enabled_ui(!lossless, |ui| {
-        if widgets::slider(ui, egui::Slider::new(&mut q, 0..=100)).changed() {
+        if widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut q, 0..=100)).changed() {
             d.fields.insert("quality".into(), json!(q));
         }
     });

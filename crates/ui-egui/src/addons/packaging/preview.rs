@@ -433,7 +433,7 @@ fn toolbar(app: &PlumaApp, ui: &mut Ui, set: &mut Settings) {
     });
     ui.horizontal(|ui| {
         ui.label(tl!("Perspective"));
-        widgets::slider(ui, egui::Slider::new(&mut set.perspective, 0.0..=160.0).suffix("°").fixed_decimals(0));
+        widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut set.perspective, 0.0..=160.0).suffix("°").fixed_decimals(0));
     });
 }
 
@@ -442,14 +442,16 @@ fn sliders(ui: &mut Ui, set: &mut Settings) {
     ui.horizontal(|ui| {
         ui.label(tl!("Fold"));
         let mut percent = set.amount * 100.0;
-        if widgets::slider(ui, egui::Slider::new(&mut percent, 0.0..=100.0).suffix("%").fixed_decimals(0)).changed() {
+        if widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut percent, 0.0..=100.0).suffix("%").fixed_decimals(0)).changed() {
             set.amount = (percent / 100.0).clamp(0.0, 1.0);
         }
     });
     ui.horizontal(|ui| {
         ui.label(tl!("Zoom"));
         let mut percent = set.zoom * 100.0;
-        if widgets::slider(ui, egui::Slider::new(&mut percent, 10.0..=800.0).suffix("%").fixed_decimals(0).logarithmic(true)).changed() {
+        if widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut percent, 10.0..=800.0).suffix("%").fixed_decimals(0).logarithmic(true))
+            .changed()
+        {
             set.zoom = (percent / 100.0).clamp(0.1, 8.0);
         }
     });
