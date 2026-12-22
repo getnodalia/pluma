@@ -526,6 +526,7 @@ next unit in the order a right-click on a ruler lists them, from Feet back to Po
 ## Look and feel
 
 - [x] Home screen (part of #4684, shared UI with Lienzo): the welcome, New / Open buttons and Community block are centred, and the large Discord button takes the theme's accent instead of Discord's colour; the layout and wording of the preset cards and Recent Files are unchanged. Still open from #4684: shortcut hints on the buttons, Lienzo's PRO and STUDIO themes, the Preferences layout (search box, theme swatches, Apply) and the title bar.
+- [x] Home screen: Recent Files show a picture of every format File › Open reads, EPS and Illustrator files included (`canvas::home_thumbs` tests).
 
 - [x] Recolor Artwork › Assign: double-click a row's new color to pick it in the Color Picker, in the model it was picked in, with native Lab entry, swatch libraries access in the picker, and row context menu options (Pick from Swatches, Limit to Library) (#8031, follow-up to #4090/#5113 for #4028). Evidence: `native_lab_entry_in_color_picker` and `row_context_menu_pick_from_swatches_and_limit_to_library` exercise numeric entry and actual menu clicks.
 
