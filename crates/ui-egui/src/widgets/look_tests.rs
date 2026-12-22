@@ -208,8 +208,8 @@ fn selected_text_in_a_value_field_is_in_the_strong_text_colour() {
 }
 
 // Regression test for #1483: the theme's widget fill is the panel's colour, so a slider in a
-// dialog showed only its handle. `slider` draws the rail in the buttons' border colour and
-// fills it up to the handle in the accent.
+// dialog showed only its handle. `slider` draws a capsule in a tint of the text and fills it up
+// to the thumb in the accent.
 #[test]
 fn a_slider_shows_its_rail_filled_up_to_the_handle() {
     for brightness in theme::Brightness::ALL {
@@ -217,19 +217,20 @@ fn a_slider_shows_its_rail_filled_up_to_the_handle() {
         let t = Tokens::get(&ctx);
         let mut value = 30.0_f64;
         let mut add = |ui: &mut Ui| {
-            slider(ui, egui::Slider::new(&mut value, 0.0..=100.0).show_value(false));
+            slider(ui, nodalia_theme::slider::Slider::new(&mut value, 0.0..=100.0).show_value(false));
         };
         frame(&ctx, 0.0, vec![], &mut add);
         let shapes = frame(&ctx, 0.1, vec![], &mut add);
         let rects: Vec<(Rect, Color32)> =
             shapes.iter().filter_map(|s| if let egui::Shape::Rect(r) = s { Some((r.rect, r.fill)) } else { None }).collect();
-        let rail = rects.iter().find(|(_, c)| *c == t.button_border).map(|(r, _)| *r);
+        let well = ctx.global_style().visuals.text_color().gamma_multiply(0.13);
+        let rail = rects.iter().find(|(_, c)| *c == well).map(|(r, _)| *r);
         let filled = rects.iter().find(|(_, c)| *c == t.accent).map(|(r, _)| *r);
         let (Some(rail), Some(filled)) = (rail, filled) else {
-            panic!("{brightness:?}: the rail ({:?}) and its fill ({:?}) are drawn: {rects:?}", t.button_border, t.accent);
+            panic!("{brightness:?}: the rail ({:?}) and its fill ({:?}) are drawn: {rects:?}", well, t.accent);
         };
         assert!(filled.width() > 1.0 && filled.width() < rail.width(), "{brightness:?}: filled {filled:?} of the rail {rail:?}");
-        assert!((filled.min.x - rail.min.x).abs() < 1.0, "{brightness:?}: the fill starts at the rail's start");
+        assert!((filled.min.x - rail.min.x - 3.0).abs() < 1.0, "{brightness:?}: the fill starts just inside the capsule");
     }
 }
 
