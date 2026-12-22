@@ -77,7 +77,7 @@ fn spacing_params(mode: &str, steps: f64, distance: f64) -> Value {
 /// undo step; a change without a drag, from the keyboard, records one at once.
 fn percent_slider(app: &mut PlumaApp, ui: &mut Ui, key: &str, value: Option<f64>, min: f64) {
     let mut v = value.unwrap_or(0.0).clamp(min, 100.0);
-    let resp = widgets::slider(ui, egui::Slider::new(&mut v, min..=100.0).suffix("%"));
+    let resp = widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut v, min..=100.0).suffix("%"));
     let phase = if resp.drag_stopped() || (resp.changed() && !resp.dragged()) {
         Live::Released
     } else if resp.changed() {
