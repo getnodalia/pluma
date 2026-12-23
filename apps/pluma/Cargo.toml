@@ -21,6 +21,7 @@ wgpu = ["eframe/wgpu", "dep:winsafe"]
 accessibility = ["eframe/accesskit"]
 
 [dependencies]
+nodalia-region.workspace = true
 pluma-engine = { workspace = true, features = ["bundled-fonts", "heif"] }
 pluma-ui-egui = { workspace = true }
 pluma-text = { workspace = true }
