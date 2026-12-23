@@ -10200,3 +10200,454 @@ swatch	[Registration]	[Çakıştırma]
 	Start from a template	Bir şablonla başla
 	Browse all templates	Tüm şablonlara göz at
 	Choose a template first.	Önce bir şablon seçin.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Noktalardan geçen çember
+	Convert Units	Birimleri dönüştür
+	List Script File Permissions	Komut dosyası dosyalarının izinlerini listele
+	Revoke Script File Permissions	Komut dosyası dosyalarının izinlerini iptal et
+	Selection Size in Units	Seçim boyutu birimlerle
+	Three Point Arc	Üç noktalı yay
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Raster çözünürlüğü: çizgi sanatı ve metin için {line_ppi} ppi, degrade ve ağlar için {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 bağlantılı resim önizleme olarak çıktı alındı: dosyası bulunamıyor ya da okunamıyor (yeniden bağlayın veya güncelleyin)
+@msg	1 slice would lie outside the canvas and was left out	1 dilim tuvalin dışında kalacaktı ve bırakıldı
+@msg	File.length: the length must be a finite number, 0 or more	File.length: uzunluk sonlu bir sayı olmalı, 0 veya daha büyük
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Düzenlenebilirliği koru bırakıldı: sanatın sınırlarını içeren bir .ai dosyası yeniden açıldığında belgenin çalışma yüzeylerinin yerini alırdı
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Bitmap olarak yazdırma birleşik çıktı içindir: ayrımlar sanatı olduğu gibi yazdırır
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG resimler bırakıldı: {MAX_NESTED_SVG_IMAGES} sayısını aşan iç içe SVG resim var
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG resimler bırakıldı: iç içe SVG resimler, geçerli olsun ya da olmasın en fazla {MAX_NESTED_SVG_READS} kez ve {_1} MB metin olarak okunur
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG resimler bırakıldı: çevrelerindeki SVG'lerle birlikte öğeleri {MAX_ELEMENT_DEPTH} derinliğini aşıyor
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ resimler bırakıldı: açıldıklarında birlikte {_1} MB'ı aşıyor
+@msg	`all` must be true	`all` true olmalı
+@msg	`amount` must be from 0 to 1	`amount` 0 ile 1 arasında olmalı
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` {angle} olamaz: ±90 ve ±270 derece eğim vermez
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` {angle} değil, -359 ile 359 derece arasında olmalı
+@msg	`base` is in no panel	`base` hiçbir panelde değil
+@msg	`base` must be a point: [x, y]	`base` bir nokta olmalı: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` bir nokta olmalı: [x, y] veya null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie`, `invertPie` olmadan `pieStart` ve `pieEnd` değerlerinden birini gerektirir
+@msg	`from` must be a graphic style name	`from` bir grafik stili adı olmalı
+@msg	`group` must be a color group name, not {v}	`group` bir renk grubu adı olmalı, {v} değil
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` #rrggbb, düz renkli bir renk örneğinin adı veya beyaz için boş olmalı, {v} değil
+@msg	`keepArt` applies only to a new symbol	`keepArt` yalnızca yeni bir sembol için geçerlidir
+@msg	`lang` must be a string (`en` or `es`)	`lang` bir metin olmalı (`en` veya `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` üç adet [x, y] sayı çifti olmalı
+@msg	`showFoldLines` must be true or false	`showFoldLines` true veya false olmalı
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` içindeki `swatch` bir renk örneği adı olmalı, {name} değil
+@msg	`value` must be a number, not {v}	`value` bir sayı olmalı, {v} değil
+@msg	`value` needs `spacing` (steps|distance)	`value` için `spacing` (steps|distance) gerekir
+@msg	`view` must be one of {_1}	`view` şunlardan biri olmalı: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` "save", "new" veya "delete" olmalı, {action} değil
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` true veya false olmalı
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` {lo} ile {hi} arasında bir sayı olmalı
+@msg	`{key}` must be a path	`{key}` bir yol olmalı
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` {lo} ile {hi} arasında bir tam piksel sayısı olmalı
+@msg	a fixed flatness is not written yet: the output device flattens curves	sabit düzlük henüz yazılmıyor: çıktı aygıtı eğrileri düzleştirir
+@msg	an object lies past what the cross-reference table holds	bir nesne çapraz başvuru tablosunun tuttuğu aralığın dışında
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	gösterildiği yazı tipinin bir satırına yetmeyecek kadar kısa çerçevelerdeki alan türü daha yüksek çerçeveler aldı ({taller}): aksi halde metni görünmezdi
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	dosyanın son satırlarını burada yetmeyecek kadar kısa çerçevelere yerleştirdiği alan türü daha yüksek çerçeveler aldı ({deeper}): aksi halde bu satırlar görünmezdi
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	eksen "horizontal", "vertical" veya {range} derece cinsinden bir açı olmalı, `{given}` değil
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	`{g}` renk grubu renk olmayan örnekler içeriyor ve Değişiklikleri Kaydet bunları koruyamaz
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	özel Kinsoku kümeleri bırakıldı: paragrafları, paragraf stillerinin kümesini alır
+@msg	direct-select three anchor points, or give `points`	doğrudan üç bağlantı noktası seçin veya `points` verin
+@msg	edits too large	düzenlemeler çok büyük
+@msg	entities of these types are left out: {_1}	bu türlerdeki varlıklar bırakıldı: {_1}
+@msg	give `all`, or `script` and `path` or one of them	`all` verin ya da `script` ve `path` değerlerini veya birini verin
+@msg	give the template's id (see file.templates)	şablonun kimliğini verin (bkz. file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	bağlantılı SVG dosyalarından bağlanan resimler bırakıldı: bağlantıları için {MAX_NESTED_SVG_READS} SVG dosyası veya {_1} MB okunduktan sonra, bağlandıkları dosyalar okunmaz
+@msg	images were left out: together their data URLs decode to more than {_1} MB	resimler bırakıldı: veri URL'leri çözüldüğünde toplam {_1} MB'ı aşıyor
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	mürekkep frekansları ve açıları henüz raster ekran olarak yazılmıyor: çıktı aygıtının ekranları uygulanır
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	eski .ai dosyalarında bir çalışma yüzeyi vardır: her çalışma yüzeyi kendi dosyasına kaydedilir
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	bağlantılı resim '{h}' {why}: yeniden bağlanana kadar bir yer tutucu yerini korur
+@msg	missing name (the style `from` replaces)	ad eksik (stilin `from` değerinin yerini alır)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	{MAX_SVG_SCRIPTS} sayısını aşan JavaScript dosyası bağlı: yalnızca ilk {MAX_SVG_SCRIPTS} tutuldu
+@msg	no category `{id}` ({_1})	`{id}` kategorisi yok ({_1})
+@msg	no circle passes through these points	bu noktalardan geçen çember yok
+@msg	no symbol named `{name}` in the document it came from	geldiği belgede `{name}` adlı bir sembol yok
+@msg	no template called `{id}` (see file.templates)	`{id}` adlı şablon yok (bkz. file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` içinde şablon yok (`en` veya `es` kullanın)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	büyük bir tuvalde sanat stilleri ve grafik stilleri yazılmaz: canlı efektli nesneler, artık düzenlenemeyecek sanat üzerine uygulanmış geometri efektleriyle yazılır, diğer efektleri ise diğer uygulamalar için düzenleme verisinden çıkarılır
+@msg	orientation must be page or path	yön page veya path olmalı
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label} için paint-order yok sayıldı: karakterlerinin konturları farklı
+@msg	pass `id` or `from`, not both	`id` veya `from` verin, ikisini birden değil
+@msg	quality must be a whole number from 0 to 100, not {v}	kalite 0 ile 100 arasında bir tam sayı olmalı, {v} değil
+@msg	quality {q}: WebP quality is 0–100	{q} kalitesi: WebP kalitesi 0–100 arasındadır
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	ölçek: scale.linked açıkken bir yüzde ya da aynı genişlik ve yükseklik verin (linked: false bunları ayrı ölçekler)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	ölçek: scale.linked açıkken genişlik ({_1}%) ve yükseklik ({_2}%) eşit olmalı
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	ayrımlar CMYK profiliyle ayrılır: RGB yazıcı profili bırakıldı
+@msg	some of the page's type has no text object in the layers, so it is left out	sayfanın metninin bir kısmının katmanlarda metin nesnesi yok, bu yüzden bırakıldı
+@msg	tab stops past Pluma's limits were left out	Pluma sınırlarının dışındaki tab durakları bırakıldı
+@msg	texture too large	doku çok büyük
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	{_1} CMYK profili gömülemez: CMYK renkler etiketsiz yazılır
+@msg	the art of hidden layers couldn't be read and was left out	gizli katmanların sanatı okunamadı ve bırakıldı
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	belge RGB: ayrımlar renklerini renk ayarlarıyla CMYK'ye dönüştürür
+@msg	the document the symbol came from is no longer open	sembolün geldiği belge artık açık değil
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	belgenin renk profilleri kullanılamıyor ({e}): renkleri çalışma alanlarına yazılır
+@msg	the document's swatch `{name}` is kept: it is a different color	belgenin `{name}` renk örneği korunuyor: bu farklı bir renk
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	belgenin {label} profili “{name}” kullanılamıyor: {label} renkleri {label} çalışma alanına, {space} yazılır
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	düzenleme verisinin çalışma yüzeyi PDF sayfasından büyük: tam çalışma yüzeyi düzenleme verisinden gelir
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	dosya {name} mürekkebi için bir proses karşılığı vermiyor: siyah olarak görünür
+@msg	the file has an output intent already: the one asked for is left out	dosyanın zaten bir çıkış amacı var: istenen bırakıldı
+@msg	the file's variable data wasn't read: {e}	dosyanın değişken verisi okunamadı: {e}
+@msg	the graphics could not be drawn	grafikler çizilemedi
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafikler {MAX_TEXTURE_PIXELS} pikselden fazla doku gerektiriyor: textureSize değerini düşürün (şu an {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	kurtarılan belgenin “{key}” resmi okunamadı: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	katmanlar okunamadı ({e}): dosya birleştirilmiş resim olarak yerleştirildi
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	sayfanın metni metin nesneleriyle karşılaştırılmadı, çünkü çok fazla: bir kısmının metin nesnesi olmayabilir
+@msg	the preview was left out: nothing was rendered for it	önizleme bırakıldı: bunun için bir şey çizilmedi
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	yazıcı profili PDF çıktısının renklerini dönüştürür: PostScript belgenin renklerini yazdırır
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	stil sayfası her öğeyle eşleştirilemeyecek kadar büyük: özellik seçicileri bağlı nesnelere uygulanmayabilir
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors'ın {i}. konumundaki renk örneği korunacak bir renk değil
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	metin katmanlarda sayfanın boyadığı sırada, bu yüzden bir metin nesnesi önceki grubundan başka bir grupta olabilir
+@msg	the texture's opacity could not be drawn	dokunun opaklığı çizilemedi
+@msg	the thumbnail was left out: {e}	küçük resim bırakıldı: {e}
+@msg	the {_1} layout has no art	{_1} yerleşiminde sanat yok
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	dosyanın etiketlendiği “{tag}” profilinden {label} renkler “{working}” çalışma alanına dönüştürüldü
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	dosyanın etiketlendiği “{tag}” {label} profili kullanılamıyor, bu yüzden renkleri dönüştürülmedi
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	dosyanın etiketlendiği “{tag}” {label} profili kullanılmadı: Renk Ayarları'ndaki {label} politikası {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	yazdırılacak {_1} adlı mürekkep yok (mürekkepler: {inks})
+@msg	three points are needed	üç nokta gerekli
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	saydamlık opak sanata ve resimlere düzleştirilir (EPS'nin saydamlığı yok): düzleştirici ön ayara bakın
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	saydamlık opak sanata ve resimlere düzleştirilir (PostScript'in saydamlığı yok): bkz. flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	zarf içindeki metin düzenlenebilir metin olarak değil, zarfın çizilmiş sanatı olarak gelir
+@msg	unknown parameter `{key}`; the command takes: {_1}	bilinmeyen parametre `{key}`; komut şunları alır: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	gizli katmanlarda okunamayan sanat var ({_1}), bunlar dışarıda bırakıldı
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	dosyanın katmanları okunamadı ({why}): sayfası olarak, tek bir katmanda gelir
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	dosyanın katmanları okunamadı ({why}): sayfası olarak, boş gelen katmanlarının üstündeki bir katmanda gelir
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} dosyalarında bağlantı yok: nesnelerin URL'leri tıklanabilir değil
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} zaten proses mürekkepleriyle yazdırılır: yalnızca nokta mürekkepler prosese dönüştürülür
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	sayfanın {as_outlines} metin nesnesi, dosyanın düzenleme verisinin koruduğu şekilde katmanlarda anahat olarak yer alır
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; düzenleme verisi de okunamadı ({why})
+@msg	{label} in a clip path ignored	kırpma yolundaki {label} yok sayıldı
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: yerleştirilemeyecek kadar büyük bir bölgesi olan akan metin (flowRoot) bırakıldı
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: dikdörtgen bölgesi olmayan akan metin (flowRoot) bırakıldı
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: her karaktere kendi x değerini veremeyeceği için bir grupta nokta türü metin nesneleri olarak içe aktarıldı (sayı: {_1})
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: dikey metinde lengthAdjust="spacingAndGlyphs" bunun yerine karakterleri aralıklandırır
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath kullanılabilir bir yola sahip değil; nokta türü olarak içe aktarıldı
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Dosya kırpmaları farklı ayarladığı için {n} kırpma uygulanamadı: onlardan sonra çizilenler dosyadakinden fazla ya da az görünebilir
+@msg	images or pattern brushes that couldn't be read were left out ({n})	okunamayan {n} resim veya desen fırçası bırakıldı
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma'nın okumadığı türlerdeki {n} yönerge atlandı
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	Önizleme olarak çıktı alınan bağlantılı resimler ({n}): dosyaları bulunamıyor ya da okunamıyor (yeniden bağlayın veya güncelleyin)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	Düz kopyalama dışındaki (maskeler, ters çevirmeler) {n} raster işlem düz kopya olarak çizildi ya da bırakıldı
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma'nın okumadığı türlerdeki {n} kayıt atlandı
+@msg	{n} slices would lie outside the canvas and were left out	{n} dilim tuvalin dışında kalacaktı ve bırakıldı
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} metin nesnesi, sayfanın çizdiği biçimde türünü tutar; sayfanın yalnızca anahat olarak sahip olduğu karakterler olmadan
+@msg	{what} has no area and was left out	{what} alana sahip değil ve bırakıldı
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what}, kanama ve işaretleriyle yazdırılabilir alana sığmıyor: her sayfada bir kopya yazdırılır
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what}, kanama ve işaretleriyle yazdırılabilir alandan büyük: bir kısmı yazdırılmaz
+	Emboss	Kabartma
+	Thin	İnce
+	Override Action "Save" Commands	Eylem "Kaydet" Komutlarını Geçersiz Kıl
+	Font Size:	Yazı Tipi Boyutu:
+	Automate	Otomatikleştir
+	Join our Discord	Discord'umuza katılın
+	New Layer	Yeni Katman
+	Nodalia Website	Nodalia Web Sitesi
+	Include All Subdirectories	Tüm Alt Dizinleri Dahil Et
+	Override Action "Open" Commands	"Open" Eylem Komutlarını Geçersiz Kıl
+	Override Action "Export" Commands	"Export" Eylem Komutlarını Geçersiz Kıl
+	Stop on Errors	Hatalarda Durdur
+	Save and Close	Kaydet ve Kapat
+	Play:	Oynat:
+	Add as Single Graphic	Tek Grafik Olarak Ekle
+	Expand as Wireframes	Tel Kafes Olarak Genişlet
+	Add art with Add as Single Graphic, or drop art here.	Tek Grafik Olarak Ekle ile illüstrasyon ekleyin veya illüstrasyonu buraya bırakın.
+	Face	Yüz
+	Line Gap	Satır Aralığı
+	Manage Profiles	Profilleri Yönet
+	Mapped graphics	Eşlenmiş grafikler
+	Materials	Malzemeler
+	NEW DOCUMENT PROFILES	YENİ BELGE PROFİLLERİ
+	Pick a graphic above to map it onto the object.	Grafiği nesneye eşlemek için yukarıdan bir grafik seçin.
+	Remove Graphic	Grafiği Kaldır
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Seçili 3D nesneleri, yüzlerinin kenarlarıyla çizgi yollar olarak değiştirin.
+	Select a 3D object to map the graphic onto it.	Grafiği eşlemek için bir 3D nesne seçin.
+	The selected objects have different graphics.	Seçili nesnelerin grafikleri farklı.
+	Word Gap	Sözcük Aralığı
+	Drop Script Engine	Komut Dosyası Motorunu Bırak
+	Edit Paragraph Style	Paragraf Stilini Düzenle
+	Edit Profile	Profili Düzenle
+	List Script Engines	Komut Dosyası Motorlarını Listele
+	Map Graphic	Grafiği Eşle
+	Move Object on Path	Nesneyi Yol Üzerinde Taşı
+	New Document Profiles	Yeni Belge Profilleri
+	Reset Profile	Profili Sıfırla
+	Select Object on Path	Yol Üzerindeki Nesneyi Seç
+	Weather Icons	Hava Durumu Simgeleri
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes`, eksen etiketleri ve değerlerinden oluşan bir nesne olmalıdır, örneğin {{"wght": 650}}
+@msg	`items` is a list of {{kind, item}}	`items`, {{kind, item}} öğelerinden oluşan bir listedir
+@msg	`items` must be a list of {{id, points}}	`items`, {{id, points}} öğelerinden oluşan bir liste olmalıdır
+@msg	`items` must be an array of {{id, anchors}}	`items`, {{id, anchors}} öğelerinden oluşan bir dizi olmalıdır
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout şu biçimde olmalıdır: {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	sütun {column}: `{cell}`, okunmayan grafik veri dosyalarının bir `%` sütunudur
+@msg	composer must be "singleLine" or "everyLine"	composer "singleLine" veya "everyLine" olmalıdır
+@msg	each format is an object {{format, scale?, suffix?}}	her biçim bir nesnedir: {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	`fonts` öğelerinin her biri {{family, style?}}; bunlardan 1 ile 1000 arasında
+@msg	each of `items` is {{kind, item}}	`items` öğelerinin her biri {{kind, item}}
+@msg	files must be {{name, dataBase64}}	files, {{name, dataBase64}} olmalıdır
+@msg	give `matches`: [{{kind, name, target}}]	`matches` değerini verin: [{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	değiştirilecek ayarları verin, örneğin {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	{{key, value}} veya {{values}} verin
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	`map` eksik ([{{from, to}}] satırları veya {{current: new}})
+@msg	quotes must be {{double?, single?}}	quotes, {{double?, single?}} olmalıdır
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text, {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}} olmalıdır
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: bir resim dosyası için {{path}} veya {{name, dataBase64}} verin ya da effect.list'in verdiği bir doku verin
+@msg	`style` must be "pencil" or "brush", not {v}	`style` "pencil" veya "brush" olmalıdır, {v} değil
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` tek başına çalışır, toplu bir adım olarak değil
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	çok sayıda örtüşen yarı saydam öğe içeren knockout grupları PDF knockout grupları olarak yazılır: yarı saydam öğeleri, kapladıkları alanı tamamen keser
+@msg	no pattern `{pat}`	`{pat}` deseni yok
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: hiçbir şey kaldırılmadı
+@msg	the plug-in store can't be locked	eklenti deposu kilitlenemiyor
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: hiçbir şey yüklenmedi
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} true veya false olmalıdır, {v} değil
+	Automatic Plane Positioning	Otomatik Düzlem Konumlandırma
+	Glow	Parlama
+	Hard Shadow	Sert Gölge
+	Heavy Blur	Yoğun Bulanıklık
+	Rough Edges	Pürüzlü Kenarlar
+	Soft Blur	Yumuşak Bulanıklık
+	Soft Shadow	Yumuşak Gölge
+	Thicken	Kalınlaştır
+	Anchor Point of Perspective Artwork	Perspektif Illüstrasyonun Çapa Noktası
+	Intersection of Gridlines	Kılavuz Çizgilerin Kesişimi
+@msg	`artboard` must be a whole number	`artboard` bir tam sayı olmalıdır
+@msg	`artboard` must be an artboard's index	`artboard`, bir çizim alanının dizini olmalıdır
+@msg	`artboards` must contain whole numbers	`artboards` tam sayılar içermelidir
+@msg	`glyphForm` must be one of {_1}	`glyphForm`, {_1} değerlerinden biri olmalıdır
+@msg	`index` must be the index of an applied SVG filter	`index`, uygulanmış bir SVG filtresinin dizini olmalıdır
+@msg	`{key}` must be a list of artboard indices	`{key}`, çizim alanı dizinlerinden oluşan bir liste olmalıdır
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}`, boş olmayan çizim alanı dizinlerinden oluşan bir liste olmalıdır
+@msg	`{key}` must be from 0 to {max} pt	`{key}` 0 ile {max} pt arasında olmalıdır
+@msg	`{key}` must contain whole numbers	`{key}` tam sayılar içermelidir
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` bir dışa aktarma ayarı değil: {_1}, openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	bir belge en fazla {_1} SVG filtresi içerebilir ve varsayılan bir filtre uygulamak onu ekler
+@msg	a new document has no artboard	yeni bir belgenin çizim alanı yok
+@msg	can't open `{_1}`: not a PDF	`{_1}` açılamıyor: PDF değil
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages, textAs: outlines ile kullanılamaz: bağlantılı sayfalar dosyanın kendi türünü gösterir
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages, parola korumalı bir dosyayı açamaz: bağlantılı sayfalar parolasız yeniden okunur
+@msg	linkPages must be true or false	linkPages true veya false olmalıdır
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages dosyanın yolunu gerektirir: bağlantılı sayfalar bu yoldan okunur
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` {_1} MB'tan büyük
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` bir PDF veya PDF uyumlu .ai dosyası değil
+@msg	no selected object fits on the sheet	seçili hiçbir nesne sayfaya sığmıyor
+@msg	select at most {MAX_SHAPES} objects to nest	iç içe yerleştirmek için en fazla {MAX_SHAPES} nesne seçin
+@msg	sort `{x}`: name, kind, status or size	`{x}` sıralaması: name, kind, status veya size
+@msg	the margin leaves no room on the sheet	kenar boşluğu sayfada yer bırakmıyor
+@msg	the selection has nothing to nest	seçimde iç içe yerleştirilecek bir şey yok
+@msg	the {_1} file holds no records	{_1} dosyasında kayıt yok
+@msg	the {_1} header is damaged	{_1} üst bilgisi bozuk
+@msg	there is no artboard for the sheet	sayfa için çizim alanı yok
+@msg	there is no artboard {i}	{i} numaralı çizim alanı yok
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} varsayılan bir SVG filtresi ve belgede silinecek bir kopyası yok
+@msg	`{key}` must be a number from 0 to 1	`{key}` 0 ile 1 arasında bir sayı olmalıdır
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	`{name}` veri kümesi `{var}` için {_1} ile bir grafik değeri içeriyor
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	`{name}` veri kümesi `{var}` için satır veya seri olmadan bir grafik değeri içeriyor
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	`{name}` veri kümesi `{var}` için bir dosyanın mutlak yolu olmayan bir görüntü değeri içeriyor
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	`{set}` veri kümesi `{var}` için {MAX_GRAPH_CSV} bayttan uzun bir grafik değeri içeriyor
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	`{set}` veri kümesi `{var}` için {_1} ile bir grafik değeri içeriyor
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	`{set}` veri kümesi `{_1}` için {what} olmayan bir değer içeriyor
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	`{set}` veri kümesi `{var}` için bir grafiğin `data` öğesi olmayan bir değer içeriyor
+@msg	match applies only with scope {scopes}	match yalnızca {scopes} kapsamıyla uygulanır
+@msg	match must be a paint as the document stores it	match, belgenin sakladığı biçimde bir boya olmalıdır
+@msg	scope applies to a click: leave out points	scope bir tıklamaya uygulanır: points'i çıkarın
+@msg	scope must be "one", "connected" or "samePaint"	scope "one", "connected" veya "samePaint" olmalıdır
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	`{_1}` değişkeni boşlukla başlıyor veya bitiyor ya da bir değişken kitaplığının tutamayacağı bir denetim karakteri içeriyor
+	Set Panel View	Panel Görünümünü Ayarla
+@msg	`panel` is swatches, graphicStyles or symbols	`panel`, swatches, graphicStyles veya symbols değerlerinden biridir
+@msg	`showImportOptions` must be true or false	`showImportOptions` true veya false olmalıdır
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start`, 1'e kadar bir sayıdır (0'ın altı: açık bir yolun başlangıcından önce)
+@msg	the character at byte {start} is not drawn: it falls before its path's start	{start} baytındaki karakter çizilmez: yolun başlangıcından önce düşer
+@msg	unknown `by` "{name}": expected one of {_1}	bilinmeyen `by` "{name}": {_1} değerlerinden biri bekleniyordu
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key}, {ERASER_MODES} değerlerinden biridir, `{id}` değil
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key}, {ERASER_MODES} değerlerinden biridir, {other} değil
+@msg	{var_key} must be 0 or more	{var_key} 0 veya daha büyük olmalıdır
+@msg	{var_key} must be at most {most}	{var_key} en fazla {most} olmalıdır
+	Neon & Glow	Neon ve Parlama
+	Show Hidden Panels at Edge	Gizli Panelleri Kenarda Göster
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor`, bir [subpath, anchor] çifti olmalıdır
+@msg	`anchor` needs `id`, the path the point is on	`anchor`, noktanın üzerinde bulunduğu yolun `id` değerini gerektirir
+@msg	`side` must be left, right or null	`side` left, right veya null olmalıdır
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} bir denetim karakteri veya U+FFFF'den sonra
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: bir karakter kümesi en fazla {CUSTOM_CHARS_MAX} karakter tutar
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}`, U+0000 ile U+FFFF arasında bir kod değil
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: bir karakter kümesi en fazla {CUSTOM_CHARS_MAX} karakter tutar
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters bir dize olmalıdır
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: her karakter kümesi {{name, characters, font…}} olmalıdır
+@msg	`{font}`: each character set needs a name	`{font}`: her karakter kümesinin bir adı olmalıdır
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: bir karakter kümesinde bilinmeyen anahtar `{k}`
+@msg	`{name}` can't name a character set	`{name}` bir karakter kümesini adlandıramaz
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} bir denetim karakteri veya U+FFFF'den sonra
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} iki kez listelenmiş
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: bir karakter kümesi en fazla {CUSTOM_CHARS_MAX} karakter tutar
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: bileşik bir yazı tipi en fazla {CUSTOM_SETS_MAX} karakter kümesi tutar
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom, karakter kümelerinden oluşan bir liste olmalıdır
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` bir karakter kümesini adlandıramaz (1 ile {COMPOSITE_NAME_MAX} karakter arası, denetim karakteri yok)
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	bileşik bir yazı tipi en fazla {CUSTOM_SETS_MAX} karakter kümesi tutar
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	{id} nesnesinin [{_1}, {_2}] çapası seçili bir çapa noktası değil
+@msg	give `anchor` or `guide`, not both	`anchor` veya `guide` verin, ikisini birden değil
+@msg	missing `newName` or `kind`	`newName` veya `kind` eksik
+@msg	no character set	karakter kümesi yok
+@msg	no panels are docked on the {_1} side	{_1} tarafında hiçbir panel yerleştirilmemiş
+@msg	select another anchor point to align to the key anchor	ana çapaya hizalamak için başka bir çapa noktası seçin
+@msg	the RGB policy can't be {_1}	RGB ilkesi {_1} olamaz
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	bileşik yazı tipleri dosyayı 4 MB'tan büyük yapıyor; İçe Aktarma bunu okuyamaz; bunlardan daha azını dışa aktarın
+@msg	the panels are not hidden	paneller gizli değil
+@msg	the place cursor that asked for these import options is no longer loaded	bu içe aktarma seçeneklerini isteyen yerleştirme imleci artık yüklü değil
+@msg	two character sets are named `{name}`	iki karakter kümesi `{name}` adını taşıyor
+@msg	unknown key `{k}`; a font takes name, parts and custom	bilinmeyen anahtar `{k}`; bir yazı tipi name, parts ve custom alır
+@msg	{label} failed: {e}	{label} başarısız: {e}
+	Glyph Categories	Glif Kategorileri
+	Import Metadata Template…	Meta Veri Şablonunu İçe Aktar…
+	Metadata Templates	Meta Veri Şablonları
+	PSD Info	PSD Bilgisi
+	Convert Layers to Objects	Katmanları Nesnelere Dönüştür
+	Flatten Layers to a Single Image	Katmanları Tek Bir Görüntüye Düzleştir
+	Import Hidden Layers	Gizli Katmanları İçe Aktar
+	Import Slices	Dilimleri İçe Aktar
+	Limit to Library	Kitaplıkla Sınırla
+	PSD Import Options	PSD İçe Aktarma Seçenekleri
+	Pick from Swatches	Renk Örneklerinden Seç
+	Place PSD	PSD Yerleştir
+@msg	`baseAlong` must be one of x, y	`baseAlong`, x veya y olmalıdır
+@msg	`family` is required	`family` gereklidir
+@msg	`family` must be a string	`family` bir dize olmalıdır
+@msg	`from.byte` is past the end of {id}'s text	`from.byte`, {id} metninin sonunu aşıyor
+@msg	`from.byte` must be a whole number	`from.byte` bir tam sayı olmalıdır
+@msg	`from.id` must be a type object's id	`from.id` bir tür nesnesinin kimliği olmalıdır
+@msg	`from.id` {id} is not a type object	`from.id` {id} bir tür nesnesi değil
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id}, denetlenen tür nesnelerinden biri değil
+@msg	`from` must be {{id, byte}}	`from`, {{id, byte}} olmalıdır
+@msg	`from` takes id and byte, not `{k}`	`from`, id ve byte alır, `{k}` değil
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit`, 1 ile {MAX_SIMILAR} arasında bir tam sayı olmalıdır
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` bir sayı olmalıdır, {w} değil
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth`, {min} ile {max} pt arasında olmalıdır, {w} değil
+@msg	`max` must be 1 to {MAX_WORDS}	`max`, 1 ile {MAX_WORDS} arasında olmalıdır
+@msg	`reference` must be a whole number from 0 to 8	`reference`, 0 ile 8 arasında bir tam sayı olmalıdır
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed`, 2^53'ten küçük olmalıdır, {r} değil
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source`, `target` grafik grubunun temsil ettiği tek yol, çizgi veya etikettir
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance`, {_1} ile {_2} pt arasında olmalıdır
+@msg	`words` must be a list of {{id, start, end}}	`words`, {{id, start, end}} öğelerinden oluşan bir liste olmalıdır
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}`, {min} ile {max} arasında bir tam sayı olmalıdır ({n} alındı)
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}`, en az 0 olan bir tam sayı olmalıdır, {v} değil
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}`, 0 ile {max} arasında olmalıdır, {n} değil
+@msg	`{name}` already carries the {_1} role	`{name}` zaten {_1} rolüne sahip
+@msg	`{name}` isn't a global or spot color	`{name}` genel bir renk veya spot renk değil
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}`, {_1} ile {most} arasında olmalıdır
+@msg	a slice in the slices' descriptor has no bounds	dilim tanımlayıcısındaki bir dilimin sınırı yok
+@msg	a slice's bounds in the slices' descriptor aren't numbers	dilim tanımlayıcısındaki bir dilimin sınırları sayı değil
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	bir dilimin metni, bir PSD dosyasının tuttuğu {MAX_SLICE_TEXT} karakterden fazla
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	dilimlerdeki bir metin, okunan {MAX_TEXT} karakterden fazla
+@msg	a word's `id` must be a type object's id	bir sözcüğün `id` değeri bir tür nesnesinin kimliği olmalıdır
+@msg	a word's `{k}` must be a whole number	bir sözcüğün `{k}` değeri bir tam sayı olmalıdır
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid true veya false olmalıdır
+@msg	an image is too large to draw	görüntü çizilemeyecek kadar büyük
+@msg	an image of {sw} × {sh} pixels is too large to resample	{sw} × {sh} piksellik görüntü yeniden örneklenemeyecek kadar büyük
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor, her yolun altında dikiş dolgularının grubunu gerektirir: onu en alta taşıyın veya silin
+@msg	cannot apply brush `{name}`: path has no stroke	`{name}` fırçası uygulanamaz: yolun çizgisi yok
+@msg	could not decode image: {_1}	görüntü çözülemedi: {_1}
+@msg	duplicate attribute `{key}`	`{key}` özniteliği yinelenmiş
+@msg	duplicate expanded attribute `{key}`	genişletilmiş `{key}` özniteliği yinelenmiş
+@msg	each of `words` must be {{id, start, end}}	`words` öğelerinin her biri {{id, start, end}} olmalıdır
+@msg	each of `words` takes id, start and end, not `{k}`	`words` öğelerinin her biri id, start ve end alır, `{k}` değil
+@msg	give `points` or `rect`, not both	`points` veya `rect` verin, ikisini birden değil
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers, layers: true ile yerleştirilen bir PSD dosyasına uygulanır
+@msg	image is too large to draw	görüntü çizilemeyecek kadar büyük
+@msg	importSlices must be true or false	importSlices true veya false olmalıdır
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: bağlantılı bir PSD dosyası düz görüntü olarak yerleştirilir; dilimleriyle birlikte gömmek için link: false verin
+@msg	invalid 16-bit pixel buffer	geçersiz 16 bitlik piksel tamponu
+@msg	invalid 8-bit pixel buffer	geçersiz 8 bitlik piksel tamponu
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: bağlantılı bir PSD dosyası düz görüntü olarak yerleştirilir; link değerini çıkarın veya link: false verin
+@msg	missing `role`	`role` eksik
+@msg	missing `swatch`	`swatch` eksik
+@msg	mode must be replace or append	mode, replace veya append olmalıdır
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single`, çizim alanlarını tek bir PDF'in sayfaları olarak yazar: assets, layers ve selection `each` her biri için bir PDF yazar
+@msg	preserveText writes type layers: it needs layers: true	preserveText metin katmanlarını yazar: layers: true gerektirir
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect, puan cinsinden [x, y, width, height] biçiminde olmalı; genişlik ve yükseklik 0'dan büyük olmalıdır
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	kilitli veya gizli olmayan bir yol seçin: metin, görüntüler ve sembol örnekleri katlama çizgisi rolüne sahip olamaz
+@msg	slice {number} has no finite bounds and can't be written to PSD	{number} dilimi sonlu sınırlara sahip değil ve PSD'ye yazılamaz
+@msg	style `{style}` of `{family}` is not available	`{family}` yazı tipinin `{style}` stili kullanılamıyor
+@msg	the decoded samples don't fit the image	çözülen örnekler görüntüye sığmıyor
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	belgede {count} dilim var; bu, bir PSD dosyasının tuttuğu {MAX_SLICES} dilimden fazla
+@msg	the document it was dropped on was closed	bırakıldığı belge kapatıldı
+@msg	the document it was dropped on was reverted	bırakıldığı belge geri alındı
+@msg	the document was switched	belge değiştirildi
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	dosyada {_1} dilim var; bu, okunan {MAX_SLICES} dilimden fazla
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	dosyada {count} dilim var; bu, okunan {MAX_SLICES} dilimden fazla
+@msg	the file is no longer loaded	dosya artık yüklü değil
+@msg	the image is too large to change	görüntü değiştirilemeyecek kadar büyük
+@msg	the image is too large to draw	görüntü çizilemeyecek kadar büyük
+@msg	the image's size can't be read	görüntünün boyutu okunamıyor
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	{_1} grafik grubundaki çizgiler ve etiketler farklı görünüm satırlarına sahip: `aligned: true` ya da kimliklerini verin
+@msg	the slices are stored in version {v}, which isn't read	dilimler okunmayan {v} sürümünde saklanmış
+@msg	the slices are too large for PSD (at most 4 GB)	dilimler PSD için çok büyük (en fazla 4 GB)
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	dilim tanımlayıcısı bilinmeyen türde bir referans içeriyor ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	dilim tanımlayıcısı bilinmeyen türde bir değer içeriyor ({_1})
+@msg	the slices' descriptor has a version other than 16	dilim tanımlayıcısının sürümü 16 değil
+@msg	the slices' descriptor has no list of slices	dilim tanımlayıcısında dilim listesi yok
+@msg	the slices' descriptor holds too many values	dilim tanımlayıcısı çok fazla değer içeriyor
+@msg	the slices' descriptor lists something other than a slice	dilim tanımlayıcısı bir dilim dışında bir şey listeliyor
+@msg	the slices' descriptor nests too deep	dilim tanımlayıcısı çok derin iç içe
+@msg	through applies to scope "connected"	through, "connected" kapsamına uygulanır
+@msg	through must be an array of at most 4096 edge ids	through, en fazla 4096 kenar kimliğinden oluşan bir dizi olmalıdır
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id}, {g} nesnesinin bir kenarı değil ya da iki kez verilmiş
+@msg	too many in-scope namespace declarations	kapsamda çok fazla ad alanı bildirimi var
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	bilinmeyen rol `{id}`: cut, crease, partialCut veya perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	bilinmeyen rol `{id}`: cut, crease, partialCut, perforation veya none
+@msg	words of {_1} overlap at byte {a}	{_1} içindeki sözcükler {a} baytında çakışıyor
+@msg	{_1} is not a type object	{_1} bir tür nesnesi değil
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b}, {_1} metninin bir sözcüğü değil
+@msg	{label}: the clipping masks hide the selected art	{label}: kırpma maskeleri seçili illüstrasyonu gizliyor
+@msg	{path}: invalid pixel buffer	{path}: geçersiz piksel tamponu
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} ({_1} rolünün renk örneği; addon.packaging.setRoleSwatch başka birini seçer)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} piksel, RGBA olarak {rgba} bayt kaplar
+	Kaku #2	Kaku #2
+	Kaku #3	Kaku #3
+	Yonroku-ban	Yonroku-ban
+digits	Hindi	Hintçe
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Fare tekerleğiyle yakınlaştırma kapalıyken, Cmd/Ctrl basılıyken fare tekerleği tuvali yatay olarak kaydırır.
+	List Installed Scripts	Yüklü Komut Dosyalarını Listele
+	Units & Scale	Birimler ve Ölçek
+	Dimension Lines	Ölçü Çizgileri
+	Extension Lines	Uzatma Çizgileri
+	Dimension Text	Ölçü Metni
+	Arrow Scale:	Ok Ölçeği:
+	Arrow Style:	Ok Stili:
+	Extension:	Uzatma:
+	Hide Extension Lines	Uzatma Çizgilerini Gizle
+	Hide Units	Birimleri Gizle
+	Line Type:	Çizgi Türü:
+	Line Weight:	Çizgi Kalınlığı:
+font-script	Japanese	Japonca
+	Japanese Postcard	Japon Kartpostalı
+	Japanese Double Postcard	Japon Çift Kartpostal
+	Japanese Envelope #3	Japon Zarfı #3
+	Japanese Envelope #4	Japon Zarfı #4
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	benzer nesne bulunamadı (döndürülmüş veya yansıtılmış kopyalar eşleşmez); Genel Düzenleme Seçeneklerini değiştirip yeniden deneyin
+@msg	Script file writing is not available	Komut dosyası yazma kullanılamıyor
+@msg	Script file dialogs are not available	Komut dosyası iletişim kutuları kullanılamıyor
+@msg	not an RTF file: it doesn't start with {\\rtf	RTF dosyası değil: {\\rtf ile başlamıyor
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	Grafikler düzlemsel yüzlere eşlenir: Ekstrüzyon veya Düzlem nesne türünü kullanın
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	bilinmeyen OpenType özelliği `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; kapatmak için önüne - koyun; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom ve aalt bir alternatifin numarasını `tag=N` olarak alır; N 0 ile {_1} arasında, örneğin `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` yüzü front veya back olmalıdır
+	Join Our Discord	Discord'a Katıl
+	Brush Options	Fırça Seçenekleri
+	Clean Up	Temizle
+	Create Gradient Mesh	Gradyan Ağı Oluştur
+	Create Object Mosaic	Nesne Mozaiği Oluştur
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Nodalia topluluğuna Discord'da katılın (discord.gg/artcraft)
+	New Sublayer	Yeni Alt Katman
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia'nın parçası. MIT OR Apache-2.0. Yazı tipleri: Source Sans 3, Inter, JetBrains Mono (OFL). Simgeler: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia'nın parçası. MIT OR Apache-2.0. Yazı tipleri: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Simgeler: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` [x, y] olmalıdır
+@msg	give `char` or `text`	`char` veya `text` verin
+@msg	not a gradient mesh or mesh envelope	gradyan ağı veya ağ zarfı değil
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	bilinmeyen OpenType özelliği `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; kapatmak için önüne - koyun)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	fırça vuruşları içeren knockout grupları, diğer yarı saydam öğelerin üzerinde PDF knockout grupları olarak yazılır: yarı saydam öğeleri, kapladıkları alanı tamamen keser
+	Load All Styles	Tüm Stilleri Yükle
+	Load Character Styles	Karakter Stillerini Yükle
+	Load Paragraph Styles	Paragraf Stillerini Yükle
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Grafikler düzlemsel yüzlere eşlenir: Düzlem veya Ekstrüzyon nesne türünü seçin.
+	Nodalia website	Nodalia web sitesi
+	Pluma on getnodalia.com	getnodalia.com üzerinde Pluma
+	Devanagari	Devanagari
+	Gurmukhi	Gurmukhi

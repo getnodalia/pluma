@@ -10478,3 +10478,194 @@ font-script	Japanese	იაპონური
 	Start from a template	შაბლონით დაწყება
 	Browse all templates	ყველა შაბლონის დათვალიერება
 	Choose a template first.	ჯერ აირჩიეთ შაბლონი.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	წრეწირი წერტილებში გავლებით
+	Convert Units	ერთეულების გარდაქმნა
+	List Script File Permissions	სკრიპტის ფაილის უფლებების ჩამონათვალი
+	Revoke Script File Permissions	სკრიპტის ფაილის უფლებების გაუქმება
+	Selection Size in Units	მონიშვნის ზომა ერთეულებში
+	Three Point Arc	სამწერტილიანი რკალი
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	რასტრის გარჩევადობა: ხაზოვანი ნახატი და ტექსტი {line_ppi} ppi, გრადიენტი და ბადე {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 დაკავშირებული გამოსახულება გამოტანილია როგორც გადახედვა: მისი ფაილი ვერ მოიძებნა ან ვერ იკითხება (ხელახლა დააკავშირეთ ან განაახლეთ)
+@msg	1 slice would lie outside the canvas and was left out	1 ნაჭერი კანვასს გარეთ მოხვდებოდა და გამოტოვებულია
+@msg	File.length: the length must be a finite number, 0 or more	File.length: სიგრძე უნდა იყოს სასრული რიცხვი, 0 ან მეტი
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	რედაქტირების შენარჩუნება გამოტოვებულია: ნახატის საზღვრების .ai ფაილი ხელახლა გახსნისას დოკუმენტის სამუშაო დაფებს ჩაანაცვლებდა
+@msg	Print as Bitmap is for composite output: separations print the art as it is	ბეჭდვა როგორც ბიტმაპი განკუთვნილია შერეული გამოტანისთვის: სეპარაციები ნახატს ისე ბეჭდავენ, როგორც არის
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG გამოსახულებები გამოტოვებულია: ჩადგმული SVG გამოსახულებები {MAX_NESTED_SVG_IMAGES}-ზე მეტია
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG გამოსახულებები გამოტოვებულია: ჩადგმული SVG გამოსახულებები, სწორი იყოს თუ არა, მაქსიმუმ {MAX_NESTED_SVG_READS}-ჯერ იკითხება და {_1} MB ტექსტი
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG გამოსახულებები გამოტოვებულია: მათ გარშემო არსებულ SVG-ებთან ერთად, მათი ელემენტები {MAX_ELEMENT_DEPTH}-ზე მეტ დონეზე არიან ჩადგმული
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ გამოსახულებები გამოტოვებულია: გაშლის შემდეგ ჯამში {_1} MB-ზე მეტია
+@msg	`all` must be true	`all` უნდა იყოს true
+@msg	`amount` must be from 0 to 1	`amount` უნდა იყოს 0-დან 1-მდე
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` არ შეიძლება იყოს {angle}: ±90 და ±270 გრადუსს დახრა არ აქვს
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` უნდა იყოს -359-დან 359 გრადუსამდე და არა {angle}
+@msg	`base` is in no panel	`base` არცერთ პანელში არ არის
+@msg	`base` must be a point: [x, y]	`base` უნდა იყოს წერტილი: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` უნდა იყოს წერტილი: [x, y], ან null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` მოითხოვს `pieStart`-ის ან `pieEnd`-ის ერთ-ერთს, `invertPie`-ის გარეშე
+@msg	`from` must be a graphic style name	`from` უნდა იყოს გრაფიკული სტილის სახელი
+@msg	`group` must be a color group name, not {v}	`group` უნდა იყოს ფერთა ჯგუფის სახელი და არა {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` უნდა იყოს #rrggbb, ერთფერი ფერის ნიმუშის სახელი, ან ცარიელი თეთრისთვის, და არა {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` ეხება მხოლოდ ახალ სიმბოლოს
+@msg	`lang` must be a string (`en` or `es`)	`lang` უნდა იყოს სტრიქონი (`en` ან `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` უნდა იყოს რიცხვების სამი წყვილი [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` უნდა იყოს true ან false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors`-ში `swatch` უნდა იყოს ფერის ნიმუშის სახელი და არა {name}
+@msg	`value` must be a number, not {v}	`value` უნდა იყოს რიცხვი და არა {v}
+@msg	`value` needs `spacing` (steps|distance)	`value`-ს სჭირდება `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` უნდა იყოს ერთ-ერთი: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` უნდა იყოს "save", "new" ან "delete", და არა {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` უნდა იყოს true ან false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` უნდა იყოს რიცხვი {lo}-დან {hi}-მდე
+@msg	`{key}` must be a path	`{key}` უნდა იყოს ტრაექტორია
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` უნდა იყოს მთელი პიქსელების რიცხვი {lo}-დან {hi}-მდე
+@msg	a fixed flatness is not written yet: the output device flattens curves	ფიქსირებული სწორხაზოვნება ჯერ არ იწერება: გამომტანი მოწყობილობა მრუდებს ასწორებს
+@msg	an object lies past what the cross-reference table holds	ობიექტი გასცდა იმას, რისი დატევაც ჯვარედინი მითითებების ცხრილს შეუძლია
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	ფართობის ტიპის ტექსტი, რომელიც ჩვენებული შრიფტის ერთი ხაზისთვის მოკლე ჩარჩოებში იყო, უფრო მაღალი ჩარჩოები მიიღო ({taller}): წინააღმდეგ შემთხვევაში მისი ტექსტი არ გამოჩნდებოდა
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	ფართობის ტიპის ტექსტის ბოლო ხაზები, რომლებსაც ფაილი აყენებს აქ მათთვის მოკლე ჩარჩოებში, უფრო მაღალი ჩარჩოები მიიღო ({deeper}): წინააღმდეგ შემთხვევაში ეს ხაზები არ გამოჩნდებოდა
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	ღერძი უნდა იყოს "horizontal", "vertical" ან კუთხე გრადუსებში {range}, და არა `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	ფერთა ჯგუფი `{g}` შეიცავს ფერის ნიმუშებს, რომლებიც ფერები არ არის, და ცვლილებების შენახვა მათ ვერ შეინარჩუნებს
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	მომხმარებლის კინსოკუს ნაკრებები გამოტოვებულია: მათი აბზაცები იღებენ ნაკრებს, რომელიც აქვს მათ აბზაცის სტილს
+@msg	direct-select three anchor points, or give `points`	პირდაპირ აირჩიეთ სამი საყრდენი წერტილი, ან მიუთითეთ `points`
+@msg	edits too large	რედაქტირებები ძალიან დიდია
+@msg	entities of these types are left out: {_1}	ამ ტიპის ერთეულები გამოტოვებულია: {_1}
+@msg	give `all`, or `script` and `path` or one of them	მიუთითეთ `all`, ან `script` და `path`, ან მათგან ერთი
+@msg	give the template's id (see file.templates)	მიუთითეთ შაბლონის id (იხილეთ file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	დაკავშირებული SVG ფაილებიდან დაკავშირებული გამოსახულებები გამოტოვებულია: მას შემდეგ, რაც მათი ბმულებისთვის წაკითხულია {MAX_NESTED_SVG_READS} SVG ფაილი ან {_1} MB, მათ მიერ მითითებული ფაილები აღარ იკითხება
+@msg	images were left out: together their data URLs decode to more than {_1} MB	გამოსახულებები გამოტოვებულია: მათი მონაცემთა URL-ების გაშიფვრის შემდეგ ჯამში {_1} MB-ზე მეტია
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	მელნის სიხშირეები და კუთხეები ჯერ არ იწერება როგორც ნახევარტონის ეკრანები: გამოიყენება გამომტანი მოწყობილობის ეკრანები
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	ძველ .ai ფაილებში მხოლოდ ერთი სამუშაო დაფაა: თითოეული სამუშაო დაფა ცალკე ფაილში ინახება
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	დაკავშირებული გამოსახულება '{h}' {why}: ადგილმჭერი ინარჩუნებს თავის ადგილს, სანამ ხელახლა არ დაუკავშირდება
+@msg	missing name (the style `from` replaces)	სახელი არ არის (მას `from` სტილი ანაცვლებს)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	დაკავშირებულია {MAX_SVG_SCRIPTS}-ზე მეტი JavaScript ფაილი: შენარჩუნებულია მხოლოდ პირველი {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	კატეგორია `{id}` არ არსებობს ({_1})
+@msg	no circle passes through these points	ამ წერტილებში გამავალი წრეწირი არ არსებობს
+@msg	no symbol named `{name}` in the document it came from	იმ დოკუმენტში, საიდანაც მოდის, `{name}` სახელის სიმბოლო არ არის
+@msg	no template called `{id}` (see file.templates)	სახელად `{id}` შაბლონი არ არსებობს (იხილეთ file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}`-ში შაბლონები არ არის (გამოიყენეთ `en` ან `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	დიდ კანვასზე სამუშაო სტილები ან გრაფიკული სტილები არ იწერება: ცოცხალი ეფექტების მქონე ობიექტები იწერება გეომეტრიული ეფექტებით, რომლებიც ნახატზე გამოიყენება და მას შემდეგ აღარ რედაქტირდება, ხოლო მათი სხვა ეფექტები გამოტოვებულია სხვა აპებისთვის განკუთვნილი რედაქტირების მონაცემებიდან
+@msg	orientation must be page or path	orientation უნდა იყოს page ან path
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label}-ზე paint-order იგნორირდება: მისი სიმბოლოების კონტურები განსხვავდება
+@msg	pass `id` or `from`, not both	გადაეცით `id` ან `from`, ორივე ერთად არა
+@msg	quality must be a whole number from 0 to 100, not {v}	quality უნდა იყოს მთელი რიცხვი 0-დან 100-მდე და არა {v}
+@msg	quality {q}: WebP quality is 0–100	ხარისხი {q}: WebP-ის ხარისხი არის 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: მიუთითეთ ერთი პროცენტი, ან იგივე სიგანე და სიმაღლე, სანამ scale.linked ჩართულია (linked: false მათ ცალკე ასკალირებს)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: სიგანე ({_1}%) და სიმაღლე ({_2}%) ტოლი უნდა იყოს, სანამ scale.linked ჩართულია
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	სეპარაციები CMYK პროფილით გამოიყოფა: RGB პრინტერის პროფილი გამოტოვებულია
+@msg	some of the page's type has no text object in the layers, so it is left out	გვერდის ტექსტის ნაწილს შრეებში ტექსტის ობიექტი არ აქვს, ამიტომ ის გამოტოვებულია
+@msg	tab stops past Pluma's limits were left out	Pluma-ს ზღვრებს გადაცილებული ტაბულაციის ნიშნები გამოტოვებულია
+@msg	texture too large	ტექსტურა ძალიან დიდია
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK პროფილი {_1} ვერ ჩაიდგმება: CMYK ფერები მონიშვნის გარეშე იწერება
+@msg	the art of hidden layers couldn't be read and was left out	დამალული შრეების ნახატი ვერ იკითხა და გამოტოვებულია
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	დოკუმენტი RGB-ია: სეპარაციები მის ფერებს ფერის პარამეტრების მიხედვით CMYK-ში გადაიყვანენ
+@msg	the document the symbol came from is no longer open	სიმბოლოს წყაროს დოკუმენტი აღარ არის გახსნილი
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	დოკუმენტის ფერის პროფილები ვერ გამოიყენება ({e}): მისი ფერები სამუშაო სივრცეებში იწერება
+@msg	the document's swatch `{name}` is kept: it is a different color	დოკუმენტის ფერის ნიმუში `{name}` შენარჩუნებულია: ეს სხვა ფერია
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	დოკუმენტის {label} პროფილი “{name}” მიუწვდომელია: მისი {label} ფერები სამუშაო {label} სივრცეში იწერება, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	რედაქტირების მონაცემების სამუშაო დაფა PDF გვერდზე დიდია: სრული სამუშაო დაფა რედაქტირების მონაცემებიდან მოდის
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	ფაილი არ იძლევა {name} მელნის პროცესის ეკვივალენტს: ის შავად გამოჩნდება
+@msg	the file has an output intent already: the one asked for is left out	ფაილს უკვე აქვს გამოტანის განზრახვა: მოთხოვნილი განზრახვა გამოტოვებულია
+@msg	the file's variable data wasn't read: {e}	ფაილის ცვლადი მონაცემები არ წაკითხულა: {e}
+@msg	the graphics could not be drawn	გრაფიკის დახატვა ვერ მოხერხდა
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	გრაფიკას {MAX_TEXTURE_PIXELS}-ზე მეტი პიქსელის ტექსტურა სჭირდება: დაუშვით textureSize (ახლა {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	აღდგენილი დოკუმენტის გამოსახულება “{key}” ვერ წაკითხულა: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	შრეები ვერ წაიკითხა ({e}): ფაილი მოთავსდა როგორც მისი შერწყმული გამოსახულება
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	გვერდის ტექსტი ტექსტის ობიექტებთან არ შემოწმებულა, რადგან მისი ზედმეტად ბევრია: მისი ნაწილისთვის ტექსტის ობიექტი შეიძლება არ არსებობდეს
+@msg	the preview was left out: nothing was rendered for it	გადახედვა გამოტოვებულია: მისთვის არაფერი არ დარენდერებულა
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	პრინტერის პროფილი PDF გამოტანის ფერებს გარდაქმნის: PostScript დოკუმენტის ფერებით ბეჭდავს
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	სტილების ცხრილი ძალიან დიდია ყველა ელემენტთან შესადარებლად: ატრიბუტის სელექტორები შეიძლება დაკავშირებულ ობიექტებზე არ გავრცელდეს
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors-ის {i} ადგილზე მდებარე ფერის ნიმუში შესანარჩუნებელი ფერი არ არის
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	ტექსტი შრეებზე იმ თანმიმდევრობით დგას, რომლითაც გვერდი მას ხატავს, ამიტომ ტექსტის ობიექტი შეიძლება სხვა ჯგუფში მოხვდეს, ვიდრე იყო
+@msg	the texture's opacity could not be drawn	ტექსტურის გაუმჭვირვალობის დახატვა ვერ მოხერხდა
+@msg	the thumbnail was left out: {e}	მინიატურა გამოტოვებულია: {e}
+@msg	the {_1} layout has no art	{_1} განლაგებას ნახატი არ აქვს
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} ფერები გარდაიქმნა ფაილზე მონიშნული პროფილიდან “{tag}” სამუშაო სივრცეში “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	ფაილზე მონიშნული {label} პროფილი “{tag}” მიუწვდომელია, ამიტომ მისი ფერები არ გარდაქმნილა
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	ფაილზე მონიშნული {label} პროფილი “{tag}” არ გამოყენებულა: ფერთა პარამეტრების {label} პოლიტიკაა {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	დასაბეჭდად არ არსებობს სახელად {_1} მელანი (მელნები: {inks})
+@msg	three points are needed	საჭიროა სამი წერტილი
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	გამჭვირვალობა გაბრტყელდება გაუმჭვირვალე ნახატად და გამოსახულებებად (EPS-ს გამჭვირვალობა არ აქვს): იხილეთ გამბრტყელებლის წინასწარი პარამეტრი
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	გამჭვირვალობა გაბრტყელდება გაუმჭვირვალე ნახატად და გამოსახულებებად (PostScript-ს გამჭვირვალობა არ აქვს): იხილეთ flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	კონვერტში არსებული ტექსტი შემოდის როგორც კონვერტის დახატული ნახატი და არა როგორც რედაქტირებადი ტექსტი
+@msg	unknown parameter `{key}`; the command takes: {_1}	უცნობი პარამეტრი `{key}`; ბრძანება იღებს: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	დამალულ შრეებში არის ნახატი, რომლის წაკითხვაც შეუძლებელია ({_1}), ის მათგან გამოტოვებულია
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	ფაილის შრეები ვერ წაიკითხა ({why}): ფაილი შემოდის როგორც თავისი გვერდი, ერთ შრეში
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	ფაილის შრეები ვერ წაიკითხა ({why}): ფაილი შემოდის როგორც თავისი გვერდი, მის შრეებზე ზემოთ არსებულ შრეში, რომლებიც ცარიელი შემოდის
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} ფაილებს ბმულები არ აქვთ: ობიექტების URL-ები არ არის დაწკაპუნებადი
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} უკვე ბეჭდავს პროცესის მელნებით: მხოლოდ სპოტ-მელნები გარდაიქმნება პროცესად
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	გვერდის {as_outlines} ტექსტის ობიექტი შრეებზე კონტურებია, ისე, როგორც ფაილის რედაქტირების მონაცემები ინახავს მათ
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; მისი რედაქტირების მონაცემებიც ვერ წაიკითხა ({why})
+@msg	{label} in a clip path ignored	კლიპის გზაში {label} იგნორირდება
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: დინებადი ტექსტი (flowRoot), რომლის არე ძალიან დიდია განსათავსებლად, გამოტოვებულია
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: დინებადი ტექსტი (flowRoot) მართკუთხა არის გარეშე გამოტოვებულია
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: იმპორტირებულია როგორც ჯგუფში {_1} წერტილოვანი ტექსტის ობიექტი, რადგან ერთი ობიექტი ყველა სიმბოლოს საკუთარ x-ს ვერ მისცემს
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: vertical ტექსტზე lengthAdjust="spacingAndGlyphs" სიმბოლოებს შორის დისტანციას ზრდის
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath-ს გამოსადეგი გზა არ აქვს; იმპორტირებულია როგორც წერტილოვანი ტექსტი
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	{n} კლიპის გამოყენება ვერ მოხერხდა, რადგან ფაილი ისე აყენებს მათ: იმის შემდეგ, რაც იხატება, შეიძლება ფაილში ნაჩვენებზე მეტი ან ნაკლები ჩანდეს
+@msg	images or pattern brushes that couldn't be read were left out ({n})	ვერ წაკითხული {n} გამოსახულება ან ნიმუშის ფუნჯი გამოტოვებულია
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma-ს არმკითხველი ტიპის {n} ინსტრუქცია გამოტოვებულია
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} დაკავშირებული გამოსახულება გამოტანილია მათი გადახედვებით: მათი ფაილები ვერ მოიძებნა ან ვერ წაიკითხა (ხელახლა დააკავშირეთ ან განაახლეთ)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} რასტრული ოპერაცია, რომელიც არ არის უბრალო კოპირება (ნიღბები, ინვერსია), დახატულია როგორც უბრალო კოპირება ან გამოტოვებულია
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma-ს არმკითხველი ტიპის {n} ჩანაწერი გამოტოვებულია
+@msg	{n} slices would lie outside the canvas and were left out	{n} ნაჭერი კანვასს გარეთ მოხვდებოდა და გამოტოვებულია
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} ტექსტის ობიექტი ინახავს თავის შრიფტს ისე, როგორც გვერდი ხატავს, გვერდის მხოლოდ კონტურებად მქონე სიმბოლოების გარეშე
+@msg	{what} has no area and was left out	{what}-ს ფართობი არ აქვს და გამოტოვებულია
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} სისხლდენითა და ნიშნებით არ ეტევა დასაბეჭდ არეში: თითო ფურცელზე თითო ასლი იბეჭდება
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} სისხლდენითა და ნიშნებით დასაბეჭდ არეზე დიდია: მისი ნაწილი არ დაიბეჭდება
+	Join Our Discord	შემოგვიერთდით Discord-ზე
+	Join our Discord	შემოგვიერთდით Discord-ზე
+	New Layer	ახალი შრე
+	Nodalia Website	Nodalia-ის ვებსაიტი
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	მსგავსი ობიექტები ვერ მოიძებნა (ბრუნული ან არეკლილი ასლები არ ემთხვევა); შეცვალეთ გლობალური რედაქტირების პარამეტრები და სცადეთ ხელახლა
+@msg	`fontAxes` must be an object of axis tags and values, such as {"wght"}	`fontAxes` უნდა იყოს ობიექტი ღერძის თეგებითა და მნიშვნელობებით, მაგალითად {"wght"}
+@msg	`items` is a list of {kind, item}	`items` არის სია {kind, item}-ით
+@msg	`items` must be a list of {id, points}	`items` უნდა იყოს სია {id, points}-ით
+@msg	`items` must be an array of {id, anchors}	`items` უნდა იყოს მასივი {id, anchors}-ით
+@msg	artboardLayout must be {layout?, columns?, spacing?, rightToLeft?}	artboardLayout უნდა იყოს {layout?, columns?, spacing?, rightToLeft?}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` ფარდობითი გზაა: მიუთითეთ `base`, ან აბსოლუტური გზა
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი ვერ იკითხება: {e}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილის `{path}` ბმული არ გამოიყენება: {r}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` აღემატება {MAX_GRAPH_DATA_FILE} ბაიტს
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	ხაზი {line}, სვეტი {column}: `{var}`-ის გრაფიკის მონაცემთა ფაილი `{path}` იძლევა გრაფიკის მნიშვნელობას, რომელიც {MAX_GRAPH_CSV} ბაიტზე გრძელია
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	ხაზი {line}, სვეტი {column}: გრაფიკის მონაცემთა ფაილები სულ {MAX_GRAPH_FILES_TOTAL} ბაიტზე მეტს შეიცავს
+@msg	`base` is empty	`base` ცარიელია
+@msg	each format is an object {format, scale?, suffix?}	ყოველი ფორმატი არის ობიექტი {format, scale?, suffix?}
+@msg	each of `fonts` is {family, style?}; 1 to 1000 of them	`fonts`-ის ყოველი ელემენტი არის {family, style?}; მათგან 1-დან 1000-მდე
+@msg	each of `items` is {kind, item}	`items`-ის ყოველი ელემენტი არის {kind, item}
+@msg	files must be {name, dataBase64}	ფაილები უნდა იყოს {name, dataBase64}
+@msg	give `matches`: [{kind, name, target}]	მიუთითეთ `matches`: [{kind, name, target}]
+@msg	give the settings to change, e.g. {"formats"}]}	მიუთითეთ შესაცვლელი პარამეტრები, მაგალითად {"formats"}]}
+@msg	give {key, value} or {values}	მიუთითეთ {key, value} ან {values}
+@msg	missing `map` (rows [{from, to}] or {current})	აკლია `map` (მწკრივები [{from, to}] ან {current})
+@msg	quotes must be {double?, single?}	quotes უნდა იყოს {double?, single?}
+@msg	text must be {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}	text უნდა იყოს {characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}
+@msg	textureImage: give {path} or {name, dataBase64} of an image file, or a texture as effect.list gives it	textureImage: მიუთითეთ {path} ან {name, dataBase64} სურათის ფაილისთვის, ან ტექსტურა, როგორც effect.list გვაძლევს
+@msg	this is a binary DXF file, which can't be read: save it from the CAD app as an ASCII DXF and open that	ეს ორობითი DXF ფაილია, რომლის წაკითხვა შეუძლებელია: შეინახეთ CAD პროგრამიდან ASCII DXF-ად და გახსენით ის
+@msg	{saving} failed: {e}	{saving} ვერ შესრულდა: {e}
+@msg	Script file writing is not available	სკრიპტის ფაილის ჩაწერა მიუწვდომელია
+@msg	Script file dialogs are not available	სკრიპტის ფაილის დიალოგები მიუწვდომელია
+@msg	not an RTF file: it doesn't start with {\\rtf	ეს არ არის RTF ფაილი: ის არ იწყება {\\rtf-ით
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	გრაფიკა სიბრტყის წახნაგებზე ნაპროეცირდება: გამოიყენეთ ობიექტის ტიპი ექსტრუზია ან სიბრტყე
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	უცნობი OpenType ფუნქცია `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; პრეფიქსი - გამორთვისთვის; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom და aalt იღებს ალტერნატივის ნომერს როგორც `tag=N`, სადაც N არის 0-დან {_1}-მდე, მაგალითად `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` წახნაგი უნდა იყოს front ან back
+	Brush Options	ბრუშის პარამეტრები
+	Clean Up	გასუფთავება
+	Create Gradient Mesh	გრადიენტის ბადის შექმნა
+	Create Object Mosaic	ობიექტის მოზაიკის შექმნა
+	Join the Nodalia community on Discord (discord.gg/artcraft)	შემოუერთდით Nodalia-ს საზოგადოებას Discord-ზე (discord.gg/artcraft)
+	New Sublayer	ახალი ქვეფენა
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia-ს ნაწილი. MIT OR Apache-2.0. შრიფტები: Source Sans 3, Inter, JetBrains Mono (OFL). ხატულები: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia-ს ნაწილი. MIT OR Apache-2.0. შრიფტები: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). ხატულები: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` უნდა იყოს [x, y]
+@msg	give `char` or `text`	მიუთითეთ `char` ან `text`
+@msg	not a gradient mesh or mesh envelope	არ არის გრადიენტის ბადე ან ბადის გარსი
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	უცნობი OpenType ფუნქცია `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; პრეფიქსი - გამორთვისთვის)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	knockout ჯგუფები ბრუშის ხაზებით სხვა გამჭვირვალე ელემენტებზე იწერება PDF knockout ჯგუფებად: მათი გამჭვირვალე ელემენტები მთლიანად შლიან იმას, რასაც ფარავენ
+	Load All Styles	ყველა სტილის ჩატვირთვა
+	Load Character Styles	სიმბოლოს სტილების ჩატვირთვა
+	Load Paragraph Styles	აბზაცის სტილების ჩატვირთვა
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	გრაფიკა სიბრტყის წახნაგებზე ნაპროეცირდება: აირჩიეთ ობიექტის ტიპი სიბრტყე ან ექსტრუზია
+	Nodalia website	Nodalia-ს ვებსაიტი
+	Pluma on getnodalia.com	Pluma getnodalia.com-ზე
+	Devanagari	დევანაგარი
+	Gurmukhi	გურმუხი
