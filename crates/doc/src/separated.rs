@@ -264,7 +264,7 @@ impl ImageBlob {
         // Ten-thousandths of a pixel per inch.
         let r = |v: f64| Rational { n: (v * 10_000.0).round() as u32, d: 10_000 };
         let mut out = Cursor::new(Vec::new());
-        let mut enc = TiffEncoder::new(&mut out).ok()?.with_compression(Compression::Deflate(DeflateLevel::Balanced));
+        let mut enc = TiffEncoder::new(&mut out).ok()?.with_compression(Compression::Deflate(DeflateLevel::Fast));
         let mut img = enc.new_image::<colortype::CMYK8>(s.width, s.height).ok()?;
         if let Some((x, y)) = ppi {
             img.encoder().write_tag(Tag::XResolution, r(x)).ok()?;

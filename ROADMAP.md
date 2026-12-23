@@ -239,6 +239,7 @@ The full earlier record of what landed is kept in [docs/roadmap.md](docs/roadmap
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-22 | minor | 0.7.4: PDF and `.ai` files with large CMYK images open on every core: a real 123 MB `.ai` goes from 93 s to 20 s |
 | 2026-12-16 | minor | 0.5.0: in the Nodalia scheme fill and stroke are the creator suite's round chips (a disc and a ring, drawn by the code that draws Lienzo's foreground and background) in the toolbar, the panels and the Control bar. Scores and estimates unchanged. |
 | 2026-12-16 | minor | 0.4.1: Illustrator files read through their PDF part keep their gradients' stops and their meshes whole, and Paste no longer covers the copy before it; checked on 131 real `.ai` files. Scores and estimates unchanged. |
 | 2026-12-09 | minor | 0.3.0: Arabic, Hebrew, Norwegian Bokmål, Romanian and Serbian (Cyrillic) join the interface languages, completing the 29 languages of the Nodalia suite; Arabic and Hebrew right to left, six and three plural forms. Status and error messages are partial in the five. |
