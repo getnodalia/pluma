@@ -6457,7 +6457,20 @@ const MESSAGE_CRATES: &[&str] = &[
 ];
 
 /// Where a message literal starts: a status, an error value, a `thiserror` message.
-const MESSAGE_MARKERS: &[&str] = &[".status(", "ui.status = ", "status = ", "Other(", "Err(", "ok_or(", "ok_or_else(|| ", "#[error("];
+const MESSAGE_MARKERS: &[&str] = &[
+    ".status(",
+    "ui.status = ",
+    "status = ",
+    "Other(",
+    "Err(",
+    "ok_or(",
+    "ok_or_else(|| ",
+    "#[error(",
+    "warnings.push(",
+    "notes.push(",
+    "unread.push(",
+    "warn.push(",
+];
 
 /// Helpers that make an error from a message, by crate, with the number of arguments before the
 /// message: the engine's `bad(cmd, msg)` (`EngineError::BadParams`), `err(msg)` (`cmd/fileio`)
@@ -7143,4 +7156,22 @@ fn every_catalog_names_the_digits_menus_numeral_systems() {
         }
     }
     assert!(missing.is_empty(), "Digits menu labels without a row:\n{}", missing.join("\n"));
+}
+
+/// The notes an .eps or PostScript .ai file opens with, and the ones the metafile readers add,
+/// show in the interface language, also inside the status bar's "Opened with" line.
+#[test]
+fn import_notes_show_translated_in_the_opened_with_line() {
+    let es = Lang::from_code("es").expect("es registered");
+    let note =
+        "the file's layers weren't read (its editing data has no layers): it comes in as its page, on a layer above its layers, which come in empty";
+    let shown = message(es, &crate::io::opened_with_notes(1, note));
+    assert!(shown.starts_with("Se abrió con 1 nota: ") && !shown.contains("layer"), "{shown}");
+    for note in
+        ["records of kinds Pluma doesn't read were skipped (2)", "some of the page's type has no text object in the layers, so it is left out"]
+    {
+        for lang in Lang::all().filter(|l| l.code() != "en") {
+            assert_ne!(message(lang, note), note, "{}", lang.code());
+        }
+    }
 }
