@@ -6,8 +6,11 @@ static site in `pluma-web-<version>/`:
 | File | What it is |
 |---|---|
 | `index.html` | The page. It loads everything through relative URLs. |
-| `pluma-web-<hash>.js` | wasm-bindgen glue (generated, ES module) |
-| `pluma-web-<hash>_bg.wasm` | The app, about 13 MB, or 5 MB with compression |
+| `pluma-web-boot-<hash>.js`, `…_bg.wasm` | The small module that starts the app (about 100 kB) |
+| `app/pluma-web-<hash>.part-*` | The app's wasm, gzipped and cut into parts of at most 20 MiB: 33 MB in all, 85 MB once inflated |
+| `app/parts.txt` | The list of parts |
+| `app/pluma-web.js`, `app/snippets/` | The app's wasm-bindgen glue (generated, ES modules) |
+| `fonts/` | Fonts the app fetches when it needs them, with their licences |
 | `_headers`, `.htaccess` | Sample header rules for Netlify/Cloudflare Pages and Apache |
 
 There is no server-side code. Upload the folder's contents anywhere that serves static files.
@@ -16,19 +19,22 @@ There is no server-side code. Upload the folder's contents anywhere that serves 
 
 All URLs in `index.html` are relative (`public_url = "./"` in `apps/pluma-web/Trunk.toml`),
 so the site works at a domain root (`https://example.com/`), under a prefix
-(`https://example.com/tools/pluma/`) and from a CDN bucket. The asset names carry a content
-hash, so they can be cached forever. Only `index.html` needs revalidation.
+(`https://example.com/tools/pluma/`) and from a CDN bucket. Names with a content hash can be cached forever; `index.html`,
+`app/pluma-web.js` and `app/parts.txt` keep their names from release to release and need
+revalidation.
+
+No file is larger than 24 MiB (`package.sh` fails otherwise), because Cloudflare Pages takes at most
+25 MiB per file. The page joins and inflates the parts itself.
 
 ## Required server settings
 
 - **MIME type:** serve `.wasm` as `application/wasm`. Browsers refuse to stream-compile it under
   any other type, and the app then loads slowly or not at all. Serve `.js` as `text/javascript`.
   Most hosts already do both. For nginx, check that `mime.types` has `application/wasm wasm;`.
-- **Compression:** turn on gzip or Brotli for `.wasm`, `.js` and `.html`. That takes the
-  download from about 13 MB to about 5 MB. You can also precompress (`brotli -k *.wasm`) and let
-  the server send `Content-Encoding: br`.
-- **Caching:** `Cache-Control: public, max-age=31536000, immutable` on the hashed `.wasm` and
-  `.js` files, and `no-cache` on `index.html`.
+- **Compression:** the parts are gzip already, so serve them as they are, with no
+  `Content-Encoding` and no recompression. Compress `.js`, `.html` and the boot module's `.wasm` as usual.
+- **Caching:** `Cache-Control: public, max-age=31536000, immutable` on the files with a hash in their
+  name, and `no-cache` on `index.html`, `app/pluma-web.js` and `app/parts.txt`.
 - **HTTPS:** WebGPU (and the clipboard) only work in a secure context, which means `https://`
   or `http://localhost`. Over plain HTTP elsewhere, the app falls back to WebGL2.
 - **No special isolation headers:** Pluma doesn't use `SharedArrayBuffer`, so it doesn't
@@ -43,8 +49,8 @@ location /pluma/ {
     types { application/wasm wasm; text/javascript js; text/html html; }
     gzip on;
     gzip_types application/wasm text/javascript text/html;
-    location ~* \.(wasm|js)$ { add_header Cache-Control "public, max-age=31536000, immutable"; }
-    location ~* index\.html$ { add_header Cache-Control "no-cache"; }
+    location ~* -[0-9a-f]{16}(_bg)?\.(wasm|js|part-.*)$ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+    location ~* (index\.html|app/pluma-web\.js|app/parts\.txt)$ { add_header Cache-Control "no-cache"; }
 }
 ```
 
@@ -62,8 +68,8 @@ The wasm is built with WebAssembly SIMD (`-C target-feature=+simd128`, `.cargo/c
 | Safari (macOS and iOS/iPadOS) | 16.4 |
 
 Source: caniuse `wasm-simd` and the WebAssembly feature table (webassembly.org/features). An older
-browser can't compile the module. There is no fallback build and no message: the page stays on
-"Loading Pluma..." and the console shows a WebAssembly compile error. The app also needs
+browser can't compile the module: the page says so, in English and Spanish, once it has been loading
+for 25 seconds. The app also needs
 WebGPU or WebGL2 (see "Renderer selection" below). If you must serve older browsers, put a
 version check in front of the app on your own page.
 
@@ -112,7 +118,7 @@ Pluma renders with wgpu. It uses **WebGPU** when the browser has it and falls ba
 |---|---|
 | *(none)* | WebGPU if available, otherwise WebGL2 |
 | `?webgl` | Force the WebGL2 backend (useful when a WebGPU driver misbehaves) |
-| `?cpu` | Force the CPU canvas path (slowest, most compatible) |
+| `?lang=es` | Stand in for the browser's languages while the interface language is Automatic (any language code) |
 
 For example: `<iframe src="https://example.com/pluma/?webgl" ...>`.
 

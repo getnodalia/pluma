@@ -4,7 +4,7 @@ members = ["crates/*", "apps/*", "xtask"]
 default-members = ["crates/*", "apps/pluma", "apps/pluma-cli", "xtask"]
 
 [workspace.package]
-version = "0.7.4"
+version = "0.9.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -184,6 +184,31 @@ debug = "line-tables-only"
 [profile.release]
 lto = "thin"
 codegen-units = 1
+
+# The browser build: small code first, since every visitor downloads it, with the crates that paint,
+# trace and cut paths kept at speed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "thin"
+strip = "debuginfo"
+
+[profile.wasm-release.package.vello_cpu]
+opt-level = 3
+[profile.wasm-release.package.vello_common]
+opt-level = 3
+[profile.wasm-release.package.pluma-render]
+opt-level = 3
+[profile.wasm-release.package.pluma-pathops]
+opt-level = 3
+[profile.wasm-release.package.pluma-geom]
+opt-level = 3
+[profile.wasm-release.package.pluma-brush]
+opt-level = 3
+[profile.wasm-release.package.pluma-trace]
+opt-level = 3
+[profile.wasm-release.package.epaint]
+opt-level = 3
 
 [patch.crates-io]
 hayro-syntax = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
