@@ -1,6 +1,4 @@
-Pluma 0.10.0 estrena los iconos propios de Nodalia y un icono de aplicación nuevo.
-
-*Pluma 0.10.0 brings Nodalia's own icons and a new app icon.*
+# Pendiente para la próxima versión · Pending for the next release
 
 ## Español
 
@@ -19,18 +17,3 @@ Pluma 0.10.0 estrena los iconos propios de Nodalia y un icono de aplicación nue
 - **One language.** All the Creator apps draw their icons from the same set, so the same command looks the same in every one.
 - **Sharp in light and dark.** Edges are fitted to the pixels of the screen, and a disabled command is drawn in a single tone.
 - **A new app icon.** René Descartes is still the face of Pluma, now drawn by Nodalia, between the handles of a curve, on orange. The Creator apps are in full colour, so they are recognised together at a glance.
-
-## Descargas · Downloads
-
-| Sistema · System | Archivo · File |
-|---|---|
-| macOS (Apple Silicon e Intel) | `pluma-0.10.0-macos-universal.dmg` |
-| macOS · línea de comandos / CLI | `pluma-cli-0.10.0-macos-universal.zip` |
-| Windows x64 | `pluma-0.10.0-windows-x64.msi` · `pluma-0.10.0-windows-x64-portable.zip` |
-| Linux x86_64 · AppImage | `pluma-0.10.0-linux-x86_64.AppImage` |
-| Debian, Ubuntu | `pluma-0.10.0-linux-x86_64.deb` |
-| Fedora, openSUSE | `pluma-0.10.0-linux-x86_64.rpm` |
-| Linux x86_64 · tar.gz | `pluma-0.10.0-linux-x86_64.tar.gz` |
-
-- **AppImage:** `chmod +x pluma-0.10.0-linux-x86_64.AppImage` y ábrela · *then run it*.
-- Sumas SHA-256 en `SHA256SUMS`, `SHA256SUMS-macos` y `SHA256SUMS-windows`.
