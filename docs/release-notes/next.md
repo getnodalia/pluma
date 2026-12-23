@@ -14,6 +14,11 @@
 - **Primer clic fluido**: mientras se ve el banner, la app ya dibuja sus primeras pantallas.
 - **Arranque seguro**: si la app no termina de abrirse dos veces seguidas, pregunta si abrir con los ajustes predeterminados y guarda una copia de los tuyos.
 
+### Correcciones
+
+- **Inicio.** La barra de desplazamiento va junto a la página, con forma de cápsula, en vez de cruzar la interfaz.
+- **Paneles laterales.** Los paneles apilados dejan un hueco entre ellos en vez de tocarse.
+
 ## English
 
 ### What's new
@@ -27,3 +32,8 @@
 - **Minimum time**: in the settings you can keep the banner for at least 1, 2, 3 or 5 seconds, or let it close as soon as the app is ready.
 - **Smooth first click**: the app draws its first screens while the banner is up.
 - **Safe start**: after two launches that did not finish opening, the app offers to open with default settings and keeps a copy of yours.
+
+### Fixes
+
+- **Home.** The scroll bar runs beside the page, as a capsule, instead of cutting across the interface.
+- **Side panels.** Stacked panels keep a gap between them instead of touching.

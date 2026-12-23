@@ -553,6 +553,8 @@ fn main() -> std::process::ExitCode {
                     created.ready();
                 }
                 let load = move |ctx: &egui::Context, ()| {
+                    // Number fields and sliders follow the system's decimal mark.
+                    ctx.options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
                     PlumaApp::install_ime_reset_hooks(ctx);
                     let mut session = Session::new();
                     // The profiles loaded before come back before the preferences name any of them.
