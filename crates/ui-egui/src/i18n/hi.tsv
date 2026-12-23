@@ -4952,6 +4952,16 @@ antiAlias	Sharp	शार्प
 	Show Text Threads	टेक्स्ट थ्रेड्स दिखाएं
 	Show The Home Screen When No Documents Are Open	जब कोई डॉक्यूमेंट खुला नहीं है तो होम स्क्रीन दिखाएं
 	Show Thumbnails of Recent Files	हाल की फ़ाइलों के थंबनेल दिखाएँ
+	Show the Loading Banner	लोडिंग बैनर दिखाएँ
+	Keep the banner on screen	बैनर को स्क्रीन पर रखें
+	Shows a picture and the progress while Pluma opens.	Pluma खुलते समय एक चित्र और प्रगति दिखाता है।
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	लोडिंग बैनर स्क्रीन पर कम से कम कितनी देर रहता है, भले ही Pluma पहले तैयार हो जाए।
+	Until the app is ready	ऐप तैयार होने तक
+	At least 1 s	कम से कम 1 से.
+	At least 2 s	कम से कम 2 से.
+	At least 3 s	कम से कम 3 से.
+	At least 5 s	कम से कम 5 से.
+	Starting…	शुरू हो रहा है…
 	Clear Thumbnail Cache	थंबनेल कैश साफ़ करें
 	Show Thumbnail	थंबनेल दिखाएं
 	Show Thumbnail View	थंबनेल देखें दिखाएँ

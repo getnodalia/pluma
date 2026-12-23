@@ -3575,6 +3575,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-splash"
+version = "0.2.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=b015b4a21a26275705ae4d8d24bdbe20ecb3936d#b015b4a21a26275705ae4d8d24bdbe20ecb3936d"
+dependencies = [
+ "eframe",
+ "egui",
+ "image",
+]
+
+[[package]]
 name = "nodalia-stream-codecs"
 version = "0.1.0"
 source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
@@ -4378,6 +4388,7 @@ dependencies = [
  "nodalia-caption",
  "nodalia-global-menu",
  "nodalia-print",
+ "nodalia-splash",
  "nodalia-window",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",

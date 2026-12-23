@@ -4209,6 +4209,16 @@ theme	Appearance	Motiv
 	Show Slice Numbers	Zobrazit čísla řezů
 	Show The Home Screen When No Documents Are Open	Zobrazit domovskou obrazovku, když nejsou otevřeny dokumenty
 	Show Thumbnails of Recent Files	Zobrazovat náhledy nedávných souborů
+	Show the Loading Banner	Zobrazit úvodní banner při načítání
+	Keep the banner on screen	Ponechat banner na obrazovce
+	Shows a picture and the progress while Pluma opens.	Zobrazuje obrázek a průběh, když se Pluma otevírá.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Nejkratší doba, po kterou zůstane úvodní banner na obrazovce, i když je Pluma připravena dříve.
+	Until the app is ready	Dokud není aplikace připravena
+	At least 1 s	Alespoň 1 s
+	At least 2 s	Alespoň 2 s
+	At least 3 s	Alespoň 3 s
+	At least 5 s	Alespoň 5 s
+	Starting…	Spouštění…
 	Clear Thumbnail Cache	Vymazat mezipaměť náhledů
 	Show Tool Tips	Zobrazovat popisky nástrojů
 	Size/Leading	Velikost/proklad

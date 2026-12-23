@@ -3709,6 +3709,16 @@ digits	Malayalam	Малаялам
 	Show Text Threads	Показати зв’язки тексту
 	Show The Home Screen When No Documents Are Open	Показувати початковий екран, коли документи не відкриті
 	Show Thumbnails of Recent Files	Показувати мініатюри нещодавніх файлів
+	Show the Loading Banner	Показувати банер завантаження
+	Keep the banner on screen	Тримати банер на екрані
+	Shows a picture and the progress while Pluma opens.	Показує зображення та перебіг завантаження, доки відкривається Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Найкоротший час, протягом якого банер завантаження лишається на екрані, навіть якщо Pluma готова раніше.
+	Until the app is ready	Доки програма не буде готова
+	At least 1 s	Щонайменше 1 с
+	At least 2 s	Щонайменше 2 с
+	At least 3 s	Щонайменше 3 с
+	At least 5 s	Щонайменше 5 с
+	Starting…	Запуск…
 	Clear Thumbnail Cache	Очистити кеш мініатюр
 	Show Thumbnail	Показати мініатюру
 	Show Thumbnail View	Показати мініатюри

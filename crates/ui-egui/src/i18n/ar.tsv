@@ -3641,6 +3641,16 @@ digits	Malayalam	المالايالامية
 	Show Text Threads	إظهار خيوط النص
 	Show The Home Screen When No Documents Are Open	إظهار الشاشة الرئيسية عند عدم وجود مستندات مفتوحة
 	Show Thumbnails of Recent Files	إظهار صور مصغّرة للملفات الأخيرة
+	Show the Loading Banner	إظهار شاشة التحميل
+	Keep the banner on screen	إبقاء الشعار على الشاشة
+	Shows a picture and the progress while Pluma opens.	تعرض صورة وتقدّم التحميل أثناء فتح Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	أقصر مدة تبقى فيها شاشة التحميل ظاهرة، حتى إن كان Pluma جاهزًا قبل ذلك.
+	Until the app is ready	حتى يصبح التطبيق جاهزًا
+	At least 1 s	1 ث على الأقل
+	At least 2 s	2 ث على الأقل
+	At least 3 s	3 ث على الأقل
+	At least 5 s	5 ث على الأقل
+	Starting…	جارٍ البدء…
 	Clear Thumbnail Cache	مسح ذاكرة الصور المصغّرة
 	Show Thumbnail	إظهار الصورة المصغرة
 	Show Thumbnail View	إظهار عرض الصور المصغرة

@@ -5,7 +5,7 @@ use super::xwayland;
 /// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
 /// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
 /// `packaging/linux/dev.danielmiguelt.Pluma.desktop` so Wayland docks find the launcher icon.
-fn app_icon() -> egui::IconData {
+pub(crate) fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png: &[u8] = include_bytes!("../../../assets/app-icon/pluma-macos-512.png");
     #[cfg(not(target_os = "macos"))]
