@@ -507,6 +507,8 @@ mod tests {
         let (boot, app) = (include_str!("../index.html"), include_str!("../../pluma-web/index.html"));
         assert_eq!(trunk(boot), trunk(app));
         assert!(boot.contains(r#"data-bin="pluma-web-boot""#) && boot.contains(r#"data-cargo-profile="wasm-release""#), "{boot}");
-        assert!(boot.contains(r#"id="pluma_loading_text""#), "the element the messages go in");
+        let loading = include_str!("../../pluma-web/loading.html");
+        assert!(boot.contains(r#"href="../pluma-web/loading.html""#), "{boot}");
+        assert!(loading.contains(r#"id="pluma_loading_text""#), "the element the messages go in: {loading}");
     }
 }
