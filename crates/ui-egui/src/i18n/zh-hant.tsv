@@ -4914,6 +4914,8 @@ digits	Malayalam	馬來亞拉姆數字
 	Show Thumbnails of Recent Files	顯示最近檔案的縮圖
 	Show the Loading Banner	顯示載入橫幅
 	Keep the banner on screen	橫幅停留時間
+	Shows a picture and the progress while Pluma opens.	在 Pluma 開啟時顯示圖片和進度。
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	載入橫幅停留在螢幕上的最短時間，即使 Pluma 提前準備就緒。
 	Until the app is ready	直到應用程式準備就緒
 	At least 1 s	至少 1 秒
 	At least 2 s	至少 2 秒

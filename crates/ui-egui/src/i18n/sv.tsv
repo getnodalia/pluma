@@ -3577,6 +3577,8 @@ digits	Malayalam	Malayalam
 	Show Thumbnails of Recent Files	Visa miniatyrer av senaste filer
 	Show the Loading Banner	Visa laddningsbannern
 	Keep the banner on screen	Behåll bannern på skärmen
+	Shows a picture and the progress while Pluma opens.	Visar en bild och förloppet medan Pluma öppnas.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Den kortaste tid som laddningsbannern stannar på skärmen, även om Pluma är klart tidigare.
 	Until the app is ready	Tills appen är klar
 	At least 1 s	Minst 1 s
 	At least 2 s	Minst 2 s

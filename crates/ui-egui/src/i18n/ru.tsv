@@ -3699,6 +3699,8 @@ digits	Malayalam	Малаялам
 	Show Thumbnails of Recent Files	Показывать миниатюры недавних файлов
 	Show the Loading Banner	Показывать заставку загрузки
 	Keep the banner on screen	Держать баннер на экране
+	Shows a picture and the progress while Pluma opens.	Показывает изображение и ход загрузки, пока открывается Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Минимальное время показа заставки загрузки, даже если Pluma готова раньше.
 	Until the app is ready	Пока приложение не будет готово
 	At least 1 s	Не менее 1 с
 	At least 2 s	Не менее 2 с

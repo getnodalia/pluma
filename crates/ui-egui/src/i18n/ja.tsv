@@ -3515,6 +3515,8 @@ mark-style	Japanese	日本式
 	Show Thumbnails of Recent Files	最近使ったファイルのサムネールを表示
 	Show the Loading Banner	読み込みバナーを表示
 	Keep the banner on screen	バナーを表示する時間
+	Shows a picture and the progress while Pluma opens.	Pluma の起動中に画像と進行状況を表示します。
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Pluma の準備が先に整っても、読み込みバナーを表示しておく最短の時間です。
 	Until the app is ready	アプリの準備ができるまで
 	At least 1 s	1 秒以上
 	At least 2 s	2 秒以上

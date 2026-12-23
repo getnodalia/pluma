@@ -4605,6 +4605,8 @@ digits	Malayalam	Malaiàlam
 	Show Thumbnails of Recent Files	Mostra miniatures dels fitxers recents
 	Show the Loading Banner	Mostra el bàner de càrrega
 	Keep the banner on screen	Mantén el bàner a la pantalla
+	Shows a picture and the progress while Pluma opens.	Mostra una imatge i el progrés mentre s'obre Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	El temps mínim que el bàner de càrrega es queda a la pantalla, encara que Pluma estigui a punt abans.
 	Until the app is ready	Fins que l’app estigui a punt
 	At least 1 s	Almenys 1 s
 	At least 2 s	Almenys 2 s

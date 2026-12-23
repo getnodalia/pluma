@@ -23,6 +23,8 @@ pub(crate) const DESCRIPTIONS: &[(&str, &str)] = &[
         "Select › Same › Fill Color, Stroke Color and Fill & Stroke match only the same tint of a global or spot swatch, not any tint of it.",
     ),
     ("showHomeScreen", "Shows the Home screen when no document is open; off, the window stays empty until you click Home."),
+    ("showLoadingBanner", "Shows a picture and the progress while Pluma opens."),
+    ("loadingBannerStay", "The shortest time the loading banner stays on screen, even when Pluma is ready sooner."),
     (
         "showRecentThumbnails",
         "Draws each recent file on the Home screen as a small picture of itself, kept in a size-limited cache; off, cards show a file icon.",

@@ -4321,6 +4321,8 @@ mark-style	Japanese	Japán
 	Show Thumbnails of Recent Files	A legutóbbi fájlok bélyegképének megjelenítése
 	Show the Loading Banner	Betöltési képernyő megjelenítése
 	Keep the banner on screen	A nyitókép a képernyőn marad
+	Shows a picture and the progress while Pluma opens.	Képet és a folyamat állását mutatja, amíg a Pluma megnyílik.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	A legrövidebb idő, ameddig a betöltési képernyő látszik, akkor is, ha a Pluma hamarabb kész.
 	Until the app is ready	Amíg az alkalmazás el nem készül
 	At least 1 s	Legalább 1 mp
 	At least 2 s	Legalább 2 mp

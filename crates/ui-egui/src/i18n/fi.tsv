@@ -4133,6 +4133,8 @@ theme	Appearance	Ulkoasu
 	Show Thumbnails of Recent Files	Näytä viimeaikaisten tiedostojen pikkukuvat
 	Show the Loading Banner	Näytä latausbanneri
 	Keep the banner on screen	Pidä banneri näytössä
+	Shows a picture and the progress while Pluma opens.	Näyttää kuvan ja edistymisen, kun Pluma avautuu.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Lyhin aika, jonka latausbanneri pysyy näytössä, vaikka Pluma olisi valmis aiemmin.
 	Until the app is ready	Kunnes sovellus on valmis
 	At least 1 s	Vähintään 1 s
 	At least 2 s	Vähintään 2 s

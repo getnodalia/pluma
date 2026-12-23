@@ -3634,6 +3634,8 @@ digits	Malayalam	Malayalam
 	Show Thumbnails of Recent Files	Miniaturen der zuletzt verwendeten Dateien anzeigen
 	Show the Loading Banner	Ladebanner anzeigen
 	Keep the banner on screen	Banner auf dem Bildschirm lassen
+	Shows a picture and the progress while Pluma opens.	Zeigt ein Bild und den Fortschritt, während Pluma geöffnet wird.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Die kürzeste Zeit, die das Ladebanner auf dem Bildschirm bleibt, auch wenn Pluma früher bereit ist.
 	Until the app is ready	Bis die App bereit ist
 	At least 1 s	Mindestens 1 s
 	At least 2 s	Mindestens 2 s

@@ -3784,6 +3784,8 @@
 	Show Thumbnails of Recent Files	તાજેતરની ફાઇલોની થંબનેલ બતાવો
 	Show the Loading Banner	લોડિંગ બેનર બતાવો
 	Keep the banner on screen	બેનરને સ્ક્રીન પર રાખો
+	Shows a picture and the progress while Pluma opens.	Pluma ખૂલે ત્યારે ચિત્ર અને પ્રગતિ બતાવે છે.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Pluma વહેલું તૈયાર થાય તો પણ લોડિંગ બેનર સ્ક્રીન પર રહે તે ઓછામાં ઓછો સમય.
 	Until the app is ready	ઍપ તૈયાર થાય ત્યાં સુધી
 	At least 1 s	ઓછામાં ઓછી 1 સે.
 	At least 2 s	ઓછામાં ઓછી 2 સે.

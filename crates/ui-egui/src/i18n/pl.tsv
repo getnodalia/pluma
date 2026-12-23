@@ -4076,6 +4076,8 @@ theme	Appearance	Wygląd
 	Show Thumbnails of Recent Files	Pokazuj miniatury ostatnich plików
 	Show the Loading Banner	Pokazuj ekran ładowania
 	Keep the banner on screen	Pozostaw baner na ekranie
+	Shows a picture and the progress while Pluma opens.	Pokazuje obraz i postęp podczas otwierania programu Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Najkrótszy czas, przez jaki ekran ładowania pozostaje widoczny, nawet jeśli Pluma jest gotowa wcześniej.
 	Until the app is ready	Dopóki aplikacja nie będzie gotowa
 	At least 1 s	Co najmniej 1 s
 	At least 2 s	Co najmniej 2 s

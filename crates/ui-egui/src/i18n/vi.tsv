@@ -4079,6 +4079,8 @@ mark-style	Japanese	Kiểu Nhật
 	Show Thumbnails of Recent Files	Hiện hình thu nhỏ của các tệp gần đây
 	Show the Loading Banner	Hiển thị biểu ngữ tải
 	Keep the banner on screen	Giữ biểu ngữ trên màn hình
+	Shows a picture and the progress while Pluma opens.	Hiển thị hình ảnh và tiến trình trong khi Pluma mở.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Thời gian ngắn nhất biểu ngữ tải ở lại trên màn hình, ngay cả khi Pluma sẵn sàng sớm hơn.
 	Until the app is ready	Cho đến khi ứng dụng sẵn sàng
 	At least 1 s	Ít nhất 1 giây
 	At least 2 s	Ít nhất 2 giây

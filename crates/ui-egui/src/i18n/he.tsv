@@ -3643,6 +3643,8 @@ digits	Malayalam	מלאיאלאם
 	Show Thumbnails of Recent Files	הצג תמונות ממוזערות של קבצים אחרונים
 	Show the Loading Banner	הצג את באנר הטעינה
 	Keep the banner on screen	השארת הכרזה על המסך
+	Shows a picture and the progress while Pluma opens.	מציג תמונה ואת ההתקדמות בזמן ש-Pluma נפתח.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	הזמן הקצר ביותר שבאנר הטעינה נשאר על המסך, גם אם Pluma מוכן קודם.
 	Until the app is ready	עד שהיישום מוכן
 	At least 1 s	לפחות 1 שנ׳
 	At least 2 s	לפחות 2 שנ׳

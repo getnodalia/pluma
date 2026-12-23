@@ -4519,6 +4519,8 @@ theme	Appearance	Vormgeving
 	Show Thumbnails of Recent Files	Miniaturen van recente bestanden tonen
 	Show the Loading Banner	Laadbanner tonen
 	Keep the banner on screen	Banner op het scherm houden
+	Shows a picture and the progress while Pluma opens.	Toont een afbeelding en de voortgang terwijl Pluma wordt geopend.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	De kortste tijd dat de laadbanner op het scherm blijft, ook als Pluma eerder klaar is.
 	Until the app is ready	Tot de app klaar is
 	At least 1 s	Minstens 1 s
 	At least 2 s	Minstens 2 s

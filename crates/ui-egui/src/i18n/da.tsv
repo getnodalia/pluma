@@ -6646,6 +6646,8 @@ theme	Appearance	Udseende
 	Show Thumbnails of Recent Files	Vis miniaturer af seneste filer
 	Show the Loading Banner	Vis indlæsningsbanneret
 	Keep the banner on screen	Behold banneret på skærmen
+	Shows a picture and the progress while Pluma opens.	Viser et billede og forløbet, mens Pluma åbner.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Den korteste tid, indlæsningsbanneret bliver på skærmen, selv om Pluma er klar før.
 	Until the app is ready	Indtil appen er klar
 	At least 1 s	Mindst 1 sek.
 	At least 2 s	Mindst 2 sek.

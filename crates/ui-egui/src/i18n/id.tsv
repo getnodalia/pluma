@@ -3862,6 +3862,8 @@ theme	Appearance	Tampilan
 	Show Thumbnails of Recent Files	Tampilkan gambar mini file terbaru
 	Show the Loading Banner	Tampilkan spanduk pemuatan
 	Keep the banner on screen	Pertahankan banner di layar
+	Shows a picture and the progress while Pluma opens.	Menampilkan gambar dan kemajuan saat Pluma dibuka.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Waktu tersingkat spanduk pemuatan tetap di layar, meskipun Pluma siap lebih cepat.
 	Until the app is ready	Sampai aplikasi siap
 	At least 1 s	Minimal 1 dtk
 	At least 2 s	Minimal 2 dtk

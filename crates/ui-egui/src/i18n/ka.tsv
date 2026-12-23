@@ -5959,6 +5959,8 @@ theme	Appearance	იერსახე
 	Show Thumbnails of Recent Files	ბოლო ფაილების მინიატურების ჩვენება
 	Show the Loading Banner	ჩატვირთვის ბანერის ჩვენება
 	Keep the banner on screen	ბანერის ეკრანზე დატოვება
+	Shows a picture and the progress while Pluma opens.	აჩვენებს სურათს და მიმდინარეობას, სანამ Pluma იხსნება.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	უმოკლესი დრო, რომლის განმავლობაშიც ჩატვირთვის ბანერი ეკრანზე რჩება, თუნდაც Pluma უფრო ადრე იყოს მზად.
 	Until the app is ready	სანამ აპი მზად იქნება
 	At least 1 s	მინიმუმ 1 წმ
 	At least 2 s	მინიმუმ 2 წმ
