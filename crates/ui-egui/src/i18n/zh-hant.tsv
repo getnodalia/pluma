@@ -10212,3 +10212,521 @@ effect	Regular	標準
 	Start from a template	從範本開始
 	Browse all templates	瀏覽所有範本
 	Choose a template first.	請先選擇範本。
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	過點畫圓
+	Convert Units	轉換單位
+	List Script File Permissions	列出指令碼檔案權限
+	Revoke Script File Permissions	撤銷指令碼檔案權限
+	Selection Size in Units	以單位顯示選取範圍大小
+	Three Point Arc	三點弧形
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	點陣解析度：線稿與文字 {line_ppi} ppi，漸層與網格 {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 個連結影像以其預覽輸出：找不到或無法讀取其檔案（請重新連結或更新）
+@msg	1 slice would lie outside the canvas and was left out	有 1 個切片位於畫布之外，已略去
+@msg	File.length: the length must be a finite number, 0 or more	File.length：長度必須是有限數字，且不小於 0
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	未包含「保留編輯」：重新開啟時，依圖稿邊界產生的 .ai 檔案會取代文件的工作區域
+@msg	Print as Bitmap is for composite output: separations print the art as it is	「以點陣圖列印」僅適用於合成輸出：分色時依原樣列印圖稿
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	已略去 SVG 影像：巢狀 SVG 影像超過 {MAX_NESTED_SVG_IMAGES} 個
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	已略去 SVG 影像：巢狀 SVG 影像（無論是否有效）最多讀取 {MAX_NESTED_SVG_READS} 次，文字最多 {_1} MB
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	已略去 SVG 影像：連同周圍的 SVG，其元素巢狀深度超過 {MAX_ELEMENT_DEPTH} 層
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	已略去 SVGZ 影像：解壓後總計超過 {_1} MB
+@msg	`all` must be true	`all` 必須為 true
+@msg	`amount` must be from 0 to 1	`amount` 必須介於 0 到 1 之間
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` 不能為 {angle}：±90 度與 ±270 度沒有傾斜
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` 必須介於 -359 到 359 度之間，不能為 {angle}
+@msg	`base` is in no panel	`base` 不在任何面板中
+@msg	`base` must be a point: [x, y]	`base` 必須是一個點：[x, y]
+@msg	`base` must be a point: [x, y], or null	`base` 必須是一個點：[x, y]，或 null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` 需要 `pieStart` 與 `pieEnd` 其中之一，且不能有 `invertPie`
+@msg	`from` must be a graphic style name	`from` 必須是繪圖樣式名稱
+@msg	`group` must be a color group name, not {v}	`group` 必須是色彩群組名稱，不能為 {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` 必須是 #rrggbb、單純色彩色票的名稱，或留空表示白色，不能為 {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` 僅適用於新建符號
+@msg	`lang` must be a string (`en` or `es`)	`lang` 必須是字串（`en` 或 `es`）
+@msg	`points` must be three [x, y] pairs of numbers	`points` 必須是三組數字配對 [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` 必須為 true 或 false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` 中的 `swatch` 必須是色票名稱，不能為 {name}
+@msg	`value` must be a number, not {v}	`value` 必須是數字，不能為 {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` 需要 `spacing`（steps|distance）
+@msg	`view` must be one of {_1}	`view` 必須是 {_1} 其中之一
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` 必須是 "save"、"new" 或 "delete"，不能為 {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` 必須為 true 或 false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` 必須是介於 {lo} 到 {hi} 之間的數字
+@msg	`{key}` must be a path	`{key}` 必須是路徑
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` 必須是介於 {lo} 到 {hi} 之間的整數像素
+@msg	a fixed flatness is not written yet: the output device flattens curves	尚未寫入固定平面化程度：輸出裝置會將曲線平面化
+@msg	an object lies past what the cross-reference table holds	有物件超出交叉參照表所能容納的範圍
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	區域文字所在文字框的高度不足以容納其字型的一行，已改用較高的文字框（{taller}）：否則文字無法顯示
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	檔案中區域文字的末幾行在此處的文字框高度不足，已改用較高的文字框（{deeper}）：否則這些行無法顯示
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	軸必須是 "horizontal"、"vertical" 或 {range} 度之間的角度，不能為 `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	色彩群組 `{g}` 包含非色彩的色票，「儲存變更」無法保留這些色票
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	已略去自訂禁則集：這些段落採用其段落樣式所設的禁則集
+@msg	direct-select three anchor points, or give `points`	請直接選取三個錨點，或提供 `points`
+@msg	edits too large	編輯內容過大
+@msg	entities of these types are left out: {_1}	已略去以下類型的實體：{_1}
+@msg	give `all`, or `script` and `path` or one of them	請提供 `all`，或提供 `script` 與 `path`（或其中之一）
+@msg	give the template's id (see file.templates)	請提供範本的 id（參見 file.templates）
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	已略去從連結的 SVG 檔案中連結的影像：讀取連結時一旦已讀取 {MAX_NESTED_SVG_READS} 個 SVG 檔案或 {_1} MB，它們所連結的檔案將不再讀取
+@msg	images were left out: together their data URLs decode to more than {_1} MB	已略去影像：其資料 URL 解碼後總計超過 {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	油墨頻率與角度尚未寫入為網點網屏：將套用輸出裝置的網屏
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	舊版 .ai 檔案只有一個工作區域：每個工作區域將分別儲存為獨立的檔案
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	連結影像 '{h}' {why}：在重新連結之前，佔位符會保留其位置
+@msg	missing name (the style `from` replaces)	未指定名稱（樣式 `from` 將取代它）
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	連結的 JavaScript 檔案超過 {MAX_SVG_SCRIPTS} 個：只保留前 {MAX_SVG_SCRIPTS} 個
+@msg	no category `{id}` ({_1})	沒有類別 `{id}`，可選類別：{_1}
+@msg	no circle passes through these points	沒有圓能通過這些點
+@msg	no symbol named `{name}` in the document it came from	其來源文件中沒有名為 `{name}` 的符號
+@msg	no template called `{id}` (see file.templates)	沒有名為 `{id}` 的範本（參見 file.templates）
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` 中沒有範本（請使用 `en` 或 `es`）
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	在大型畫布上不寫入圖稿樣式或繪圖樣式：帶有即時效果的物件會將其幾何效果套用到圖稿上（之後無法再編輯），其他效果則不會寫入供其他應用程式使用的編輯資料
+@msg	orientation must be page or path	方向必須為 page 或 path
+@msg	paint-order on {label} ignored: its characters' strokes differ	已忽略 {label} 上的 paint-order：其字元的筆畫不同
+@msg	pass `id` or `from`, not both	請傳入 `id` 或 `from`，不能同時傳入
+@msg	quality must be a whole number from 0 to 100, not {v}	品質必須是介於 0 到 100 之間的整數，不能為 {v}
+@msg	quality {q}: WebP quality is 0–100	品質 {q}：WebP 品質範圍為 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale：開啟 scale.linked 時，請給出一個百分比，或給出相同的寬度與高度（linked: false 可分別縮放）
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale：開啟 scale.linked 時，寬度（{_1}%）與高度（{_2}%）必須相等
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	分色使用 CMYK 描述檔進行分離：已略去 RGB 印表機描述檔
+@msg	some of the page's type has no text object in the layers, so it is left out	頁面上部分文字在圖層中沒有文字物件，因此已略去
+@msg	tab stops past Pluma's limits were left out	已略去超出 Pluma 限制的定位點
+@msg	texture too large	紋理過大
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK 描述檔 {_1} 無法嵌入：CMYK 色彩將以無標籤方式寫入
+@msg	the art of hidden layers couldn't be read and was left out	無法讀取隱藏圖層的圖稿，已略去
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	文件為 RGB：分色將依色彩設定把其色彩轉換為 CMYK
+@msg	the document the symbol came from is no longer open	符號的來源文件已不再開啟
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	文件的色彩描述檔無法使用（{e}）：其色彩將以工作空間寫入
+@msg	the document's swatch `{name}` is kept: it is a different color	文件中的色票 `{name}` 已保留：它是另一種色彩
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	文件的 {label} 描述檔「{name}」無法使用：其 {label} 色彩將以工作 {label} 空間寫入，{space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	編輯資料中的工作區域大於 PDF 頁面：完整工作區域來自其編輯資料
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	檔案未提供 {name} 油墨的印刷色等效值：將顯示為黑色
+@msg	the file has an output intent already: the one asked for is left out	檔案已有輸出意圖：所要求的輸出意圖已略去
+@msg	the file's variable data wasn't read: {e}	未讀取檔案的可變資料：{e}
+@msg	the graphics could not be drawn	無法繪製圖形
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	圖形需要超過 {MAX_TEXTURE_PIXELS} 像素的紋理：請降低 textureSize（目前為 {size}）
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	無法讀取已復原文件中的影像「{key}」，錯誤為：{e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	無法讀取圖層（{e}）：該檔案已以其合併影像的形式置入
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	頁面文字過多，未與文字物件核對：其中部分文字可能沒有文字物件
+@msg	the preview was left out: nothing was rendered for it	已略去預覽：未為其算繪任何內容
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	印表機描述檔會轉換 PDF 輸出的色彩：PostScript 依文件色彩列印
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	樣式表過大，無法與每個元素比對：屬性選取器可能不適用於連結物件
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors 中第 {i} 個位置的色票不是可保留的色彩
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	文字依頁面繪製順序位於圖層上，因此文字物件可能位於與原來不同的群組中
+@msg	the texture's opacity could not be drawn	無法繪製紋理的不透明度
+@msg	the thumbnail was left out: {e}	已略去縮圖：{e}
+@msg	the {_1} layout has no art	{_1} 版面沒有圖稿
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} 色彩已從檔案所標記的描述檔「{tag}」轉換為工作空間「{working}」
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	檔案所標記的 {label} 描述檔「{tag}」無法使用，因此未轉換其色彩
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	未使用檔案所標記的 {label} 描述檔「{tag}」：色彩設定的 {label} 政策為 {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	沒有可列印的名為 {_1} 的油墨（油墨：{inks}）
+@msg	three points are needed	需要三個點
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	透明度會被平面化為不透明的圖稿與影像（EPS 不支援透明度）：請參見平面化預設
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	透明度會被平面化為不透明的圖稿與影像（PostScript 不支援透明度）：請參見 flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	封套中的文字會以封套的繪製圖稿匯入，而非可編輯的文字
+@msg	unknown parameter `{key}`; the command takes: {_1}	未知參數 `{key}`；此指令接受：{_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	隱藏圖層中包含無法讀取的圖稿（{_1}），已從中略去
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	未能讀取檔案的圖層（{why}）：檔案將以其頁面形式匯入，置於一個圖層中
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	未能讀取檔案的圖層（{why}）：檔案將以其頁面形式匯入，置於其圖層之上的一個圖層中，原有圖層將為空
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} 檔案沒有連結：物件的 URL 無法點選
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} 已使用印刷色油墨列印：只有專色油墨會轉換為印刷色
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	頁面上的 {as_outlines} 個文字物件在圖層上以外框形式存在，這是檔案編輯資料的保存方式
+@msg	{e}; its editing data couldn't be read either ({why})	{e}；其編輯資料也無法讀取（{why}）
+@msg	{label} in a clip path ignored	已忽略剪裁路徑中的 {label}
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}：區域過大而無法放置的串流文字（flowRoot）已略去
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}：沒有矩形區域的串流文字（flowRoot）已略去
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}：已作為群組中的 {_1} 個點文字物件匯入，因為單一物件無法為每個字元設定獨立的 x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}：直排文字上的 lengthAdjust="spacingAndGlyphs" 改為拉開字元間距
+@msg	{label}: textPath has no usable path; imported as point type	{label}：textPath 沒有可用的路徑；已作為點文字匯入
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	無法套用 {n} 個剪裁，因為檔案中的設定使其之後繪製的內容可能比檔案中顯示的或多或少
+@msg	images or pattern brushes that couldn't be read were left out ({n})	已略去 {n} 個無法讀取的影像或圖樣筆刷
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	已跳過 {n} 條 Pluma 不讀取類型的指令
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} 個連結影像以預覽形式輸出：找不到或無法讀取其檔案（請重新連結或更新）
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} 個非單純複製的點陣作業（遮色片、反相）已以單純複製繪製或已略去
+@msg	records of kinds Pluma doesn't read were skipped ({n})	已跳過 {n} 條 Pluma 不讀取類型的記錄
+@msg	{n} slices would lie outside the canvas and were left out	{n} 個切片位於畫布之外，已略去
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} 個文字物件依頁面的繪製方式保存文字，不包含頁面中僅以外框形式存在的字元
+@msg	{what} has no area and was left out	{what} 沒有面積，已略去
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	連同出血與標記的 {what} 無法放入可列印區域：每張紙列印一份
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	連同出血與標記的 {what} 大於可列印區域：其中一部分不會列印
+	Glow	光暈
+	 on the canvas to create one	畫布可建立工作區域
+	Override Action "Save" Commands	覆寫動作中的「儲存」指令
+	Font Size:	字體大小：
+	Automate	自動
+	Gray Gamma 2.2	灰階 Gamma 2.2
+	Right-click an item to move it into this group.	在項目上按一下右鍵，即可將其移至此群組。
+	Join Our Discord	加入我們的 Discord
+	New Layer	新增圖層
+	Nodalia Website	Nodalia 網站
+	Reset Automation	重設自動化
+	Reset Essentials Classic	重設 Essentials Classic
+	Reset Layout	重設版面配置
+	Reset Painting	重設繪圖
+	Reset Printing and Proofing	重設列印與校稿
+	Reset Tracing	重設描圖
+	Reset Typography	重設字型排版
+	Reset Web	重設網頁
+	Graphic Styles (4)	圖形樣式（4）
+	1 Layer	1 個圖層
+	▾ Default Actions	▾ 預設動作
+	Artboard Options: edit with the Artboard tool	畫板選項：使用畫板工具編輯
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Nodalia Design (MIT).	Nodalia 的一部分。MIT OR Apache-2.0。字型：Source Sans 3、Inter、JetBrains Mono、Noto Sans SC（OFL）。圖示：Nodalia Design（MIT）。
+	RECENT (1)	最近使用（1）
+	Differences from [Default]:	與 [預設] 的差異：
+	Differences from Pluma Default:	與 Pluma 預設值的差異：
+	Current Colors (0)	目前色彩（0）
+	Color Table (4 colors)	色彩表（4 色）
+	High Quality Print	高品質列印
+	[High Quality Print]	[高品質列印]
+	Press Quality	印刷品質
+	[Press Quality]	[印刷品質]
+	Smallest File Size	最小檔案大小
+	[Smallest File Size]	[最小檔案大小]
+	PDF/X-1a:2001	PDF/X-1a:2001
+	[PDF/X-1a:2001]	[PDF/X-1a:2001]
+	PDF/X-3:2002	PDF/X-3:2002
+	[PDF/X-3:2002]	[PDF/X-3:2002]
+	PDF/X-4:2010	PDF/X-4:2010
+	[PDF/X-4:2010]	[PDF/X-4:2010]
+	Selected Styles Only (0)	僅限所選樣式（0）
+	Selected Swatches Only (0)	僅限所選色票（0）
+	Spot Colors (0)	點色（0）
+	[Pluma Default]	[Pluma 預設]
+	Create PDF layers from top-level layers	從頂層圖層建立 PDF 圖層
+	Gutter	間距
+	Scale X	X 縮放
+	Scale X:	X 縮放：
+	Scale Y	Y 縮放
+	Scale Y:	Y 縮放：
+	Drag art, colors and text styles here to reuse them across documents. Libraries are stored on this machine — no account required.	將圖稿、色彩和文字樣式拖曳到這裡，即可在不同文件間重複使用。資料庫儲存在這台電腦上，不需要帳號。
+@msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), which can't be opened yet: save it as PDF, PDF-compatible .ai or SVG	這是 PostScript 檔案（以舊格式儲存的 .ai、未相容 PDF 的 .ai，或 EPS 檔案），目前尚無法開啟：請將其儲存為 PDF、相容 PDF 的 .ai 或 SVG
+@msg	this kind of brush has no options dialog yet	此類筆刷尚無選項對話框
+	[High Resolution]	[高解析度]
+	[Medium Resolution]	[中解析度]
+	[Low Resolution]	[低解析度]
+	Art and Bright Colors	藝術與鮮明色彩
+	Dot Gain 15%	網點增益 15%
+	Expand 1 Selected	擴充 1 個已選取項目
+	Expand Object	展開物件
+	Phone 375×812	手機 375×812
+	Photo Low Fidelity	相片（低保真）
+	Print & Proof	列印與校稿
+	Printing & Proofing	列印與校稿
+	Restricted Colors	受限色彩
+	Simplified Chinese	簡體中文
+	Tablet 1024×768	平板 1024×768
+	Video 1920×1080	影片 1920×1080
+	Video 3840×2160	影片 3840×2160
+	Web 1280×720	網頁 1280×720
+@msg	give corners of the path: anchors between two straight sides	請提供路徑的角點：兩條直邊之間的錨點
+	Include All Subdirectories	包含所有子目錄
+	Override Action "Open" Commands	覆寫動作的「開啟」命令
+	Override Action "Export" Commands	覆寫動作的「輸出」命令
+	Stop on Errors	發生錯誤時停止
+	Save and Close	儲存並關閉
+	Play:	播放：
+	Add as Single Graphic	新增為單一圖形
+	Expand as Wireframes	展開為線框
+	Add art with Add as Single Graphic, or drop art here.	使用「新增為單一圖形」加入圖稿，或將圖稿拖放到這裡。
+	Face	面
+	Line Gap	行距
+	Manage Profiles	管理設定檔
+	Mapped graphics	已對應的圖形
+	Materials	材質
+	NEW DOCUMENT PROFILES	新文件設定檔
+	Pick a graphic above to map it onto the object.	請在上方選取圖形，將其對應到物件上。
+	Remove Graphic	移除圖形
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	將所選 3D 物件替換為其面的邊緣（描邊路徑）。
+	Select a 3D object to map the graphic onto it.	選取 3D 物件以將圖形對應到其上。
+	The selected objects have different graphics.	所選物件的圖形不同。
+	Word Gap	字詞間距
+	Drop Script Engine	刪除指令碼引擎
+	Edit Paragraph Style	編輯段落樣式
+	Edit Profile	編輯設定檔
+	List Script Engines	列出指令碼引擎
+	Map Graphic	對應圖形
+	Move Object on Path	沿路徑移動物件
+	New Document Profiles	新增文件設定檔
+	Reset Profile	重設設定檔
+	Select Object on Path	沿路徑選取物件
+	Weather Icons	天氣圖示
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` 必須是軸標籤與值的物件，例如 {{"wght": 650}}
+@msg	`index` must be a whole number	`index` 必須是整數
+@msg	`items` is a list of {{kind, item}}	`items` 是 {{kind, item}} 的清單
+@msg	`items` must be a list of {{id, points}}	`items` 必須是 {{id, points}} 的清單
+@msg	`items` must be an array of {{id, anchors}}	`items` 必須是 {{id, anchors}} 的陣列
+@msg	angle and roundness must be finite	角度與圓度必須是有限值
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout 必須為 {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	第 {column} 欄：`{cell}` 是圖形資料檔的 `%` 欄，不會被讀取
+@msg	composer must be "singleLine" or "everyLine"	composer 必須為 "singleLine" 或 "everyLine"
+@msg	each format is an object {{format, scale?, suffix?}}	每種格式都是物件 {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	`fonts` 中的每一項必須為 {{family, style?}}，共 1 到 1000 項
+@msg	each of `items` is {{kind, item}}	`items` 中的每一項為 {{kind, item}}
+@msg	files must be {{name, dataBase64}}	files 必須為 {{name, dataBase64}}
+@msg	give `matches`: [{{kind, name, target}}]	請提供 `matches`：[{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	請提供要變更的設定，例如 {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	請提供 {{key, value}} 或 {{values}}
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	未提供 `map`（列 [{{from, to}}] 或 {{current: new}}）
+@msg	quotes must be {{double?, single?}}	quotes 必須為 {{double?, single?}}
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text 必須為 {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage：請提供影像檔案的 {{path}} 或 {{name, dataBase64}}，或 effect.list 提供的材質
+@msg	`style` must be "pencil" or "brush", not {v}	`style` 必須為 "pencil" 或 "brush"，不能為 {v}
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]：`prefs.import` 須單獨執行，不能作為批次步驟
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	有過多重疊半透明元素的挖空群組會寫成 PDF 挖空群組：其半透明元素會完全挖空所覆蓋的部分
+@msg	no pattern `{pat}`	沒有圖案 `{pat}`
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove：{_1}：{e}：未移除任何項目
+@msg	the plug-in store can't be locked	無法鎖定外掛程式儲存區
+@msg	{C}: {_1}: {e}: nothing was installed	{C}：{_1}：{e}：未安裝任何項目
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} 必須為 true 或 false，不能為 {v}
+	Automatic Plane Positioning	自動平面定位
+	Emboss	浮雕
+	Hard Shadow	硬陰影
+	Heavy Blur	重度模糊
+	Rough Edges	粗糙邊緣
+	Soft Blur	柔和模糊
+	Soft Shadow	柔和陰影
+	Thicken	加粗
+	Thin	變細
+	Anchor Point of Perspective Artwork	透視圖稿的錨點
+	Intersection of Gridlines	格線交點
+@msg	`artboard` must be a whole number	`artboard` 必須為整數
+@msg	`artboard` must be an artboard's index	`artboard` 必須為畫板的索引
+@msg	`artboards` must contain whole numbers	`artboards` 必須包含整數
+@msg	`glyphForm` must be one of {_1}	`glyphForm` 必須為 {_1} 之一
+@msg	`index` must be the index of an applied SVG filter	`index` 必須為已套用 SVG 濾鏡的索引
+@msg	`{key}` must be a list of artboard indices	`{key}` 必須為畫板索引清單
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` 必須為非空的畫板索引清單
+@msg	`{key}` must be from 0 to {max} pt	`{key}` 必須介於 0 到 {max} pt 之間
+@msg	`{key}` must contain whole numbers	`{key}` 必須包含整數
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` 不是匯出設定：{_1}、openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	文件最多可包含 {_1} 個 SVG 濾鏡，套用預設濾鏡會增加一個
+@msg	a new document has no artboard	新文件沒有畫板
+@msg	can't open `{_1}`: not a PDF	無法開啟 `{_1}`：不是 PDF
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages 不能與 textAs: outlines 併用：連結頁面會顯示檔案本身的類型
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages 無法開啟有密碼的檔案：連結頁面會在沒有密碼的情況下重新讀取
+@msg	linkPages must be true or false	linkPages 必須為 true 或 false
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages 需要檔案路徑：連結頁面會從該路徑讀取
+@msg	linkPages: `{file}` is over {_1} MB	linkPages：`{file}` 超過 {_1} MB
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages：`{file}` 不是 PDF 或相容 PDF 的 .ai 檔案
+@msg	no selected object fits on the sheet	所選物件都無法放入版面
+@msg	select at most {MAX_SHAPES} objects to nest	最多可選取 {MAX_SHAPES} 個物件進行巢狀排列
+@msg	sort `{x}`: name, kind, status or size	排序 `{x}`：應為 name、kind、status 或 size
+@msg	the margin leaves no room on the sheet	邊界過大，版面上沒有空間
+@msg	the selection has nothing to nest	所選內容沒有可巢狀排列的項目
+@msg	the {_1} file holds no records	{_1} 檔案沒有任何記錄
+@msg	the {_1} header is damaged	{_1} 檔案標頭已損壞
+@msg	there is no artboard for the sheet	版面沒有畫板
+@msg	there is no artboard {i}	沒有畫板 {i}
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} 是預設 SVG 濾鏡，文件中沒有可刪除的副本
+@msg	`{key}` must be a number from 0 to 1	`{key}` 必須是 0 到 1 之間的數字
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	資料集 `{name}` 的 `{var}` 含圖表值，且包含 {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	資料集 `{name}` 的 `{var}` 含圖表值，但沒有列或系列
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	資料集 `{name}` 的 `{var}` 含影像值，但不是檔案的絕對路徑
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	資料集 `{set}` 的 `{var}` 圖表值超過 {MAX_GRAPH_CSV} 位元組
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	資料集 `{set}` 的 `{var}` 含圖表值，且包含 {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	資料集 `{set}` 的 `{_1}` 含值，但不是 {what}
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	資料集 `{set}` 的 `{var}` 含值，但不是圖表的 `data` 元素
+@msg	match applies only with scope {scopes}	match 僅適用於範圍 {scopes}
+@msg	match must be a paint as the document stores it	match 必須是文件中儲存的色彩形式
+@msg	scope applies to a click: leave out points	scope 適用於點按：請勿提供 points
+@msg	scope must be "one", "connected" or "samePaint"	scope 必須為 "one"、"connected" 或 "samePaint"
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	變數 `{_1}` 的開頭或結尾有空白，或包含控制字元，變數資料庫無法保存
+	Set Panel View	設定面板檢視
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` 為 swatches、graphicStyles 或 symbols
+@msg	`showImportOptions` must be true or false	`showImportOptions` 必須為 true 或 false
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` 為最大 1 的數字（小於 0：位於開放路徑起點之前）
+@msg	the character at byte {start} is not drawn: it falls before its path's start	位元組 {start} 的字元不會被繪製：它位於路徑起點之前
+@msg	unknown `by` "{name}": expected one of {_1}	未知的 `by` "{name}"：應為 {_1} 之一
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} 為 {ERASER_MODES} 之一，而非 `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} 為 {ERASER_MODES} 之一，而非 {other}
+@msg	{var_key} must be 0 or more	{var_key} 必須為 0 或更大
+@msg	{var_key} must be at most {most}	{var_key} 最多為 {most}
+	Neon & Glow	霓虹與發光
+	Show Hidden Panels at Edge	在邊緣顯示隱藏面板
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` 必須為 [subpath, anchor] 配對
+@msg	`anchor` needs `id`, the path the point is on	`anchor` 需要 `id`，即該點所在的路徑
+@msg	`side` must be left, right or null	`side` 必須為 left、right 或 null
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`：U+{_2} 是控制字元，或超過 U+FFFF
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`：字元集最多保留 {CUSTOM_CHARS_MAX} 個字元
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` 不是 U+0000 到 U+FFFF 之間的程式碼
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`：`{name}`：字元集最多保留 {CUSTOM_CHARS_MAX} 個字元
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`：`{name}`：characters 必須為字串
+@msg	`{font}`: `{name}`: {e}	`{font}`：`{name}`：{e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`：每個字元集必須為 {{name, characters, font…}}
+@msg	`{font}`: each character set needs a name	`{font}`：每個字元集都需要名稱
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`：字元集中有未知的鍵 `{k}`
+@msg	`{name}` can't name a character set	`{name}` 不能作為字元集名稱
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`：U+{code} 是控制字元，或超過 U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`：U+{code} 列出了兩次
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`：字元集最多保留 {CUSTOM_CHARS_MAX} 個字元
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`：複合字型最多保留 {CUSTOM_SETS_MAX} 個字元集
+@msg	`{name}`: custom must be a list of character sets	`{name}`：custom 必須為字元集清單
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` 不能作為字元集名稱（1 到 {COMPOSITE_NAME_MAX} 個字元，不含控制字元）
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	複合字型最多保留 {CUSTOM_SETS_MAX} 個字元集
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	物件 {id} 的錨點 [{_1}, {_2}] 不是已選取的錨點
+@msg	give `anchor` or `guide`, not both	`anchor` 與 `guide` 不能同時提供
+@msg	missing `newName` or `kind`	未提供 `newName` 或 `kind`
+@msg	no character set	沒有字元集
+@msg	no panels are docked on the {_1} side	{_1} 側沒有停駐的面板
+@msg	select another anchor point to align to the key anchor	請選取另一個錨點，以對齊至關鍵錨點
+@msg	the RGB policy can't be {_1}	RGB 策略不能為 {_1}
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	複合字型使檔案超過 4 MB，「匯入」無法讀取；請減少匯出數量
+@msg	the panels are not hidden	面板未隱藏
+@msg	the place cursor that asked for these import options is no longer loaded	要求這些匯入選項的置入游標已不再載入
+@msg	two character sets are named `{name}`	有兩個字元集名為 `{name}`
+@msg	unknown key `{k}`; a font takes name, parts and custom	未知的鍵 `{k}`；字型接受 name、parts 和 custom
+@msg	{label} failed: {e}	{label} 失敗：{e}
+	Glyph Categories	字符類別
+	Import Metadata Template…	匯入詮釋資料範本…
+	Metadata Templates	詮釋資料範本
+	PSD Info	PSD 資訊
+	Convert Layers to Objects	將圖層轉換為物件
+	Flatten Layers to a Single Image	將圖層拼合為單一影像
+	Import Hidden Layers	匯入隱藏圖層
+	Import Slices	匯入切片
+	Limit to Library	限於資料庫
+	PSD Import Options	PSD 匯入選項
+	Pick from Swatches	從色票中挑選
+	Place PSD	置入 PSD
+@msg	`baseAlong` must be one of x, y	`baseAlong` 必須為 x 或 y 之一
+@msg	`family` is required	必須提供 `family`
+@msg	`family` must be a string	`family` 必須為字串
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` 超出 {id} 文字的結尾
+@msg	`from.byte` must be a whole number	`from.byte` 必須為整數
+@msg	`from.id` must be a type object's id	`from.id` 必須是文字物件的 id
+@msg	`from.id` {id} is not a type object	`from.id` {id} 不是文字物件
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} 不是所檢查的文字物件之一
+@msg	`from` must be {{id, byte}}	`from` 必須為 {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` 接受 id 和 byte，不接受 `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` 必須為 1 到 {MAX_SIMILAR} 之間的整數
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` 必須為數字，不能為 {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` 必須介於 {min} 到 {max} pt 之間，不能為 {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` 必須為 1 到 {MAX_WORDS}
+@msg	`reference` must be a whole number from 0 to 8	`reference` 必須為 0 到 8 之間的整數
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` 必須小於 2^53，不能為 {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` 是圖形群組 `target` 所代表的唯一路徑、線條或標籤
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` 必須介於 {_1} 到 {_2} pt 之間
+@msg	`words` must be a list of {{id, start, end}}	`words` 必須為 {{id, start, end}} 的清單
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` 必須為 {min} 到 {max} 之間的整數（目前為 {n}）
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` 必須為至少 0 的整數，不能為 {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` 必須介於 0 到 {max} 之間，不能為 {n}
+@msg	`{name}` already carries the {_1} role	`{name}` 已具有 {_1} 角色
+@msg	`{name}` isn't a global or spot color	`{name}` 不是全域色或點色
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` 必須介於 {_1} 到 {most} 之間
+@msg	a slice in the slices' descriptor has no bounds	切片描述中的切片沒有邊界
+@msg	a slice's bounds in the slices' descriptor aren't numbers	切片描述中切片的邊界不是數字
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	切片的文字超過 PSD 檔案可容納的 {MAX_SLICE_TEXT} 個字元
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	切片中的文字超過可讀取的 {MAX_TEXT} 個字元
+@msg	a word's `id` must be a type object's id	文字的 `id` 必須是文字物件的 id
+@msg	a word's `{k}` must be a whole number	文字的 `{k}` 必須為整數
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid 必須為 true 或 false
+@msg	an image is too large to draw	影像太大，無法繪製
+@msg	an image of {sw} × {sh} pixels is too large to resample	{sw} × {sh} 像素的影像太大，無法重新取樣
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor 需要每條路徑下都有接縫填色群組：請將其移到最下方或刪除
+@msg	cannot apply brush `{name}`: path has no stroke	無法套用筆刷 `{name}`：路徑沒有筆畫
+@msg	could not decode image: {_1}	無法解碼影像：{_1}
+@msg	duplicate attribute `{key}`	屬性 `{key}` 重複
+@msg	duplicate expanded attribute `{key}`	展開後的屬性 `{key}` 重複
+@msg	each of `words` must be {{id, start, end}}	`words` 的每一項必須為 {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	`words` 的每一項接受 id、start 和 end，不接受 `{k}`
+@msg	give `points` or `rect`, not both	`points` 與 `rect` 不能同時提供
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers 適用於以 layers: true 置入的 PSD 檔案
+@msg	image is too large to draw	影像太大，無法繪製
+@msg	importSlices must be true or false	importSlices 必須為 true 或 false
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices：連結的 PSD 檔案會以平面影像置入；若要連同切片嵌入，請設定 link: false
+@msg	invalid 16-bit pixel buffer	16 位元像素緩衝區無效
+@msg	invalid 8-bit pixel buffer	8 位元像素緩衝區無效
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers：連結的 PSD 檔案會以平面影像置入；請勿提供 link，或設定 link: false
+@msg	missing `role`	未提供 `role`
+@msg	missing `swatch`	未提供 `swatch`
+@msg	mode must be replace or append	mode 必須為 replace 或 append
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs 的 `single` 會將畫板寫成一個 PDF 的頁面；assets、layers 和 selection 的 `each` 則各寫成一個 PDF
+@msg	preserveText writes type layers: it needs layers: true	preserveText 會寫入文字圖層：需要 layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect 為 [x, y, width, height]（單位為 pt），寬度與高度必須大於 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	請選取未鎖定也未隱藏的路徑：文字、影像和符號實例不能具有摺線角色
+@msg	slice {number} has no finite bounds and can't be written to PSD	切片 {number} 沒有有限的邊界，無法寫入 PSD
+@msg	style `{style}` of `{family}` is not available	`{family}` 的 `{style}` 樣式不可用
+@msg	the decoded samples don't fit the image	解碼的樣本無法放入影像
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	文件有 {count} 個切片，超過 PSD 檔案可容納的 {MAX_SLICES} 個
+@msg	the document it was dropped on was closed	放入的文件已關閉
+@msg	the document it was dropped on was reverted	放入的文件已還原
+@msg	the document was switched	文件已切換
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	檔案有 {_1} 個切片，超過可讀取的 {MAX_SLICES} 個
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	檔案有 {count} 個切片，超過可讀取的 {MAX_SLICES} 個
+@msg	the file is no longer loaded	檔案已不再載入
+@msg	the image is too large to change	影像太大，無法變更
+@msg	the image is too large to draw	影像太大，無法繪製
+@msg	the image's size can't be read	無法讀取影像的大小
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	圖形群組 {_1} 中的線條和標籤有不同的外觀列：請傳入 `aligned: true` 或其 id
+@msg	the slices are stored in version {v}, which isn't read	切片儲存為版本 {v}，無法讀取
+@msg	the slices are too large for PSD (at most 4 GB)	切片對 PSD 而言太大（最多 4 GB）
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	切片描述中有未知類型的參照（{_1}）
+@msg	the slices' descriptor has a value of an unknown type ({_1})	切片描述中有未知類型的值（{_1}）
+@msg	the slices' descriptor has a version other than 16	切片描述的版本不是 16
+@msg	the slices' descriptor has no list of slices	切片描述中沒有切片清單
+@msg	the slices' descriptor holds too many values	切片描述包含的值過多
+@msg	the slices' descriptor lists something other than a slice	切片描述中列出的不是切片
+@msg	the slices' descriptor nests too deep	切片描述巢狀過深
+@msg	through applies to scope "connected"	through 適用於範圍 "connected"
+@msg	through must be an array of at most 4096 edge ids	through 必須是最多 4096 個邊 id 的陣列
+@msg	through: {id} is not an edge of {g}, or is given twice	through：{id} 不是 {g} 的邊，或被重複指定
+@msg	too many in-scope namespace declarations	範圍內的命名空間宣告過多
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	未知角色 `{id}`：應為 cut、crease、partialCut 或 perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	未知角色 `{id}`：應為 cut、crease、partialCut、perforation 或 none
+@msg	words of {_1} overlap at byte {a}	{_1} 的文字在位元組 {a} 處重疊
+@msg	{_1} is not a type object	{_1} 不是文字物件
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} 不是 {_1} 文字中的字詞
+@msg	{label}: the clipping masks hide the selected art	{label}：剪裁遮色片遮住了所選的圖稿
+@msg	{path}: invalid pixel buffer	{path}：像素緩衝區無效
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why}（{_1} 角色的色票；addon.packaging.setRoleSwatch 可選擇其他色票）
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} 像素以 RGBA 計需要 {rgba} 位元組
+	Kaku #2	角 2 號
+	Kaku #3	角 3 號
+	Yonroku-ban	四六版
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	當滾輪縮放關閉時，按住 Cmd/Ctrl 的同時轉動滾輪會使畫布左右捲動。
+	List Installed Scripts	列出已安裝的指令碼
+	Units & Scale	單位與比例
+	Dimension Lines	尺寸線
+	Extension Lines	延伸線
+	Dimension Text	尺寸文字
+	Arrow Scale:	箭頭比例：
+	Arrow Style:	箭頭樣式：
+	Extension:	延伸：
+	Hide Extension Lines	隱藏延伸線
+	Hide Units	隱藏單位
+	Line Type:	線型：
+	Line Weight:	線寬：
+	Load Variable Library	載入變數資料庫
+shape	Open	開啟
+	Japanese Postcard	日本明信片
+	Japanese Double Postcard	日本雙折明信片
+	Japanese Envelope #3	日本信封 3 號
+	Japanese Envelope #4	日本信封 4 號
+@msg	image '{key}' has no pixels and was left out	影像 '{key}' 沒有像素，已略過
+@msg	not an RTF file: it doesn't start with {{\\rtf	不是 RTF 檔案：不是以 {{\\rtf 開頭
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	找不到相似物件（不比對旋轉或翻轉的副本）；請變更全域編輯選項後再試一次
+@msg	Script file writing is not available	無法寫入指令碼檔案
+@msg	Script file dialogs are not available	無法使用指令碼檔案對話框
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	圖形會對應到平面：請使用擠出或平面物件類型
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	未知的 OpenType 功能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom、aalt；前綴 - 表示關閉；swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom 與 aalt 可用 `tag=N` 指定替代字形編號，N 為 0 到 {_1}，例如 `salt=2`）
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` 的面必須為 front 或 back
+	Brush Options	筆刷選項
+	Clean Up	清理
+	Create Gradient Mesh	建立漸層網格
+	Create Object Mosaic	建立物件馬賽克
+	Join our Discord	加入我們的 Discord
+	Join the Nodalia community on Discord (discord.gg/artcraft)	加入 Discord 上的 Nodalia 社群（discord.gg/artcraft）
+	New Sublayer	新增子圖層
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia 的一部分。MIT OR Apache-2.0。字型：Source Sans 3、Inter、JetBrains Mono（OFL）。圖示：Lucide（ISC）+ Pluma。
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia 的一部分。MIT OR Apache-2.0。字型：Source Sans 3、Inter、JetBrains Mono、Noto Sans SC（OFL）。圖示：Lucide（ISC）+ Pluma。
+@msg	`in` must be [x, y]	`in` 必須為 [x, y]
+@msg	give `char` or `text`	必須提供 `char` 或 `text`
+@msg	not a gradient mesh or mesh envelope	不是漸層網格或網格封套
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	未知的 OpenType 功能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom；前綴 - 表示關閉）
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	與其他半透明元素重疊、帶有筆刷描邊的挖空群組會寫成 PDF 挖空群組：其半透明元素會完全挖空所覆蓋的部分
+	Load All Styles	載入所有樣式
+	Load Character Styles	載入文字樣式
+	Load Paragraph Styles	載入段落樣式
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	圖形會對應到平面：請選取平面或擠出物件類型。
+	Nodalia website	Nodalia 網站
+	Pluma on getnodalia.com	getnodalia.com 上的 Pluma
+	Devanagari	梵文天城體
+	Gurmukhi	果魯穆奇文

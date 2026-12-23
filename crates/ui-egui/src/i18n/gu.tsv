@@ -5119,3 +5119,137 @@ swatch	[Registration]	[રજિસ્ટ્રેશન]
 	Standard Single-line Composer	સ્ટાન્ડર્ડ સિંગલ-લાઇન કમ્પોઝર
 	Standard Every-line Composer	સ્ટાન્ડર્ડ એવરી-લાઇન કમ્પોઝર
 @msg	composer must be "singleLine", "everyLine", "standardSingleLine" or "standardEveryLine"	composer આમાંથી એક હોવું જોઈએ: "singleLine", "everyLine", "standardSingleLine" અથવા "standardEveryLine"
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	બે બિંદુઓમાંથી વર્તુળ
+	Convert Units	એકમો રૂપાંતરિત કરો
+	List Script File Permissions	સ્ક્રિપ્ટ ફાઇલની પરવાનગીઓની યાદી બતાવો
+	Revoke Script File Permissions	સ્ક્રિપ્ટ ફાઇલની પરવાનગીઓ રદ કરો
+	Selection Size in Units	પસંદગીનું કદ એકમોમાં
+	Three Point Arc	ત્રણ બિંદુ આર્ક
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	રાસ્ટર રિઝોલ્યૂશન: લાઇન આર્ટ અને ટેક્સ્ટ {line_ppi} ppi, ગ્રેડિયન્ટ અને મેશ {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 લિંક કરેલી ઇમેજ તેના પૂર્વાવલોકન તરીકે આઉટપુટ થઈ: તેની ફાઇલ મળી કે વાંચી શકાઈ નથી (તેને ફરીથી લિંક કરો અથવા અપડેટ કરો)
+@msg	1 slice would lie outside the canvas and was left out	1 સ્લાઇસ કેનવાસની બહાર હોત અને તેને છોડી દેવામાં આવી
+@msg	File.length: the length must be a finite number, 0 or more	File.length: લંબાઈ સીમિત સંખ્યા હોવી જોઈએ, 0 અથવા તેથી વધુ
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	સંપાદન ક્ષમતાઓ જાળવો છોડી દેવામાં આવ્યું: આર્ટની સીમાઓવાળી .ai ફાઇલ ફરી ખોલતી વખતે દસ્તાવેજના આર્ટબોર્ડ બદલી નાખત
+@msg	Print as Bitmap is for composite output: separations print the art as it is	બિટમેપ તરીકે પ્રિન્ટ કરો કમ્પોઝિટ આઉટપુટ માટે છે: સેપરેશન આર્ટને જેમ છે તેમ પ્રિન્ટ કરે છે
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG ઇમેજ છોડી દેવામાં આવી: {MAX_NESTED_SVG_IMAGES} કરતાં વધુ નેસ્ટેડ SVG ઇમેજ છે
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG ઇમેજ છોડી દેવામાં આવી: નેસ્ટેડ SVG ઇમેજ, માન્ય હોય કે ન હોય, વધુમાં વધુ {MAX_NESTED_SVG_READS} વખત અને {_1} MB ટેક્સ્ટ સુધી વાંચવામાં આવે છે
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG ઇમેજ છોડી દેવામાં આવી: તેની આસપાસના SVG સાથે, તેના એલિમેન્ટ {MAX_ELEMENT_DEPTH} કરતાં વધુ ઊંડાઈ સુધી નેસ્ટેડ છે
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ ઇમેજ છોડી દેવામાં આવી: ખોલતાં તે કુલ મળીને {_1} MB કરતાં વધુ થાય છે
+@msg	`all` must be true	`all` true હોવું જોઈએ
+@msg	`amount` must be from 0 to 1	`amount` 0 થી 1 વચ્ચે હોવું જોઈએ
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` {angle} ન હોઈ શકે: ±90 અને ±270 ડિગ્રીમાં શિયર નથી હોતું
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` -359 થી 359 ડિગ્રી વચ્ચે હોવું જોઈએ, {angle} નહીં
+@msg	`base` is in no panel	`base` કોઈ પણ પેનલમાં નથી
+@msg	`base` must be a point: [x, y]	`base` બિંદુ હોવું જોઈએ: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` બિંદુ હોવું જોઈએ: [x, y], અથવા null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` ને `pieStart` અથવા `pieEnd` માંથી એક જોઈએ, `invertPie` વગર
+@msg	`from` must be a graphic style name	`from` ગ્રાફિક સ્ટાઇલનું નામ હોવું જોઈએ
+@msg	`group` must be a color group name, not {v}	`group` કલર ગ્રુપનું નામ હોવું જોઈએ, {v} નહીં
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` #rrggbb, સાદા રંગવાળા સ્વેચનું નામ, અથવા સફેદ માટે ખાલી હોવું જોઈએ, {v} નહીં
+@msg	`keepArt` applies only to a new symbol	`keepArt` ફક્ત નવા સિમ્બોલ પર લાગુ પડે છે
+@msg	`lang` must be a string (`en` or `es`)	`lang` સ્ટ્રિંગ હોવી જોઈએ (`en` અથવા `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` ત્રણ [x, y] સંખ્યા-જોડ હોવી જોઈએ
+@msg	`showFoldLines` must be true or false	`showFoldLines` true અથવા false હોવું જોઈએ
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` માં `swatch` સ્વેચનું નામ હોવું જોઈએ, {name} નહીં
+@msg	`value` must be a number, not {v}	`value` સંખ્યા હોવી જોઈએ, {v} નહીં
+@msg	`value` needs `spacing` (steps|distance)	`value` ને `spacing` (steps|distance) જોઈએ
+@msg	`view` must be one of {_1}	`view` આમાંથી એક હોવું જોઈએ: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` "save", "new" અથવા "delete" હોવું જોઈએ, {action} નહીં
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` true અથવા false હોવું જોઈએ
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` નું મૂલ્ય {lo} થી {hi} સુધીની સંખ્યા હોવું જોઈએ
+@msg	`{key}` must be a path	`{key}` પાથ હોવો જોઈએ
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` નું મૂલ્ય {lo} થી {hi} સુધીનો પિક્સેલનો પૂર્ણાંક હોવો જોઈએ
+@msg	a fixed flatness is not written yet: the output device flattens curves	નિશ્ચિત ફ્લૅટનેસ હજી લખાતી નથી: આઉટપુટ ડિવાઇસ વક્રોને ફ્લૅટ કરે છે
+@msg	an object lies past what the cross-reference table holds	કોઈ ઑબ્જેક્ટ ક્રોસ-રેફરન્સ ટેબલ રાખી શકે તેનાથી આગળ છે
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	જે ફ્રેમ તે જે ફોન્ટમાં દેખાય છે તેની એક લાઇન માટે ખૂબ ટૂંકી હતી તેવા એરિયા ટાઇપને ઊંચી ફ્રેમ મળી ({taller}): નહીં તો તેનો ટાઇપ દેખાત નહીં
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	અહીં તેમના માટે ખૂબ ટૂંકી ફ્રેમોમાં ફાઇલ જે એરિયા ટાઇપની છેલ્લી લાઇનો સેટ કરે છે, તેને ઊંચી ફ્રેમ મળી ({deeper}): નહીં તો એ લાઇનો દેખાત નહીં
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis "horizontal", "vertical" અથવા {range} ડિગ્રી વચ્ચેનો ખૂણો હોવો જોઈએ, `{given}` નહીં
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	કલર ગ્રુપ `{g}` માં એવા સ્વેચ છે જે રંગ નથી, જેને ફેરફારો સાચવો જાળવી શકતું નથી
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	કસ્ટમ Kinsoku સેટ છોડી દેવામાં આવ્યા: તેમના ફકરા તેમની ફકરા સ્ટાઇલમાં રહેલો સેટ લે છે
+@msg	direct-select three anchor points, or give `points`	ત્રણ એન્કર બિંદુ સીધા પસંદ કરો, અથવા `points` આપો
+@msg	edits too large	ફેરફારો ખૂબ મોટા છે
+@msg	entities of these types are left out: {_1}	આ પ્રકારની એન્ટિટી છોડી દેવામાં આવી: {_1}
+@msg	give `all`, or `script` and `path` or one of them	`all` આપો, અથવા `script` અને `path`, અથવા તેમાંથી એક આપો
+@msg	give the template's id (see file.templates)	ટેમ્પ્લેટનો id આપો (file.templates જુઓ)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	લિંક કરેલી SVG ફાઇલોમાંથી લિંક કરેલી ઇમેજ છોડી દેવામાં આવી: તેમની લિંક માટે {MAX_NESTED_SVG_READS} SVG ફાઇલો અથવા {_1} MB વંચાઈ ગયા પછી, તેઓ જે ફાઇલોને લિંક કરે છે તે વાંચવામાં આવતી નથી
+@msg	images were left out: together their data URLs decode to more than {_1} MB	ઇમેજ છોડી દેવામાં આવી: તેમના ડેટા URL ડીકોડ કરતાં કુલ મળીને {_1} MB કરતાં વધુ થાય છે
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	ઇંકની ફ્રીક્વન્સી અને ખૂણા હજી હાફટોન સ્ક્રીન તરીકે લખાતા નથી: આઉટપુટ ડિવાઇસની સ્ક્રીન લાગુ પડે છે
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	જૂની .ai ફાઇલોમાં એક જ આર્ટબોર્ડ હોય છે: દરેક આર્ટબોર્ડ પોતાની અલગ ફાઇલમાં સાચવાય છે
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	લિંક કરેલી ઇમેજ '{h}' {why}: ફરીથી લિંક ન થાય ત્યાં સુધી પ્લેસહોલ્ડર તેની જગ્યા રાખે છે
+@msg	missing name (the style `from` replaces)	નામ ખૂટે છે (`from` સ્ટાઇલ તેની જગ્યા લે છે)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	{MAX_SVG_SCRIPTS} કરતાં વધુ JavaScript ફાઇલો લિંક કરેલી છે: ફક્ત પહેલી {MAX_SVG_SCRIPTS} રાખી
+@msg	no category `{id}` ({_1})	`{id}` કેટેગરી નથી ({_1})
+@msg	no circle passes through these points	આ બિંદુઓમાંથી કોઈ વર્તુળ પસાર થતું નથી
+@msg	no symbol named `{name}` in the document it came from	જે દસ્તાવેજમાંથી તે આવ્યું તેમાં `{name}` નામનો સિમ્બોલ નથી
+@msg	no template called `{id}` (see file.templates)	`{id}` નામનો ટેમ્પ્લેટ નથી (file.templates જુઓ)
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` માં કોઈ ટેમ્પ્લેટ નથી (`en` અથવા `es` વાપરો)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	મોટા કેનવાસ પર આર્ટ સ્ટાઇલ કે ગ્રાફિક સ્ટાઇલ લખાતી નથી: લાઇવ ઇફેક્ટવાળા ઑબ્જેક્ટ તેમની ભૌમિતિક ઇફેક્ટ આર્ટવર્ક પર લાગુ કરીને લખાય છે, જ્યાં પછી તેમને સંપાદિત કરી શકાતું નથી, અને તેમની બીજી ઇફેક્ટ અન્ય ઍપ માટેના સંપાદન ડેટામાંથી છોડી દેવામાં આવે છે
+@msg	orientation must be page or path	orientation page અથવા path હોવું જોઈએ
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label} પર paint-order અવગણવામાં આવ્યું: તેના અક્ષરોના સ્ટ્રોક અલગ છે
+@msg	pass `id` or `from`, not both	`id` અથવા `from` આપો, બંને નહીં
+@msg	quality must be a whole number from 0 to 100, not {v}	quality 0 થી 100 સુધીનો પૂર્ણાંક હોવો જોઈએ, {v} નહીં
+@msg	quality {q}: WebP quality is 0–100	ગુણવત્તા {q}: WebP ની ગુણવત્તા 0–100 છે
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: scale.linked ચાલુ હોય ત્યારે એક ટકા આપો, અથવા સમાન પહોળાઈ અને ઊંચાઈ આપો (linked: false તેમને અલગ સ્કેલ કરે છે)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: scale.linked ચાલુ હોય ત્યારે પહોળાઈ ({_1}%) અને ઊંચાઈ ({_2}%) સમાન હોવી જોઈએ
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	સેપરેશન CMYK પ્રોફાઇલથી અલગ થાય છે: RGB પ્રિન્ટર પ્રોફાઇલ છોડી દેવામાં આવી
+@msg	some of the page's type has no text object in the layers, so it is left out	પેજના કેટલાક ટાઇપમાં લેયર પર ટેક્સ્ટ ઑબ્જેક્ટ નથી, તેથી તે છોડી દેવામાં આવ્યો
+@msg	tab stops past Pluma's limits were left out	Pluma ની મર્યાદા બહારના ટૅબ સ્ટૉપ છોડી દેવામાં આવ્યા
+@msg	texture too large	ટેક્સ્ચર ખૂબ મોટું છે
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK પ્રોફાઇલ {_1} એમ્બેડ કરી શકાતી નથી: CMYK રંગ ટૅગ વગર લખાય છે
+@msg	the art of hidden layers couldn't be read and was left out	છુપાયેલા લેયરનું આર્ટવર્ક વાંચી શકાયું નહીં અને તે છોડી દેવામાં આવ્યું
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	દસ્તાવેજ RGB છે: સેપરેશન તેના રંગોને રંગ સેટિંગ્સ અનુસાર CMYK માં રૂપાંતરિત કરે છે
+@msg	the document the symbol came from is no longer open	જે દસ્તાવેજમાંથી સિમ્બોલ આવ્યો તે હવે ખુલ્લો નથી
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	દસ્તાવેજની રંગ પ્રોફાઇલ વાપરી શકાતી નથી ({e}): તેના રંગો વર્કિંગ સ્પેસમાં લખાય છે
+@msg	the document's swatch `{name}` is kept: it is a different color	દસ્તાવેજનો સ્વેચ `{name}` રાખવામાં આવ્યો છે: તે અલગ રંગ છે
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	દસ્તાવેજની {label} પ્રોફાઇલ “{name}” ઉપલબ્ધ નથી: તેના {label} રંગ વર્કિંગ {label} સ્પેસ, {space} માં લખાય છે
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	સંપાદન ડેટાનું આર્ટબોર્ડ PDF પેજ કરતાં મોટું છે: આખું આર્ટબોર્ડ તેના સંપાદન ડેટામાંથી આવે છે
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	ફાઇલ {name} ઇંક માટે પ્રોસેસ સમકક્ષ આપતી નથી: તે કાળા તરીકે દેખાય છે
+@msg	the file has an output intent already: the one asked for is left out	ફાઇલમાં પહેલેથી આઉટપુટ ઇન્ટન્ટ છે: જે માગ્યું હતું તે છોડી દેવામાં આવ્યું
+@msg	the file's variable data wasn't read: {e}	ફાઇલનો વેરિએબલ ડેટા વાંચી શકાયો નથી: {e}
+@msg	the graphics could not be drawn	ગ્રાફિક્સ દોરી શકાયાં નહીં
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	ગ્રાફિક્સને {MAX_TEXTURE_PIXELS} પિક્સેલ કરતાં વધુ ટેક્સ્ચરની જરૂર છે: textureSize ઘટાડો (હાલમાં {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	પુનઃપ્રાપ્ત થયેલા દસ્તાવેજની ઇમેજ “{key}” વાંચી શકાઈ નહીં: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	લેયર વાંચી શકાયા નહીં ({e}): ફાઇલ તેની મર્જ કરેલી ઇમેજ તરીકે મૂકવામાં આવી
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	પેજનો ટાઇપ ટેક્સ્ટ ઑબ્જેક્ટ સાથે ચકાસવામાં આવ્યો નથી, કારણ કે તે ખૂબ વધારે છે: તેના કેટલાક ભાગ માટે ટેક્સ્ટ ઑબ્જેક્ટ ન પણ હોય
+@msg	the preview was left out: nothing was rendered for it	પૂર્વાવલોકન છોડી દેવામાં આવ્યું: તેના માટે કંઈ રેન્ડર થયું નથી
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	પ્રિન્ટર પ્રોફાઇલ PDF આઉટપુટના રંગો રૂપાંતરિત કરે છે: PostScript દસ્તાવેજના રંગોથી પ્રિન્ટ કરે છે
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	સ્ટાઇલ શીટ દરેક એલિમેન્ટ સાથે મેળ ખાવા માટે ખૂબ મોટી છે: એટ્રિબ્યૂટ સિલેક્ટર લિંક કરેલા ઑબ્જેક્ટને લાગુ ન પડે તેવું બની શકે
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors ની {i} સ્થિતિ પરનો સ્વેચ રાખવા યોગ્ય રંગ નથી
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	ટેક્સ્ટ લેયર પર પેજ તેને જે ક્રમમાં પેઇન્ટ કરે છે તે ક્રમમાં છે, તેથી ટેક્સ્ટ ઑબ્જેક્ટ પહેલાંના કરતાં અલગ ગ્રુપમાં હોઈ શકે છે
+@msg	the texture's opacity could not be drawn	ટેક્સ્ચરની અપારદર્શિતા દોરી શકાઈ નહીં
+@msg	the thumbnail was left out: {e}	થંબનેઇલ છોડી દેવામાં આવ્યું: {e}
+@msg	the {_1} layout has no art	{_1} લેઆઉટમાં કોઈ આર્ટવર્ક નથી
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} રંગો ફાઇલ પર ટૅગ થયેલી પ્રોફાઇલ “{tag}” માંથી વર્કિંગ સ્પેસ “{working}” માં રૂપાંતરિત થયા
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	ફાઇલ પર ટૅગ થયેલી {label} પ્રોફાઇલ “{tag}” ઉપલબ્ધ નથી, તેથી તેના રંગો રૂપાંતરિત થયા નથી
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	ફાઇલ પર ટૅગ થયેલી {label} પ્રોફાઇલ “{tag}” વાપરવામાં આવી નથી: રંગ સેટિંગ્સની {label} નીતિ {_1} છે
+@msg	there is no ink named {_1} to print (inks: {inks})	પ્રિન્ટ કરવા માટે {_1} નામની કોઈ ઇંક નથી (ઇંક: {inks})
+@msg	three points are needed	ત્રણ બિંદુની જરૂર છે
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	પારદર્શિતા અપારદર્શક આર્ટવર્ક અને ઇમેજમાં ફ્લૅટ થાય છે (EPS માં પારદર્શિતા નથી): ફ્લૅટનર પ્રીસેટ જુઓ
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	પારદર્શિતા અપારદર્શક આર્ટવર્ક અને ઇમેજમાં ફ્લૅટ થાય છે (PostScript માં પારદર્શિતા નથી): flattenerPreset જુઓ
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	એન્વેલપમાંનો ટાઇપ એન્વેલપનું દોરેલું આર્ટવર્ક તરીકે આવે છે, સંપાદિત કરી શકાય તેવા ટાઇપ તરીકે નહીં
+@msg	unknown parameter `{key}`; the command takes: {_1}	અજ્ઞાત પેરામીટર `{key}`; આ કમાન્ડ લે છે: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	છુપાયેલા લેયરમાં એવું આર્ટવર્ક છે જે વાંચી શકાતું નથી ({_1}), તે તેમાંથી છોડી દેવામાં આવ્યું
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	ફાઇલના લેયર વાંચી શકાયા નહીં ({why}): તે તેના પેજ તરીકે, એક લેયરમાં આવે છે
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	ફાઇલના લેયર વાંચી શકાયા નહીં ({why}): તે તેના પેજ તરીકે, તેના લેયરથી ઉપર એક લેયર પર આવે છે, જે ખાલી આવે છે
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} ફાઇલોમાં લિંક નથી: ઑબ્જેક્ટના URL ક્લિક કરી શકાતા નથી
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} પહેલેથી પ્રોસેસ ઇંક તરીકે પ્રિન્ટ થાય છે: ફક્ત સ્પોટ ઇંક પ્રોસેસમાં રૂપાંતરિત થાય છે
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	પેજના {as_outlines} ટેક્સ્ટ ઑબ્જેક્ટ લેયર પર આઉટલાઇન છે, જેમ ફાઇલનો સંપાદન ડેટા તેમને રાખે છે
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; તેનો સંપાદન ડેટા પણ વાંચી શકાયો નહીં ({why})
+@msg	{label} in a clip path ignored	ક્લિપ પાથમાં {label} અવગણવામાં આવ્યું
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: મૂકવા માટે ખૂબ મોટા વિસ્તારવાળો ફ્લોડ ટેક્સ્ટ (flowRoot) છોડી દેવામાં આવ્યો
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: લંબચોરસ વિસ્તાર વગરનો ફ્લોડ ટેક્સ્ટ (flowRoot) છોડી દેવામાં આવ્યો
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: એક ગ્રુપમાં {_1} પૉઇન્ટ ટાઇપ ઑબ્જેક્ટ તરીકે આયાત થયું, કારણ કે એક ઑબ્જેક્ટ દરેક અક્ષરને પોતાનો x આપી શકતું નથી
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: ઊભા ટેક્સ્ટ પર lengthAdjust="spacingAndGlyphs" તેના બદલે અક્ષરો વચ્ચેનું અંતર વધારે છે
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath માં વાપરી શકાય તેવો પાથ નથી; પૉઇન્ટ ટાઇપ તરીકે આયાત થયું
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	ફાઇલ તેમને આ રીતે સેટ કરે છે તેથી {n} ક્લિપ લાગુ પડી શકી નહીં: ત્યાર પછી જે દોરાય છે તે ફાઇલમાં દેખાય છે તેના કરતાં વધુ કે ઓછું દેખાઈ શકે છે
+@msg	images or pattern brushes that couldn't be read were left out ({n})	વાંચી શકાઈ નહીં તેવી {n} ઇમેજ કે પેટર્ન બ્રશ છોડી દેવામાં આવ્યા
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma વાંચતું ન હોય તેવા પ્રકારની {n} સૂચનાઓ છોડી દેવામાં આવી
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} લિંક કરેલી ઇમેજ તેમના પૂર્વાવલોકન તરીકે આઉટપુટ થઈ: તેમની ફાઇલો મળી કે વાંચી શકાઈ નથી (તેમને ફરીથી લિંક કરો અથવા અપડેટ કરો)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	સાદી નકલ સિવાયની (માસ્ક, ઇન્વર્ઝન) {n} રાસ્ટર ક્રિયા સાદી નકલ તરીકે દોરવામાં આવી અથવા છોડી દેવામાં આવી
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma વાંચતું ન હોય તેવા પ્રકારના {n} રેકોર્ડ છોડી દેવામાં આવ્યા
+@msg	{n} slices would lie outside the canvas and were left out	{n} સ્લાઇસ કેનવાસની બહાર હોત અને છોડી દેવામાં આવી
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} ટેક્સ્ટ ઑબ્જેક્ટ તેમનો ટાઇપ પેજ જે રીતે દોરે છે તે રીતે રાખે છે, તે અક્ષરો વગર જે પેજ પર ફક્ત આઉટલાઇન તરીકે છે
+@msg	{what} has no area and was left out	{what} નો વિસ્તાર નથી અને તે છોડી દેવામાં આવ્યું
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	બ્લીડ અને માર્ક સાથેનું {what} છાપી શકાય તેવા વિસ્તારમાં બંધબેસતું નથી: તે દરેક શીટ દીઠ એક નકલ છાપે છે
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	બ્લીડ અને માર્ક સાથેનું {what} છાપી શકાય તેવા વિસ્તાર કરતાં મોટું છે: તેનો ભાગ છાપવામાં આવશે નહીં

@@ -10251,3 +10251,478 @@ swatch	[Registration]	[Pasovací značky]
 	Start from a template	Začít ze šablony
 	Browse all templates	Procházet všechny šablony
 	Choose a template first.	Nejprve vyberte šablonu.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Kružnice přes body
+	Convert Units	Převést jednotky
+	List Script File Permissions	Vypsat oprávnění skriptových souborů
+	Revoke Script File Permissions	Odebrat oprávnění skriptových souborů
+	Selection Size in Units	Velikost výběru v jednotkách
+	Three Point Arc	Oblouk třemi body
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Rozlišení rastru: {line_ppi} ppi pro kresbu čar a text, {grad_ppi} ppi pro přechody a sítě
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 propojený obrázek se exportuje jako náhled: jeho soubor nelze najít ani přečíst (propojte jej znovu nebo aktualizujte)
+@msg	1 slice would lie outside the canvas and was left out	1 řez by ležel mimo plátno a byl vynechán
+@msg	File.length: the length must be a finite number, 0 or more	File.length: délka musí být konečné číslo, 0 nebo větší
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Zachování možnosti úprav bylo vynecháno: soubor .ai s hranicemi grafiky by při opětovném otevření nahradil pracovní plochy dokumentu
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Tisk jako bitmapa je určen pro složený výstup: separace tisknou grafiku tak, jak je
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Obrázky SVG byly vynechány: je jich více než {MAX_NESTED_SVG_IMAGES} vnořených
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Obrázky SVG byly vynechány: vnořené obrázky SVG, platné nebo ne, se čtou nejvýše {MAX_NESTED_SVG_READS}krát a {_1} MB textu
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Obrázky SVG byly vynechány: spolu s okolními soubory SVG se jejich prvky vnořují hlouběji než {MAX_ELEMENT_DEPTH}
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Obrázky SVGZ byly vynechány: po rozbalení mají dohromady více než {_1} MB
+@msg	`all` must be true	`all` musí být true
+@msg	`amount` must be from 0 to 1	`amount` musí být od 0 do 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` nemůže být {angle}: úhly ±90 a ±270 stupňů nemají zkosení
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` musí být od -359 do 359 stupňů, nikoli {angle}
+@msg	`base` is in no panel	`base` není v žádném panelu
+@msg	`base` must be a point: [x, y]	`base` musí být bod: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` musí být bod: [x, y], nebo null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` vyžaduje jedno z `pieStart` a `pieEnd` a nesmí být zadáno `invertPie`
+@msg	`from` must be a graphic style name	`from` musí být název grafického stylu
+@msg	`group` must be a color group name, not {v}	`group` musí být název skupiny barev, nikoli {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` musí být #rrggbb, název položky vzorníku s prostou barvou, nebo prázdné pro bílou, nikoli {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` platí jen pro nový symbol
+@msg	`lang` must be a string (`en` or `es`)	`lang` musí být řetězec (`en` nebo `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` musí být tři dvojice čísel [x, y]
+@msg	`showFoldLines` must be true or false	`showFoldLines` musí být true nebo false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` v `colors` musí být název položky vzorníku, nikoli {name}
+@msg	`value` must be a number, not {v}	`value` musí být číslo, nikoli {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` potřebuje `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	`view` musí být jedna z hodnot: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` musí být "save", "new" nebo "delete", nikoli {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` musí být true nebo false
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` musí být číslo od {lo} do {hi}
+@msg	`{key}` must be a path	`{key}` musí být cesta
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` musí být celý počet pixelů od {lo} do {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	pevná plochost zatím není zapisována: výstupní zařízení křivky zplošťuje
+@msg	an object lies past what the cross-reference table holds	objekt leží za rozsahem, který pokrývá tabulka křížových odkazů
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	textová oblast v rámcích příliš nízkých pro řádek písma, v němž se zobrazuje, dostala vyšší rámce ({taller}): jinak by se její text nezobrazil
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	textová oblast, jejíž poslední řádky soubor nastavuje v rámcích příliš nízkých pro ně, dostala vyšší rámce ({deeper}): jinak by se tyto řádky nezobrazily
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	osa musí být „horizontal“, „vertical“ nebo úhel ve stupních {range}, nikoli `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	skupina barev `{g}` obsahuje položky vzorníku, které nejsou barvami, a Uložit změny je nemůže zachovat
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	vlastní sady kinsoku byly vynechány: jejich odstavce převezmou sadu ze svého stylu odstavce
+@msg	direct-select three anchor points, or give `points`	přímo vyberte tři kotevní body, nebo zadejte `points`
+@msg	edits too large	úpravy jsou příliš velké
+@msg	entities of these types are left out: {_1}	entity těchto typů byly vynechány: {_1}
+@msg	give `all`, or `script` and `path` or one of them	zadejte `all`, nebo `script` a `path`, případně jedno z nich
+@msg	give the template's id (see file.templates)	zadejte id šablony (viz file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	obrázky propojené z propojených souborů SVG byly vynechány: po přečtení {MAX_NESTED_SVG_READS} souborů SVG nebo {_1} MB kvůli jejich odkazům se soubory, na něž odkazují, už nečtou
+@msg	images were left out: together their data URLs decode to more than {_1} MB	obrázky byly vynechány: jejich datové URL po dekódování mají dohromady více než {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	sklony a úhly barev zatím nejsou zapisovány jako rastrové síťky: použijí se síťky výstupního zařízení
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	starší soubory .ai mají jednu pracovní plochu: každá pracovní plocha se ukládá do vlastního souboru
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	propojený obrázek „{h}“ {why}: zástupný symbol drží jeho místo, dokud nebude znovu propojen
+@msg	missing name (the style `from` replaces)	chybí název (nahrazuje ho `from` stylu)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	propojeno více než {MAX_SVG_SCRIPTS} souborů JavaScript: ponechány byly jen prvních {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	žádná kategorie `{id}` ({_1})
+@msg	no circle passes through these points	těmito body neprochází žádná kružnice
+@msg	no symbol named `{name}` in the document it came from	v dokumentu, z něhož pochází, není symbol s názvem `{name}`
+@msg	no template called `{id}` (see file.templates)	šablona `{id}` neexistuje (viz file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	v `{other}` nejsou žádné šablony (použijte `en` nebo `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	na velkém plátně se nezapisují styly grafiky ani grafické styly: objekty s živými efekty se zapisují s geometrickými efekty aplikovanými na grafiku, kterou už nelze upravit, a jejich ostatní efekty se vynechávají z editovacích dat pro jiné aplikace
+@msg	orientation must be page or path	orientace musí být page nebo path
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order u {label} ignorován: tahy jeho znaků se liší
+@msg	pass `id` or `from`, not both	zadejte `id` nebo `from`, ne obojí
+@msg	quality must be a whole number from 0 to 100, not {v}	kvalita musí být celé číslo od 0 do 100, nikoli {v}
+@msg	quality {q}: WebP quality is 0–100	kvalita {q}: kvalita WebP je 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	měřítko: zadejte jedno procento, nebo stejnou šířku a výšku, dokud je zapnuto scale.linked (linked: false je měří odděleně)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	měřítko: šířka ({_1} %) a výška ({_2} %) se musí rovnat, dokud je zapnuto scale.linked
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	separace se dělí podle profilu CMYK: profil tiskárny RGB byl vynechán
+@msg	some of the page's type has no text object in the layers, so it is left out	část textu stránky nemá ve vrstvách textový objekt, a proto byla vynechána
+@msg	tab stops past Pluma's limits were left out	tabulátory za limity Pluma byly vynechány
+@msg	texture too large	textura je příliš velká
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	profil CMYK {_1} nelze vložit: barvy CMYK se zapisují bez označení
+@msg	the art of hidden layers couldn't be read and was left out	grafiku ze skrytých vrstev nebylo možné přečíst a byla vynechána
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	dokument je v RGB: separace převedou jeho barvy na CMYK podle nastavení barev
+@msg	the document the symbol came from is no longer open	dokument, z něhož symbol pochází, už není otevřen
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	barevné profily dokumentu nelze použít ({e}): jeho barvy se zapisují do pracovních prostorů
+@msg	the document's swatch `{name}` is kept: it is a different color	položka vzorníku `{name}` dokumentu se ponechává: je to jiná barva
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	profil {label} dokumentu „{name}“ není k dispozici: jeho barvy {label} se zapisují do pracovního prostoru {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	pracovní plocha editovacích dat je větší než stránka PDF: celá pracovní plocha pochází z editovacích dat
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	soubor neuvádí procesní ekvivalent pro barvu {name}: zobrazí se jako černá
+@msg	the file has an output intent already: the one asked for is left out	soubor už má výstupní záměr: ten, který byl požadován, byl vynechán
+@msg	the file's variable data wasn't read: {e}	variabilní data souboru nebyla přečtena: {e}
+@msg	the graphics could not be drawn	grafiku nebylo možné vykreslit
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	grafika potřebuje více než {MAX_TEXTURE_PIXELS} pixelů textur: snižte textureSize (nyní {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	obrázek „{key}“ obnoveného dokumentu nelze přečíst: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	vrstvy nelze přečíst ({e}): soubor byl umístěn jako sloučený obrázek
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	text stránky nebyl ověřen proti textovým objektům, protože ho je příliš mnoho: část z něj nemusí mít textový objekt
+@msg	the preview was left out: nothing was rendered for it	náhled byl vynechán: pro něj nic nebylo vykresleno
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	profil tiskárny převádí barvy výstupu PDF: PostScript tiskne barvy dokumentu
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	styl je příliš velký na to, aby se porovnal s každým prvkem: výběry podle atributů se nemusí uplatnit na propojené objekty
+@msg	the swatch at place {i} of groupColors is not a colour to keep	položka vzorníku na místě {i} v groupColors není barvou k zachování
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	text je na vrstvách v pořadí, v jakém jej stránka maluje, takže textový objekt může být v jiné skupině, než byl
+@msg	the texture's opacity could not be drawn	krytí textury nebylo možné vykreslit
+@msg	the thumbnail was left out: {e}	náhled byl vynechán: {e}
+@msg	the {_1} layout has no art	rozvržení {_1} nemá grafiku
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	barvy {label} byly převedeny z profilu „{tag}“, kterým je soubor označen, do pracovního prostoru „{working}“
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	profil {label} „{tag}“, kterým je soubor označen, není k dispozici, takže jeho barvy nebyly převedeny
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	profil {label} „{tag}“, kterým je soubor označen, nebyl použit: zásada {label} v Nastavení barev je {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	k tisku není žádná barva s názvem {_1} (barvy: {inks})
+@msg	three points are needed	jsou potřeba tři body
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	průhlednost se sloučí do neprůhledné grafiky a obrázků (EPS ji nemá): viz předvolba sloučení
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	průhlednost se sloučí do neprůhledné grafiky a obrázků (PostScript ji nemá): viz flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	text v obálce se načte jako nakreslená grafika obálky, nikoli jako upravitelný text
+@msg	unknown parameter `{key}`; the command takes: {_1}	neznámý parametr `{key}`; příkaz přijímá: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	skryté vrstvy obsahují grafiku, kterou nelze přečíst ({_1}), a ta byla vynechána
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	vrstvy souboru nebyly přečteny ({why}): soubor se načte jako jeho stránka v jedné vrstvě
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	vrstvy souboru nebyly přečteny ({why}): soubor se načte jako jeho stránka na vrstvě nad vrstvami, které se načtou prázdné
+@msg	{_1} files have no links: the objects' URLs aren't clickable	soubory {_1} nemají odkazy: adresy URL objektů nejsou klikatelné
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} už tisknou procesními barvami: převádějí se jen skvrnové barvy
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	textové objekty stránky ({as_outlines}) jsou na vrstvách jako křivky, jak je uchovávají editovací data souboru
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; ani jeho editovací data nebyla přečtena ({why})
+@msg	{label} in a clip path ignored	{label} v ořezové cestě ignorováno
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: plynulý text (flowRoot) s oblastí příliš velkou na umístění byl vynechán
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: plynulý text (flowRoot) bez obdélníkové oblasti byl vynechán
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: naimportováno jako bodové textové objekty ve skupině, protože jeden objekt nemůže dát každému znaku vlastní x (počet: {_1})
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" u svislého textu místo toho roztáhne znaky
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath nemá použitelnou cestu; naimportováno jako bodový text
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	ořezy ({n}) nelze použít, protože je soubor nastavuje jinak: to, co se vykreslí po nich, může vypadat jinak než v souboru
+@msg	images or pattern brushes that couldn't be read were left out ({n})	obrázky nebo štětce vzoru, které nebylo možné přečíst, byly vynechány: {n}
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	instrukce druhů, které Pluma nečte, byly přeskočeny: {n}
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	propojené obrázky ({n}) se exportují jako náhledy: jejich soubory nelze najít ani přečíst (propojte je znovu nebo aktualizujte)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	rastrové operace jiné než prosté kopírování (masky, inverze) ({n}) byly nakresleny jako prosté kopírování nebo vynechány
+@msg	records of kinds Pluma doesn't read were skipped ({n})	záznamy druhů, které Pluma nečte, byly přeskočeny: {n}
+@msg	{n} slices would lie outside the canvas and were left out	řezy ({n}) by ležely mimo plátno a byly vynechány
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	textové objekty ({short}) uchovávají text tak, jak jej stránka kreslí, bez znaků, které stránka má jen jako křivky
+@msg	{what} has no area and was left out	přeskočeno, protože {what} nemá plochu
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} se spadávkou a značkami se nevejde do tisknutelné oblasti: vytiskne se jedna kopie na arch
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} se spadávkou a značkami přesahuje tisknutelnou oblast: část se netiskne
+	Emboss	Reliéf
+	Glow	Záře
+	Thin	Tenké
+	 on the canvas to create one	 na plátně vytvoří novou
+	Override Action "Save" Commands	Přepsat příkazy „Uložit“ v akci
+	Font Size:	Velikost písma:
+	Automate	Automatizace
+	Gray Gamma 2.2	Šedá gama 2,2
+	Right-click an item to move it into this group.	Kliknutím pravým tlačítkem na položku ji přesunete do této skupiny.
+	Join Our Discord	Připojit se k našemu Discordu
+	Nodalia Website	Web Nodalia
+	Artboard Options: edit with the Artboard tool	Možnosti kreslicí plochy: upravte nástrojem Kreslicí plocha
+@msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), which can't be opened yet: save it as PDF, PDF-compatible .ai or SVG	jde o soubor PostScript (.ai uložený ve starším formátu nebo bez kompatibility s PDF, případně soubor EPS), který zatím nelze otevřít: uložte jej jako PDF, .ai kompatibilní s PDF nebo SVG
+	Art and Bright Colors	Kresba a jasné barvy
+	Dot Gain 15%	Přírůstek tisku 15 %
+	Expand 1 Selected	Rozbalit 1 vybraný
+	Expand Object	Rozbalit objekt
+	Phone 375×812	Telefon 375×812
+	Photo Low Fidelity	Fotografie, nízká věrnost
+	Print & Proof	Tisk a náhled
+	Printing & Proofing	Tisk a korektura
+	Restricted Colors	Omezené barvy
+	Simplified Chinese	Zjednodušená čínština
+	Tablet 1024×768	Tablet 1024×768
+	Video 1920×1080	Video 1920×1080
+	Video 3840×2160	Video 3840×2160
+	Web 1280×720	Web 1280×720
+@msg	give corners of the path: anchors between two straight sides	zadejte rohy cesty: kotevní body mezi dvěma rovnými stranami
+	Include All Subdirectories	Zahrnout všechny podsložky
+	Override Action "Open" Commands	Přepsat příkazy akce „Otevřít“
+	Override Action "Export" Commands	Přepsat příkazy akce „Exportovat“
+	Stop on Errors	Zastavit při chybách
+	Save and Close	Uložit a zavřít
+	Play:	Přehrát:
+	Add as Single Graphic	Přidat jako jednu grafiku
+	Expand as Wireframes	Rozbalit jako drátové modely
+	Add art with Add as Single Graphic, or drop art here.	Přidejte kresbu příkazem Přidat jako jednu grafiku nebo ji sem přetáhněte.
+	Face	Strana
+	Line Gap	Mezera řádků
+	Manage Profiles	Spravovat profily
+	Mapped graphics	Namapované grafiky
+	Materials	Materiály
+	NEW DOCUMENT PROFILES	PROFILY NOVÉHO DOKUMENTU
+	Pick a graphic above to map it onto the object.	Vyberte výše grafiku, kterou chcete namapovat na objekt.
+	Remove Graphic	Odebrat grafiku
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Nahradit vybrané 3D objekty hranami jejich ploch jako cestami s tahem.
+	Select a 3D object to map the graphic onto it.	Vyberte 3D objekt, na který chcete grafiku namapovat.
+	The selected objects have different graphics.	Vybrané objekty mají různé grafiky.
+	Word Gap	Mezera mezi slovy
+	Drop Script Engine	Zahodit skriptovací engine
+	Edit Paragraph Style	Upravit styl odstavce
+	Edit Profile	Upravit profil
+	List Script Engines	Vypsat skriptovací enginy
+	Map Graphic	Namapovat grafiku
+	Move Object on Path	Přesunout objekt na cestě
+	New Document Profiles	Profily nového dokumentu
+	Reset Profile	Obnovit profil
+	Select Object on Path	Vybrat objekt na cestě
+	Weather Icons	Ikony počasí
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` musí být objekt s osami a hodnotami, například {{"wght": 650}}
+@msg	`index` must be a whole number	`index` musí být celé číslo
+@msg	`items` is a list of {{kind, item}}	`items` je seznam položek {{kind, item}}
+@msg	`items` must be a list of {{id, points}}	`items` musí být seznam {{id, points}}
+@msg	`items` must be an array of {{id, anchors}}	`items` musí být pole {{id, anchors}}
+@msg	angle and roundness must be finite	úhel a zaoblení musí být konečné hodnoty
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout musí být {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	sloupec {column}: `{cell}` je sloupec `%` se soubory dat grafu, které se nečtou
+@msg	composer must be "singleLine" or "everyLine"	composer musí být "singleLine" nebo "everyLine"
+@msg	each format is an object {{format, scale?, suffix?}}	každý formát je objekt {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	každé z `fonts` je {{family, style?}}; 1 až 1000 položek
+@msg	each of `items` is {{kind, item}}	každá položka `items` je {{kind, item}}
+@msg	files must be {{name, dataBase64}}	soubory musí být {{name, dataBase64}}
+@msg	give `matches`: [{{kind, name, target}}]	zadejte `matches`: [{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	zadejte nastavení ke změně, např. {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	zadejte {{key, value}} nebo {{values}}
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	chybí `map` (řádky [{{from, to}}] nebo {{current: new}})
+@msg	quotes must be {{double?, single?}}	uvozovky musí být {{double?, single?}}
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text musí být {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: zadejte {{path}} nebo {{name, dataBase64}} obrazového souboru, případně texturu tak, jak ji vrací effect.list
+@msg	`style` must be "pencil" or "brush", not {v}	`style` musí být "pencil" nebo "brush", ne {v}
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` běží samostatně, ne jako krok dávky
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	skupiny vyřazování s příliš mnoha překrývajícími se průhlednými prvky se zapisují jako skupiny vyřazování PDF: jejich průhledné prvky plně vyřadí to, co překrývají
+@msg	no pattern `{pat}`	žádný vzor `{pat}`
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: nic nebylo odebráno
+@msg	the plug-in store can't be locked	úložiště zásuvných modulů nelze zamknout
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: nic nebylo nainstalováno
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} musí být true nebo false, ne {v}
+	Automatic Plane Positioning	Automatické umístění roviny
+	Hard Shadow	Tvrdý stín
+	Heavy Blur	Silné rozostření
+	Rough Edges	Drsné okraje
+	Soft Blur	Jemné rozostření
+	Soft Shadow	Měkký stín
+	Thicken	Ztlustit
+	Anchor Point of Perspective Artwork	Kotevní bod perspektivní kresby
+	Intersection of Gridlines	Průsečík mřížky
+@msg	`artboard` must be a whole number	`artboard` musí být celé číslo
+@msg	`artboard` must be an artboard's index	`artboard` musí být index kreslicí plochy
+@msg	`artboards` must contain whole numbers	`artboards` musí obsahovat celá čísla
+@msg	`glyphForm` must be one of {_1}	`glyphForm` musí být jedna z hodnot {_1}
+@msg	`index` must be the index of an applied SVG filter	`index` musí být index použitého filtru SVG
+@msg	`{key}` must be a list of artboard indices	`{key}` musí být seznam indexů kreslicích ploch
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` musí být neprázdný seznam indexů kreslicích ploch
+@msg	`{key}` must be from 0 to {max} pt	`{key}` musí být od 0 do {max} pt
+@msg	`{key}` must contain whole numbers	`{key}` musí obsahovat celá čísla
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` není nastavení exportu: {_1}, openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	dokument může mít nejvýše {_1} filtrů SVG a použití výchozího filtru ho přidá
+@msg	a new document has no artboard	nový dokument nemá kreslicí plochu
+@msg	can't open `{_1}`: not a PDF	soubor `{_1}` nelze otevřít: není to PDF
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages nelze použít s textAs: outlines: propojené stránky zobrazují vlastní typ souboru
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages neumí otevřít soubor s heslem: propojené stránky se čtou znovu bez něj
+@msg	linkPages must be true or false	linkPages musí být true nebo false
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages potřebuje cestu k souboru: propojené stránky se z něj čtou
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` má více než {_1} MB
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` není PDF ani soubor .ai kompatibilní s PDF
+@msg	no selected object fits on the sheet	na arch se nevejde žádný vybraný objekt
+@msg	select at most {MAX_SHAPES} objects to nest	pro vnořené uspořádání vyberte nejvýše {MAX_SHAPES} objektů
+@msg	sort `{x}`: name, kind, status or size	řazení `{x}`: name, kind, status nebo size
+@msg	the margin leaves no room on the sheet	okraj na arch nenechává žádné místo
+@msg	the selection has nothing to nest	výběr nemá co vnořit
+@msg	the {_1} file holds no records	soubor {_1} neobsahuje žádné záznamy
+@msg	the {_1} header is damaged	hlavička souboru {_1} je poškozena
+@msg	there is no artboard for the sheet	pro arch neexistuje kreslicí plocha
+@msg	there is no artboard {i}	kreslicí plocha {i} neexistuje
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} je výchozí filtr SVG a dokument nemá jeho kopii, kterou by bylo možné smazat
+@msg	`{key}` must be a number from 0 to 1	`{key}` musí být číslo od 0 do 1
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	datová sada `{name}` obsahuje hodnotu grafu pro `{var}` s {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	datová sada `{name}` obsahuje hodnotu grafu pro `{var}` bez řádků nebo řad
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	datová sada `{name}` obsahuje hodnotu obrázku pro `{var}`, která není absolutní cestou k souboru
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	datová sada `{set}` obsahuje hodnotu grafu pro `{var}` delší než {MAX_GRAPH_CSV} bajtů
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	datová sada `{set}` obsahuje hodnotu grafu pro `{var}` s {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	datová sada `{set}` obsahuje hodnotu pro `{_1}`, která není {what}
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	datová sada `{set}` obsahuje hodnotu pro `{var}`, která není prvkem `data` grafu
+@msg	match applies only with scope {scopes}	shoda platí jen s rozsahem {scopes}
+@msg	match must be a paint as the document stores it	shoda musí být výplň tak, jak ji dokument ukládá
+@msg	scope applies to a click: leave out points	rozsah se týká kliknutí: body vynechte
+@msg	scope must be "one", "connected" or "samePaint"	rozsah musí být "one", "connected" nebo "samePaint"
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	proměnná `{_1}` začíná nebo končí mezerou, nebo obsahuje řídicí znak, který knihovna proměnných neuloží
+	Set Panel View	Nastavit zobrazení panelu
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` je swatches, graphicStyles nebo symbols
+@msg	`showImportOptions` must be true or false	`showImportOptions` musí být true nebo false
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` je číslo do 1 (pod 0: před začátkem otevřené cesty)
+@msg	the character at byte {start} is not drawn: it falls before its path's start	znak na bajtu {start} se nekreslí: leží před začátkem své cesty
+@msg	unknown `by` "{name}": expected one of {_1}	neznámé `by` „{name}“: očekává se jedna z hodnot {_1}
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} je jedna z hodnot {ERASER_MODES}, ne `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} je jedna z hodnot {ERASER_MODES}, ne {other}
+@msg	{var_key} must be 0 or more	{var_key} musí být 0 nebo více
+@msg	{var_key} must be at most {most}	{var_key} musí být nejvýše {most}
+	Neon & Glow	Neon a záře
+	Show Hidden Panels at Edge	Zobrazit skryté panely u okraje
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` musí být dvojice [subpath, anchor]
+@msg	`anchor` needs `id`, the path the point is on	`anchor` potřebuje `id`, tedy cestu, na které bod leží
+@msg	`side` must be left, right or null	`side` musí být left, right nebo null
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} je řídicí znak nebo je za U+FFFF
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: sada znaků může mít nejvýše {CUSTOM_CHARS_MAX} znaků
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` není kód od U+0000 do U+FFFF
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: sada znaků může mít nejvýše {CUSTOM_CHARS_MAX} znaků
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: znaky musí být řetězec
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: každá sada znaků musí být {{name, characters, font…}}
+@msg	`{font}`: each character set needs a name	`{font}`: každá sada znaků potřebuje název
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: neznámý klíč `{k}` v sadě znaků
+@msg	`{name}` can't name a character set	`{name}` nelze použít jako název sady znaků
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} je řídicí znak nebo je za U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} je uvedeno dvakrát
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: sada znaků může mít nejvýše {CUSTOM_CHARS_MAX} znaků
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: složené písmo může mít nejvýše {CUSTOM_SETS_MAX} sad znaků
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom musí být seznam sad znaků
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` nelze použít jako název sady znaků (1 až {COMPOSITE_NAME_MAX} znaků, bez řídicích znaků)
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	složené písmo může mít nejvýše {CUSTOM_SETS_MAX} sad znaků
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	kotevní bod [{_1}, {_2}] objektu {id} není vybraným kotevním bodem
+@msg	give `anchor` or `guide`, not both	zadejte `anchor` nebo `guide`, ne obojí
+@msg	missing `newName` or `kind`	chybí `newName` nebo `kind`
+@msg	no character set	žádná sada znaků
+@msg	no panels are docked on the {_1} side	na straně {_1} nejsou ukotvené žádné panely
+@msg	select another anchor point to align to the key anchor	vyberte jiný kotevní bod k zarovnání na klíčový kotevní bod
+@msg	the RGB policy can't be {_1}	zásady RGB nemohou být {_1}
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	složená písma dělají soubor větší než 4 MB, který Import nedokáže přečíst; exportujte jich méně
+@msg	the panels are not hidden	panely nejsou skryté
+@msg	the place cursor that asked for these import options is no longer loaded	kurzor umístění, který tyto možnosti importu požadoval, už není načten
+@msg	two character sets are named `{name}`	dvě sady znaků se jmenují `{name}`
+@msg	unknown key `{k}`; a font takes name, parts and custom	neznámý klíč `{k}`; písmo přijímá name, parts a custom
+@msg	{label} failed: {e}	{label} selhalo: {e}
+	Glyph Categories	Kategorie glyfů
+	Import Metadata Template…	Importovat šablonu metadat…
+	Metadata Templates	Šablony metadat
+	PSD Info	Informace o PSD
+	Convert Layers to Objects	Převést vrstvy na objekty
+	Flatten Layers to a Single Image	Sloučit vrstvy do jednoho obrázku
+	Import Hidden Layers	Importovat skryté vrstvy
+	Import Slices	Importovat řezy
+	Limit to Library	Omezit na knihovnu
+	PSD Import Options	Možnosti importu PSD
+	Pick from Swatches	Vybrat ze vzorníku
+	Place PSD	Umístit PSD
+@msg	`baseAlong` must be one of x, y	`baseAlong` musí být jedna z hodnot x, y
+@msg	`family` is required	`family` je povinné
+@msg	`family` must be a string	`family` musí být řetězec
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` je za koncem textu {id}
+@msg	`from.byte` must be a whole number	`from.byte` musí být celé číslo
+@msg	`from.id` must be a type object's id	`from.id` musí být id textového objektu
+@msg	`from.id` {id} is not a type object	`from.id` {id} není textový objekt
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} není jedním z kontrolovaných textových objektů
+@msg	`from` must be {{id, byte}}	`from` musí být {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` přijímá id a byte, ne `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` musí být celé číslo od 1 do {MAX_SIMILAR}
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` musí být číslo, ne {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` musí být od {min} do {max} pt, ne {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` musí být od 1 do {MAX_WORDS}
+@msg	`reference` must be a whole number from 0 to 8	`reference` musí být celé číslo od 0 do 8
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` musí být menší než 2^53, ne {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` je jediná cesta, čára nebo popisek, za který skupina grafu `target` stojí
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` musí být od {_1} do {_2} pt
+@msg	`words` must be a list of {{id, start, end}}	`words` musí být seznam {{id, start, end}}
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` musí být celé číslo mezi {min} a {max} (zadáno {n})
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` musí být celé číslo alespoň 0, ne {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` musí být od 0 do {max}, ne {n}
+@msg	`{name}` already carries the {_1} role	`{name}` už má roli {_1}
+@msg	`{name}` isn't a global or spot color	`{name}` není globální ani plošná barva
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` musí být od {_1} do {most}
+@msg	a slice in the slices' descriptor has no bounds	řez v popisu řezů nemá hranice
+@msg	a slice's bounds in the slices' descriptor aren't numbers	hranice řezu v popisu řezů nejsou čísla
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	text řezu má více než {MAX_SLICE_TEXT} znaků, které soubor PSD pojme
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	text v řezech má více než {MAX_TEXT} načtených znaků
+@msg	a word's `id` must be a type object's id	`id` slova musí být id textového objektu
+@msg	a word's `{k}` must be a whole number	`{k}` slova musí být celé číslo
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid musí být true nebo false
+@msg	an image is too large to draw	obrázek je příliš velký na vykreslení
+@msg	an image of {sw} × {sh} pixels is too large to resample	obrázek o {sw} × {sh} pixelech je příliš velký na převzorkování
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor potřebuje skupinu výplní švů pod každou cestou: přesuňte ji dolů nebo ji smažte
+@msg	cannot apply brush `{name}`: path has no stroke	štětec `{name}` nelze použít: cesta nemá tah
+@msg	could not decode image: {_1}	obrázek nelze dekódovat: {_1}
+@msg	duplicate attribute `{key}`	duplicitní atribut `{key}`
+@msg	duplicate expanded attribute `{key}`	duplicitní rozšířený atribut `{key}`
+@msg	each of `words` must be {{id, start, end}}	každé z `words` musí být {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	každé z `words` přijímá id, start a end, ne `{k}`
+@msg	give `points` or `rect`, not both	zadejte `points` nebo `rect`, ne obojí
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers platí pro soubor PSD umístěný s layers: true
+@msg	image is too large to draw	obrázek je příliš velký na vykreslení
+@msg	importSlices must be true or false	importSlices musí být true nebo false
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: propojený soubor PSD se umístí jako ploché obrázek; zadejte link: false, aby se vložil i s řezy
+@msg	invalid 16-bit pixel buffer	neplatná 16bitová vyrovnávací paměť pixelů
+@msg	invalid 8-bit pixel buffer	neplatná 8bitová vyrovnávací paměť pixelů
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: propojený soubor PSD se umístí jako ploché obrázek; vynechte link nebo zadejte link: false
+@msg	missing `role`	chybí `role`
+@msg	missing `swatch`	chybí `swatch`
+@msg	mode must be replace or append	mode musí být replace nebo append
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` zapíše kreslicí plochy jako stránky jednoho PDF; `each` u assets, layers a selection zapíše PDF pro každou položku
+@msg	preserveText writes type layers: it needs layers: true	preserveText zapisuje textové vrstvy: potřebuje layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect je [x, y, width, height] v bodech, šířka i výška musí být větší než 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	vyberte cestu, která není zamčená ani skrytá: text, obrázky a instance symbolů nemohou mít roli čáry ohybu
+@msg	slice {number} has no finite bounds and can't be written to PSD	řez {number} nemá konečné hranice a do PSD ho nelze zapsat
+@msg	style `{style}` of `{family}` is not available	styl `{style}` písma `{family}` není dostupný
+@msg	the decoded samples don't fit the image	dekódované vzorky se do obrázku nevejdou
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	dokument má {count} řezů, což je více než {MAX_SLICES}, které soubor PSD pojme
+@msg	the document it was dropped on was closed	dokument, na který se přetahovalo, byl zavřen
+@msg	the document it was dropped on was reverted	dokument, na který se přetahovalo, byl vrácen do uloženého stavu
+@msg	the document was switched	dokument byl přepnut
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	soubor má {_1} řezů, což je více než {MAX_SLICES} načtených
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	soubor má {count} řezů, což je více než {MAX_SLICES} načtených
+@msg	the file is no longer loaded	soubor už není načten
+@msg	the image is too large to change	obrázek je příliš velký na úpravu
+@msg	the image is too large to draw	obrázek je příliš velký na vykreslení
+@msg	the image's size can't be read	velikost obrázku nelze přečíst
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	čáry a popisky ve skupině grafu {_1} mají různé řádky vzhledu: předejte `aligned: true` nebo jejich id
+@msg	the slices are stored in version {v}, which isn't read	řezy jsou uloženy ve verzi {v}, která se nečte
+@msg	the slices are too large for PSD (at most 4 GB)	řezy jsou pro PSD příliš velké (nejvýše 4 GB)
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	popis řezů obsahuje odkaz neznámého druhu ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	popis řezů obsahuje hodnotu neznámého typu ({_1})
+@msg	the slices' descriptor has a version other than 16	popis řezů má jinou verzi než 16
+@msg	the slices' descriptor has no list of slices	popis řezů nemá seznam řezů
+@msg	the slices' descriptor holds too many values	popis řezů obsahuje příliš mnoho hodnot
+@msg	the slices' descriptor lists something other than a slice	popis řezů uvádí něco jiného než řez
+@msg	the slices' descriptor nests too deep	popis řezů je vnořen příliš hluboko
+@msg	through applies to scope "connected"	through platí pro rozsah "connected"
+@msg	through must be an array of at most 4096 edge ids	through musí být pole nejvýše 4096 id hran
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} není hranou {g} nebo je uvedena dvakrát
+@msg	too many in-scope namespace declarations	příliš mnoho deklarací jmenného prostoru v rozsahu
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	neznámá role `{id}`: cut, crease, partialCut nebo perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	neznámá role `{id}`: cut, crease, partialCut, perforation nebo none
+@msg	words of {_1} overlap at byte {a}	slova {_1} se překrývají na bajtu {a}
+@msg	{_1} is not a type object	{_1} není textový objekt
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} není slovo textu {_1}
+@msg	{label}: the clipping masks hide the selected art	{label}: masky ořezu skrývají vybranou kresbu
+@msg	{path}: invalid pixel buffer	{path}: neplatná vyrovnávací paměť pixelů
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} (vzorník role {_1}; addon.packaging.setRoleSwatch vybere jiný)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} pixelů zabere {rgba} bajtů jako RGBA
+	Kaku #2	Kaku #2
+	Kaku #3	Kaku #3
+	Yonroku-ban	Yonroku-ban
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Když je zoom kolečkem myši vypnutý, posouvá kolečko s podrženým Cmd/Ctrl plátno do stran.
+	List Installed Scripts	Vypsat nainstalované skripty
+	Units & Scale	Jednotky a měřítko
+	Dimension Lines	Kótovací čáry
+	Extension Lines	Vynášecí čáry
+	Dimension Text	Text kóty
+	Arrow Scale:	Měřítko šipky:
+	Arrow Style:	Styl šipky:
+	Extension:	Přesah:
+	Hide Extension Lines	Skrýt vynášecí čáry
+	Hide Units	Skrýt jednotky
+	Line Type:	Typ čáry:
+	Line Weight:	Tloušťka čáry:
+	Load Variable Library	Načíst knihovnu proměnných
+shape	Open	Otevřít
+font-script	Japanese	Japonština
+	Japanese Postcard	Japonská pohlednice
+	Japanese Double Postcard	Japonská dvojitá pohlednice
+	Japanese Envelope #3	Japonská obálka č. 3
+	Japanese Envelope #4	Japonská obálka č. 4
+@msg	image '{key}' has no pixels and was left out	obrázek „{key}“ nemá pixely a byl vynechán
+@msg	not an RTF file: it doesn't start with {{\\rtf	není to soubor RTF: nezačíná na {{\\rtf
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	nenalezeny žádné podobné objekty (otočené a zrcadlené kopie se neshodují); změňte Možnosti globálních úprav a zkuste to znovu
+@msg	Script file writing is not available	Zápis souborů skriptů není k dispozici
+@msg	Script file dialogs are not available	Dialogová okna souborů skriptů nejsou k dispozici
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	Grafiku lze mapovat na rovinné plochy: použijte typ objektu Vytáhnout nebo Rovina
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	neznámá funkce OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; s předponou - se vypne; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom a aalt přijímají číslo alternativy jako `tag=N`, kde N je od 0 do {_1}, např. `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	strana `{GRAPHICS}` musí být front nebo back
+	Brush Options	Možnosti štětce
+	Clean Up	Vyčistit
+	Create Gradient Mesh	Vytvořit přechodovou síť
+	Create Object Mosaic	Vytvořit mozaiku objektu
+	Join our Discord	Připojte se k nám na Discordu
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Připojte se ke komunitě Nodalia na Discordu (discord.gg/artcraft)
+	New Layer	Nová vrstva
+	New Sublayer	Nová podvrstva
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Součást Nodalia. MIT OR Apache-2.0. Písma: Source Sans 3, Inter, JetBrains Mono (OFL). Ikony: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Součást Nodalia. MIT OR Apache-2.0. Písma: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Ikony: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` musí být [x, y]
+@msg	give `char` or `text`	zadejte `char` nebo `text`
+@msg	not a gradient mesh or mesh envelope	není to přechodová síť ani obálka sítě
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	neznámá funkce OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; s předponou - se vypne)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	skupiny vyřazování se štětcovými tahy přes jiné průhledné prvky se zapisují jako skupiny vyřazování PDF: jejich průhledné prvky plně vyřadí to, co překrývají
+	Load All Styles	Načíst všechny styly
+	Load Character Styles	Načíst styly znaků
+	Load Paragraph Styles	Načíst styly odstavců
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Grafiku lze mapovat na rovinné plochy: vyberte typ objektu Rovina nebo Vytáhnout.
+	Nodalia website	Web Nodalia
+	Pluma on getnodalia.com	Pluma na getnodalia.com
+	Devanagari	Dévanágarí
+	Gurmukhi	Gurmukhí

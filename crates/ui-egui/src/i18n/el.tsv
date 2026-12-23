@@ -8412,3 +8412,137 @@ swatch	Yellow	Κίτρινο
 swatch	Yellow Green	Κιτρινοπράσινο
 swatch	[None]	[Κανένα]
 swatch	[Registration]	[Καταχώριση]
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Κύκλος μέσω σημείων
+	Convert Units	Μετατροπή μονάδων
+	List Script File Permissions	Εμφάνιση δικαιωμάτων αρχείων σεναρίων
+	Revoke Script File Permissions	Ανάκληση δικαιωμάτων αρχείων σεναρίων
+	Selection Size in Units	Μέγεθος επιλογής σε μονάδες
+	Three Point Arc	Τόξο τριών σημείων
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Ανάλυση ραστεροποίησης: {line_ppi} ppi για γραμμικά σχέδια και κείμενο, {grad_ppi} ppi για ντεγκραντέ και πλέγματα
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 συνδεδεμένη εικόνα εξήχθη ως προεπισκόπηση: το αρχείο της δεν βρέθηκε ή δεν μπορεί να διαβαστεί (συνδέστε την ξανά ή ενημερώστε την)
+@msg	1 slice would lie outside the canvas and was left out	1 τομή θα βρισκόταν έξω από τον καμβά και παραλείφθηκε
+@msg	File.length: the length must be a finite number, 0 or more	File.length: το μήκος πρέπει να είναι πεπερασμένος αριθμός, 0 ή μεγαλύτερος
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Η διατήρηση της επεξεργασίας παραλείφθηκε: ένα αρχείο .ai με τα όρια του έργου θα αντικαθιστούσε τους πίνακες σχεδίασης του εγγράφου κατά το επανάνοιγμα
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Η εκτύπωση ως bitmap προορίζεται για σύνθετη έξοδο: οι διαχωρισμοί εκτυπώνουν το έργο όπως είναι
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	Παραλείφθηκαν εικόνες SVG: υπάρχουν περισσότερες από {MAX_NESTED_SVG_IMAGES} ένθετες εικόνες SVG
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	Παραλείφθηκαν εικόνες SVG: οι ένθετες εικόνες SVG, έγκυρες ή όχι, διαβάζονται το πολύ {MAX_NESTED_SVG_READS} φορές και {_1} MB κειμένου
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	Παραλείφθηκαν εικόνες SVG: μαζί με τα SVG γύρω τους, τα στοιχεία τους είναι ένθετα σε βάθος μεγαλύτερο των {MAX_ELEMENT_DEPTH}
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	Παραλείφθηκαν εικόνες SVGZ: αποσυμπιεσμένες μαζί ξεπερνούν τα {_1} MB
+@msg	`all` must be true	Το `all` πρέπει να είναι true
+@msg	`amount` must be from 0 to 1	Το `amount` πρέπει να είναι από 0 έως 1
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	Το `angle` δεν μπορεί να είναι {angle}: οι γωνίες ±90 και ±270 μοιρών δεν έχουν κλίση
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	Το `angle` πρέπει να είναι από -359 έως 359 μοίρες, όχι {angle}
+@msg	`base` is in no panel	Το `base` δεν βρίσκεται σε κανένα παράθυρο
+@msg	`base` must be a point: [x, y]	Το `base` πρέπει να είναι σημείο: [x, y]
+@msg	`base` must be a point: [x, y], or null	Το `base` πρέπει να είναι σημείο: [x, y], ή null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	Το `constrainPie` χρειάζεται ένα από τα `pieStart` και `pieEnd`, χωρίς `invertPie`
+@msg	`from` must be a graphic style name	Το `from` πρέπει να είναι όνομα στυλ γραφικών
+@msg	`group` must be a color group name, not {v}	Το `group` πρέπει να είναι όνομα ομάδας χρωμάτων, όχι {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	Το `inside` πρέπει να είναι #rrggbb, όνομα δείγματος με απλό χρώμα ή κενό για λευκό, όχι {v}
+@msg	`keepArt` applies only to a new symbol	Το `keepArt` ισχύει μόνο για νέο σύμβολο
+@msg	`lang` must be a string (`en` or `es`)	Το `lang` πρέπει να είναι συμβολοσειρά (`en` ή `es`)
+@msg	`points` must be three [x, y] pairs of numbers	Το `points` πρέπει να αποτελείται από τρία ζεύγη αριθμών [x, y]
+@msg	`showFoldLines` must be true or false	Το `showFoldLines` πρέπει να είναι true ή false
+@msg	`swatch` in `colors` must be a swatch name, not {name}	Το `swatch` στο `colors` πρέπει να είναι όνομα δείγματος, όχι {name}
+@msg	`value` must be a number, not {v}	Το `value` πρέπει να είναι αριθμός, όχι {v}
+@msg	`value` needs `spacing` (steps|distance)	Το `value` χρειάζεται `spacing` (steps|distance)
+@msg	`view` must be one of {_1}	Το `view` πρέπει να είναι ένα από: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	Το `{GROUP_ACTION}` πρέπει να είναι "save", "new" ή "delete", όχι {action}
+@msg	`{GROUP_STORAGE}` must be true or false	Το `{GROUP_STORAGE}` πρέπει να είναι true ή false
+@msg	`{key}` must be a number from {lo} to {hi}	Το `{key}` πρέπει να είναι αριθμός από {lo} έως {hi}
+@msg	`{key}` must be a path	Το `{key}` πρέπει να είναι διαδρομή
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	Το `{key}` πρέπει να είναι ακέραιος αριθμός pixel από {lo} έως {hi}
+@msg	a fixed flatness is not written yet: the output device flattens curves	Η σταθερή επιπεδότητα δεν γράφεται ακόμη: η συσκευή εξόδου ισοπεδώνει τις καμπύλες
+@msg	an object lies past what the cross-reference table holds	Ένα αντικείμενο βρίσκεται πέρα από όσα περιέχει ο πίνακας διασταυρούμενων αναφορών
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	Κείμενο περιοχής σε πλαίσια πολύ κοντά για μια γραμμή της γραμματοσειράς με την οποία εμφανίζεται πήρε ψηλότερα πλαίσια ({taller}): διαφορετικά το κείμενό του δεν θα φαινόταν
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	Κείμενο περιοχής του οποίου οι τελευταίες γραμμές ορίζονται από το αρχείο σε πλαίσια πολύ κοντά γι' αυτές πήρε ψηλότερα πλαίσια ({deeper}): διαφορετικά αυτές οι γραμμές δεν θα φαίνονταν
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	Ο άξονας πρέπει να είναι "horizontal", "vertical" ή γωνία σε μοίρες {range}, όχι `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	Η ομάδα χρωμάτων `{g}` περιέχει δείγματα που δεν είναι χρώματα, και η Αποθήκευση αλλαγών δεν μπορεί να τα διατηρήσει
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	Οι προσαρμοσμένες ομάδες Kinsoku παραλείφθηκαν: οι παράγραφοί τους παίρνουν την ομάδα του στυλ παραγράφου τους
+@msg	direct-select three anchor points, or give `points`	Επιλέξτε απευθείας τρία σημεία αγκύρωσης ή δώστε `points`
+@msg	edits too large	Οι αλλαγές είναι πολύ μεγάλες
+@msg	entities of these types are left out: {_1}	Οντότητες αυτών των τύπων παραλείφθηκαν: {_1}
+@msg	give `all`, or `script` and `path` or one of them	Δώστε `all`, ή `script` και `path`, ή ένα από αυτά
+@msg	give the template's id (see file.templates)	Δώστε το αναγνωριστικό του προτύπου (βλ. file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	Παραλείφθηκαν εικόνες συνδεδεμένες από συνδεδεμένα αρχεία SVG: αφού διαβάστηκαν {MAX_NESTED_SVG_READS} αρχεία SVG ή {_1} MB για τους συνδέσμους τους, τα αρχεία στα οποία οδηγούν δεν διαβάζονται
+@msg	images were left out: together their data URLs decode to more than {_1} MB	Παραλείφθηκαν εικόνες: τα URL δεδομένων τους, όταν αποκωδικοποιηθούν, ξεπερνούν συνολικά τα {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	Οι συχνότητες και οι γωνίες μελανιών δεν γράφονται ακόμη ως raster ημιτόνων: ισχύουν οι οθόνες της συσκευής εξόδου
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	Τα παλιά αρχεία .ai έχουν έναν πίνακα σχεδίασης: κάθε πίνακας αποθηκεύεται σε δικό του αρχείο
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	Η συνδεδεμένη εικόνα '{h}' {why}: ένα υποκατάστατο κρατά τη θέση της μέχρι να συνδεθεί ξανά
+@msg	missing name (the style `from` replaces)	Λείπει το όνομα (αντικαθίσταται από το `from` του στυλ)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	Έχουν συνδεθεί περισσότερα από {MAX_SVG_SCRIPTS} αρχεία JavaScript: διατηρήθηκαν μόνο τα πρώτα {MAX_SVG_SCRIPTS}
+@msg	no category `{id}` ({_1})	Δεν υπάρχει κατηγορία `{id}` ({_1})
+@msg	no circle passes through these points	Κανένας κύκλος δεν περνά από αυτά τα σημεία
+@msg	no symbol named `{name}` in the document it came from	Δεν υπάρχει σύμβολο με όνομα `{name}` στο έγγραφο από το οποίο προέρχεται
+@msg	no template called `{id}` (see file.templates)	Δεν υπάρχει πρότυπο με όνομα `{id}` (βλ. file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	Δεν υπάρχουν πρότυπα στο `{other}` (χρησιμοποιήστε `en` ή `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	Σε μεγάλο καμβά δεν γράφονται στυλ έργου ή στυλ γραφικών: τα αντικείμενα με ζωντανά εφέ γράφονται με τα εφέ γεωμετρίας εφαρμοσμένα στο έργο, όπου δεν μπορούν πλέον να επεξεργαστούν, και τα υπόλοιπα εφέ τους παραλείπονται από τα δεδομένα επεξεργασίας για άλλες εφαρμογές
+@msg	orientation must be page or path	Ο προσανατολισμός πρέπει να είναι page ή path
+@msg	paint-order on {label} ignored: its characters' strokes differ	Το paint-order στο {label} αγνοήθηκε: τα περιγράμματα των χαρακτήρων του διαφέρουν
+@msg	pass `id` or `from`, not both	Δώστε `id` ή `from`, όχι και τα δύο
+@msg	quality must be a whole number from 0 to 100, not {v}	Η ποιότητα πρέπει να είναι ακέραιος αριθμός από 0 έως 100, όχι {v}
+@msg	quality {q}: WebP quality is 0–100	Ποιότητα {q}: η ποιότητα WebP είναι 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	Κλίμακα: δώστε ένα ποσοστό ή το ίδιο πλάτος και ύψος, όσο το scale.linked είναι ενεργό (linked: false τις κλιμακώνει χωριστά)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	Κλίμακα: το πλάτος ({_1}%) και το ύψος ({_2}%) πρέπει να είναι ίσα όσο το scale.linked είναι ενεργό
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	Οι διαχωρισμοί χρωμάτων διαχωρίζονται με προφίλ CMYK: το προφίλ εκτυπωτή RGB παραλείφθηκε
+@msg	some of the page's type has no text object in the layers, so it is left out	Μέρος του κειμένου της σελίδας δεν έχει αντικείμενο κειμένου στα επίπεδα, γι' αυτό παραλείφθηκε
+@msg	tab stops past Pluma's limits were left out	Τα στοπ tabulator πέρα από τα όρια του Pluma παραλείφθηκαν
+@msg	texture too large	Υφή πολύ μεγάλη
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	Το προφίλ CMYK {_1} δεν μπορεί να ενσωματωθεί: τα χρώματα CMYK γράφονται χωρίς ετικέτα
+@msg	the art of hidden layers couldn't be read and was left out	Το περιεχόμενο των κρυφών επιπέδων δεν μπόρεσε να διαβαστεί και παραλείφθηκε
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	Το έγγραφο είναι RGB: οι διαχωρισμοί μετατρέπουν τα χρώματά του σε CMYK με τις ρυθμίσεις χρωμάτων
+@msg	the document the symbol came from is no longer open	Το έγγραφο από το οποίο προέρχεται το σύμβολο δεν είναι πλέον ανοιχτό
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	Τα προφίλ χρωμάτων του εγγράφου δεν μπορούν να χρησιμοποιηθούν ({e}): τα χρώματά του γράφονται στους χώρους εργασίας
+@msg	the document's swatch `{name}` is kept: it is a different color	Το δείγμα `{name}` του εγγράφου διατηρείται: είναι διαφορετικό χρώμα
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	Το προφίλ {label} «{name}» του εγγράφου δεν είναι διαθέσιμο: τα χρώματά του {label} γράφονται στον χώρο εργασίας {label}, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	Ο πίνακας σχεδίασης των δεδομένων επεξεργασίας είναι μεγαλύτερος από τη σελίδα PDF: ο πλήρης πίνακας σχεδίασης προέρχεται από τα δεδομένα επεξεργασίας του
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	Το αρχείο δεν δίνει ισοδύναμο διεργασίας για το μελάνι {name}: εμφανίζεται ως μαύρο
+@msg	the file has an output intent already: the one asked for is left out	Το αρχείο έχει ήδη προορισμό εξόδου: ο ζητούμενος παραλείφθηκε
+@msg	the file's variable data wasn't read: {e}	Τα μεταβλητά δεδομένα του αρχείου δεν διαβάστηκαν: {e}
+@msg	the graphics could not be drawn	Τα γραφικά δεν μπόρεσαν να σχεδιαστούν
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	Τα γραφικά χρειάζονται περισσότερα από {MAX_TEXTURE_PIXELS} pixel υφών: μειώστε το textureSize (τώρα {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	Η εικόνα «{key}» του ανακτημένου εγγράφου δεν μπόρεσε να διαβαστεί: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	Τα επίπεδα δεν μπορούν να διαβαστούν ({e}): το αρχείο τοποθετήθηκε ως συγχωνευμένη εικόνα
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	Το κείμενο της σελίδας δεν ελέγχθηκε έναντι των αντικειμένων κειμένου, επειδή είναι πολύ: μέρος του μπορεί να μην έχει αντικείμενο κειμένου
+@msg	the preview was left out: nothing was rendered for it	Η προεπισκόπηση παραλείφθηκε: δεν αποδόθηκε τίποτα γι' αυτήν
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	Το προφίλ εκτυπωτή μετατρέπει τα χρώματα της εξόδου PDF: το PostScript εκτυπώνει τα χρώματα του εγγράφου
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	Το φύλλο στυλ είναι πολύ μεγάλο για να συγκριθεί με κάθε στοιχείο: οι επιλογείς χαρακτηριστικών ενδέχεται να μην εφαρμόζονται στα συνδεδεμένα αντικείμενα
+@msg	the swatch at place {i} of groupColors is not a colour to keep	Το δείγμα στη θέση {i} του groupColors δεν είναι χρώμα προς διατήρηση
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	Το κείμενο βρίσκεται στα επίπεδα με τη σειρά που το ζωγραφίζει η σελίδα, οπότε ένα αντικείμενο κειμένου μπορεί να βρίσκεται σε άλλη ομάδα από ό,τι πριν
+@msg	the texture's opacity could not be drawn	Η αδιαφάνεια της υφής δεν μπόρεσε να σχεδιαστεί
+@msg	the thumbnail was left out: {e}	Η μικρογραφία παραλείφθηκε: {e}
+@msg	the {_1} layout has no art	Η διάταξη {_1} δεν έχει γραφικά
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	Τα χρώματα {label} μετατράπηκαν από το προφίλ «{tag}» με το οποίο είναι σημασμένο το αρχείο στον χώρο εργασίας «{working}»
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	Το προφίλ {label} «{tag}» με το οποίο είναι σημασμένο το αρχείο δεν είναι διαθέσιμο, γι' αυτό τα χρώματά του δεν μετατράπηκαν
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	Το προφίλ {label} «{tag}» με το οποίο είναι σημασμένο το αρχείο δεν χρησιμοποιήθηκε: η πολιτική {label} των Ρυθμίσεων χρωμάτων είναι {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	Δεν υπάρχει μελάνι με όνομα {_1} για εκτύπωση (μελάνια: {inks})
+@msg	three points are needed	Χρειάζονται τρία σημεία
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	Η διαφάνεια ισοπεδώνεται σε αδιαφανή γραφικά και εικόνες (το EPS δεν έχει): δείτε την προεπιλογή ισοπέδωσης
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	Η διαφάνεια ισοπεδώνεται σε αδιαφανή γραφικά και εικόνες (το PostScript δεν έχει): δείτε το flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	Το κείμενο σε περίβλημα εισάγεται ως σχεδιασμένο γραφικό του περιβλήματος, όχι ως επεξεργάσιμο κείμενο
+@msg	unknown parameter `{key}`; the command takes: {_1}	Άγνωστη παράμετρος `{key}`· η εντολή δέχεται: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	Τα κρυφά επίπεδα έχουν γραφικά που δεν μπορούν να διαβαστούν ({_1}), τα οποία παραλείφθηκαν από αυτά
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	Τα επίπεδα του αρχείου δεν διαβάστηκαν ({why}): εισάγεται ως η σελίδα του, σε ένα επίπεδο
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	Τα επίπεδα του αρχείου δεν διαβάστηκαν ({why}): εισάγεται ως η σελίδα του, σε επίπεδο πάνω από τα επίπεδά του, που εισάγονται κενά
+@msg	{_1} files have no links: the objects' URLs aren't clickable	Τα αρχεία {_1} δεν έχουν συνδέσμους: τα URL των αντικειμένων δεν είναι επιλέξιμα
+@msg	{_1} print as process inks already: only spot inks convert to process	Τα {_1} εκτυπώνονται ήδη με χρώματα διεργασίας: μετατρέπονται μόνο τα πλακάτα μελάνια
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	Τα {as_outlines} αντικείμενα κειμένου της σελίδας είναι περιγράμματα στα επίπεδα, όπως τα κρατούν τα δεδομένα επεξεργασίας του αρχείου
+@msg	{e}; its editing data couldn't be read either ({why})	{e}· ούτε τα δεδομένα επεξεργασίας του διαβάστηκαν ({why})
+@msg	{label} in a clip path ignored	Το {label} σε διαδρομή αποκοπής αγνοήθηκε
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: ροή κειμένου (flowRoot) με περιοχή πολύ μεγάλη για τοποθέτηση παραλείφθηκε
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: ροή κειμένου (flowRoot) χωρίς ορθογώνια περιοχή παραλείφθηκε
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: εισήχθη ως αντικείμενα κειμένου σημείου σε ομάδα ({_1}), επειδή ένα αντικείμενο δεν μπορεί να δώσει σε κάθε χαρακτήρα τη δική του συντεταγμένη x
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: το lengthAdjust="spacingAndGlyphs" σε κάθετο κείμενο αραιώνει αντί γι' αυτό τους χαρακτήρες
+@msg	{label}: textPath has no usable path; imported as point type	{label}: το textPath δεν έχει χρήσιμη διαδρομή· εισήχθη ως κείμενο σημείου
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	Αποκοπές ({n}) δεν μπόρεσαν να εφαρμοστούν, επειδή το αρχείο τις ορίζει αλλιώς: ό,τι σχεδιάζεται μετά από αυτές μπορεί να φαίνεται περισσότερο ή λιγότερο από το αρχείο
+@msg	images or pattern brushes that couldn't be read were left out ({n})	Παραλείφθηκαν {n} εικόνες ή βούρτσες μοτίβου που δεν μπόρεσαν να διαβαστούν
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Παραλείφθηκαν {n} εντολές τύπων που το Pluma δεν διαβάζει
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	Οι συνδεδεμένες εικόνες ({n}) εξήχθησαν ως προεπισκοπήσεις: τα αρχεία τους δεν βρέθηκαν ή δεν μπορούν να διαβαστούν (συνδέστε τα ξανά ή ενημερώστε τα)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} λειτουργίες ραστεροποίησης πέρα από απλή αντιγραφή (μάσκες, αντιστροφές) σχεδιάστηκαν ως απλή αντιγραφή ή παραλείφθηκαν
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Παραλείφθηκαν {n} εγγραφές τύπων που το Pluma δεν διαβάζει
+@msg	{n} slices would lie outside the canvas and were left out	{n} τομές θα βρίσκονταν έξω από τον καμβά και παραλείφθηκαν
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	Τα αντικείμενα κειμένου ({short}) κρατούν τον τύπο τους όπως τον σχεδιάζει η σελίδα, χωρίς τους χαρακτήρες που η σελίδα έχει μόνο ως περιγράμματα
+@msg	{what} has no area and was left out	Παραλείφθηκε, επειδή {what} δεν έχει εμβαδόν
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} με ξάκρισμα και σημάδια δεν χωρά στην εκτυπώσιμη περιοχή: εκτυπώνεται ένα αντίγραφο ανά φύλλο
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} με ξάκρισμα και σημάδια υπερβαίνει την εκτυπώσιμη περιοχή: μέρος του δεν εκτυπώνεται
