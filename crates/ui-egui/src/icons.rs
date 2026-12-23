@@ -280,6 +280,11 @@ pub fn ndl_name(name: &str) -> Option<&'static str> {
     NAMES.binary_search_by(|(n, _)| (*n).cmp(name)).ok().and_then(|i| NAMES.get(i)).map(|(_, ndl)| *ndl)
 }
 
+/// The NDL icon behind `name` when it is painted with its suite drawing.
+fn suite_icon(name: &str) -> Option<&'static ndl::Icon> {
+    ndl_name(name).filter(|n| !GLYPH.contains(&name) && ndl::suite::get(n).is_some()).and_then(ndl::get)
+}
+
 /// A standalone SVG of `icon` in NDL's bold style. `solid` fills its outline.
 fn svg(icon: &ndl::Icon, solid: bool) -> String {
     let mut body = String::new();
@@ -416,8 +421,20 @@ pub fn source(name: &str) -> ImageSource<'static> {
     table().source(name)
 }
 
-/// Paint icon `name` into `rect` tinted with `tint`.
+/// Icons that keep their glyph: Direct Selection's arrow is hollow next to Selection's solid one.
+const GLYPH: &[&str] = &["dc-direct"];
+
+/// Paint icon `name` into `rect` tinted with `tint`: Nodalia's own suite drawing, with one piece in
+/// the accent colour, or the NDL glyph for the marks that have no drawing (arrows, alignment…).
 pub fn paint(ui: &Ui, name: &str, rect: Rect, tint: Color32) {
+    if let Some(icon) = suite_icon(name) {
+        let square = Rect::from_center_size(rect.center(), Vec2::splat(rect.width().min(rect.height())));
+        let t = crate::theme::Tokens::get(ui.ctx());
+        let accent = if tint == t.text_disabled { tint } else { t.accent };
+        if ndl::suite::paint_tool(ui.painter(), square, icon, tint, accent) {
+            return;
+        }
+    }
     egui::Image::new(source(name)).tint(tint).fit_to_exact_size(rect.size()).paint_at(ui, rect);
 }
 
@@ -459,6 +476,14 @@ mod tests {
         assert_eq!(ndl_name("dc-selection"), ndl_name("dc-direct"));
         assert!(svg_of("dc-selection").contains("<path fill=\"white\""));
         assert!(!svg_of("dc-direct").contains("fill=\"white\""));
+    }
+
+    /// Every tool of the toolbar is painted with its suite drawing; Direct Selection keeps the hollow
+    /// arrow that tells it from Selection.
+    #[test]
+    fn every_tool_has_a_suite_drawing() {
+        let without: Vec<_> = pluma_tools::catalog::all_tools().filter(|t| suite_icon(tool_icon(t.icon)).is_none()).map(|t| t.id).collect();
+        assert_eq!(without, ["directSelection"]);
     }
 
     /// Appearance (effects) and Pathfinder both lived in the icon column with the same motif
