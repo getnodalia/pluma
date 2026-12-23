@@ -729,37 +729,23 @@ impl Mapper {
     /// The document: what was drawn on one layer, clipped art in clipping groups.
     fn finish(mut self, kind: Kind, lost: Lost) -> Imported {
         self.flush();
-        let s = |n: u32| if n == 1 { "" } else { "s" };
-        let was = |n: u32| if n == 1 { "was" } else { "were" };
         let n = lost.skipped;
         if n > 0 {
-            self.warnings.push(format!("{n} record{} of kinds Pluma doesn't read {} skipped", s(n), was(n)));
+            self.warnings.push(format!("records of kinds Pluma doesn't read were skipped ({n})"));
         }
         let n = lost.images;
         if n > 0 {
-            self.warnings.push(format!(
-                "{n} image{} or pattern brush{} that couldn't be read {} left out",
-                s(n),
-                if n == 1 { "" } else { "es" },
-                was(n)
-            ));
+            self.warnings.push(format!("images or pattern brushes that couldn't be read were left out ({n})"));
         }
         let n = lost.clips;
         if n > 0 {
             self.warnings.push(format!(
-                "{n} clip{} couldn't be applied as the file sets {}: what is drawn after {} may show more or less than the file does",
-                s(n),
-                if n == 1 { "it" } else { "them" },
-                if n == 1 { "it" } else { "them" }
+                "clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})"
             ));
         }
         let n = lost.rops;
         if n > 0 {
-            self.warnings.push(format!(
-                "{n} raster operation{} other than a plain copy (masks, inversions) {} drawn as a plain copy or left out",
-                s(n),
-                was(n)
-            ));
+            self.warnings.push(format!("raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})"));
         }
         let out = std::mem::take(&mut self.out);
         let children = nest(&mut self.doc, out);

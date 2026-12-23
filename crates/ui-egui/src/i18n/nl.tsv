@@ -10239,3 +10239,449 @@ breakText	Glyphs	Glyphs
 	Start from a template	Begin met een sjabloon
 	Browse all templates	Alle sjablonen bekijken
 	Choose a template first.	Kies eerst een sjabloon.
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	Cirkel door punten
+	Convert Units	Eenheden converteren
+	List Script File Permissions	Machtigingen voor scriptbestanden weergeven
+	Revoke Script File Permissions	Machtigingen voor scriptbestanden intrekken
+	Selection Size in Units	Selectiegrootte in eenheden
+	Three Point Arc	Boog door drie punten
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	Rasterresolutie: {line_ppi} ppi voor lijntekeningen en tekst, {grad_ppi} ppi voor verlopen en meshes
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 gekoppelde afbeelding wordt uitgevoerd als voorbeeld: het bestand is niet te vinden of niet te lezen (opnieuw koppelen of bijwerken)
+@msg	1 slice would lie outside the canvas and was left out	1 slice zou buiten het canvas vallen en is weggelaten
+@msg	File.length: the length must be a finite number, 0 or more	File.length: de lengte moet een eindig getal zijn, 0 of hoger
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	Bewerkbaar behouden is weggelaten: een .ai-bestand van de grenzen van de illustratie zou bij het opnieuw openen de tekenborden van het document vervangen
+@msg	Print as Bitmap is for composite output: separations print the art as it is	Afdrukken als bitmap geldt voor samengestelde uitvoer: scheidingen drukken de illustratie af zoals hij is
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG-afbeeldingen zijn weggelaten: meer dan {MAX_NESTED_SVG_IMAGES} geneste SVG-afbeeldingen
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG-afbeeldingen zijn weggelaten: geneste SVG-afbeeldingen, geldig of niet, worden hooguit {MAX_NESTED_SVG_READS} keer gelezen en voor {_1} MB tekst
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG-afbeeldingen zijn weggelaten: met de SVG's eromheen zijn hun elementen meer dan {MAX_ELEMENT_DEPTH} niveaus diep genest
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ-afbeeldingen zijn weggelaten: samen worden ze uitgepakt tot meer dan {_1} MB
+@msg	`all` must be true	`all` moet true zijn
+@msg	`amount` must be from 0 to 1	`amount` moet tussen 0 en 1 liggen
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` kan niet {angle} zijn: ±90 en ±270 graden hebben geen schuine stand
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` moet tussen -359 en 359 graden liggen, niet {angle}
+@msg	`base` is in no panel	`base` staat in geen enkel paneel
+@msg	`base` must be a point: [x, y]	`base` moet een punt zijn: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` moet een punt zijn: [x, y], of null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` heeft een van `pieStart` en `pieEnd` nodig, zonder `invertPie`
+@msg	`from` must be a graphic style name	`from` moet de naam van een grafische stijl zijn
+@msg	`group` must be a color group name, not {v}	`group` moet de naam van een kleurengroep zijn, niet {v}
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` moet #rrggbb zijn, de naam van een staal met een egale kleur, of leeg voor wit, niet {v}
+@msg	`keepArt` applies only to a new symbol	`keepArt` geldt alleen voor een nieuw symbool
+@msg	`lang` must be a string (`en` or `es`)	`lang` moet een tekenreeks zijn (`en` of `es`)
+@msg	`points` must be three [x, y] pairs of numbers	`points` moet drie paren [x, y] met getallen zijn
+@msg	`showFoldLines` must be true or false	`showFoldLines` moet true of false zijn
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`swatch` in `colors` moet een stalennaam zijn, niet {name}
+@msg	`value` must be a number, not {v}	`value` moet een getal zijn, niet {v}
+@msg	`value` needs `spacing` (steps|distance)	`value` heeft `spacing` nodig (steps|distance)
+@msg	`view` must be one of {_1}	`view` moet een van deze zijn: {_1}
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` moet "save", "new" of "delete" zijn, niet {action}
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` moet true of false zijn
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` moet een getal van {lo} tot {hi} zijn
+@msg	`{key}` must be a path	`{key}` moet een pad zijn
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` moet een geheel aantal pixels van {lo} tot {hi} zijn
+@msg	a fixed flatness is not written yet: the output device flattens curves	een vaste vlakheid wordt nog niet geschreven: het uitvoerapparaat maakt curven vlak
+@msg	an object lies past what the cross-reference table holds	een object ligt voorbij wat de kruisverwijzingstabel bevat
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	tekstvakken in kaders die te laag zijn voor een regel van het lettertype waarin ze worden getoond, kregen hogere kaders ({taller}): anders zou hun tekst niet zichtbaar zijn
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	tekstvakken waarvan het bestand de laatste regels in te lage kaders zet, kregen diepere kaders ({deeper}): anders zouden die regels niet zichtbaar zijn
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	axis moet "horizontal", "vertical" of een hoek in graden {range} zijn, niet `{given}`
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	kleurengroep `{g}` bevat stalen die geen kleuren zijn, wat Wijzigingen opslaan niet kan behouden
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	aangepaste Kinsoku-sets zijn weggelaten: hun alinea's gebruiken de set van hun alineastijl
+@msg	direct-select three anchor points, or give `points`	selecteer direct drie ankerpunten, of geef `points` op
+@msg	edits too large	bewerkingen te groot
+@msg	entities of these types are left out: {_1}	entiteiten van deze typen zijn weggelaten: {_1}
+@msg	give `all`, or `script` and `path` or one of them	geef `all` op, of `script` en `path`, of een van beide
+@msg	give the template's id (see file.templates)	geef de id van de sjabloon op (zie file.templates)
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	afbeeldingen die vanuit gekoppelde SVG-bestanden zijn gekoppeld, zijn weggelaten: nadat {MAX_NESTED_SVG_READS} SVG-bestanden of {_1} MB voor hun koppelingen zijn gelezen, worden de bestanden waarnaar ze verwijzen niet meer gelezen
+@msg	images were left out: together their data URLs decode to more than {_1} MB	afbeeldingen zijn weggelaten: samen decoderen hun data-URL's tot meer dan {_1} MB
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	inktfrequenties en -hoeken worden nog niet als rasterlijnen geschreven: die van het uitvoerapparaat gelden
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	oudere .ai-bestanden hebben één tekenbord: elk tekenbord wordt in een eigen bestand opgeslagen
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	gekoppelde afbeelding '{h}' {why}: een tijdelijke aanduiding houdt haar plaats tot ze opnieuw is gekoppeld
+@msg	missing name (the style `from` replaces)	naam ontbreekt (de stijl `from` vervangt hem)
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	er zijn meer dan {MAX_SVG_SCRIPTS} JavaScript-bestanden gekoppeld: alleen de eerste {MAX_SVG_SCRIPTS} zijn behouden
+@msg	no category `{id}` ({_1})	geen categorie `{id}` ({_1})
+@msg	no circle passes through these points	geen cirkel gaat door deze punten
+@msg	no symbol named `{name}` in the document it came from	geen symbool genaamd `{name}` in het brondocument
+@msg	no template called `{id}` (see file.templates)	geen sjabloon genaamd `{id}` (zie file.templates)
+@msg	no templates in `{other}` (use `en` or `es`)	geen sjablonen in `{other}` (gebruik `en` of `es`)
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	op een groot canvas worden geen kunststijlen of grafische stijlen geschreven: objecten met live-effecten worden geschreven met hun geometrische effecten toegepast op de illustratie, waar ze niet meer bewerkbaar zijn, en hun overige effecten zijn weggelaten uit de bewerkingsgegevens voor andere apps
+@msg	orientation must be page or path	oriëntatie moet page of path zijn
+@msg	paint-order on {label} ignored: its characters' strokes differ	paint-order op {label} genegeerd: de lijnen van de tekens verschillen
+@msg	pass `id` or `from`, not both	geef `id` of `from` op, niet beide
+@msg	quality must be a whole number from 0 to 100, not {v}	kwaliteit moet een geheel getal van 0 tot 100 zijn, niet {v}
+@msg	quality {q}: WebP quality is 0–100	kwaliteit {q}: WebP-kwaliteit is 0–100
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	schaal: geef één percentage op, of dezelfde breedte en hoogte zolang scale.linked aan staat (linked: false schaalt ze apart)
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	schaal: breedte ({_1}%) en hoogte ({_2}%) moeten gelijk zijn zolang scale.linked aan staat
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	scheidingen scheiden met een CMYK-profiel: het RGB-printerprofiel is weggelaten
+@msg	some of the page's type has no text object in the layers, so it is left out	een deel van de tekst op de pagina heeft geen tekstobject in de lagen en is daarom weggelaten
+@msg	tab stops past Pluma's limits were left out	tabs buiten de grenzen van Pluma zijn weggelaten
+@msg	texture too large	textuur te groot
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	het CMYK-profiel {_1} kan niet worden ingesloten: CMYK-kleuren worden zonder label geschreven
+@msg	the art of hidden layers couldn't be read and was left out	de illustratie van verborgen lagen kon niet worden gelezen en is weggelaten
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	het document is RGB: scheidingen converteren zijn kleuren naar CMYK met de kleurinstellingen
+@msg	the document the symbol came from is no longer open	het document waaruit het symbool komt, is niet meer open
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	de kleurprofielen van het document kunnen niet worden gebruikt ({e}): zijn kleuren worden in de werkruimten geschreven
+@msg	the document's swatch `{name}` is kept: it is a different color	het staal `{name}` van het document blijft behouden: het is een andere kleur
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	het {label}-profiel “{name}” van het document is niet beschikbaar: zijn {label}-kleuren worden in de {label}-werkruimte geschreven, {space}
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	het tekenbord van de bewerkingsgegevens is groter dan de pdf-pagina: het volledige tekenbord komt uit de bewerkingsgegevens
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	het bestand geeft geen procesequivalent voor de inkt {name}: die wordt als zwart weergegeven
+@msg	the file has an output intent already: the one asked for is left out	het bestand heeft al een uitvoerintentie: de gevraagde is weggelaten
+@msg	the file's variable data wasn't read: {e}	de variabele gegevens van het bestand zijn niet gelezen: {e}
+@msg	the graphics could not be drawn	de afbeeldingen konden niet worden getekend
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	de afbeeldingen hebben meer dan {MAX_TEXTURE_PIXELS} pixels aan texturen nodig: verlaag textureSize (nu {size})
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	de afbeelding “{key}” van het herstelde document kon niet worden gelezen: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	de lagen kunnen niet worden gelezen ({e}): het bestand is geplaatst als zijn samengevoegde afbeelding
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	de tekst van de pagina is niet met de tekstobjecten vergeleken omdat er te veel van is: een deel heeft mogelijk geen tekstobject
+@msg	the preview was left out: nothing was rendered for it	het voorbeeld is weggelaten: er is niets voor gerenderd
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	het printerprofiel converteert de kleuren van pdf-uitvoer: PostScript drukt de kleuren van het document af
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	het stijlblad is te groot om met elk element te vergelijken: attribuutselectors gelden mogelijk niet voor gekoppelde objecten
+@msg	the swatch at place {i} of groupColors is not a colour to keep	het staal op plaats {i} van groupColors is geen kleur om te behouden
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	de tekst staat op de lagen in de volgorde waarin de pagina hem tekent, dus een tekstobject kan in een andere groep staan dan voorheen
+@msg	the texture's opacity could not be drawn	de dekking van de textuur kon niet worden getekend
+@msg	the thumbnail was left out: {e}	de miniatuur is weggelaten: {e}
+@msg	the {_1} layout has no art	de {_1}-indeling heeft geen illustratie
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	de {label}-kleuren zijn geconverteerd van het profiel “{tag}” waarmee het bestand is getagd naar de werkruimte “{working}”
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	het {label}-profiel “{tag}” waarmee het bestand is getagd, is niet beschikbaar, dus zijn kleuren zijn niet geconverteerd
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	het {label}-profiel “{tag}” waarmee het bestand is getagd, is niet gebruikt: het {label}-beleid van Kleurinstellingen is {_1}
+@msg	there is no ink named {_1} to print (inks: {inks})	er is geen inkt genaamd {_1} om af te drukken (inkten: {inks})
+@msg	three points are needed	er zijn drie punten nodig
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	transparantie wordt samengevoegd tot ondoorzichtige illustraties en afbeeldingen (EPS kent dat niet): zie de voorinstelling van de vlakker
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	transparantie wordt samengevoegd tot ondoorzichtige illustraties en afbeeldingen (PostScript kent dat niet): zie flattenerPreset
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	tekst in een omvorming komt binnen als de getekende illustratie van de omvorming, niet als bewerkbare tekst
+@msg	unknown parameter `{key}`; the command takes: {_1}	onbekende parameter `{key}`; het commando accepteert: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	verborgen lagen hebben illustraties die dit niet kan lezen ({_1}), die eruit zijn weggelaten
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	de lagen van het bestand zijn niet gelezen ({why}): het komt binnen als zijn pagina, in één laag
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	de lagen van het bestand zijn niet gelezen ({why}): het komt binnen als zijn pagina, op een laag boven zijn lagen, die leeg binnenkomen
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} bestanden hebben geen koppelingen: de URL's van de objecten zijn niet klikbaar
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} worden al als procesinkten afgedrukt: alleen spotinkten worden naar proces geconverteerd
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	{as_outlines} tekstobjecten van de pagina zijn omlijningen op de lagen, zoals de bewerkingsgegevens van het bestand ze bewaren
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; de bewerkingsgegevens konden ook niet worden gelezen ({why})
+@msg	{label} in a clip path ignored	{label} in een knipvorm genegeerd
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: lopende tekst (flowRoot) met een gebied dat te groot is om te plaatsen, is weggelaten
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: lopende tekst (flowRoot) zonder rechthoekig gebied is weggelaten
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: geïmporteerd als {_1} puntteksten in een groep, omdat één object niet elk teken op zijn eigen x kan zetten
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: lengthAdjust="spacingAndGlyphs" bij verticale tekst spatieert de tekens in plaats daarvan
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath heeft geen bruikbaar pad; geïmporteerd als punttekst
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	knipvormen konden niet worden toegepast zoals het bestand ze instelt: wat erna wordt getekend, kan meer of minder tonen dan het bestand ({n})
+@msg	images or pattern brushes that couldn't be read were left out ({n})	{n} afbeelding(en) of patroonpenseel(en) die niet konden worden gelezen, zijn weggelaten
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	{n} instructie(s) van typen die Pluma niet leest, zijn overgeslagen
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} gekoppelde afbeeldingen worden uitgevoerd als hun voorbeelden: hun bestanden zijn niet te vinden of niet te lezen (opnieuw koppelen of bijwerken)
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	{n} rasterbewerking(en) anders dan een gewone kopie (maskers, inverteringen) zijn als gewone kopie getekend of weggelaten
+@msg	records of kinds Pluma doesn't read were skipped ({n})	{n} record(s) van typen die Pluma niet leest, zijn overgeslagen
+@msg	{n} slices would lie outside the canvas and were left out	{n} slices zouden buiten het canvas vallen en zijn weggelaten
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} tekstobjecten houden hun tekst zoals de pagina die tekent, zonder de tekens die de pagina alleen als omlijningen heeft
+@msg	{what} has no area and was left out	{what} heeft geen oppervlak en is weggelaten
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} met zijn afrulling en snijmerken past niet in het bedrukbare gebied: er wordt één exemplaar per vel afgedrukt
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} met zijn afrulling en snijmerken is groter dan het bedrukbare gebied: een deel wordt niet afgedrukt
+	Emboss	Reliëf
+	Thin	Dun
+	 on the canvas to create one	 op het canvas om er een te maken
+	Font Size:	Lettergrootte:
+	Right-click an item to move it into this group.	Klik met de rechtermuisknop op een item om het naar deze groep te verplaatsen.
+	Join Our Discord	Word lid van onze Discord
+	New Layer	Nieuwe laag
+	Nodalia Website	Nodalia-website
+	Add as Single Graphic	Toevoegen als enkele grafiek
+	Expand as Wireframes	Uitvouwen als draadmodel
+	Add art with Add as Single Graphic, or drop art here.	Voeg kunst toe met 'Toevoegen als enkele grafiek' of sleep kunst hiernaartoe.
+	Face	Vlak
+	Line Gap	Regelafstand
+	Manage Profiles	Profielen beheren
+	Mapped graphics	Toegewezen afbeeldingen
+	Materials	Materialen
+	NEW DOCUMENT PROFILES	NIEUWE DOCUMENTPROFIELEN
+	Pick a graphic above to map it onto the object.	Kies hierboven een grafiek om die op het object toe te wijzen.
+	Remove Graphic	Grafiek verwijderen
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Vervang de geselecteerde 3D-objecten door de randen van hun vlakken, als lijnpaden.
+	Select a 3D object to map the graphic onto it.	Selecteer een 3D-object om de grafiek erop toe te wijzen.
+	The selected objects have different graphics.	De geselecteerde objecten hebben verschillende grafieken.
+	Word Gap	Woordafstand
+	Drop Script Engine	Scriptengine verwijderen
+	Edit Paragraph Style	Alineastijl bewerken
+	Edit Profile	Profiel bewerken
+	List Script Engines	Scriptengines weergeven
+	Map Graphic	Grafiek toewijzen
+	Move Object on Path	Object op pad verplaatsen
+	New Document Profiles	Nieuwe documentprofielen
+	Reset Profile	Profiel opnieuw instellen
+	Select Object on Path	Object op pad selecteren
+	Weather Icons	Weerpictogrammen
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` moet een object zijn met asnamen en waarden, zoals {{"wght": 650}}
+@msg	`items` is a list of {{kind, item}}	`items` is een lijst van {{kind, item}}
+@msg	`items` must be a list of {{id, points}}	`items` moet een lijst van {{id, points}} zijn
+@msg	`items` must be an array of {{id, anchors}}	`items` moet een array van {{id, anchors}} zijn
+@msg	angle and roundness must be finite	hoek en afronding moeten eindig zijn
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout moet {{layout?, columns?, spacing?, rightToLeft?}} zijn
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	kolom {column}: `{cell}` is een `%`-kolom van grafiekgegevensbestanden, die niet worden gelezen
+@msg	composer must be "singleLine" or "everyLine"	composer moet "singleLine" of "everyLine" zijn
+@msg	each format is an object {{format, scale?, suffix?}}	elk formaat is een object {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	elk van `fonts` is {{family, style?}}; 1 tot 1000 ervan
+@msg	each of `items` is {{kind, item}}	elk van `items` is {{kind, item}}
+@msg	files must be {{name, dataBase64}}	files moet {{name, dataBase64}} zijn
+@msg	give `matches`: [{{kind, name, target}}]	geef `matches`: [{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	geef de in te stellen instellingen, bijv. {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	geef {{key, value}} of {{values}}
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	`map` ontbreekt (rijen [{{from, to}}] of {{current: new}})
+@msg	quotes must be {{double?, single?}}	quotes moet {{double?, single?}} zijn
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text moet {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}} zijn
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: geef {{path}} of {{name, dataBase64}} van een afbeeldingsbestand, of een textuur zoals effect.list die geeft
+@msg	`style` must be "pencil" or "brush", not {v}	`style` moet "pencil" of "brush" zijn, niet {v}
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` wordt apart uitgevoerd, niet als batchstap
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	Knockoutgroepen met te veel overlappende transparante elementen worden geschreven als PDF-knockoutgroepen: hun transparante elementen knocken volledig uit wat ze bedekken
+@msg	no pattern `{pat}`	geen patroon `{pat}`
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: er is niets verwijderd
+@msg	the plug-in store can't be locked	de plug-inopslag kan niet worden vergrendeld
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: er is niets geïnstalleerd
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} moet true of false zijn, niet {v}
+	Automatic Plane Positioning	Automatische vlakpositionering
+	Glow	Gloed
+	Hard Shadow	Harde schaduw
+	Heavy Blur	Zware vervaging
+	Rough Edges	Ruwe randen
+	Soft Blur	Zachte vervaging
+	Soft Shadow	Zachte schaduw
+	Thicken	Verdikken
+	Anchor Point of Perspective Artwork	Ankerpunt van perspectiefillustratie
+	Intersection of Gridlines	Snijpunt van rasterlijnen
+@msg	`artboard` must be a whole number	`artboard` moet een geheel getal zijn
+@msg	`artboard` must be an artboard's index	`artboard` moet de index van een tekengebied zijn
+@msg	`artboards` must contain whole numbers	`artboards` moet gehele getallen bevatten
+@msg	`glyphForm` must be one of {_1}	`glyphForm` moet een van {_1} zijn
+@msg	`index` must be the index of an applied SVG filter	`index` moet de index van een toegepast SVG-filter zijn
+@msg	`{key}` must be a list of artboard indices	`{key}` moet een lijst met tekengebiedindexen zijn
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` moet een niet-lege lijst met tekengebiedindexen zijn
+@msg	`{key}` must be from 0 to {max} pt	`{key}` moet van 0 tot {max} pt zijn
+@msg	`{key}` must contain whole numbers	`{key}` moet gehele getallen bevatten
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` is geen exportinstelling: {_1}, openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	een document bevat maximaal {_1} SVG-filters, en het toepassen van een standaardfilter voegt er een toe
+@msg	a new document has no artboard	een nieuw document heeft geen tekengebied
+@msg	can't open `{_1}`: not a PDF	`{_1}` kan niet worden geopend: geen PDF
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages kan niet worden gebruikt met textAs: outlines: gekoppelde pagina's tonen het eigen type van het bestand
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages kan geen bestand met wachtwoord openen: gekoppelde pagina's worden zonder wachtwoord opnieuw gelezen
+@msg	linkPages must be true or false	linkPages moet true of false zijn
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages heeft het bestandspad nodig: gekoppelde pagina's worden daaruit gelezen
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` is groter dan {_1} MB
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` is geen PDF of PDF-compatibel .ai-bestand
+@msg	no selected object fits on the sheet	geen geselecteerd object past op het vel
+@msg	select at most {MAX_SHAPES} objects to nest	selecteer maximaal {MAX_SHAPES} objecten om te nesten
+@msg	sort `{x}`: name, kind, status or size	sorteer `{x}`: naam, soort, status of grootte
+@msg	the margin leaves no room on the sheet	de marge laat geen ruimte op het vel
+@msg	the selection has nothing to nest	de selectie heeft niets om te nesten
+@msg	the {_1} file holds no records	het bestand {_1} bevat geen records
+@msg	the {_1} header is damaged	de koptekst van {_1} is beschadigd
+@msg	there is no artboard for the sheet	er is geen tekengebied voor het vel
+@msg	there is no artboard {i}	er is geen tekengebied {i}
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} is een standaard-SVG-filter en het document bevat geen kopie om te verwijderen
+@msg	`{key}` must be a number from 0 to 1	`{key}` moet een getal van 0 tot 1 zijn
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	gegevensset `{name}` bevat een grafiekwaarde voor `{var}` met {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	gegevensset `{name}` bevat een grafiekwaarde voor `{var}` zonder rijen of reeksen
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	gegevensset `{name}` bevat een afbeeldingswaarde voor `{var}` die geen absoluut bestandspad is
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	gegevensset `{set}` bevat een grafiekwaarde voor `{var}` die langer is dan {MAX_GRAPH_CSV} bytes
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	gegevensset `{set}` bevat een grafiekwaarde voor `{var}` met {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	gegevensset `{set}` bevat een waarde voor `{_1}` die geen {what} is
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	gegevensset `{set}` bevat een waarde voor `{var}` die geen `data`-element van een grafiek is
+@msg	match applies only with scope {scopes}	match geldt alleen met bereik {scopes}
+@msg	match must be a paint as the document stores it	match moet een verf zijn zoals het document die opslaat
+@msg	scope applies to a click: leave out points	bereik geldt voor een klik: laat punten weg
+@msg	scope must be "one", "connected" or "samePaint"	bereik moet "one", "connected" of "samePaint" zijn
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	variabele `{_1}` begint of eindigt met witruimte of bevat een besturingsteken, wat een variabelebibliotheek niet kan bevatten
+	Set Panel View	Paneelweergave instellen
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` is swatches, graphicStyles of symbols
+@msg	`showImportOptions` must be true or false	`showImportOptions` moet true of false zijn
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` is een getal tot 1 (onder 0: vóór het begin van een open pad)
+@msg	the character at byte {start} is not drawn: it falls before its path's start	het teken op byte {start} wordt niet getekend: het valt vóór het begin van het pad
+@msg	unknown `by` "{name}": expected one of {_1}	onbekende `by` "{name}": verwacht een van {_1}
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} is een van {ERASER_MODES}, niet `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} is een van {ERASER_MODES}, niet {other}
+@msg	{var_key} must be 0 or more	{var_key} moet 0 of meer zijn
+@msg	{var_key} must be at most {most}	{var_key} moet ten hoogste {most} zijn
+	Neon & Glow	Neon & gloed
+	Show Hidden Panels at Edge	Verborgen deelvensters aan de rand tonen
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` moet een paar [subpath, anchor] zijn
+@msg	`anchor` needs `id`, the path the point is on	`anchor` heeft `id` nodig, het pad waarop het punt ligt
+@msg	`side` must be left, right or null	`side` moet left, right of null zijn
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} is een besturingsteken of voorbij U+FFFF
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: een tekenset bevat maximaal {CUSTOM_CHARS_MAX} tekens
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` is geen code van U+0000 tot U+FFFF
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: een tekenset bevat maximaal {CUSTOM_CHARS_MAX} tekens
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters moeten een tekenreeks zijn
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: elke tekenset moet {{name, characters, font…}} zijn
+@msg	`{font}`: each character set needs a name	`{font}`: elke tekenset heeft een naam nodig
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: onbekende sleutel `{k}` in een tekenset
+@msg	`{name}` can't name a character set	`{name}` kan geen tekenset benoemen
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} is een besturingsteken of voorbij U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} staat twee keer vermeld
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: een tekenset bevat maximaal {CUSTOM_CHARS_MAX} tekens
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: een samengesteld lettertype bevat maximaal {CUSTOM_SETS_MAX} tekensets
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom moet een lijst met tekensets zijn
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` kan geen tekenset benoemen (1 tot {COMPOSITE_NAME_MAX} tekens, geen besturingstekens)
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	een samengesteld lettertype bevat maximaal {CUSTOM_SETS_MAX} tekensets
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	anker [{_1}, {_2}] van object {id} is geen geselecteerd ankerpunt
+@msg	give `anchor` or `guide`, not both	geef `anchor` of `guide`, niet beide
+@msg	missing `newName` or `kind`	`newName` of `kind` ontbreekt
+@msg	no character set	geen tekenset
+@msg	no panels are docked on the {_1} side	er zijn geen deelvensters aan de {_1}-zijde gedockt
+@msg	select another anchor point to align to the key anchor	selecteer een ander ankerpunt om uit te lijnen op het sleutelanker
+@msg	the RGB policy can't be {_1}	het RGB-beleid kan niet {_1} zijn
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	de samengestelde lettertypen maken een bestand groter dan 4 MB, wat Importeren niet kan lezen; exporteer er minder
+@msg	the panels are not hidden	de deelvensters zijn niet verborgen
+@msg	the place cursor that asked for these import options is no longer loaded	de plaatsingscursor die om deze importopties vroeg is niet meer geladen
+@msg	two character sets are named `{name}`	twee tekensets heten `{name}`
+@msg	unknown key `{k}`; a font takes name, parts and custom	onbekende sleutel `{k}`; een lettertype heeft name, parts en custom
+@msg	{label} failed: {e}	{label} mislukt: {e}
+	Glyph Categories	Glyph-categorieën
+	Import Metadata Template…	Metadatasjabloon importeren…
+	Metadata Templates	Metadatasjablonen
+	PSD Info	PSD-info
+	Convert Layers to Objects	Lagen omzetten naar objecten
+	Flatten Layers to a Single Image	Lagen samenvoegen tot één afbeelding
+	Import Hidden Layers	Verborgen lagen importeren
+	Import Slices	Slices importeren
+	Limit to Library	Beperken tot bibliotheek
+	PSD Import Options	PSD-importopties
+	Pick from Swatches	Kiezen uit stalen
+	Place PSD	PSD plaatsen
+@msg	`baseAlong` must be one of x, y	`baseAlong` moet een van x, y zijn
+@msg	`family` is required	`family` is vereist
+@msg	`family` must be a string	`family` moet een tekenreeks zijn
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` ligt voorbij het einde van de tekst van {id}
+@msg	`from.byte` must be a whole number	`from.byte` moet een geheel getal zijn
+@msg	`from.id` must be a type object's id	`from.id` moet de id van een tekstobject zijn
+@msg	`from.id` {id} is not a type object	`from.id` {id} is geen tekstobject
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} is niet een van de gecontroleerde tekstobjecten
+@msg	`from` must be {{id, byte}}	`from` moet {{id, byte}} zijn
+@msg	`from` takes id and byte, not `{k}`	`from` heeft id en byte nodig, niet `{k}`
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` moet een geheel getal van 1 tot {MAX_SIMILAR} zijn
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` moet een getal zijn, niet {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` moet van {min} tot {max} pt zijn, niet {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` moet 1 tot {MAX_WORDS} zijn
+@msg	`reference` must be a whole number from 0 to 8	`reference` moet een geheel getal van 0 tot 8 zijn
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` moet lager zijn dan 2^53, niet {r}
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` is het enige pad, de enige lijn of het enige label dat groepsgrafiek `target` vertegenwoordigt
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` moet van {_1} tot {_2} pt zijn
+@msg	`words` must be a list of {{id, start, end}}	`words` moet een lijst van {{id, start, end}} zijn
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` moet een geheel getal tussen {min} en {max} zijn (kreeg {n})
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` moet een geheel getal van minimaal 0 zijn, niet {v}
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` moet van 0 tot {max} zijn, niet {n}
+@msg	`{name}` already carries the {_1} role	`{name}` heeft al de rol {_1}
+@msg	`{name}` isn't a global or spot color	`{name}` is geen globale of spotkleur
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` moet van {_1} tot {most} zijn
+@msg	a slice in the slices' descriptor has no bounds	een slice in de descriptor van de slices heeft geen grenzen
+@msg	a slice's bounds in the slices' descriptor aren't numbers	de grenzen van een slice in de descriptor van de slices zijn geen getallen
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	de tekst van een slice heeft meer dan de {MAX_SLICE_TEXT} tekens die een PSD-bestand bevat
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	een tekst in de slices heeft meer dan de {MAX_TEXT} tekens die zijn gelezen
+@msg	a word's `id` must be a type object's id	de `id` van een woord moet de id van een tekstobject zijn
+@msg	a word's `{k}` must be a whole number	de `{k}` van een woord moet een geheel getal zijn
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid moet true of false zijn
+@msg	an image is too large to draw	de afbeelding is te groot om te tekenen
+@msg	an image of {sw} × {sh} pixels is too large to resample	een afbeelding van {sw} × {sh} pixels is te groot om opnieuw te samplen
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor heeft de groep met naadvullingen onder elk pad nodig: verplaats die naar onderen of verwijder hem
+@msg	cannot apply brush `{name}`: path has no stroke	penseel `{name}` kan niet worden toegepast: het pad heeft geen lijn
+@msg	could not decode image: {_1}	afbeelding kan niet worden gedecodeerd: {_1}
+@msg	duplicate attribute `{key}`	dubbel kenmerk `{key}`
+@msg	duplicate expanded attribute `{key}`	dubbel uitgevouwen kenmerk `{key}`
+@msg	each of `words` must be {{id, start, end}}	elk van `words` moet {{id, start, end}} zijn
+@msg	each of `words` takes id, start and end, not `{k}`	elk van `words` heeft id, start en end nodig, niet `{k}`
+@msg	give `points` or `rect`, not both	geef `points` of `rect`, niet beide
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers geldt voor een PSD-bestand dat is geplaatst met layers: true
+@msg	image is too large to draw	afbeelding is te groot om te tekenen
+@msg	importSlices must be true or false	importSlices moet true of false zijn
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: een gekoppeld PSD-bestand wordt geplaatst als platte afbeelding; geef link: false om het met de slices in te sluiten
+@msg	invalid 16-bit pixel buffer	ongeldige 16-bits pixelbuffer
+@msg	invalid 8-bit pixel buffer	ongeldige 8-bits pixelbuffer
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: een gekoppeld PSD-bestand wordt geplaatst als platte afbeelding; laat link weg of geef link: false
+@msg	missing `role`	`role` ontbreekt
+@msg	missing `swatch`	`swatch` ontbreekt
+@msg	mode must be replace or append	mode moet replace of append zijn
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` schrijft tekengebieden als pagina's van één PDF: assets, layers en selection `each` schrijven elk een PDF
+@msg	preserveText writes type layers: it needs layers: true	preserveText schrijft tekstlagen: dit vereist layers: true
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect is [x, y, width, height] in punten, met een breedte en hoogte boven 0
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	selecteer een pad dat niet vergrendeld en niet verborgen is: tekst, afbeeldingen en symboolinstanties kunnen geen vouwlijnrol hebben
+@msg	slice {number} has no finite bounds and can't be written to PSD	slice {number} heeft geen eindige grenzen en kan niet naar PSD worden geschreven
+@msg	style `{style}` of `{family}` is not available	stijl `{style}` van `{family}` is niet beschikbaar
+@msg	the decoded samples don't fit the image	de gedecodeerde samples passen niet in de afbeelding
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	het document heeft {count} slices, meer dan de {MAX_SLICES} die een PSD-bestand bevat
+@msg	the document it was dropped on was closed	het document waarop werd gedropt, is gesloten
+@msg	the document it was dropped on was reverted	het document waarop werd gedropt, is teruggezet
+@msg	the document was switched	het document is gewisseld
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	het bestand heeft {_1} slices, meer dan de {MAX_SLICES} die zijn gelezen
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	het bestand heeft {count} slices, meer dan de {MAX_SLICES} die zijn gelezen
+@msg	the file is no longer loaded	het bestand is niet meer geladen
+@msg	the image is too large to change	de afbeelding is te groot om te wijzigen
+@msg	the image is too large to draw	de afbeelding is te groot om te tekenen
+@msg	the image's size can't be read	de grootte van de afbeelding kan niet worden gelezen
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	de lijnen en labels in groepsgrafiek {_1} hebben verschillende weergaverijen: geef `aligned: true` of hun id's op
+@msg	the slices are stored in version {v}, which isn't read	de slices zijn opgeslagen in versie {v}, die niet wordt gelezen
+@msg	the slices are too large for PSD (at most 4 GB)	de slices zijn te groot voor PSD (maximaal 4 GB)
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	de descriptor van de slices bevat een verwijzing naar een onbekend soort ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	de descriptor van de slices bevat een waarde van een onbekend type ({_1})
+@msg	the slices' descriptor has a version other than 16	de descriptor van de slices heeft een andere versie dan 16
+@msg	the slices' descriptor has no list of slices	de descriptor van de slices heeft geen lijst met slices
+@msg	the slices' descriptor holds too many values	de descriptor van de slices bevat te veel waarden
+@msg	the slices' descriptor lists something other than a slice	de descriptor van de slices somt iets anders op dan een slice
+@msg	the slices' descriptor nests too deep	de descriptor van de slices is te diep genest
+@msg	through applies to scope "connected"	through geldt voor bereik "connected"
+@msg	through must be an array of at most 4096 edge ids	through moet een array van maximaal 4096 rand-id's zijn
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} is geen rand van {g}, of is twee keer opgegeven
+@msg	too many in-scope namespace declarations	te veel naamruimtedeclaraties binnen het bereik
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	onbekende rol `{id}`: cut, crease, partialCut of perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	onbekende rol `{id}`: cut, crease, partialCut, perforation of none
+@msg	words of {_1} overlap at byte {a}	woorden van {_1} overlappen bij byte {a}
+@msg	{_1} is not a type object	{_1} is geen tekstobject
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} is geen woord in de tekst van {_1}
+@msg	{label}: the clipping masks hide the selected art	{label}: de uitknipmaskers verbergen de geselecteerde illustratie
+@msg	{path}: invalid pixel buffer	{path}: ongeldige pixelbuffer
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} (de staal van de rol {_1}; addon.packaging.setRoleSwatch kiest een andere)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} pixels nemen {rgba} bytes in als RGBA
+	Kaku #2	Kaku #2
+	Kaku #3	Kaku #3
+	Yonroku-ban	Yonroku-ban
+digits	Hindi	Hindi
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Terwijl zoomen met het muiswiel uit staat, scrolt het muiswiel met Cmd/Ctrl ingedrukt het canvas zijwaarts.
+	List Installed Scripts	Geïnstalleerde scripts weergeven
+	Units & Scale	Eenheden en schaal
+	Dimension Lines	Maatlijnen
+	Extension Lines	Hulplijnen
+	Dimension Text	Maattekst
+	Arrow Scale:	Pijlschaal:
+	Arrow Style:	Pijlstijl:
+	Extension:	Verlenging:
+	Hide Extension Lines	Hulplijnen verbergen
+	Hide Units	Eenheden verbergen
+	Line Type:	Lijntype:
+	Line Weight:	Lijndikte:
+	Load Variable Library	Variabelenbibliotheek laden
+shape	Open	Openen
+font-script	Japanese	Japans
+	Japanese Postcard	Japanse ansichtkaart
+	Japanese Double Postcard	Japanse dubbele ansichtkaart
+	Japanese Envelope #3	Japanse envelop nr. 3
+	Japanese Envelope #4	Japanse envelop nr. 4
+@msg	image '{key}' has no pixels and was left out	afbeelding '{key}' heeft geen pixels en is weggelaten
+@msg	not an RTF file: it doesn't start with {{\\rtf	geen RTF-bestand: het begint niet met {{\\rtf
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	geen vergelijkbare objecten gevonden (gedraaide of gespiegelde kopieën worden niet herkend); wijzig de globale bewerkingsopties en probeer het opnieuw
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	onbekende OpenType-functie `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; voorvoegsel - om uit te schakelen; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom en aalt nemen het nummer van een alternatief als `tag=N` met N van 0 tot {_1}, zoals `salt=2`)
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}`-zijde moet front of back zijn
+	Brush Options	Penseelopties
+	Clean Up	Opschonen
+	Create Gradient Mesh	Verloopmesh maken
+	Create Object Mosaic	Objectmozaïek maken
+	Join our Discord	Word lid van onze Discord
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Word lid van de Nodalia-community op Discord (discord.gg/artcraft)
+	New Sublayer	Nieuwe sublaag
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Onderdeel van Nodalia. MIT OR Apache-2.0. Lettertypen: Source Sans 3, Inter, JetBrains Mono (OFL). Pictogrammen: Lucide (ISC) + Pluma.
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Onderdeel van Nodalia. MIT OR Apache-2.0. Lettertypen: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Pictogrammen: Lucide (ISC) + Pluma.
+@msg	`in` must be [x, y]	`in` moet [x, y] zijn
+@msg	give `char` or `text`	geef `char` of `text`
+@msg	not a gradient mesh or mesh envelope	geen verloopmesh of meshenvelop
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	onbekende OpenType-functie `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; voorvoegsel - om uit te schakelen)
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	knockoutgroepen met penseelstreken over andere transparante elementen worden geschreven als PDF-knockoutgroepen: hun transparante elementen knocken volledig uit wat ze bedekken
+	Load All Styles	Alle stijlen laden
+	Load Character Styles	Tekenstijlen laden
+	Load Paragraph Styles	Alineastijlen laden
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Grafieken worden op vlakke vlakken afgebeeld: kies het objecttype Vlak of Extrusie.
+	Nodalia website	Nodalia-website
+	Pluma on getnodalia.com	Pluma op getnodalia.com
+	Devanagari	Devanagari
+	Gurmukhi	Gurmukhi
