@@ -15,6 +15,7 @@ on:
       - ".github/workflows/release-web.yml"
       - "apps/pluma-web/index.html"
       - "apps/pluma-web/loading.css"
+      - "apps/pluma-web/loading.html"
       - "apps/pluma-web/Trunk.toml"
       - "apps/pluma-web-boot/**"
       - "packaging/web/**"
