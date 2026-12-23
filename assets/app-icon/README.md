@@ -2,13 +2,14 @@
 
 **Figure:** René Descartes. He gave geometry its coordinates, the basis of vector drawing.
 
-**Style:** the figure drawn in four flat tones, head and shoulders, full colour, over one big shape in a second colour taken from a Bézier curve and its handles. Pure vector:
+**Style:** the figure in flat colours, head and shoulders, with skin, hair and clothes each in
+their own tones and the features in a layer of ink, full colour, over one big drawing of its trade: a Bézier curve with its handles. Pure vector:
 no raster, no gradients. Nodalia icon family: one historical figure per app, one treatment per suite.
 
 **Tile:** 512 × 512 viewBox, rounded square `rx=112`, clipped; no border or roundel.
 
 **Provenance:** the portrait is "Portret van René Descartes René Descartes (titel op object), RP-P-1910-4588.jpg" from
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portret_van_René_Descartes_René_Descartes_(titel_op_object),_RP-P-1910-4588.jpg) (CC0). It was redrawn as flat tone planes.
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portret_van_René_Descartes_René_Descartes_(titel_op_object),_RP-P-1910-4588.jpg) (CC0). It was redrawn in flat pieces.
 Licence: see [LICENSE.txt](LICENSE.txt).
 
 **Linux:** the hicolor icons (`hicolor/scalable` and every PNG size) put the tile on the Nodalix
