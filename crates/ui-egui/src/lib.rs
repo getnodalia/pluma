@@ -60,6 +60,7 @@ pub mod prefs_dialog;
 pub mod print;
 pub mod recovery;
 pub mod render_worker;
+pub mod saved_prefs;
 pub mod screen_color;
 pub mod script_runs;
 pub mod scripts_menu;

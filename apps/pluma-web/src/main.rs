@@ -10,6 +10,7 @@
 //!   `Services::picked_inbox`;
 //! - Save / Export trigger a browser download;
 //! - dropped files are read asynchronously by `web::WebShell` and delivered through the inbox;
+//! - preferences are kept in the browser's local storage (`prefs`), per browser and site;
 //! - pen and finger input is read from Pointer Events by `pencil` (Apple Pencil pressure and
 //!   hover, palm rejection, fingers navigate once a pen has been seen, the pen's eraser end
 //!   selects the Eraser tool);
@@ -31,6 +32,8 @@ mod keys;
 mod locks;
 #[cfg(any(target_arch = "wasm32", test))]
 mod pencil;
+#[cfg(any(target_arch = "wasm32", test))]
+mod prefs;
 #[cfg(any(target_arch = "wasm32", test))]
 mod saved_files;
 #[cfg(target_arch = "wasm32")]

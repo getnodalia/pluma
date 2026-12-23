@@ -2,7 +2,7 @@ name: Release from master
 
 # Releases Pluma when a new version lands on master: bump [workspace.package] version in
 # Cargo.toml and add docs/release-notes/vX.Y.Z.md in the same pull request, then merge it.
-# Foundation's release-tag tags the merge and drafts the release with those notes, the three
+# Foundation's release-tag tags the merge and drafts the release with those notes, the four
 # packaging workflows attach their files, and release-publish publishes it once all of them pass.
 # A failed platform leaves the release a draft. Any other push does nothing.
 #
@@ -65,8 +65,17 @@ jobs:
     with:
       tag: ${{ needs.tag.outputs.tag }}
 
+  web:
+    needs: tag
+    if: needs.tag.outputs.created == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-web.yml
+    with:
+      tag: ${{ needs.tag.outputs.tag }}
+
   publish:
-    needs: [tag, linux, macos, windows]
+    needs: [tag, linux, macos, windows, web]
     permissions:
       contents: write
     uses: getnodalia/foundation/.github/workflows/release-publish.yml@7964f20499fbbe78c855fee7e90d182aff4aae89 # foundation 2026-11-13

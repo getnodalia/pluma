@@ -55,6 +55,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("pluma", Class::Exempt),
     ("cli", Class::Exempt),
     ("web", Class::Exempt),
+    ("web-boot", Class::Exempt),
     ("xtask", Class::Exempt),
     // Crates added later (append-only).
     ("cad", Class::Layer(3)),
@@ -341,7 +342,7 @@ mod tests {
 
     #[test]
     fn apps_and_xtask_exempt() {
-        for app in ["pluma", "pluma-cli", "pluma-web", "xtask"] {
+        for app in ["pluma", "pluma-cli", "pluma-web", "pluma-web-boot", "xtask"] {
             assert!(check(&[c(app, &[("egui", Normal, false), ("pluma-ui-egui", Normal, true)])]).is_empty());
         }
     }

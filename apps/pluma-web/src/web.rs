@@ -51,6 +51,9 @@ struct Pasted {
 
 const CANVAS_ID: &str = "pluma_canvas";
 const LOADING_ID: &str = "pluma_loading";
+/// The line of text in it, and the hint for browsers too old to run the app (index.html).
+const LOADING_TEXT_ID: &str = "pluma_loading_text";
+const SLOW_ID: &str = "pluma_slow";
 
 /// How many times the page starts again with new graphics after losing them before it gives up
 /// (a GPU that keeps failing).
@@ -70,6 +73,8 @@ struct Host {
     /// The page's Web Locks for Data Recovery, started once before the first frame: a graphics
     /// restart keeps them, so the tab stays the owner of its recovery area.
     locks: Option<WebLocks>,
+    /// The saved preferences this tab started from, kept across graphics restarts.
+    prefs: Rc<RefCell<crate::prefs::Prefs>>,
     /// Graphics restarts so far.
     restarts: u32,
 }
@@ -101,6 +106,7 @@ pub fn start() {
             pasted: Rc::default(),
             pointers: SharedPointers::default(),
             locks,
+            prefs: Rc::default(),
             restarts: 0,
         };
         track_paste(&host.pasted);
@@ -159,7 +165,9 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                         if let Err(e) = crate::api::install() {
                             log::error!("pluma-web: couldn't install window.pluma: {}", js_err(e));
                         }
-                        PlumaApp::new(Session::new(), services).with_control(control_rx)
+                        let mut app = PlumaApp::new(Session::new(), services).with_control(control_rx);
+                        host.prefs.borrow_mut().load(&mut app, &PrefsStore);
+                        app
                     }
                 };
                 Ok(Box::new(WebShell { app: Some(app), host, canvas: page, loss }))
@@ -204,8 +212,12 @@ fn detect_language() {
         tags.extend(navigator.language());
     }
     i18n::set_system_locales(tags.as_slice());
-    if let Some(el) = element(LOADING_ID) {
+    if let Some(el) = element(LOADING_TEXT_ID) {
         el.set_text_content(Some(i18n::message(i18n::system_lang(), "Loading Pluma…").as_str()));
+    }
+    // This code runs, so the browser is new enough.
+    if let Some(el) = element(SLOW_ID) {
+        el.remove();
     }
 }
 
@@ -444,7 +456,22 @@ impl eframe::App for WebShell {
                 }
             }
             app.ui(ui);
+            if let Some(wait) = self.host.prefs.borrow_mut().save_soon(app, &PrefsStore, ctx.input(|i| i.time)) {
+                ctx.request_repaint_after(wait);
+            }
         }
+    }
+}
+
+/// The preferences' place in the browser's local storage ([`crate::prefs`]).
+struct PrefsStore;
+
+impl crate::prefs::Store for PrefsStore {
+    fn get(&self, key: &str) -> Option<String> {
+        local_storage().ok()?.get_item(key).ok().flatten()
+    }
+    fn set(&self, key: &str, value: &str) -> bool {
+        local_storage().is_ok_and(|s| s.set_item(key, value).is_ok())
     }
 }
 
