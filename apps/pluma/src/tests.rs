@@ -177,13 +177,13 @@ fn the_system_title_bar_preference_keeps_the_window_decorations() {
         assert!(!super::custom_titlebar_from(&desktop, false), "KDE/X11/…: keep the compositor's frame");
         assert!(!super::custom_titlebar_from(&desktop, true));
     }
-    // macOS and Windows keep today's behavior, independent of the probed frame: the pref still
-    // forces the native frame back on where a custom one would otherwise be drawn.
+    // Windows always draws its own and macOS never does, whatever the probe and the preference say.
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     {
         assert_eq!(super::custom_titlebar_from(&desktop, false), super::CUSTOM_TITLEBAR);
         assert_eq!(super::custom_titlebar_from(&app, false), super::CUSTOM_TITLEBAR, "the probe does not change macOS/Windows");
-        assert!(!super::custom_titlebar_from(&desktop, true));
+        assert_eq!(super::custom_titlebar_from(&desktop, true), super::CUSTOM_TITLEBAR);
+        assert_eq!(super::CUSTOM_TITLEBAR, cfg!(target_os = "windows"));
     }
 
     assert_eq!(super::native_options(false).viewport.decorations, Some(true));
@@ -245,7 +245,11 @@ fn the_start_frame_applies_the_app_title_bar_preference() {
     }
     // With both preferences on, System Title Bar takes precedence: the desktop draws the frame.
     let both = super::start_frame(Frame::Desktop, None, false, true);
-    assert!(!super::custom_titlebar_from(&both, true), "System Title Bar takes precedence over the app title bar preference");
+    assert_eq!(
+        super::custom_titlebar_from(&both, true),
+        cfg!(target_os = "windows"),
+        "System Title Bar takes precedence over the app title bar preference"
+    );
 }
 
 /// The app bar's caption buttons follow the window-button layout of the app frame on Linux and the
@@ -283,10 +287,7 @@ fn the_titlebar_variable_takes_precedence_over_system_title_bar() {
     assert!(!super::system_title_bar_applies(false, true));
     // PLUMA_TITLEBAR=app with System Title Bar on: Pluma draws its own title bar.
     let frame = super::start_frame(Frame::Desktop, Some(true), false, false);
-    assert_eq!(
-        super::custom_titlebar_from(&frame, super::system_title_bar_applies(true, true)),
-        !cfg!(any(target_os = "macos", target_os = "windows"))
-    );
+    assert_eq!(super::custom_titlebar_from(&frame, super::system_title_bar_applies(true, true)), !cfg!(target_os = "macos"));
     // PLUMA_TITLEBAR=desktop with System Title Bar off keeps the desktop's frame.
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
@@ -334,8 +335,8 @@ fn the_titlebar_variable_decides_the_frame_before_the_window_opens() {
     for (saved, opted_into_system) in [(None, false), (Some(&off), false), (Some(&on), true)] {
         let (custom, _) = super::custom_titlebar(saved);
         let expected = match value.as_str() {
-            // macOS and Windows always keep the native frame.
-            _ if not_read => false,
+            // macOS always keeps the native frame and Windows never does.
+            _ if not_read => cfg!(target_os = "windows"),
             "app" => true,
             "system" | "desktop" => false,
             // Not a value the variable takes: System Title Bar decides when it is on. Otherwise the
