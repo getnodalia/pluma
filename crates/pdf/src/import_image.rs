@@ -147,10 +147,14 @@ pub(crate) fn cmyk(st: &Stream<'_>, width: u32, height: u32, intent: Option<&[u8
         [v] => v as f32 / 255.0,
         _ => 0.0,
     };
-    let inks = raw
-        .chunks_exact(size * 4)
-        .flat_map(|px| px.chunks_exact(size).zip(ranges).map(|(s, (lo, hi))| ((lo + value(s) * (hi - lo)).clamp(0.0, 1.0) * 255.0).round() as u8))
-        .collect();
+    // Whole 8-bit samples are the ink amounts already.
+    let inks = if size == 1 && ranges == [(0.0, 1.0); 4] {
+        raw.to_vec()
+    } else {
+        raw.chunks_exact(size * 4)
+            .flat_map(|px| px.chunks_exact(size).zip(ranges).map(|(s, (lo, hi))| ((lo + value(s) * (hi - lo)).clamp(0.0, 1.0) * 255.0).round() as u8))
+            .collect()
+    };
     Inks::new(width, height, inks).and_then(|i| ImageBlob::cmyk_tiff_with_icc(&i, icc.as_deref())).map(Some).ok_or(UNREAD)
 }
 

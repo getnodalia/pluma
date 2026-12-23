@@ -28,6 +28,7 @@ use vello_cpu::color::PremulRgba8;
 use vello_cpu::peniko;
 
 use crate::images::{self, ImageKey};
+use crate::threads::default_threads;
 use crate::{RenderOptions, Renderer};
 
 /// What a frame paints for colours.
@@ -190,10 +191,38 @@ impl Ink {
     fn plane(self, inks: [f32; 4]) -> [f32; 3] {
         cmyk_planes(inks)[(self.base() == Ink::K) as usize]
     }
+
+    /// [`Self::plane`] of 8-bit ink amounts, in 8 bits.
+    fn plane8(self, [c, m, y, k]: [u8; 4]) -> [u8; 3] {
+        if self.base() == Ink::K { [255 - k; 3] } else { [255 - c, 255 - m, 255 - y] }
+    }
 }
 
 fn q(v: f32) -> u8 {
     (v.clamp(0.0, 1.0) * 255.0).round() as u8
+}
+
+/// Fills `out` from the items of `src` at the same places with `f`, which takes a run of both, on the
+/// rasterizer's threads ([`default_threads`]) when there are many: a photo of 50 megapixels has its
+/// inks and its planes made on every core. What `f` puts in a place can't depend on where a run starts.
+fn in_bands<O: Send, I: Sync>(out: &mut [O], src: &[I], f: impl Fn(&mut [O], &[I]) + Sync) {
+    let bands = (out.len() / BAND_PIXELS).clamp(1, usize::from(default_threads()) + 1);
+    let size = out.len().div_ceil(bands).max(1);
+    // A band whose thread doesn't start is left here, and done on this one.
+    let parts: Vec<_> = out.chunks_mut(size).zip(src.chunks(size)).map(|p| Mutex::new(Some(p))).collect();
+    let run = |part: &Mutex<Option<(&mut [O], &[I])>>| {
+        let taken = part.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take();
+        if let Some((o, s)) = taken {
+            f(o, s);
+        }
+    };
+    std::thread::scope(|s| {
+        for part in parts.iter().skip(1) {
+            // Not started: this thread takes the band below.
+            let _ = std::thread::Builder::new().spawn_scoped(s, || run(part));
+        }
+        parts.iter().for_each(run);
+    });
 }
 
 /// Black ink alone at 100%: what Appearance of Black calls pure CMYK black.
@@ -407,23 +436,23 @@ pub(crate) fn amounts(cmy: &[u8], k: &[u8]) -> Vec<u8> {
 /// Ink amounts `inks` shown through `lut` (opaque).
 fn inks_pixmap(inks: &Inks, lut: &InkLut) -> Option<Pixmap> {
     let (w, h) = (u16::try_from(inks.width).ok()?, u16::try_from(inks.height).ok()?);
-    // Runs of one colour convert once.
-    let mut last: Option<([u8; 4], PremulRgba8)> = None;
-    let data = inks
-        .data
-        .as_chunks::<4>()
-        .0
-        .iter()
-        .map(|p| match last {
-            Some((k, v)) if k == *p => v,
-            _ => {
-                let [r, g, b] = lut.apply(p.map(|v| v as f32 / 255.0)).map(q);
-                let v = PremulRgba8 { r, g, b, a: 255 };
-                last = Some((*p, v));
-                v
-            }
-        })
-        .collect();
+    let inks = inks.data.as_chunks::<4>().0;
+    let mut data = vec![PremulRgba8 { r: 0, g: 0, b: 0, a: 255 }; inks.len()];
+    in_bands(&mut data, inks, |out, inks| {
+        // Runs of one colour convert once.
+        let mut last: Option<([u8; 4], PremulRgba8)> = None;
+        for (o, p) in out.iter_mut().zip(inks) {
+            *o = match last {
+                Some((k, v)) if k == *p => v,
+                _ => {
+                    let [r, g, b] = lut.apply(p.map(|v| v as f32 / 255.0)).map(q);
+                    let v = PremulRgba8 { r, g, b, a: 255 };
+                    last = Some((*p, v));
+                    v
+                }
+            };
+        }
+    });
     Some(Pixmap::from_parts(data, w, h))
 }
 
@@ -546,22 +575,34 @@ pub(crate) fn ink_image(key: &ImageKey, pm: &Arc<Pixmap>, ink: Ink, blob: Option
     let planes = [Ink::Cmy, Ink::K].map(|plane| {
         let mut out = Pixmap::new(pm.width(), pm.height());
         if let Some(inks) = &inks {
-            for (o, p) in out.data_mut().iter_mut().zip(inks.data.as_chunks::<4>().0) {
-                let [r, g, b] = plane.plane(p.map(|v| v as f32 / 255.0)).map(q);
-                *o = PremulRgba8 { r, g, b, a: 255 };
-            }
+            in_bands(out.data_mut(), inks.data.as_chunks::<4>().0, |out, inks| {
+                for (o, p) in out.iter_mut().zip(inks) {
+                    let [r, g, b] = plane.plane8(*p);
+                    *o = PremulRgba8 { r, g, b, a: 255 };
+                }
+            });
             return Arc::new(out);
         }
         let lut = &luts[(plane == Ink::K) as usize];
-        for (o, s) in out.data_mut().iter_mut().zip(pm.data()) {
-            let a = s.a;
-            if a == 0 {
-                continue;
+        in_bands(out.data_mut(), pm.data(), |out, src| {
+            // Runs of one colour convert once.
+            let mut last: Option<(PremulRgba8, PremulRgba8)> = None;
+            for (o, s) in out.iter_mut().zip(src) {
+                let a = s.a;
+                if a == 0 {
+                    continue;
+                }
+                *o = match last {
+                    Some((k, v)) if k == *s => v,
+                    _ => {
+                        let un = |v: u8| (v as f32 / a as f32).min(1.0);
+                        let [r, g, b] = lut.apply([un(s.r), un(s.g), un(s.b)]).map(|v| (v.clamp(0.0, 1.0) * a as f32).round() as u8);
+                        PremulRgba8 { r, g, b, a }
+                    }
+                };
+                last = Some((*s, *o));
             }
-            let un = |v: u8| (v as f32 / a as f32).min(1.0);
-            let [r, g, b] = lut.apply([un(s.r), un(s.g), un(s.b)]).map(|v| (v.clamp(0.0, 1.0) * a as f32).round() as u8);
-            *o = PremulRgba8 { r, g, b, a };
-        }
+        });
         Arc::new(out)
     });
     let [cmy, k] = planes;
@@ -611,6 +652,26 @@ mod tests {
         assert_ne!(first_a, first_b, "each settings get their own tables");
         assert_eq!(tables(&a), first_a, "the first settings' tables are not made again");
         assert_eq!(tables(&b), first_b, "the second settings' tables are not made again");
+    }
+
+    #[test]
+    fn eight_bit_planes_are_the_planes() {
+        for v in 0..=255u8 {
+            let inks = [v, 255 - v, v / 2, v ^ 0x55];
+            for ink in [Ink::Cmy, Ink::K] {
+                assert_eq!(ink.plane8(inks), ink.plane(inks.map(|v| f32::from(v) / 255.0)).map(q), "{ink:?} {inks:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn bands_fill_every_pixel_once() {
+        for n in [0, 1, BAND_PIXELS, BAND_PIXELS * 3 + 7] {
+            let src: Vec<u32> = (0..n as u32).collect();
+            let mut out = vec![0u32; n];
+            in_bands(&mut out, &src, |o, s| o.iter_mut().zip(s).for_each(|(o, s)| *o += s + 1));
+            assert!(out.iter().zip(&src).all(|(o, s)| *o == s + 1), "{n}");
+        }
     }
 
     #[test]
