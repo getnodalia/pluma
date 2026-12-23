@@ -442,10 +442,10 @@ pub fn paint(ui: &Ui, name: &str, rect: Rect, tint: Color32) {
     if let Some(drawing) = drawing(name) {
         return ndl::suite::paint_drawing(ui.painter(), square, drawing, tint, accent);
     }
-    if let Some(icon) = suite_icon(name) {
-        if ndl::suite::paint_tool(ui.painter(), square, icon, tint, accent) {
-            return;
-        }
+    if let Some(icon) = suite_icon(name)
+        && ndl::suite::paint_tool(ui.painter(), square, icon, tint, accent)
+    {
+        return;
     }
     egui::Image::new(source(name)).tint(tint).fit_to_exact_size(rect.size()).paint_at(ui, rect);
 }
