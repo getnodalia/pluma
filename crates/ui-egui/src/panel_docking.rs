@@ -1410,6 +1410,8 @@ fn dock_style(ui: &egui::Ui) -> nodalia_ui::docking::DockStyle {
         // Islands: the canvas and every dock column stand apart on the window colour.
         style.gap = crate::theme::ISLAND_GAP;
         style.dock_gap = Some(crate::theme::ISLAND_GAP);
+        // So does each panel group stacked in a column.
+        style.stack_gap = crate::theme::ISLAND_GAP;
         // The tabs sit on the island itself, as Lienzo's: the shown one in strong text, the rest
         // dimmed, with no grey strip squaring the island's top corners.
         style.tab_background = t.panel;
@@ -1462,7 +1464,7 @@ const COLLAPSE_WIDTH: f32 = 18.0;
 struct PanelContent<'a> {
     app: &'a mut PlumaApp,
     layout: &'a Layout<String>,
-    /// The canvas's and the docked columns' rects this pass, whose corners Nodalia rounds.
+    /// The canvas's, the docked groups' and the iconic columns' rects this pass, whose corners Nodalia rounds.
     islands: Vec<egui::Rect>,
     /// The height of the collapse bar (« ») over each column, which sits on the window's backdrop.
     column_bar: f32,
@@ -1475,12 +1477,10 @@ struct PanelContent<'a> {
 impl nodalia_ui::docking::DockContent<String> for PanelContent<'_> {
     /// Draw a registered panel body, fitting untouched flyouts and pinning sized panels' footers.
     fn column_rect(&mut self, _ctx: &egui::Context, column: &nodalia_ui::docking::Column<String>, rect: egui::Rect, side: nodalia_ui::docking::Side) {
-        // The island is the column under its collapse bar: rounded at the bar, its corners hid.
-        let mut island = rect;
-        island.min.y = (island.min.y + self.column_bar).min(island.max.y);
-        self.islands.push(island);
+        // The islands start under the collapse bar (`group_rect`).
+        let top = (rect.min.y + self.column_bar).min(rect.max.y);
         // The bar and its button at the column's outer end, as nodalia-ui lays them out.
-        let bar = egui::Rect::from_min_max(rect.min, egui::pos2(rect.right(), island.min.y));
+        let bar = egui::Rect::from_min_max(rect.min, egui::pos2(rect.right(), top));
         let left = (side == nodalia_ui::docking::Side::Start) != self.rtl;
         let w = COLLAPSE_WIDTH.min(bar.width());
         let button = if left {
@@ -1491,6 +1491,18 @@ impl nodalia_ui::docking::DockContent<String> for PanelContent<'_> {
         // The arrows point where the column goes: towards the window's edge when it collapses.
         let glyph = if left != column.iconic { "«" } else { "»" };
         self.bars.push((bar, button, glyph));
+    }
+
+    fn group_rect(&mut self, _ctx: &egui::Context, _panels: &[String], mut rect: egui::Rect) {
+        // A column collapsed to icons comes whole, its bar included; a group is already below it.
+        if let Some((bar, ..)) = self.bars.last()
+            && bar.min == rect.min
+        {
+            rect.min.y = bar.max.y;
+        }
+        if rect.is_positive() {
+            self.islands.push(rect);
+        }
     }
 
     fn body(&mut self, ui: &mut egui::Ui, id: &String) {
