@@ -10187,3 +10187,516 @@ effect	Regular	通常
 	Start from a template	テンプレートから始める
 	Browse all templates	すべてのテンプレートを参照
 	Choose a template first.	先にテンプレートを選択してください。
+# Import, export and command messages added 2026-12-22 (machine draft).
+	Circle Through Points	円を 3 点通過
+	Convert Units	単位を変換
+	List Script File Permissions	スクリプトファイルの権限を一覧表示
+	Revoke Script File Permissions	スクリプトファイルの権限を取り消す
+	Selection Size in Units	選択範囲のサイズを単位で表示
+	Three Point Arc	3 点指定の円弧
+	Raster resolution: {line_ppi} ppi line art and text, {grad_ppi} ppi gradient and mesh	ラスター解像度: 線画とテキスト {line_ppi} ppi、グラデーションとメッシュ {grad_ppi} ppi
+@msg	1 linked image output as its preview: its file can't be found or read (relink or update it)	1 個のリンク画像はプレビューとして出力されました: ファイルが見つからないか読み込めません（再リンクまたは更新してください）
+@msg	1 slice would lie outside the canvas and was left out	1 個のスライスはキャンバスの外にあるため除外されました
+@msg	File.length: the length must be a finite number, 0 or more	File.length: 長さは 0 以上の有限数である必要があります
+@msg	Preserve editing was left out: an .ai file of the art's bounds would replace the document's artboards when reopened	「編集機能を保持」は除外されました: 再度開いたときに、アートの境界から作成された .ai ファイルがドキュメントのアートボードを置き換えてしまいます
+@msg	Print as Bitmap is for composite output: separations print the art as it is	「ビットマップとしてプリント」は合成出力用です: 分版ではアートをそのまま印刷します
+@msg	SVG images were left out: more than {MAX_NESTED_SVG_IMAGES} nested SVG images	SVG 画像は除外されました: ネストされた SVG 画像が {MAX_NESTED_SVG_IMAGES} 個を超えています
+@msg	SVG images were left out: nested SVG images, valid or not, are read at most {MAX_NESTED_SVG_READS} times and {_1} MB of text	SVG 画像は除外されました: ネストされた SVG 画像は、有効かどうかにかかわらず最大 {MAX_NESTED_SVG_READS} 回、{_1} MB のテキストまで読み込まれます
+@msg	SVG images were left out: with the SVGs around them, their elements nest more than {MAX_ELEMENT_DEPTH} deep	SVG 画像は除外されました: 周囲の SVG と合わせて、要素のネストが {MAX_ELEMENT_DEPTH} 階層を超えています
+@msg	SVGZ images were left out: together they unpack to more than {_1} MB	SVGZ 画像は除外されました: 展開すると合計で {_1} MB を超えます
+@msg	`all` must be true	`all` は true である必要があります
+@msg	`amount` must be from 0 to 1	`amount` は 0 から 1 の範囲で指定してください
+@msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` を {angle} にすることはできません: ±90 度と ±270 度にはせん断がありません
+@msg	`angle` must be from -359 to 359 degrees, not {angle}	`angle` は -359 から 359 度の範囲で指定してください（{angle} は不可）
+@msg	`base` is in no panel	`base` はどのパネルにもありません
+@msg	`base` must be a point: [x, y]	`base` は点で指定してください: [x, y]
+@msg	`base` must be a point: [x, y], or null	`base` は点で指定してください: [x, y]、または null
+@msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` には `pieStart` と `pieEnd` のいずれか一方が必要で、`invertPie` は指定できません
+@msg	`from` must be a graphic style name	`from` はグラフィックスタイル名で指定してください
+@msg	`group` must be a color group name, not {v}	`group` はカラーグループ名で指定してください（{v} は不可）
+@msg	`inside` must be #rrggbb, the name of a swatch with a plain color, or empty for white, not {v}	`inside` は #rrggbb、単色のスウォッチ名、または白の場合は空欄で指定してください（{v} は不可）
+@msg	`keepArt` applies only to a new symbol	`keepArt` は新規シンボルにのみ適用されます
+@msg	`lang` must be a string (`en` or `es`)	`lang` は文字列（`en` または `es`）で指定してください
+@msg	`points` must be three [x, y] pairs of numbers	`points` は数値の組 [x, y] を 3 つ指定してください
+@msg	`showFoldLines` must be true or false	`showFoldLines` は true または false で指定してください
+@msg	`swatch` in `colors` must be a swatch name, not {name}	`colors` 内の `swatch` はスウォッチ名で指定してください（{name} は不可）
+@msg	`value` must be a number, not {v}	`value` は数値で指定してください（{v} は不可）
+@msg	`value` needs `spacing` (steps|distance)	`value` には `spacing`（steps|distance）が必要です
+@msg	`view` must be one of {_1}	`view` は {_1} のいずれかで指定してください
+@msg	`{GROUP_ACTION}` must be "save", "new" or "delete", not {action}	`{GROUP_ACTION}` は "save"、"new"、"delete" のいずれかで指定してください（{action} は不可）
+@msg	`{GROUP_STORAGE}` must be true or false	`{GROUP_STORAGE}` は true または false で指定してください
+@msg	`{key}` must be a number from {lo} to {hi}	`{key}` は {lo} から {hi} までの数値で指定してください
+@msg	`{key}` must be a path	`{key}` はパスで指定してください
+@msg	`{key}` must be a whole number of pixels from {lo} to {hi}	`{key}` は {lo} から {hi} までのピクセル単位の整数で指定してください
+@msg	a fixed flatness is not written yet: the output device flattens curves	固定の平坦度はまだ書き出されません: 出力デバイスが曲線を平坦化します
+@msg	an object lies past what the cross-reference table holds	オブジェクトが相互参照テーブルの範囲を超えています
+@msg	area type in frames too short for a line of the font it shows in got taller frames ({taller}): their type wouldn't show otherwise	文字が表示されるフォントの 1 行分の高さがないフレーム内のエリア内文字は、より高いフレーム（{taller}）に変更されました: そうしないと文字が表示されないためです
+@msg	area type whose last lines the file sets in frames too short for them here got taller frames ({deeper}): those lines wouldn't show otherwise	ファイルで指定されたエリア内文字の最後の行が、ここでは高さの足りないフレームに収まらないため、より高いフレーム（{deeper}）に変更されました: そうしないとこれらの行が表示されないためです
+@msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	軸は "horizontal"、"vertical"、または {range} 度の範囲の角度で指定してください（`{given}` は不可）
+@msg	color group `{g}` holds swatches that are not colors, which Save Changes can't keep	カラーグループ `{g}` には色ではないスウォッチが含まれており、「変更を保存」では保持できません
+@msg	custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has	カスタム禁則処理セットは除外されました: 段落は、その段落スタイルに設定された禁則処理セットを使用します
+@msg	direct-select three anchor points, or give `points`	アンカーポイントを 3 つ直接選択するか、`points` を指定してください
+@msg	edits too large	編集内容が大きすぎます
+@msg	entities of these types are left out: {_1}	次の種類の要素は除外されました: {_1}
+@msg	give `all`, or `script` and `path` or one of them	`all` を指定するか、`script` と `path`（またはいずれか一方）を指定してください
+@msg	give the template's id (see file.templates)	テンプレートの id を指定してください（file.templates を参照）
+@msg	images linked from linked SVG files were left out: once {MAX_NESTED_SVG_READS} SVG files or {_1} MB have been read for their links, the files they link to aren't read	リンクされた SVG ファイルからリンクされた画像は除外されました: リンク先の読み込みで {MAX_NESTED_SVG_READS} 個の SVG ファイルまたは {_1} MB を読み込んだ後は、そこからリンクされたファイルは読み込まれません
+@msg	images were left out: together their data URLs decode to more than {_1} MB	画像は除外されました: データ URL を展開すると合計で {_1} MB を超えます
+@msg	ink frequencies and angles are not written as halftone screens yet: the output device's screens apply	インクの頻度と角度はまだハーフトーンスクリーンとして書き出されません: 出力デバイスのスクリーンが適用されます
+@msg	legacy .ai files have one artboard: each artboard is saved to a file of its own	従来の .ai ファイルはアートボードが 1 つです: 各アートボードは個別のファイルに保存されます
+@msg	linked image '{h}' {why}: a placeholder keeps its place until it is relinked	リンク画像 '{h}' {why}: 再リンクするまで、プレースホルダーが位置を保持します
+@msg	missing name (the style `from` replaces)	名前がありません（`from` で指定したスタイルが置き換えます）
+@msg	more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept	リンクされた JavaScript ファイルが {MAX_SVG_SCRIPTS} 個を超えています: 最初の {MAX_SVG_SCRIPTS} 個のみ保持しました
+@msg	no category `{id}` ({_1})	カテゴリ `{id}` はありません（{_1}）
+@msg	no circle passes through these points	これらの点を通る円はありません
+@msg	no symbol named `{name}` in the document it came from	読み込み元のドキュメントに `{name}` という名前のシンボルはありません
+@msg	no template called `{id}` (see file.templates)	`{id}` という名前のテンプレートはありません（file.templates を参照）
+@msg	no templates in `{other}` (use `en` or `es`)	`{other}` にテンプレートがありません（`en` または `es` を使用してください）
+@msg	on a large canvas, no art styles or graphic styles are written: objects with live effects are written with their geometry effects applied to the artwork, where they can no longer be edited, and their other effects are left out of the editing data for other apps	大きなキャンバスでは、アートスタイルとグラフィックスタイルは書き出されません: ライブエフェクトのあるオブジェクトは、ジオメトリのエフェクトをアートに適用して書き出されます（その後は編集できなくなります）。その他のエフェクトは、他のアプリ向けの編集データから除外されます
+@msg	orientation must be page or path	向きは page または path で指定してください
+@msg	paint-order on {label} ignored: its characters' strokes differ	{label} の paint-order は無視されました: 文字ごとに線の形状が異なります
+@msg	pass `id` or `from`, not both	`id` と `from` は同時に指定できません。どちらか一方を指定してください
+@msg	quality must be a whole number from 0 to 100, not {v}	品質は 0 から 100 までの整数で指定してください（{v} は不可）
+@msg	quality {q}: WebP quality is 0–100	品質 {q}: WebP の品質は 0–100 です
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	scale: scale.linked が有効な間は、割合を 1 つ指定するか、幅と高さを同じ値にしてください（linked: false で個別に拡大縮小できます）
+@msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	scale: scale.linked が有効な間は、幅（{_1}%）と高さ（{_2}%）を同じ値にする必要があります
+@msg	separations separate with a CMYK profile: the RGB printer profile is left out	分版は CMYK プロファイルで分版します: RGB のプリンタープロファイルは除外されました
+@msg	some of the page's type has no text object in the layers, so it is left out	ページ上の一部の文字は、レイヤーにテキストオブジェクトがないため除外されました
+@msg	tab stops past Pluma's limits were left out	Pluma の上限を超えるタブ位置は除外されました
+@msg	texture too large	テクスチャが大きすぎます
+@msg	the CMYK profile {_1} can't be embedded: CMYK colours are written untagged	CMYK プロファイル {_1} を埋め込めません: CMYK カラーはタグなしで書き出されます
+@msg	the art of hidden layers couldn't be read and was left out	非表示レイヤーのアートを読み込めなかったため除外されました
+@msg	the document is RGB: separations convert its colours to CMYK with the colour settings	ドキュメントは RGB です: 分版時には、カラー設定に従ってカラーを CMYK に変換します
+@msg	the document the symbol came from is no longer open	シンボルの元になったドキュメントはもう開いていません
+@msg	the document's colour profiles can't be used ({e}): its colours are written in the working spaces	ドキュメントのカラープロファイルは使用できません（{e}）: カラーは作業用スペースで書き出されます
+@msg	the document's swatch `{name}` is kept: it is a different color	ドキュメントのスウォッチ `{name}` は保持されます: 別の色です
+@msg	the document's {label} profile “{name}” isn't available: its {label} colours are written in the working {label} space, {space}	ドキュメントの {label} プロファイル「{name}」は使用できません: その {label} カラーは作業用の {label} スペース（{space}）で書き出されます
+@msg	the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data	編集データのアートボードは PDF ページより大きいため、アートボード全体は編集データから取得されます
+@msg	the file gives no process equivalent for the {name} ink: it shows as black	このファイルには {name} インキのプロセスカラー相当値がないため、黒として表示されます
+@msg	the file has an output intent already: the one asked for is left out	ファイルにはすでに出力インテントがあるため、指定されたものは除外されました
+@msg	the file's variable data wasn't read: {e}	ファイルの可変データを読み込めませんでした: {e}
+@msg	the graphics could not be drawn	グラフィックを描画できませんでした
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	グラフィックには {MAX_TEXTURE_PIXELS} ピクセルを超えるテクスチャが必要です: textureSize を下げてください（現在 {size}）
+@msg	the image “{key}” of the recovered document couldn't be read: {e}	復元されたドキュメントの画像 “{key}” を読み込めませんでした: {e}
+@msg	the layers can't be read ({e}): the file was placed as its merged image	レイヤーを読み込めません（{e}）: このファイルは統合画像として配置されました
+@msg	the page's type wasn't checked against the text objects, as there is too much of it: some of it may have no text object	ページのテキストが多すぎるため、テキストオブジェクトとの照合は行われませんでした: 一部にはテキストオブジェクトがない場合があります
+@msg	the preview was left out: nothing was rendered for it	プレビューは除外されました: 描画されたものがありません
+@msg	the printer profile converts the colours of PDF output: PostScript prints the document's colours	プリンタープロファイルは PDF 出力のカラーを変換します: PostScript はドキュメントのカラーで印刷します
+@msg	the style sheet is too large to match against every element: attribute selectors may not apply to linked objects	スタイルシートが大きすぎて各要素との照合ができないため、属性セレクターがリンクされたオブジェクトに適用されない場合があります
+@msg	the swatch at place {i} of groupColors is not a colour to keep	groupColors の {i} 番目のスウォッチは、保持できる色ではありません
+@msg	the text is on the layers in the order the page paints it, so a text object may be in another group than it was	テキストはページの描画順にレイヤー上に並ぶため、テキストオブジェクトが元とは別のグループに入る場合があります
+@msg	the texture's opacity could not be drawn	テクスチャの不透明度を描画できませんでした
+@msg	the thumbnail was left out: {e}	サムネイルは除外されました: {e}
+@msg	the {_1} layout has no art	{_1} のレイアウトにはアートがありません
+@msg	the {label} colors were converted from the profile “{tag}” the file is tagged with into the working space “{working}”	{label} カラーは、ファイルにタグ付けされたプロファイル「{tag}」から作業用スペース「{working}」に変換されました
+@msg	the {label} profile “{tag}” the file is tagged with is not available, so its colors were not converted	ファイルにタグ付けされた {label} プロファイル「{tag}」は使用できないため、カラーは変換されませんでした
+@msg	the {label} profile “{tag}” the file is tagged with was not used: Color Settings' {label} policy is {_1}	ファイルにタグ付けされた {label} プロファイル「{tag}」は使用されませんでした: カラー設定の {label} ポリシーは {_1} です
+@msg	there is no ink named {_1} to print (inks: {inks})	印刷するインク {_1} がありません（インク: {inks}）
+@msg	three points are needed	3 つの点が必要です
+@msg	transparency is flattened into opaque art and images (EPS has none): see the flattener preset	透明部分は不透明なアートと画像に統合されます（EPS には透明部分がありません）: 統合プリセットを参照してください
+@msg	transparency is flattened into opaque art and images (PostScript has none): see flattenerPreset	透明部分は不透明なアートと画像に統合されます（PostScript には透明部分がありません）: flattenerPreset を参照してください
+@msg	type in an envelope comes in as the envelope's drawn art, not as editable type	エンベロープ内の文字は、編集可能な文字ではなく、エンベロープの描画されたアートとして読み込まれます
+@msg	unknown parameter `{key}`; the command takes: {_1}	不明なパラメーター `{key}`: このコマンドで指定できるのは次のとおりです: {_1}
+@msg	hidden layers have art this can't read ({_1}), left out of them	非表示レイヤーには読み取れないアート（{_1}）があるため、そこからは除外されました
+@msg	the file's layers weren't read ({why}): it comes in as its page, in one layer	ファイルのレイヤーを読み込めなかったため（{why}）: ページが 1 つのレイヤーに読み込まれます
+@msg	the file's layers weren't read ({why}): it comes in as its page, on a layer above its layers, which come in empty	ファイルのレイヤーを読み込めなかったため（{why}）: ページは、空の状態で読み込まれるレイヤーより上の 1 つのレイヤーに読み込まれます
+@msg	{_1} files have no links: the objects' URLs aren't clickable	{_1} ファイルにはリンクがないため、オブジェクトの URL はクリックできません
+@msg	{_1} print as process inks already: only spot inks convert to process	{_1} はすでにプロセスインキで印刷されます: スポットインキのみがプロセスインキに変換されます
+@msg	{as_outlines} text objects of the page are outlines on the layers, as the file's editing data keeps them	ページの {as_outlines} 個のテキストオブジェクトは、ファイルの編集データが保持しているとおり、レイヤー上ではアウトラインになっています
+@msg	{e}; its editing data couldn't be read either ({why})	{e}; その編集データも読み込めませんでした（{why}）
+@msg	{label} in a clip path ignored	クリッピングパス内の {label} は無視されました
+@msg	{label}: flowed text (flowRoot) with a region too large to place was left out	{label}: 配置するには大きすぎる領域のフローテキスト（flowRoot）は除外されました
+@msg	{label}: flowed text (flowRoot) without a rectangle region was left out	{label}: 長方形の領域がないフローテキスト（flowRoot）は除外されました
+@msg	{label}: imported as {_1} point type objects in a group, since one object cannot put every character on its own x	{label}: 1 つのオブジェクトでは文字ごとに個別の x を設定できないため、グループ内の {_1} 個のポイント文字オブジェクトとして読み込まれました
+@msg	{label}: lengthAdjust="spacingAndGlyphs" on vertical text spaces the characters out instead	{label}: 縦書きテキストの lengthAdjust="spacingAndGlyphs" は、代わりに文字間隔を広げます
+@msg	{label}: textPath has no usable path; imported as point type	{label}: textPath に使用できるパスがないため、ポイント文字として読み込まれました
+@msg	clips couldn't be applied as the file sets them: what is drawn after them may show more or less than the file does ({n})	ファイルの設定のため {n} 個のクリップを適用できませんでした: その後に描画される内容は、ファイルの表示より多く、または少なく表示される場合があります
+@msg	images or pattern brushes that couldn't be read were left out ({n})	読み込めなかった {n} 個の画像またはパターンブラシは除外されました
+@msg	instructions of kinds Pluma doesn't read were skipped ({n})	Pluma が読み取らない種類の命令 {n} 個をスキップしました
+@msg	{n} linked images output as their previews: their files can't be found or read (relink or update them)	{n} 個のリンク画像は、ファイルが見つからないか読み込めないため、プレビューとして出力されました（再リンクまたは更新してください）
+@msg	raster operations other than a plain copy (masks, inversions) were drawn as a plain copy or left out ({n})	通常のコピー以外（マスク、反転）の {n} 個のラスター処理は、通常のコピーとして描画されたか、除外されました
+@msg	records of kinds Pluma doesn't read were skipped ({n})	Pluma が読み取らない種類のレコード {n} 件をスキップしました
+@msg	{n} slices would lie outside the canvas and were left out	{n} 個のスライスはキャンバスの外にあるため除外されました
+@msg	{short} text objects hold their type as the page draws it, without the characters the page has only as outlines	{short} 個のテキストオブジェクトは、ページ上でアウトラインとしてのみ存在する文字を除き、ページの描画どおりに文字を保持しています
+@msg	{what} has no area and was left out	{what} は面積がないため除外されました
+@msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	塗り足しとトンボを含む {what} は印刷可能領域に収まらないため、1 シートにつき 1 部ずつ印刷されます
+@msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	塗り足しとトンボを含む {what} は印刷可能領域より大きく、一部が印刷されません
+	 on the canvas to create one	：アートボードを作成
+	Override Action "Save" Commands	アクションの "保存" コマンドを上書き
+	Font Size:	フォントサイズ:
+	Automate	自動処理
+	Gray Gamma 2.2	グレー ガンマ 2.2
+	Right-click an item to move it into this group.	項目を右クリックすると、このグループに移動できます。
+	Join our Discord	Discord に参加
+	New Layer	新規レイヤー
+@id	file.close	閉じる
+@id	pathfinder.add	合体
+	Reset Automation	オートメーションをリセット
+	Reset Essentials Classic	Essentials Classic をリセット
+	Reset Layout	レイアウトをリセット
+	Reset Painting	描画をリセット
+	Reset Printing and Proofing	印刷と校正をリセット
+	Reset Tracing	トレースをリセット
+	Reset Typography	タイポグラフィーをリセット
+	Reset Web	Web をリセット
+	Graphic Styles (4)	グラフィックスタイル（4）
+	1 Layer	1 レイヤー
+	▾ Default Actions	▾ 既定のアクション
+	Artboard Options: edit with the Artboard tool	アートボードオプション: アートボードツールで編集します
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Nodalia Design (MIT).	Nodalia の一部です。MIT OR Apache-2.0。フォント: Source Sans 3、Inter、JetBrains Mono、Noto Sans SC（OFL）。アイコン: Nodalia Design（MIT）。
+	RECENT (1)	最近使用（1）
+	Differences from [Default]:	[既定] との相違:
+	Differences from Pluma Default:	Pluma の既定値との相違:
+	Current Colors (0)	現在のカラー（0）
+	Color Table (4 colors)	カラーテーブル（4 色）
+	High Quality Print	高品質印刷
+	[High Quality Print]	[高品質印刷]
+	Press Quality	印刷品質
+	[Press Quality]	[印刷品質]
+	Smallest File Size	最小ファイルサイズ
+	[Smallest File Size]	[最小ファイルサイズ]
+	PDF/X-1a:2001	PDF/X-1a:2001
+	[PDF/X-1a:2001]	[PDF/X-1a:2001]
+	PDF/X-3:2002	PDF/X-3:2002
+	[PDF/X-3:2002]	[PDF/X-3:2002]
+	PDF/X-4:2010	PDF/X-4:2010
+	[PDF/X-4:2010]	[PDF/X-4:2010]
+	Selected Styles Only (0)	選択したスタイルのみ（0）
+	Selected Swatches Only (0)	選択したスウォッチのみ（0）
+	Spot Colors (0)	スポットカラー（0）
+	[Pluma Default]	[Pluma 既定]
+	Create PDF layers from top-level layers	トップレベルのレイヤーから PDF レイヤーを作成
+	Gutter	ガター
+	Scale X	X 縮尺
+	Scale X:	X 縮尺:
+	Scale Y	Y 縮尺
+	Scale Y:	Y 縮尺:
+	Drag art, colors and text styles here to reuse them across documents. Libraries are stored on this machine — no account required.	アート、カラー、文字スタイルをここにドラッグすると、ドキュメント間で再利用できます。ライブラリはこのコンピューターに保存され、アカウントは不要です。
+@msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), which can't be opened yet: save it as PDF, PDF-compatible .ai or SVG	これは PostScript ファイル（古い形式で保存された .ai、PDF 互換でない .ai、または EPS ファイル）のため、まだ開けません。PDF、PDF 互換の .ai、または SVG として保存してください
+@msg	this kind of brush has no options dialog yet	この種類のブラシにはまだオプションダイアログがありません
+	[High Resolution]	[高解像度]
+	[Medium Resolution]	[中解像度]
+	[Low Resolution]	[低解像度]
+	Art and Bright Colors	アートと鮮やかな色
+	Dot Gain 15%	ドットゲイン 15%
+	Expand 1 Selected	1 つの選択を展開
+	Expand Object	オブジェクトを展開
+	Phone 375×812	スマートフォン 375×812
+	Photo Low Fidelity	写真（低精細）
+	Print & Proof	印刷と校正
+	Printing & Proofing	印刷と校正
+	Restricted Colors	制限されたカラー
+	Simplified Chinese	簡体字中国語
+	Tablet 1024×768	タブレット 1024×768
+	Video 1920×1080	ビデオ 1920×1080
+	Video 3840×2160	ビデオ 3840×2160
+	Web 1280×720	Web 1280×720
+@msg	give corners of the path: anchors between two straight sides	パスの角を指定してください: 2 辺の直線の間にあるアンカー
+	Include All Subdirectories	すべてのサブディレクトリを含める
+	Override Action "Open" Commands	アクションの「開く」コマンドを上書き
+	Override Action "Export" Commands	アクションの「書き出し」コマンドを上書き
+	Stop on Errors	エラー時に停止
+	Save and Close	保存して閉じる
+	Play:	再生:
+	Add as Single Graphic	1 つのグラフィックとして追加
+	Expand as Wireframes	ワイヤーフレームとして展開
+	Add art with Add as Single Graphic, or drop art here.	「1 つのグラフィックとして追加」でアートを追加するか、ここにアートをドロップしてください。
+	Face	面
+	Line Gap	行間
+	Manage Profiles	プロファイルを管理
+	Mapped graphics	マッピングされたグラフィック
+	Materials	マテリアル
+	NEW DOCUMENT PROFILES	新規ドキュメントプロファイル
+	Pick a graphic above to map it onto the object.	上でグラフィックを選んで、オブジェクトにマッピングしてください。
+	Remove Graphic	グラフィックを削除
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	選択した 3D オブジェクトを、面の辺を線パスにしたもので置き換えます。
+	Select a 3D object to map the graphic onto it.	グラフィックをマッピングする 3D オブジェクトを選択してください。
+	The selected objects have different graphics.	選択したオブジェクトは、異なるグラフィックを持っています。
+	Word Gap	単語間隔
+	Drop Script Engine	スクリプトエンジンを破棄
+	Edit Paragraph Style	段落スタイルを編集
+	Edit Profile	プロファイルを編集
+	List Script Engines	スクリプトエンジンを一覧表示
+	Map Graphic	グラフィックをマッピング
+	Move Object on Path	パス上のオブジェクトを移動
+	New Document Profiles	新規ドキュメントプロファイル
+	Reset Profile	プロファイルをリセット
+	Select Object on Path	パス上のオブジェクトを選択
+	Weather Icons	天気アイコン
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` は軸タグと値のオブジェクトである必要があります（例：{{"wght": 650}}）
+@msg	`index` must be a whole number	`index` は整数である必要があります
+@msg	`items` is a list of {{kind, item}}	`items` は {{kind, item}} のリストです
+@msg	`items` must be a list of {{id, points}}	`items` は {{id, points}} のリストである必要があります
+@msg	`items` must be an array of {{id, anchors}}	`items` は {{id, anchors}} の配列である必要があります
+@msg	angle and roundness must be finite	角度と丸みは有限の値である必要があります
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout は {{layout?, columns?, spacing?, rightToLeft?}} である必要があります
+@msg	column {column}: `{cell}` is a `%` column of graph data files, which are not read	列 {column}: `{cell}` はグラフデータファイルの `%` 列ですが、読み込まれません
+@msg	composer must be "singleLine" or "everyLine"	composer は "singleLine" または "everyLine" である必要があります
+@msg	each format is an object {{format, scale?, suffix?}}	各形式は {{format, scale?, suffix?}} のオブジェクトです
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	`fonts` の各要素は {{family, style?}} です。1 ～ 1000 個
+@msg	each of `items` is {{kind, item}}	`items` の各要素は {{kind, item}} です
+@msg	files must be {{name, dataBase64}}	ファイルは {{name, dataBase64}} である必要があります
+@msg	give `matches`: [{{kind, name, target}}]	`matches` を指定してください: [{{kind, name, target}}]
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	変更する設定を指定してください。例：{{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	{{key, value}} または {{values}} を指定してください
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	`map` がありません（行 [{{from, to}}] または {{current: new}}）
+@msg	quotes must be {{double?, single?}}	引用符は {{double?, single?}} である必要があります
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text は {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}} である必要があります
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: 画像ファイルの {{path}} または {{name, dataBase64}} を指定するか、effect.list が返すテクスチャを指定してください
+@msg	`style` must be "pencil" or "brush", not {v}	`style` は "pencil" または "brush" である必要があります（{v} ではなく）
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` は単独で実行され、バッチの手順にはできません
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	重なる半透明要素が多すぎるノックアウトグループは、PDF のノックアウトグループとして書き出されます。その半透明要素は、覆っている部分を完全に抜き取ります
+@msg	no pattern `{pat}`	パターン `{pat}` がありません
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: 何も削除されませんでした
+@msg	the plug-in store can't be locked	プラグインストアをロックできません
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: 何もインストールされませんでした
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} は true または false である必要があります（{v} ではなく）
+	Automatic Plane Positioning	平面の自動配置
+	Emboss	エンボス
+	Glow	グロー
+	Hard Shadow	ハードシャドウ
+	Heavy Blur	強いぼかし
+	Rough Edges	ラフなエッジ
+	Soft Blur	弱いぼかし
+	Soft Shadow	ソフトシャドウ
+	Thicken	太くする
+	Thin	細くする
+	Anchor Point of Perspective Artwork	パース付きアートのアンカーポイント
+	Intersection of Gridlines	グリッド線の交点
+@msg	`artboard` must be a whole number	`artboard` は整数である必要があります
+@msg	`artboard` must be an artboard's index	`artboard` はアートボードのインデックスである必要があります
+@msg	`artboards` must contain whole numbers	`artboards` には整数を指定する必要があります
+@msg	`glyphForm` must be one of {_1}	`glyphForm` は {_1} のいずれかである必要があります
+@msg	`index` must be the index of an applied SVG filter	`index` は適用済みの SVG フィルターのインデックスである必要があります
+@msg	`{key}` must be a list of artboard indices	`{key}` はアートボードのインデックスのリストである必要があります
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` は空でないアートボードのインデックスのリストである必要があります
+@msg	`{key}` must be from 0 to {max} pt	`{key}` は 0 ～ {max} pt の範囲である必要があります
+@msg	`{key}` must contain whole numbers	`{key}` には整数を指定する必要があります
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` は書き出し設定ではありません: {_1}, openLocation
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	ドキュメントに持てる SVG フィルターは最大 {_1} 個で、既定のフィルターを適用するとそのフィルターが追加されます
+@msg	a new document has no artboard	新規ドキュメントにはアートボードがありません
+@msg	can't open `{_1}`: not a PDF	`{_1}` を開けません: PDF ではありません
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages は textAs: outlines と併用できません: リンクされたページはファイル自身の種類で表示されます
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages はパスワード付きのファイルを開けません: リンクされたページはパスワードなしで再読み込みされます
+@msg	linkPages must be true or false	linkPages は true または false である必要があります
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages にはファイルのパスが必要です: リンクされたページはそこから読み込まれます
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` は {_1} MB を超えています
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` は PDF でも PDF 互換の .ai ファイルでもありません
+@msg	no selected object fits on the sheet	選択したオブジェクトは、どれもシートに収まりません
+@msg	select at most {MAX_SHAPES} objects to nest	ネストするオブジェクトは最大 {MAX_SHAPES} 個まで選択してください
+@msg	sort `{x}`: name, kind, status or size	並べ替え `{x}`: name、kind、status、size のいずれか
+@msg	the margin leaves no room on the sheet	余白の分、シート上に空きがありません
+@msg	the selection has nothing to nest	選択範囲はネストできません
+@msg	the {_1} file holds no records	{_1} ファイルにはレコードがありません
+@msg	the {_1} header is damaged	{_1} のヘッダーが壊れています
+@msg	there is no artboard for the sheet	シートにアートボードがありません
+@msg	there is no artboard {i}	アートボード {i} がありません
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} は既定の SVG フィルターのため、ドキュメントに削除用のコピーがありません
+@msg	`{key}` must be a number from 0 to 1	`{key}` は 0 から 1 までの数値でなければなりません
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	データセット `{name}` の `{var}` にグラフ値があり、{_1} を含んでいます
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	データセット `{name}` の `{var}` にグラフ値がありますが、行もシリーズもありません
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	データセット `{name}` の `{var}` に画像値がありますが、ファイルの絶対パスではありません
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	データセット `{set}` の `{var}` にあるグラフ値が {MAX_GRAPH_CSV} バイトを超えています
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	データセット `{set}` の `{var}` にグラフ値があり、{_1} を含んでいます
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	データセット `{set}` の `{_1}` の値が {what} ではありません
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	データセット `{set}` の `{var}` の値がグラフの `data` 要素ではありません
+@msg	match applies only with scope {scopes}	match はスコープ {scopes} の場合にのみ適用されます
+@msg	match must be a paint as the document stores it	match はドキュメントが保存している形式のペイントでなければなりません
+@msg	scope applies to a click: leave out points	scope はクリックに適用されます。points は省略してください
+@msg	scope must be "one", "connected" or "samePaint"	scope は "one"、"connected"、"samePaint" のいずれかでなければなりません
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	変数 `{_1}` の先頭または末尾に空白があるか、制御文字を含んでいるため、変数ライブラリに保存できません
+	Set Panel View	パネル表示を設定
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` は swatches、graphicStyles、symbols のいずれかです
+@msg	`showImportOptions` must be true or false	`showImportOptions` は true または false でなければなりません
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` は 1 までの数値です（0 未満は開いたパスの始点より前になります）
+@msg	the character at byte {start} is not drawn: it falls before its path's start	バイト {start} の文字は描画されません。パスの始点より前にあるためです
+@msg	unknown `by` "{name}": expected one of {_1}	不明な `by` "{name}" です。{_1} のいずれかを指定してください
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} は {ERASER_MODES} のいずれかで、`{id}` ではありません
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} は {ERASER_MODES} のいずれかで、{other} ではありません
+@msg	{var_key} must be 0 or more	{var_key} は 0 以上でなければなりません
+@msg	{var_key} must be at most {most}	{var_key} は {most} 以下でなければなりません
+	Neon & Glow	ネオン & グロー
+	Show Hidden Panels at Edge	端に隠れたパネルを表示
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` は [subpath, anchor] の組でなければなりません
+@msg	`anchor` needs `id`, the path the point is on	`anchor` には、その点があるパスの `id` が必要です
+@msg	`side` must be left, right or null	`side` は left、right、null のいずれかでなければなりません
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} は制御文字か、U+FFFF を超えています
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: 文字セットは最大 {CUSTOM_CHARS_MAX} 文字までです
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` は U+0000 から U+FFFF の範囲のコードではありません
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: 文字セットは最大 {CUSTOM_CHARS_MAX} 文字までです
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters は文字列でなければなりません
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: 各文字セットは {{name, characters, font…}} の形式でなければなりません
+@msg	`{font}`: each character set needs a name	`{font}`: 各文字セットには name が必要です
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: 文字セットに不明なキー `{k}` があります
+@msg	`{name}` can't name a character set	`{name}` は文字セットの名前として使えません
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} は制御文字か、U+FFFF を超えています
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} が 2 回指定されています
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: 文字セットは最大 {CUSTOM_CHARS_MAX} 文字までです
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: 合成フォントに含められる文字セットは最大 {CUSTOM_SETS_MAX} 個です
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom は文字セットのリストでなければなりません
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` は文字セットの名前として使えません（1〜{COMPOSITE_NAME_MAX} 文字、制御文字不可）
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	合成フォントに含められる文字セットは最大 {CUSTOM_SETS_MAX} 個です
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	オブジェクト {id} のアンカー [{_1}, {_2}] は選択されたアンカーポイントではありません
+@msg	give `anchor` or `guide`, not both	`anchor` と `guide` は同時に指定できません。どちらか一方にしてください
+@msg	missing `newName` or `kind`	`newName` または `kind` がありません
+@msg	no character set	文字セットがありません
+@msg	no panels are docked on the {_1} side	{_1} 側にドッキングされたパネルはありません
+@msg	select another anchor point to align to the key anchor	キーアンカーに揃えるには、別のアンカーポイントを選択してください
+@msg	the RGB policy can't be {_1}	RGB ポリシーを {_1} にすることはできません
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	合成フォントによりファイルが 4 MB を超えるため、読み込めません。数を減らして書き出してください
+@msg	the panels are not hidden	パネルは非表示になっていません
+@msg	the place cursor that asked for these import options is no longer loaded	これらの読み込みオプションを要求した配置カーソルは、もう読み込まれていません
+@msg	two character sets are named `{name}`	2 つの文字セットが `{name}` という名前になっています
+@msg	unknown key `{k}`; a font takes name, parts and custom	不明なキー `{k}` です。フォントには name、parts、custom を指定します
+@msg	{label} failed: {e}	{label} に失敗しました: {e}
+	Glyph Categories	グリフカテゴリ
+	Import Metadata Template…	メタデータテンプレートを読み込み…
+	Metadata Templates	メタデータテンプレート
+	PSD Info	PSD 情報
+	Convert Layers to Objects	レイヤーをオブジェクトに変換
+	Flatten Layers to a Single Image	レイヤーを 1 枚の画像に統合
+	Import Hidden Layers	非表示のレイヤーを読み込む
+	Import Slices	スライスを読み込む
+	Limit to Library	ライブラリに限定
+	PSD Import Options	PSD 読み込みオプション
+	Pick from Swatches	スウォッチから選択
+	Place PSD	PSD を配置
+@msg	`baseAlong` must be one of x, y	`baseAlong` は x、y のいずれかでなければなりません
+@msg	`family` is required	`family` は必須です
+@msg	`family` must be a string	`family` は文字列でなければなりません
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` が {id} のテキストの末尾を超えています
+@msg	`from.byte` must be a whole number	`from.byte` は整数でなければなりません
+@msg	`from.id` must be a type object's id	`from.id` は文字オブジェクトの id でなければなりません
+@msg	`from.id` {id} is not a type object	`from.id` {id} は文字オブジェクトではありません
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} は確認対象の文字オブジェクトのいずれでもありません
+@msg	`from` must be {{id, byte}}	`from` は {{id, byte}} の形式でなければなりません
+@msg	`from` takes id and byte, not `{k}`	`from` は id と byte を指定します。`{k}` は使えません
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` は 1 から {MAX_SIMILAR} までの整数でなければなりません
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` は数値でなければなりません。{w} は使えません
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` は {min} から {max} pt までの値でなければなりません。{w} は使えません
+@msg	`max` must be 1 to {MAX_WORDS}	`max` は 1 から {MAX_WORDS} まででなければなりません
+@msg	`reference` must be a whole number from 0 to 8	`reference` は 0 から 8 までの整数でなければなりません
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` は 2^53 未満でなければなりません。{r} は使えません
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` は、グラフグループ `target` が表す唯一のパス、線、またはラベルです
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` は {_1} から {_2} pt までの値でなければなりません
+@msg	`words` must be a list of {{id, start, end}}	`words` は {{id, start, end}} のリストでなければなりません
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` は {min} から {max} までの整数でなければなりません（指定値 {n}）
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` は 0 以上の整数でなければなりません。{v} は使えません
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` は 0 から {max} までの値でなければなりません。{n} は使えません
+@msg	`{name}` already carries the {_1} role	`{name}` にはすでに {_1} のロールが設定されています
+@msg	`{name}` isn't a global or spot color	`{name}` はグローバルカラーでもスポットカラーでもありません
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` は {_1} から {most} までの値でなければなりません
+@msg	a slice in the slices' descriptor has no bounds	スライスの記述子内のスライスに境界がありません
+@msg	a slice's bounds in the slices' descriptor aren't numbers	スライスの記述子内のスライスの境界が数値ではありません
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	スライスのテキストが、PSD ファイルで扱える {MAX_SLICE_TEXT} 文字を超えています
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	スライス内のテキストが読み取り可能な {MAX_TEXT} 文字を超えています
+@msg	a word's `id` must be a type object's id	単語の `id` は文字オブジェクトの id でなければなりません
+@msg	a word's `{k}` must be a whole number	単語の `{k}` は整数でなければなりません
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid は true または false でなければなりません
+@msg	an image is too large to draw	画像が大きすぎて描画できません
+@msg	an image of {sw} × {sh} pixels is too large to resample	{sw} × {sh} ピクセルの画像が大きすぎて再サンプリングできません
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor には、すべてのパスの下に継ぎ目の塗りのグループが必要です。一番下に移動するか、削除してください
+@msg	cannot apply brush `{name}`: path has no stroke	ブラシ `{name}` を適用できません: パスにストロークがありません
+@msg	could not decode image: {_1}	画像をデコードできませんでした: {_1}
+@msg	duplicate attribute `{key}`	属性 `{key}` が重複しています
+@msg	duplicate expanded attribute `{key}`	展開後の属性 `{key}` が重複しています
+@msg	each of `words` must be {{id, start, end}}	`words` の各項目は {{id, start, end}} でなければなりません
+@msg	each of `words` takes id, start and end, not `{k}`	`words` の各項目は id、start、end を指定します。`{k}` は使えません
+@msg	give `points` or `rect`, not both	`points` と `rect` は同時に指定できません。どちらか一方にしてください
+@msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers は layers: true で配置した PSD ファイルに適用されます
+@msg	image is too large to draw	画像が大きすぎて描画できません
+@msg	importSlices must be true or false	importSlices は true または false でなければなりません
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	importSlices: リンクされた PSD ファイルはフラット画像として配置されます。スライスとともに埋め込むには link: false を指定してください
+@msg	invalid 16-bit pixel buffer	16 ビットのピクセルバッファーが不正です
+@msg	invalid 8-bit pixel buffer	8 ビットのピクセルバッファーが不正です
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: リンクされた PSD ファイルはフラット画像として配置されます。link を省略するか、link: false を指定してください
+@msg	missing `role`	`role` がありません
+@msg	missing `swatch`	`swatch` がありません
+@msg	mode must be replace or append	mode は replace または append でなければなりません
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs の `single` は、アートボードを 1 つの PDF のページとして書き出します。assets、layers、selection の `each` は、それぞれ PDF を 1 つずつ書き出します
+@msg	preserveText writes type layers: it needs layers: true	preserveText はテキストレイヤーを書き出します。layers: true が必要です
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect はポイント単位の [x, y, width, height] で、幅と高さは 0 より大きくなければなりません
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	ロックも非表示にもなっていないパスを選択してください。テキスト、画像、シンボルインスタンスは折り線のロールを持てません
+@msg	slice {number} has no finite bounds and can't be written to PSD	スライス {number} に有限の境界がないため、PSD に書き出せません
+@msg	style `{style}` of `{family}` is not available	`{family}` の `{style}` スタイルは利用できません
+@msg	the decoded samples don't fit the image	デコードされたサンプルが画像に収まりません
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	ドキュメントには {count} 個のスライスがありますが、PSD ファイルで扱えるのは {MAX_SLICES} 個までです
+@msg	the document it was dropped on was closed	ドロップ先のドキュメントが閉じられました
+@msg	the document it was dropped on was reverted	ドロップ先のドキュメントが元に戻されました
+@msg	the document was switched	ドキュメントが切り替えられました
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	ファイルには {_1} 個のスライスがありますが、読み取れるのは {MAX_SLICES} 個までです
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	ファイルには {count} 個のスライスがありますが、読み取れるのは {MAX_SLICES} 個までです
+@msg	the file is no longer loaded	ファイルはもう読み込まれていません
+@msg	the image is too large to change	画像が大きすぎて変更できません
+@msg	the image is too large to draw	画像が大きすぎて描画できません
+@msg	the image's size can't be read	画像のサイズを読み取れません
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	グラフグループ {_1} の線とラベルに異なる外観の行があります。`aligned: true` を指定するか、id を指定してください
+@msg	the slices are stored in version {v}, which isn't read	スライスはバージョン {v} で保存されていますが、読み取れません
+@msg	the slices are too large for PSD (at most 4 GB)	スライスが大きすぎて PSD 形式に保存できません（最大 4 GB）
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	スライスの記述子に不明な種類の参照（{_1}）があります
+@msg	the slices' descriptor has a value of an unknown type ({_1})	スライスの記述子に不明な型の値（{_1}）があります
+@msg	the slices' descriptor has a version other than 16	スライスの記述子のバージョンが 16 ではありません
+@msg	the slices' descriptor has no list of slices	スライスの記述子にスライスのリストがありません
+@msg	the slices' descriptor holds too many values	スライスの記述子の値が多すぎます
+@msg	the slices' descriptor lists something other than a slice	スライスの記述子にスライス以外の項目があります
+@msg	the slices' descriptor nests too deep	スライスの記述子の入れ子が深すぎます
+@msg	through applies to scope "connected"	through はスコープ "connected" に適用されます
+@msg	through must be an array of at most 4096 edge ids	through は最大 4096 個のエッジ id の配列でなければなりません
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} は {g} のエッジではないか、2 回指定されています
+@msg	too many in-scope namespace declarations	名前空間の宣言が多すぎます
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	不明なロール `{id}` です: cut、crease、partialCut、perforation のいずれかを指定してください
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	不明なロール `{id}` です: cut、crease、partialCut、perforation、none のいずれかを指定してください
+@msg	words of {_1} overlap at byte {a}	{_1} の単語がバイト {a} の位置で重なっています
+@msg	{_1} is not a type object	{_1} は文字オブジェクトではありません
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} は {_1} のテキスト内の単語ではありません
+@msg	{label}: the clipping masks hide the selected art	{label}: クリッピングマスクによって選択したアートが隠れています
+@msg	{path}: invalid pixel buffer	{path}: ピクセルバッファーが不正です
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why}（{_1} ロールのスウォッチ。addon.packaging.setRoleSwatch で別のものを選べます）
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} ピクセルは RGBA で {rgba} バイトになります
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	マウスホイールでズームする機能がオフの間は、Cmd/Ctrl を押しながらマウスホイールでキャンバスを横にスクロールします。
+	List Installed Scripts	インストール済みのスクリプトを一覧表示
+	Units & Scale	単位と縮尺
+	Dimension Lines	寸法線
+	Extension Lines	補助線
+	Dimension Text	寸法テキスト
+	Arrow Scale:	矢印の縮尺:
+	Arrow Style:	矢印のスタイル:
+	Extension:	延長:
+	Hide Extension Lines	補助線を非表示
+	Hide Units	単位を非表示
+	Line Type:	線の種類:
+	Line Weight:	線の太さ:
+	Load Variable Library	変数ライブラリを読み込む
+shape	Open	開く
+font-script	Japanese	日本語
+@msg	image '{key}' has no pixels and was left out	画像 '{key}' にはピクセルがないため、除外されました
+@msg	not an RTF file: it doesn't start with {{\\rtf	RTF ファイルではありません: {{\\rtf で始まっていません
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	類似オブジェクトが見つかりません（回転または反転したコピーは一致しません）。グローバル編集オプションを変更して、もう一度お試しください
+@msg	Script file writing is not available	スクリプトファイルの書き込みは利用できません
+@msg	Script file dialogs are not available	スクリプトファイルのダイアログは利用できません
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	グラフィックは平面の面に対応付けられます: 押し出しまたは平面のオブジェクトタイプを使用してください
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	不明な OpenType 機能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom、aalt。無効にするには前に - を付けます。swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom、aalt は `tag=N` の形式で代替字形の番号を指定できます（N は 0 から {_1} まで。例: `salt=2`））
+@msg	`{GRAPHICS}` face must be front or back	`{GRAPHICS}` の面は front または back でなければなりません
+	Brush Options	ブラシオプション
+	Clean Up	クリーンアップ
+	Create Gradient Mesh	グラデーションメッシュを作成
+	Create Object Mosaic	オブジェクトモザイクを作成
+	Join the Nodalia community on Discord (discord.gg/artcraft)	Discord の Nodalia コミュニティに参加（discord.gg/artcraft）
+	New Sublayer	サブレイヤーを新規作成
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia の一部です。MIT OR Apache-2.0。フォント: Source Sans 3、Inter、JetBrains Mono（OFL）。アイコン: Lucide（ISC）+ Pluma。
+	Part of Nodalia. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Pluma.	Nodalia の一部です。MIT OR Apache-2.0。フォント: Source Sans 3、Inter、JetBrains Mono、Noto Sans SC（OFL）。アイコン: Lucide（ISC）+ Pluma。
+@msg	`in` must be [x, y]	`in` は [x, y] でなければなりません
+@msg	give `char` or `text`	`char` または `text` を指定してください
+@msg	not a gradient mesh or mesh envelope	グラデーションメッシュまたはメッシュエンベロープではありません
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	不明な OpenType 機能 `{t}`（liga、calt、dlig、smcp、frac、onum、tnum、ordn、swsh、ss01–ss20、salt、titl、pnum、lnum、sups、subs、numr、dnom。無効にするには前に - を付けます）
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	他の半透明の要素の上にあるブラシストロークを含むノックアウトグループは、PDF のノックアウトグループとして書き出されます。半透明の要素は、覆っている部分を完全にくり抜きます
+	Load All Styles	すべてのスタイルを読み込む
+	Load Character Styles	文字スタイルを読み込む
+	Load Paragraph Styles	段落スタイルを読み込む
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	グラフィックは平面の面に対応付けられます: 平面または押し出しのオブジェクトタイプを選択してください。
+	Nodalia Website	Nodalia ウェブサイト
+	Nodalia website	Nodalia のウェブサイト
+	Pluma on getnodalia.com	getnodalia.com の Pluma
+	Devanagari	デーヴァナーガリー
+	Gurmukhi	グルムキー

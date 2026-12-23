@@ -37,7 +37,8 @@ Done in the pull request that renamed the app: the Nodalia theme with Pluma's ac
 default (Classic and Modern stay in Preferences), the panels are islands, the header has the
 hamburger menu (About, Preferences, Keyboard Shortcuts, Quit), the light and dark choice lives in
 Preferences only, NDL's round window controls are drawn on Linux only (switchable to the
-desktop's), macOS and Windows keep native controls, and on Linux the menus are exported over
+desktop's), macOS keeps native controls, Windows gets Windows-style
+buttons in the app's own bar (`nodalia-caption`), and on Linux the menus are exported over
 D-Bus to the shell's global menu where the shell has one.
 
 ## Risks and priorities

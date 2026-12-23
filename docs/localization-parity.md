@@ -103,6 +103,7 @@ font for the web build.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-22 | trivial | 0.6.1: import, export and command notes and the newest menu items translated in all 33 catalogs (about 130 rows each, machine drafts awaiting native review); the message scan now also reads `warnings.push` and similar. |
 | 2026-12-09 | minor | Arabic, Hebrew, Norwegian Bokmål, Romanian and Serbian (Cyrillic) join the registry: 8,257 catalog rows each, Arabic with six plural forms, Hebrew with one/two/other, Romanian with one/few/other; `no`/`nn`, `iw` and `in` locale codes resolve to Bokmål, Hebrew and Indonesian; Hebrew is offered on the web only once a Hebrew face is listed. Pluma now offers the 29 interface languages of the Nodalia suite. Status and error messages are partial in the five. |
 | 2026-11-14 | minor | Gujarati (#6613): contributor proofreading completed for all 387 additions, with 11 wording corrections; 4,673 reviewed catalog rows. Status/error messages remain partial; web selection requires a bundled Gujarati face. Scores and estimates unchanged. |
 | 2026-11-12 | minor | Gujarati (`gu`): reviewed by a native speaker; zero/one singular plurals (CLDR); Gujarati nodalia-fonts faces join the UI fonts; strings added on main since branching translated (4,286 rows) |
