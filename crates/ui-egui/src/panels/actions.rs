@@ -312,7 +312,7 @@ pub fn deserialize_current_set<'de, D: serde::Deserializer<'de>>(d: D) -> Result
     Ok(v.as_u64().and_then(|i| usize::try_from(i).ok()))
 }
 
-/// The name of the built-in set.
+/// The name of the built-in set: drawn in the UI language, unlike the names of the person's sets.
 const DEFAULT_SET: &str = "Default Actions";
 
 /// Built-in actions (our own, handy defaults).
@@ -2576,7 +2576,7 @@ pub fn show(app: &mut PlumaApp, ui: &mut egui::Ui) {
             ui.painter().text(
                 r.left_center() + egui::vec2(22.0, 0.0),
                 egui::Align2::LEFT_CENTER,
-                format!("▾ {}", crate::panels::label_or_name(&set.name, set.name == DEFAULT_SET)),
+                format!("▾ {}", crate::i18n::label_or_name(crate::i18n::current(), &set.name, set.name == DEFAULT_SET)),
                 egui::FontId::proportional(12.5),
                 t.text,
             );

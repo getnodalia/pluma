@@ -197,9 +197,9 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
         egui::ScrollArea::vertical().id_salt("svg-filters").min_scrolled_height(160.0).max_height(160.0).show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.set_min_height(160.0);
-            // The defaults read as in the menu, in the interface language; the document's own
-            // filter names are data, shown as they are. A deleted filter the effect still names
-            // comes first, dimmed and not selectable.
+            // A default's name reads in the UI language, as in the menu; the document's own are
+            // data, shown as they are. A deleted filter the effect still names comes first, dimmed
+            // and not selectable.
             let missing = d.str("missing");
             if !missing.is_empty() {
                 ui.add_enabled_ui(false, |ui| ui.selectable_label(false, missing.as_str()));
@@ -209,7 +209,10 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
                 if i == defaults && i > 0 {
                     ui.separator();
                 }
-                let r = ui.selectable_label(f.name == selected, crate::panels::label_or_name(&f.name, i < defaults));
+                let r = ui.selectable_label(
+                    f.name == selected,
+                    crate::i18n::label_or_name(crate::i18n::current(), &f.name, default_filter(&f.name).is_some()),
+                );
                 if r.double_clicked() && editing.is_empty() {
                     act = Some(Action::Edit(f.name.clone()));
                 } else if r.clicked() {
