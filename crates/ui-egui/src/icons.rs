@@ -61,6 +61,7 @@ pub(crate) static NAMES: &[(&str, &str)] = &[
     ("dc-cap-square", "cap-square"),
     ("dc-center-hide", "center-hide"),
     ("dc-center-show", "center-show"),
+    ("dc-circle-points", "circle"),
     ("dc-clear", "none"),
     ("dc-color-guide", "color-guide"),
     ("dc-contour", "contour"),
@@ -163,6 +164,7 @@ pub(crate) static NAMES: &[(&str, &str)] = &[
     ("dc-selection", "select"),
     ("dc-shape-builder", "shape-builder"),
     ("dc-shear", "shear"),
+    ("dc-smart-pen", "pen"),
     ("dc-smooth", "smooth-path"),
     ("dc-stroke", "stroke-weight"),
     ("dc-stroke-center", "stroke-center"),
@@ -422,8 +424,9 @@ pub fn source(name: &str) -> ImageSource<'static> {
 }
 
 /// Icons painted with a suite drawing that has no glyph of its own, with its name: Direct Selection
-/// is a hollow arrow holding the anchor point it picks, next to Selection's solid one.
-const DRAWN: &[(&str, &str)] = &[("dc-direct", "select-direct")];
+/// is a hollow arrow holding the anchor point it picks, next to Selection's solid one, and Smart Pen a
+/// pen with a spark.
+const DRAWN: &[(&str, &str)] = &[("dc-direct", "select-direct"), ("dc-smart-pen", "pen-smart")];
 
 /// The suite drawing in [`DRAWN`] behind `name`.
 fn drawing(name: &str) -> Option<&'static ndl::suite::SuiteIcon> {
