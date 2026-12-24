@@ -194,6 +194,7 @@ impl PlumaApp {
             script_picked: Vec::new(),
             script_picked_left_out: false,
             pen_end: Default::default(),
+            pen_now: None,
             host_iteration: 0,
             #[cfg(test)]
             now_override: None,

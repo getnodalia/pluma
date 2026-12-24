@@ -3,8 +3,6 @@ use super::gpu;
 use super::prefs::{save_prefs, save_prefs_soon};
 #[cfg(not(target_os = "macos"))]
 use super::single_instance;
-#[cfg(all(windows, not(target_vendor = "win7")))]
-use super::windows_stylus;
 use super::{App, PlumaApp, file_access, window};
 #[cfg(target_os = "macos")]
 use super::{mac_menu, mac_window, open_documents};
@@ -20,12 +18,7 @@ pub(crate) fn native_input_hook(app: &PlumaApp) -> Option<pluma_ui_egui::NativeI
     app.services.native_menu.is_some().then(|| std::sync::Arc::new(mac_menu::raw_input_hook) as pluma_ui_egui::NativeInputHook)
 }
 
-#[cfg(windows)]
-pub(crate) fn native_input_hook(_: &PlumaApp) -> Option<pluma_ui_egui::NativeInputHook> {
-    Some(std::sync::Arc::new(windows_stylus::raw_input_hook))
-}
-
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(not(target_os = "macos"))]
 pub(crate) fn native_input_hook(_: &PlumaApp) -> Option<pluma_ui_egui::NativeInputHook> {
     None
 }
@@ -40,7 +33,7 @@ impl eframe::App for App {
         self.app.finish_ime_logic(ctx);
         BEACON.enter(Stage::Idle);
     }
-    /// Restore the borderless caption, apply platform menu and pen input, and hand the frame to the
+    /// Restore the borderless caption, apply platform menu input, and hand the frame to the
     /// app's raw-input hook while the keyboard user is unconfined.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
         // Without vsync, a main-window frame starts no sooner than the minimum interval after the
@@ -64,9 +57,6 @@ impl eframe::App for App {
         if self.app.services.native_menu.is_some() {
             mac_menu::raw_input_hook(raw);
         }
-        // A pen contact with the barrel button held presses the secondary button (Windows Ink).
-        #[cfg(windows)]
-        windows_stylus::raw_input_hook(raw);
         // The characters Alt + keypad codes typed (#5108).
         #[cfg(windows)]
         super::windows_alt_codes::raw_input_hook(raw);

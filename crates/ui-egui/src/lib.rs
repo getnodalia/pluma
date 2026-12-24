@@ -349,6 +349,8 @@ pub struct PlumaApp {
     /// The pen end the canvas saw last and the tool its eraser end stands in for
     /// ([`stylus::sync_eraser_tool`]).
     pub(crate) pen_end: stylus::PenEnd,
+    /// The pen the engine reported last ([`stylus::read_pen_events`]).
+    pub(crate) pen_now: Option<stylus::PenSample>,
     /// Host iterations (full or logic-only), advanced once in [`Self::begin_host_iteration`].
     pub(crate) host_iteration: u64,
     /// A test's clock for [`Self::tick`], replacing the monotonic [`now_secs`] so idle scheduling
