@@ -1,14 +1,12 @@
+#[cfg(target_os = "linux")]
+use super::linux_screen_color;
 #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))]
 use super::portal_save;
 #[cfg(windows)]
 use super::windows_screen_color;
-#[cfg(all(windows, not(target_vendor = "win7")))]
-use super::windows_stylus;
 use super::{ClipboardProbeFactory, FilePick, PickRequest, Services, clipboard, cursor_theme, fileio, printing};
-#[cfg(target_os = "linux")]
-use super::{linux_screen_color, tablet};
 #[cfg(target_os = "macos")]
-use super::{mac_save_format, mac_screen_color, mac_tablet};
+use super::{mac_save_format, mac_screen_color};
 
 /// The window file dialogs belong to.
 pub(crate) type Parent = Option<std::sync::Arc<winit::window::Window>>;
@@ -394,12 +392,6 @@ fn start_pick(request: PickRequest, parent: &Parent, ui: &egui::Context) -> Opti
 pub(crate) fn services(parent: Parent, ui: egui::Context) -> Services {
     use winit::raw_window_handle::{HasWindowHandle as _, RawWindowHandle};
     let wayland = parent.as_ref().and_then(|w| w.window_handle().ok()).is_some_and(|h| matches!(h.as_raw(), RawWindowHandle::Wayland(_)));
-    // A window on X11 (XWayland included) reads a tablet pen's pressure itself (#764).
-    #[cfg(target_os = "linux")]
-    let x11 = parent
-        .as_ref()
-        .and_then(|w| w.window_handle().ok())
-        .is_some_and(|h| matches!(h.as_raw(), RawWindowHandle::Xlib(_) | RawWindowHandle::Xcb(_)));
     let (clip, clip_probe) = (parent.clone(), parent.clone());
     let (p1, p2, p3, p4, p5, p6, p7) = (parent.clone(), parent.clone(), parent.clone(), parent.clone(), parent.clone(), parent.clone(), parent);
     #[cfg(any(target_os = "macos", target_os = "linux", windows))]
@@ -417,14 +409,8 @@ pub(crate) fn services(parent: Parent, ui: egui::Context) -> Services {
         dialogs_are_sheets: cfg!(target_os = "macos"),
         wayland,
         no_cursor_theme: wayland && cursor_theme::theme_missing(),
-        #[cfg(target_os = "linux")]
-        stylus: if x11 { tablet::start() } else { None },
-        // macOS reads it from AppKit's events (#852).
-        #[cfg(target_os = "macos")]
-        stylus: mac_tablet::start(),
-        // Windows reads it from the pen's pointer messages (`windows_stylus`).
-        #[cfg(windows)]
-        stylus: Some(windows_stylus::start()),
+        // Filled from the engine's pen events (`pluma_ui_egui::stylus::read_pen_events`).
+        stylus: Some(pluma_ui_egui::stylus::StylusFeed::on_ui_thread()),
         read: Some(Box::new(read_file)),
         // Load Actions… refuses a file over its size limit without reading all of it.
         read_head: Some(Box::new(read_file_head)),

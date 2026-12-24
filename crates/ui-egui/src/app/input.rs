@@ -12,6 +12,8 @@ impl PlumaApp {
         if !take_frame_once(&mut self.input_frames, frame) {
             return;
         }
+        // Before the canvas, which reads the pen's pressure, tilt and end from the feed.
+        ctx.input(|i| crate::stylus::read_pen_events(self.services.stylus.as_ref(), &i.events, &mut self.pen_now));
         self.write_formats_before_text_input(ctx);
         native_menu::run(self, ctx);
         if self.fonts_ready {

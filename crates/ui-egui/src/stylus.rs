@@ -1,16 +1,10 @@
 //! Pen pressure, tilt and barrel rotation that the host reads from the system itself (#764).
 //!
-//! winit 0.30 hands a pen's pressure to egui only on Windows, as the force of a touch event; the
-//! web build makes the same touch events from the browser's Pointer Events. No platform gets the
-//! pen's tilt or rotation through winit. On Linux under X11 (XWayland included), winit reports a
-//! pen as a mouse, so the desktop app reads the pressure, tilt and rotation from XInput2 on a
-//! connection of its own and writes them into a [`StylusFeed`] ([`crate::Services::stylus`]). On
-//! macOS, where winit reports none of them either, the app reads each event's pressure, tilt and
-//! rotation from AppKit before the window handles it, and also keeps them for that event's pointer
-//! move ([`StylusFeed::set_move`]), so the moves of a fast stroke each get their own. On Windows,
-//! where winit drops which end of the pen is down, the app reads the pressure and the end from
-//! each pointer message of a pen before winit handles it. The canvas uses the pressure when a
-//! frame's events carry no touch force, and the tilt and rotation for each press, drag and release.
+//! The engine (Nodalia UI) reads pens on every platform and reports each sample as
+//! `egui::Event::Pen` before the pointer event it belongs to. [`read_pen_events`] copies them into
+//! a [`StylusFeed`] ([`crate::Services::stylus`]): the pressure, tilt and rotation of each pointer
+//! move, so the moves of a fast stroke each get their own, and which end of the pen is in use. The
+//! canvas reads the feed. The web build's Pencil reader writes it itself, for its palm rejection.
 //!
 //! The feed also says which end of the pen moved. Turning the pen to its eraser end selects the
 //! Eraser tool, and turning it back to the tip selects the tool used before
@@ -222,6 +216,35 @@ impl StylusFeed {
     }
 }
 
+/// What one of the engine's pen samples says.
+fn pen_sample(pen: &egui::Pen) -> PenSample {
+    PenSample {
+        pressure: pen.pressure.unwrap_or(1.0),
+        eraser: pen.tool == egui::PenTool::Eraser,
+        pose: PenPose { tilt: pen.tilt.map(|t| [t.x, t.y]), rotation: pen.rotation },
+    }
+}
+
+/// Copy this frame's pen events into `feed`, keeping each pointer move's own sample. `pen` is the
+/// pen in use, carried from frame to frame: `None` once another pointer moved.
+pub(crate) fn read_pen_events(feed: Option<&StylusFeed>, events: &[egui::Event], pen: &mut Option<PenSample>) {
+    let Some(feed) = feed else { return };
+    for event in events {
+        match event {
+            egui::Event::Pen(p) => {
+                *pen = p.as_ref().map(pen_sample);
+                feed.set_sample(*pen);
+            }
+            egui::Event::PointerMoved(_) => {
+                if let Some(sample) = *pen {
+                    feed.set_move(sample);
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
 /// The end of the pen the canvas saw last, and the tool the eraser end stands in for
 /// ([`sync_eraser_tool`]).
 #[derive(Clone, Debug, Default)]
@@ -327,6 +350,35 @@ mod tests {
         feed.set_sample(pen(leaning));
         feed.set_sample(None);
         assert_eq!((feed.pose(), feed.held()), (None, None));
+    }
+
+    /// Every move of a frame keeps the sample the engine sent before it, and a mouse ends it.
+    #[test]
+    fn engine_pen_events_fill_the_feed() {
+        let pen = |pressure, tool| {
+            egui::Event::Pen(Some(egui::Pen {
+                tool,
+                in_contact: true,
+                pressure: Some(pressure),
+                tilt: Some(egui::vec2(20.0, -10.0)),
+                rotation: Some(90.0),
+                barrel: false,
+            }))
+        };
+        let at = |x| egui::Event::PointerMoved(egui::pos2(x, 0.0));
+        let feed = StylusFeed::on_ui_thread();
+        let mut now = None;
+        read_pen_events(Some(&feed), &[pen(0.2, egui::PenTool::Tip), at(1.0), pen(0.8, egui::PenTool::Tip), at(2.0)], &mut now);
+        let pose = PenPose { tilt: Some([20.0, -10.0]), rotation: Some(90.0) };
+        assert_eq!(feed.take_moves(), [(0.2, pose), (0.8, pose)]);
+        assert_eq!((feed.pose(), feed.eraser()), (Some(pose), Some(false)));
+        // A move in a later frame is still the pen's.
+        read_pen_events(Some(&feed), &[at(3.0)], &mut now);
+        assert_eq!(feed.take_moves(), [(0.8, pose)]);
+        read_pen_events(Some(&feed), &[pen(0.0, egui::PenTool::Eraser)], &mut now);
+        assert_eq!(feed.eraser(), Some(true));
+        read_pen_events(Some(&feed), &[egui::Event::Pen(None), at(4.0)], &mut now);
+        assert_eq!((feed.eraser(), feed.held(), feed.take_moves()), (None, None, vec![]), "a mouse");
     }
 
     #[test]
