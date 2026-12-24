@@ -9921,3 +9921,4 @@ theme	Appearance	अपीयरेंस
 @msg	{what} has no area and was left out	{what} का कोई क्षेत्रफल नहीं है और उसे छोड़ दिया गया
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	ब्लीड और मार्क्स के साथ {what} प्रिंट करने योग्य क्षेत्र में नहीं समाता: यह हर शीट पर एक कॉपी प्रिंट करता है
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	ब्लीड और मार्क्स के साथ {what} प्रिंट करने योग्य क्षेत्र से बड़ा है: उसका कुछ हिस्सा प्रिंट नहीं होगा
+	Assistant	सहायक

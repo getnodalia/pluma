@@ -71,6 +71,12 @@ impl Root {
 }
 
 impl AutomationRoots {
+    /// No folder at all: while these are in force no command reads or writes a file. For callers
+    /// that must leave every file to the person, as the assistant does.
+    pub fn sealed() -> Arc<Self> {
+        Arc::new(Self { read: Vec::new(), write: Vec::new() })
+    }
+
     /// The roots `read` and `write`, which must be existing folders (one given twice counts once);
     /// `None` when neither kind has any (nothing is confined then).
     pub fn new(read: &[&Path], write: &[&Path]) -> Result<Option<Arc<Self>>, String> {

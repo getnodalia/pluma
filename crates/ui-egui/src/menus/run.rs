@@ -566,6 +566,8 @@ fn run_ui_part5(app: &mut PlumaApp, id: &str, p: &Value) -> Option<Result<Value,
                 }
             }
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        "window.assistant" => app.toggle_assistant().map(|open| json!({ "open": open })),
         "window.toolbar" => flag(&mut app.ui.toolbar),
         "window.toolbarColumns" => {
             let toolbar = match crate::custom_toolbars::target(&app.ui, p) {

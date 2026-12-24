@@ -19,6 +19,8 @@ macro_rules! tl {
 }
 
 pub mod addons;
+#[cfg(not(target_arch = "wasm32"))]
+mod assistant;
 pub mod background;
 mod brand;
 pub mod canvas;
@@ -149,6 +151,8 @@ pub struct PlumaApp {
     pub perf: Perf,
     /// Docking state that lives for the session only.
     pub(crate) dock_rt: panel_docking::Runtime,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) assistant_rt: assistant::Runtime,
     /// macOS: the room the app bar keeps at its left for the window buttons over it, in points
     /// (0 where the OS draws no buttons over the app bar).
     pub titlebar_inset: f32,

@@ -270,7 +270,23 @@ fn read_command_line(
     Ok(CommandLine { files, in_window_menus, new_instance, safe_mode })
 }
 
+/// `pluma --mcp`: an agent started this copy to reach the window that is open. It carries its
+/// messages between standard input and output, and opens no window.
+fn agent_pipe() -> Option<std::process::ExitCode> {
+    nodalia_assistant::live::wanted().then(|| match nodalia_assistant::live::stdio("pluma", "Pluma") {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(e) => {
+            let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("pluma: {e}\n"));
+            std::process::ExitCode::FAILURE
+        }
+    })
+}
+
 fn main() -> std::process::ExitCode {
+    agent_pipe().unwrap_or_else(run)
+}
+
+fn run() -> std::process::ExitCode {
     // Before any thread starts: the pointer must find a cursor theme on Wayland (#2450).
     #[cfg(target_os = "linux")]
     cursor_theme::apply();
@@ -445,7 +461,8 @@ fn main() -> std::process::ExitCode {
         options.event_loop_builder = Some(Box::new(|builder| {
             builder.with_msg_hook(|msg| {
                 // Alt + keypad codes (#5108), which winit drops; the hook consumes no message.
-                windows_alt_codes::msg_hook(msg)
+                windows_alt_codes::msg_hook(msg);
+                false
             });
         }));
         options
@@ -556,6 +573,7 @@ fn main() -> std::process::ExitCode {
                     prefs_dir::attach_script_data(&mut session);
                     let mut app = PlumaApp::new(session, services(winit_window.clone(), ctx.clone()));
                     app.set_startup_update_check(true);
+                    app.enable_assistant();
                     load_prefs(&mut app, saved);
                     safe_mode::after_start(&mut app, stopped);
                     // The saved PDF presets live in their own folder (also read by pluma-cli),
