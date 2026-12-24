@@ -555,6 +555,9 @@ fn run() -> std::process::ExitCode {
         run(
             options,
             Box::new(move |cc| {
+                if let Err(e) = titlebar::app_icon().install(&cc.egui_ctx) {
+                    log::warn!("the app icon was not shown in the system: {e}");
+                }
                 let winit_window = cc.winit_window().cloned();
                 // The content and the pointer stay aligned on Windows (#1758).
                 let window_frame = window_frame::service(cc, custom_titlebar);

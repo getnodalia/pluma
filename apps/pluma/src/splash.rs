@@ -1,4 +1,4 @@
-//! The loading banner: Pluma's portrait beside Hokusai's *Great Wave* while the window
+//! The loading banner: Pluma's icon beside Hokusai's *Great Wave* while the window
 //! gets ready. The Nodalia apps share it (`nodalia-splash`).
 
 use nodalia_splash::{Colors, Splash};
@@ -20,7 +20,7 @@ pub fn banner(saved: Option<&UiState>) -> Option<Splash> {
     let accent = Accent::parse(text("uiAccent")).unwrap_or_default();
     let t = Tokens::for_scheme(scheme, saved.map(|ui| ui.brightness).unwrap_or_default(), accent);
     let colors = Colors::new(t.app_bar, t.panel, t.text, t.text_dim, t.accent, t.divider);
-    let icon = crate::titlebar::app_icon();
+    let icon = crate::titlebar::app_icon().picture(256);
     let mut splash = Splash::new("Pluma", env!("CARGO_PKG_VERSION"), colors)
         .with_status(i18n::tr(i18n::Lang::from_pref(text("interfaceLanguage")), "Starting…"))
         .with_backdrop_jpeg(BACKDROP)

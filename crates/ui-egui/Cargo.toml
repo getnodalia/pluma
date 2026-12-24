@@ -23,6 +23,7 @@ interface-fonts = []
 nodalia-ui = { workspace = true }
 nodalia-keymap = { workspace = true, features = ["egui"] }
 nodalia-caption = { workspace = true }
+nodalia-app-icon = { workspace = true }
 nodalia-theme = { workspace = true, features = ["creator"] }
 pluma-geom = { workspace = true }
 pluma-color = { workspace = true }

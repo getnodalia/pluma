@@ -1,4 +1,4 @@
-//! The Pluma brand mark: the app icon (René Descartes's portrait, `assets/app-icon/`, see its
+//! The Pluma brand mark: the app icon (René Descartes, `assets/app-icon/`, see its
 //! README). The PNG carries the icon's rounded corners; it is decoded once per context into a
 //! mipmapped texture, so it stays crisp from the 18 pt app-bar mark to the About box.
 
