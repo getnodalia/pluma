@@ -1,30 +1,12 @@
 //! The Pluma brand mark: the app icon (René Descartes, `assets/app-icon/`, see its
-//! README). The PNG carries the icon's rounded corners; it is decoded once per context into a
-//! mipmapped texture, so it stays crisp from the 18 pt app-bar mark to the About box.
+//! README). It is drawn at the size it is shown, so it stays crisp from the 18 pt app-bar mark to
+//! the About box.
 
-use egui::{Color32, Context, Id, Rect, TextureHandle, TextureOptions, Ui, pos2};
+use egui::{Color32, Context, Rect, TextureHandle, Ui, pos2};
 
-/// 128 px: sharp at 44 pt on a 2× display, and the mipmaps keep 22 pt clean.
-const ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/dev.danielmiguelt.Pluma.png");
-
-/// The icon's pixels (one transparent pixel if it couldn't be decoded, which a test rules out).
-fn decode() -> egui::ColorImage {
-    match nodalia_image_codecs::decode_as(nodalia_image_codecs::Format::Png, ICON_PNG) {
-        Ok(img) => egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], &img.to_rgba8()),
-        Err(_) => egui::ColorImage::filled([1, 1], Color32::TRANSPARENT),
-    }
-}
-
-/// The icon texture, uploaded on first use and kept in the context.
-fn texture(ctx: &Context) -> TextureHandle {
-    let id = Id::unique("pluma-brand-mark");
-    if let Some(tex) = ctx.data(|d| d.get_temp::<TextureHandle>(id)) {
-        return tex;
-    }
-    let options = TextureOptions { mipmap_mode: Some(egui::TextureFilter::Linear), ..TextureOptions::LINEAR };
-    let tex = ctx.load_texture("pluma-brand-mark", decode(), options);
-    ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
-    tex
+/// The icon at `points`, made once per size and kept in the context.
+fn texture(ctx: &Context, points: f32) -> Option<TextureHandle> {
+    nodalia_app_icon::texture(ctx, &nodalia_app_icon::apps::PLUMA, nodalia_app_icon::Style::Face, points)
 }
 
 /// Paint the mark into `r` (square).
@@ -35,13 +17,15 @@ pub fn paint_mark(ui: &Ui, r: Rect) {
 /// [`paint_mark`] with a painter (the creator suite's Home screen hands one over).
 pub fn paint_mark_on(painter: &egui::Painter, r: Rect) {
     let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
-    painter.image(texture(painter.ctx()).id(), r, uv, Color32::WHITE);
+    if let Some(texture) = texture(painter.ctx(), r.width()) {
+        painter.image(texture.id(), r, uv, Color32::WHITE);
+    }
 }
 
-/// The mark's texture id (tests: find the painted marks among the shapes).
+/// The app-bar mark's texture id (tests: find the painted marks among the shapes).
 #[cfg(test)]
 pub fn texture_id(ctx: &Context) -> egui::TextureId {
-    texture(ctx).id()
+    texture(ctx, 18.0).unwrap().id()
 }
 
 #[cfg(test)]
@@ -50,12 +34,11 @@ mod tests {
     use crate::PlumaApp;
 
     #[test]
-    fn the_icon_decodes_to_a_rounded_128_px_tile() {
-        let img = decode();
-        assert_eq!(img.size, [128, 128]);
-        // Rounded corners: the corner pixel is transparent, the centre opaque.
-        assert_eq!(img.pixels[0].a(), 0);
-        assert_eq!(img.pixels[64 * 128 + 64].a(), 255);
+    fn the_icon_is_drawn_at_the_size_it_is_shown() {
+        let ctx = Context::default();
+        for points in [20.0, 96.0] {
+            assert_eq!(texture(&ctx, points).map(|t| t.size()), Some([points as usize; 2]));
+        }
     }
 
     #[test]
@@ -68,13 +51,13 @@ mod tests {
         app.custom_titlebar = true;
         let mut frame = || {
             let mut out = ctx.run_ui(egui::RawInput::default(), |ui| crate::chrome::app_bar(&mut app, ui));
-            let uploads = out.textures_delta.set.values().flat_map(|d| d.iter()).filter(|d| d.image.size() == [128, 128]).count();
+            let uploads = out.textures_delta.set.values().flat_map(|d| d.iter()).filter(|d| d.image.size() == [18, 18]).count();
             out.textures_delta.clear();
             let marks: Vec<Rect> = out
                 .shapes
                 .iter()
                 .filter_map(|c| match &c.shape {
-                    egui::Shape::Mesh(m) if m.texture_id == texture(&ctx).id() => Some(m.calc_bounds()),
+                    egui::Shape::Mesh(m) if m.texture_id == texture_id(&ctx) => Some(m.calc_bounds()),
                     _ => None,
                 })
                 .collect();

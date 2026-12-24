@@ -2369,7 +2369,7 @@ fn system_mode_hides_the_mark() {
         let ctx = egui::Context::default();
         crate::theme::install_fonts(&ctx);
         let mut out = ctx.run_ui(egui::RawInput::default(), |ui| super::app_bar(&mut app, ui));
-        let uploads = out.textures_delta.set.values().flat_map(|d| d.iter()).filter(|d| d.image.size() == [128, 128]).count();
+        let uploads = out.textures_delta.set.values().flat_map(|d| d.iter()).filter(|d| d.image.size() == [18, 18]).count();
         out.textures_delta.clear();
         let marks: Vec<egui::Rect> = out
             .shapes
