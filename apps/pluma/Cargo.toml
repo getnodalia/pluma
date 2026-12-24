@@ -63,9 +63,7 @@ pollster = "1"
 # DirectWrite's system font collection and GDI's font list (src/system_fonts.rs): fonts that font
 # services such as Adobe Fonts load in place (#579, #1258). MIT OR Apache-2.0, already in the build
 # through accesskit.
-# Win32_UI_WindowsAndMessaging has `MSG` and `WM_POINTERDOWN`, which src/windows_stylus.rs uses to
-# read a pen's barrel button from its pointer messages. Win32_UI_Input_Pointer has
-# `GetPointerPenInfo`, which it uses to read the pen's pressure and which end of the pen is down.
+# Win32_UI_WindowsAndMessaging has `MSG`, which src/windows_alt_codes.rs reads.
 # Win32_System_Threading has `GetProcessAffinityMask`, which src/windows_cores.rs uses to count the
 # cores the process may run on. Win32_UI_Input_KeyboardAndMouse has `GetKeyState`, which
 # src/caps_lock.rs uses to read whether Caps Lock is on. Win32_System_Registry has `RegGetValueW`,
@@ -105,11 +103,9 @@ pollster = "1"
 [target.'cfg(target_os = "linux")'.dependencies]
 # GNOME/Wayland needs client-side window controls without a bundled title font.
 winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita-notitle"] }
-# A drawing tablet's pen pressure under X11 and XWayland (src/tablet.rs): XInput2 raw events on a
-# second X connection, x11rb's pure-Rust `RustConnection`. MIT OR Apache-2.0, already in the build
-# through winit with the `xinput` feature. XKB reads Caps Lock's locked modifier state (src/caps_lock.rs).
+# x11rb's pure-Rust `RustConnection`, MIT OR Apache-2.0, already in the build through winit: XKB reads Caps Lock's locked modifier state (src/caps_lock.rs).
 # RandR reads a display's `_ICC_PROFILE` for the canvas (src/display_profile.rs).
-x11rb = { version = "0.13", default-features = false, features = ["randr", "xinput", "xkb"] }
+x11rb = { version = "0.13", default-features = false, features = ["randr", "xkb"] }
 # The desktop's global menu (src/linux_menu.rs): the shared exporter from nodalia-design.
 nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
 
