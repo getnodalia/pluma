@@ -22,6 +22,10 @@ pub const UI_FIELDS: &[(&str, &str, &str)] = &[
     ("__taskBar", "General", "Enable Contextual Task Bar"),
 ];
 
+/// The choice of the app's icon, which `nodalia-app-icon` keeps and applies at once. It is no engine
+/// preference: Reset, Export and OK leave it alone.
+const APP_ICON: &str = "__appIcon";
+
 /// The Units ▸ General value Reset Preferences put in the dialog, while it is still the field's value.
 const RESET_UNITS: &str = "__resetUnits";
 
@@ -94,7 +98,10 @@ fn settings() -> impl Iterator<Item = Setting> {
     };
     let prefs =
         PREF_SPECS.iter().filter(move |s| shown(s.key)).map(|s| Setting { key: s.key, category: s.category, section: s.section, label: s.label });
-    ui_fields.chain(prefs)
+    // The web build installs no icon to choose. Its label comes translated.
+    let label = nodalia_app_icon::texts(crate::i18n::current().code()).title;
+    let icon = (!cfg!(target_arch = "wasm32")).then_some(Setting { key: APP_ICON, category: "User Interface", section: "", label });
+    ui_fields.chain(prefs).chain(icon)
 }
 
 /// The settings whose label, section or category contains `query`, ignoring case, in the language
@@ -839,6 +846,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
         }
         found_paint(ui, d, mark);
         described.row(ui, sp.key, top);
+        app_icon_row(ui, d, sp.key);
     }
     described
 }
@@ -924,6 +932,22 @@ fn show_prefs(d: &mut Dialog, prefs: &Value) {
 /// Is one of the dialog's Units (General, Stroke, Type, East Asian Type) Picas?
 fn picas_in_use(d: &Dialog) -> bool {
     ["unitsGeneral", "unitsStroke", "unitsType", "unitsAsianType"].iter().any(|k| d.str(k) == pluma_doc::Unit::Picas.key())
+}
+
+/// User Interface › App Icon, under the row of `above` when that is the canvas colour: the drawings
+/// to choose from. A click changes the icon at once.
+fn app_icon_row(ui: &mut egui::Ui, d: &mut Dialog, above: &str) {
+    // The web build and a window that installed no icon have none to choose.
+    if above != "canvasColor" || !nodalia_app_icon::installed(ui.ctx()) {
+        return;
+    }
+    let language = crate::i18n::current().code();
+    let mark = found_mark(ui, d, APP_ICON);
+    // On a line of its own: beside the label the three drawings would wrap.
+    let t = Tokens::get(ui.ctx());
+    ui.label(egui::RichText::new(format!("{}{}", nodalia_app_icon::texts(language).title, tl!(":"))).color(t.text));
+    nodalia_app_icon::preferences(ui, language);
+    found_paint(ui, d, mark);
 }
 
 fn choice_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str, opts: &[(&str, &str)], v: &Value) {

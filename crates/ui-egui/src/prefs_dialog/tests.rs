@@ -873,6 +873,31 @@ fn a_search_finds_a_setting_by_its_label() {
     assert!(search("no such setting at all").is_empty());
 }
 
+/// User Interface offers the three drawings of the app's icon where the window installed one, and
+/// a search finds the choice.
+#[test]
+fn user_interface_offers_the_app_icon() {
+    let mut a = app();
+    open(&mut a, Some("User Interface"));
+    let ctx = egui::Context::default();
+    crate::theme::install_fonts(&ctx);
+    let shown = |texts: Vec<(String, egui::Rect)>| texts.into_iter().map(|t| t.0).collect::<Vec<_>>().join("\n");
+    dialog_frame(&mut a, &ctx, vec![]);
+    let words = nodalia_app_icon::texts("en");
+    let without = shown(dialog_frame(&mut a, &ctx, vec![]));
+    assert!(!without.contains(words.title), "nothing to choose without an icon: {without}");
+    // Whether this machine's dock or menu could show it doesn't matter: the choice is installed.
+    let _ = nodalia_app_icon::Chooser::load(&nodalia_app_icon::apps::PLUMA, None).install(&ctx);
+    dialog_frame(&mut a, &ctx, vec![]);
+    let with = shown(dialog_frame(&mut a, &ctx, vec![]));
+    assert!(with.contains(words.title), "{with}");
+    for style in nodalia_app_icon::Style::ALL {
+        assert!(with.contains(words.style(style)), "{with}");
+    }
+    let found = search(words.title);
+    assert_eq!(found.iter().map(|s| (s.key, s.category)).collect::<Vec<_>>(), [(APP_ICON, "User Interface")]);
+}
+
 /// A translated label matches while the dialog is drawn in that language.
 #[test]
 fn a_translated_label_matches_in_the_interface_language() {
