@@ -417,7 +417,7 @@ fn slider(ui: &mut Ui, label: &str, v: &mut f64, range: std::ops::RangeInclusive
         let t = crate::theme::Tokens::get(ui.ctx());
         ui.visuals_mut().widgets.inactive.bg_fill = t.input_border;
         ui.visuals_mut().selection.bg_fill = t.accent;
-        let r = ui.add(egui::Slider::new(v, range).suffix(suffix).integer().trailing_fill(true));
+        let r = ui.add(nodalia_theme::slider::Slider::new(v, range).suffix(suffix).integer());
         if cfg!(test) {
             ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique(("trace-slider", label)), r.rect));
         }

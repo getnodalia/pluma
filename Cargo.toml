@@ -4,48 +4,49 @@ members = ["crates/*", "apps/*", "xtask"]
 default-members = ["crates/*", "apps/pluma", "apps/pluma-cli", "xtask"]
 
 [workspace.package]
-version = "0.7.0"
+version = "0.9.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/getnodalia/pluma"
 
 [workspace.dependencies]
-nodalia-pdf = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20", default-features = false, features = ["interpret", "write"] }
-nodalia-print = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-docpath = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-ui = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20", features = ["serde"] }
-nodalia-keymap = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-pdf = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", default-features = false, features = ["interpret", "write"] }
+nodalia-print = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-docpath = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-ui = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["serde"] }
+nodalia-keymap = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # Decides who draws the window frame (desktop vs. app) so the suite shares one native titlebar per
 # desktop. The `egui` feature adds `nodalia_window::decorate`. (nodalia-libs#217.)
-nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20", features = ["egui"] }
+nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["egui"] }
 # The `.pluma` envelope: its members, version, embedded images and the data after the JSON.
-nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # Native Affinity documents (nodalia-libs#914).
-nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # SVG parsing, limits, SVGZ and writer (nodalia-libs#778).
-nodalia-svg = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20", features = ["tree"] }
-nodalia-mime = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-svg = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["tree"] }
+nodalia-mime = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # EPS container, previews, ASCII85 and DSC comments (nodalia-libs#778).
-nodalia-eps = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-eps = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # DXF tags, reader and writer (nodalia-libs#778, #926, #927).
 nodalia-plotter = { git = "https://github.com/getnodalia/foundation", rev = "803e422f91ad08ec2c3a58b932c1b94f061725a8" }
-nodalia-dxf = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-dxf = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # WMF, EMF and EMF+ reader (nodalia-libs#778).
-nodalia-metafile = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-xml = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-image-codecs = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-gif = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-tiff = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-ps = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20", default-features = false, features = ["write"] }
-nodalia-psd = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-stream-codecs = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-nodalia-jxl = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
+nodalia-metafile = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-xml = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-image-codecs = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-gif = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-tiff = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-ps = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", default-features = false, features = ["write"] }
+nodalia-psd = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-stream-codecs = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-jxl = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # In-app updates from this app's GitHub releases, with the update windows for egui.
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "f8688a969d1243bedc53947fa39705265c74290c" }
+nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "149daadb52aa6248612df58c6a2caf0cd292c54a" }
 # internal
 pluma-geom = { path = "crates/geom" }
 pluma-color = { path = "crates/color" }
@@ -184,26 +185,51 @@ debug = "line-tables-only"
 lto = "thin"
 codegen-units = 1
 
+# The browser build: small code first, since every visitor downloads it, with the crates that paint,
+# trace and cut paths kept at speed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "thin"
+strip = "debuginfo"
+
+[profile.wasm-release.package.vello_cpu]
+opt-level = 3
+[profile.wasm-release.package.vello_common]
+opt-level = 3
+[profile.wasm-release.package.pluma-render]
+opt-level = 3
+[profile.wasm-release.package.pluma-pathops]
+opt-level = 3
+[profile.wasm-release.package.pluma-geom]
+opt-level = 3
+[profile.wasm-release.package.pluma-brush]
+opt-level = 3
+[profile.wasm-release.package.pluma-trace]
+opt-level = 3
+[profile.wasm-release.package.epaint]
+opt-level = 3
+
 [patch.crates-io]
-hayro-syntax = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-hayro-interpret = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-hayro-jbig2 = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-hayro-cmap = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-hayro-postscript = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-krilla = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-linesweeper = { git = "https://github.com/getnodalia/foundation", rev = "ed7ab77298d6653e48312780f3c2e2df17c79e20" }
-ecolor = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-emath = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-epaint = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-epaint_default_fonts = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui-winit = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui-wgpu = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_glow = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_extras = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_kittest = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_system_font_provider = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-eframe = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_demo_lib = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-egui_inspection = { git = "https://github.com/getnodalia/foundation", rev = "64cb31c03120d9f6fcabd7415b039995e0607713" }
-winit = { git = "https://github.com/getnodalia/foundation", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+hayro-syntax = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+hayro-interpret = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+hayro-jbig2 = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+hayro-cmap = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+hayro-postscript = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+krilla = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+linesweeper = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+ecolor = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+emath = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+epaint = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+epaint_default_fonts = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui-winit = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui-wgpu = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_glow = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_extras = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_kittest = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_system_font_provider = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+eframe = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_demo_lib = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+egui_inspection = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }
+winit = { git = "https://github.com/getnodalia/nodalia-ui", rev = "385be78aa19234b17c4528a0d0a690377fe1c32c" }

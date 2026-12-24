@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pluma">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#262626">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
+  <!-- The page that explains the app is https://getnodalia.com/pluma/; search engines should offer that one. -->
+  <meta name="robots" content="noindex">
+  <title>Pluma</title>
+  <!-- Tab and home-screen icons: copied from assets/app-icon (one folder per size, the PNG names are equal). -->
+  <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/scalable/apps/dev.danielmiguelt.Pluma.svg" data-target-path="icons" />
+  <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/32x32/apps/dev.danielmiguelt.Pluma.png" data-target-path="icons/32" />
+  <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/256x256/apps/dev.danielmiguelt.Pluma.png" data-target-path="icons/256" />
+  <link rel="icon" type="image/svg+xml" href="icons/dev.danielmiguelt.Pluma.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/32/dev.danielmiguelt.Pluma.png">
+  <link rel="apple-touch-icon" href="icons/256/dev.danielmiguelt.Pluma.png">
+  <link data-trunk rel="rust" data-bin="pluma-web-boot" data-cargo-profile="wasm-release" data-wasm-opt="z" data-weak-refs />
+  <link data-trunk rel="inline" type="css" href="../pluma-web/loading.css" />
+</head>
+<body>
+  <!-- The canvas and the loading screen, the same in both pages. -->
+  <link data-trunk rel="inline" type="html" href="../pluma-web/loading.html" />
+</body>
+</html>

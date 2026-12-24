@@ -745,46 +745,99 @@ fn jpeg_source(bytes: &[u8]) -> Option<CmykSource> {
     Some(CmykSource { width, height, samples: Samples::Eight(data), icc: cmyk_icc(jpeg_icc(bytes)) })
 }
 
-/// A Deflate-compressed CMYK TIFF of `width` × `height` pixels of `samples` (inks together, 8 or 16
+/// A CMYK TIFF (Deflate, its fast level: a photo of ink amounts hardly gets smaller at a slower one,
+/// and opening a file with many of them would spend most of its time there) of `width` × `height` pixels of `samples` (inks together, 8 or 16
 /// bits as they are given), declaring the resolution `ppi` when both of its values are finite and
 /// above 0, and carrying `icc` as tag 34675 (ICCProfile, of type UNDEFINED); `None` when it can't be
 /// written.
 fn write_cmyk_tiff(width: u32, height: u32, samples: SampleSlice<'_>, ppi: Option<(f64, f64)>, icc: Option<&[u8]>) -> Option<Vec<u8>> {
-    use tiff::encoder::colortype::{CMYK8, CMYK16, ColorType};
-    use tiff::encoder::{Compression, ImageEncoder, Rational, TiffEncoder, TiffKind, compression::DeflateLevel};
-    use tiff::tags::{ResolutionUnit, Tag};
-    fn tags<W: std::io::Write + std::io::Seek, C: ColorType, K: TiffKind>(
-        img: &mut ImageEncoder<'_, W, C, K>,
-        ppi: Option<(f64, f64)>,
-        icc: Option<&[u8]>,
-    ) -> Option<()> {
-        if let Some((x, y)) = ppi.filter(|(x, y)| [x, y].iter().all(|v| v.is_finite() && **v > 0.0)) {
-            // Ten-thousandths of a pixel per inch.
-            let r = |v: f64| Rational { n: (v * 10_000.0).round() as u32, d: 10_000 };
-            img.encoder().write_tag(Tag::XResolution, r(x)).ok()?;
-            img.encoder().write_tag(Tag::YResolution, r(y)).ok()?;
-            img.encoder().write_tag(Tag::ResolutionUnit, ResolutionUnit::Inch).ok()?;
-        }
-        if let Some(icc) = icc {
-            img.encoder().write_tag(Tag::IccProfile, Undefined(icc)).ok()?;
-        }
-        Some(())
-    }
-    let mut out = Cursor::new(Vec::new());
-    let mut enc = TiffEncoder::new(&mut out).ok()?.with_compression(Compression::Deflate(DeflateLevel::Balanced));
-    match samples {
-        SampleSlice::Eight(data) => {
-            let mut img = enc.new_image::<CMYK8>(width, height).ok()?;
-            tags(&mut img, ppi, icc)?;
-            img.write_data(data).ok()?;
-        }
+    use tiff::encoder::{Rational, TiffEncoder};
+    use tiff::tags::{CompressionMethod, PhotometricInterpretation, ResolutionUnit, Tag};
+    let sixteen;
+    let (bytes, depth): (&[u8], u16) = match samples {
+        SampleSlice::Eight(data) => (data, 8),
         SampleSlice::Sixteen(data) => {
-            let mut img = enc.new_image::<CMYK16>(width, height).ok()?;
-            tags(&mut img, ppi, icc)?;
-            img.write_data(data).ok()?;
+            sixteen = data.iter().flat_map(|v| v.to_ne_bytes()).collect::<Vec<u8>>();
+            (&sixteen, 16)
         }
+    };
+    let row = usize::try_from(width).ok()?.checked_mul(usize::from(depth / 8) * 4).filter(|r| *r > 0)?;
+    if height == 0 || bytes.len() != row.checked_mul(usize::try_from(height).ok()?)? {
+        return None;
     }
+    let rows = STRIP_BYTES.div_ceil(row);
+    let strips = deflate_strips(bytes, rows.checked_mul(row)?)?;
+    let mut out = Cursor::new(Vec::new());
+    let mut enc = TiffEncoder::new(&mut out).ok()?;
+    let mut img = enc.image_directory().ok()?;
+    let (mut offsets, mut counts) = (Vec::with_capacity(strips.len()), Vec::with_capacity(strips.len()));
+    for strip in &strips {
+        offsets.push(u32::try_from(img.write_data(strip.as_slice()).ok()?).ok()?);
+        counts.push(u32::try_from(strip.len()).ok()?);
+    }
+    img.write_tag(Tag::ImageWidth, width).ok()?;
+    img.write_tag(Tag::ImageLength, height).ok()?;
+    img.write_tag(Tag::BitsPerSample, &[depth; 4][..]).ok()?;
+    img.write_tag(Tag::Compression, CompressionMethod::Deflate.to_u16()).ok()?;
+    img.write_tag(Tag::PhotometricInterpretation, PhotometricInterpretation::CMYK.to_u16()).ok()?;
+    img.write_tag(Tag::StripOffsets, offsets.as_slice()).ok()?;
+    img.write_tag(Tag::SamplesPerPixel, 4u16).ok()?;
+    img.write_tag(Tag::RowsPerStrip, u32::try_from(rows).ok()?).ok()?;
+    img.write_tag(Tag::StripByteCounts, counts.as_slice()).ok()?;
+    img.write_tag(Tag::SampleFormat, &[1u16; 4][..]).ok()?;
+    let ppi = ppi.filter(|(x, y)| [x, y].iter().all(|v| v.is_finite() && **v > 0.0));
+    // Ten-thousandths of a pixel per inch; without a resolution, the 1 × 1 a baseline TIFF needs.
+    let r = |v: f64| Rational { n: (v * 10_000.0).round() as u32, d: 10_000 };
+    let (x, y, unit) =
+        ppi.map_or((Rational { n: 1, d: 1 }, Rational { n: 1, d: 1 }, ResolutionUnit::None), |(x, y)| (r(x), r(y), ResolutionUnit::Inch));
+    img.write_tag(Tag::XResolution, x).ok()?;
+    img.write_tag(Tag::YResolution, y).ok()?;
+    img.write_tag(Tag::ResolutionUnit, unit).ok()?;
+    if let Some(icc) = icc {
+        img.write_tag(Tag::IccProfile, Undefined(icc)).ok()?;
+    }
+    img.finish().ok()?;
     Some(out.into_inner())
+}
+
+/// About how many bytes of samples a strip of a TIFF holds.
+const STRIP_BYTES: usize = 1_000_000;
+
+/// The most threads [`deflate_strips`] uses.
+const MAX_STRIP_THREADS: usize = 8;
+
+/// `data` in strips of `size` bytes, each deflated (zlib, the fast level) on its own, on every core.
+fn deflate_strips(data: &[u8], size: usize) -> Option<Vec<Vec<u8>>> {
+    use std::io::Write;
+    use std::sync::Mutex;
+    let deflated = |strip: &[u8]| {
+        let mut z = flate2::write::ZlibEncoder::new(Vec::with_capacity(strip.len() / 2), flate2::Compression::fast());
+        z.write_all(strip).ok()?;
+        z.finish().ok()
+    };
+    let strips = data.chunks(size.max(1));
+    let threads = std::thread::available_parallelism().map_or(1, usize::from).min(MAX_STRIP_THREADS).min(strips.len());
+    if threads < 2 {
+        return strips.map(deflated).collect();
+    }
+    let mut done: Vec<Option<Vec<u8>>> = vec![None; strips.len()];
+    // Each thread takes the next strip nobody has taken.
+    let left = Mutex::new(done.iter_mut().zip(strips));
+    let work = || {
+        loop {
+            let next = left.lock().unwrap_or_else(std::sync::PoisonError::into_inner).next();
+            let Some((out, strip)) = next else { break };
+            *out = deflated(strip);
+        }
+    };
+    std::thread::scope(|s| {
+        for _ in 1..threads {
+            // One that doesn't start leaves its strips to the others.
+            let _ = std::thread::Builder::new().spawn_scoped(s, work);
+        }
+        work();
+    });
+    done.into_iter().collect()
 }
 
 /// Bytes written as a TIFF field of type UNDEFINED, the type of an embedded ICC profile.
@@ -2006,6 +2059,25 @@ mod tests {
         // Every image reader sees an RGB image: cyan is (0, 255, 255).
         let rgb = image::load_from_memory(&b.bytes).unwrap().to_rgb8();
         assert_eq!(rgb.get_pixel(1, 0).0, [0, 255, 255]);
+    }
+
+    /// An image of several strips, deflated on several threads, reads back sample for sample, at 8
+    /// and at 16 bits, with its resolution.
+    #[test]
+    fn a_cmyk_tiff_of_several_strips_keeps_every_sample() {
+        let (w, h) = (701u32, 1503u32);
+        let n = w as usize * h as usize * 4;
+        let eight: Vec<u8> = (0..n).map(|i| (i.wrapping_mul(2_654_435_761) >> 7) as u8).collect();
+        let b = ImageBlob::cmyk_tiff_at(&Inks::new(w, h, eight.clone()).unwrap(), Some((300.0, 150.0))).unwrap();
+        assert_eq!(b.cmyk().unwrap().data, eight);
+        let mut d = tiff::decoder::Decoder::new(Cursor::new(b.bytes.as_slice())).unwrap();
+        assert!(d.strip_count().unwrap() > 3);
+        assert_eq!(d.get_tag_u32(tiff::tags::Tag::ResolutionUnit).unwrap(), 2);
+        let sixteen: Vec<u16> = (0..n).map(|i| (i.wrapping_mul(40_503) >> 3) as u16).collect();
+        let tiff = write_cmyk_tiff(w, h, SampleSlice::Sixteen(&sixteen), None, None).unwrap();
+        let mut d = tiff::decoder::Decoder::new(Cursor::new(tiff.as_slice())).unwrap();
+        assert_eq!(read_samples_at_depth(&mut d, n / 4, 4), Some(Samples::Sixteen(sixteen)));
+        assert_eq!(write_cmyk_tiff(w, h, SampleSlice::Eight(&eight[1..]), None, None), None, "too few samples");
     }
 
     /// A CMYK TIFF written with a CMYK profile carries it byte for byte as tag 34675; a profile of

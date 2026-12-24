@@ -965,17 +965,12 @@ pub(super) fn field_text(value: f64, suffix: &str, decimals: usize) -> String {
     format!("{s}{suffix}")
 }
 
-/// A slider whose rail shows, filled up to the handle: the theme's widget fill matches the panel
-/// and dialog background, which leaves only the handle visible (#1483).
-pub fn slider(ui: &mut Ui, slider: egui::Slider<'_>) -> Response {
-    let t = Tokens::get(ui.ctx());
+/// The NDL capsule slider, filled with the accent of the current brightness.
+pub fn slider(ui: &mut Ui, slider: nodalia_theme::slider::Slider<'_>) -> Response {
+    let accent = Tokens::get(ui.ctx()).accent;
     ui.scope(|ui| {
-        let v = ui.visuals_mut();
-        // The buttons' border shows against the panel in every brightness; the fields' border
-        // all but vanished on Medium Dark's panel (#1662).
-        v.widgets.inactive.bg_fill = t.button_border;
-        v.selection.bg_fill = t.accent;
-        ui.add(slider.trailing_fill(true))
+        ui.visuals_mut().selection.stroke.color = accent;
+        ui.add(slider)
     })
     .inner
 }

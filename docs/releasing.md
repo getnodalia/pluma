@@ -226,8 +226,10 @@ image as `.github/workflows/freebsd.yml`). `packaging/freebsd/package.sh` writes
 
 ### Web
 
-The web job builds `apps/pluma-web` with trunk and zips the static site
-(`packaging/web/package.sh`). [`packaging/web/README.md`](../packaging/web/README.md) covers
+`release-web.yml` builds `apps/pluma-web` and `apps/pluma-web-boot` with trunk, zips the static site
+(`packaging/web/package.sh`), opens the zip in headless Chrome (`packaging/web/smoke.sh`) and attaches
+it with `SHA256SUMS-web`. The release is published only when that worked too. getnodalia.com then takes
+the zip from the latest release and serves it at getnodalia.com/pluma/web/. [`packaging/web/README.md`](../packaging/web/README.md) covers
 hosting: any path works, `.wasm` must be served as `application/wasm`, and the sample header
 files for common hosts.
 
