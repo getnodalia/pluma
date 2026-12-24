@@ -29,6 +29,8 @@ impl Editor<'_> {
             let made = self.element(element, origin).map_err(|e| format!("element {}: {e}", i + 1))?;
             added.push(made);
         }
+        // Nothing left selected: the selection's bar would cover the design the person is looking at.
+        self.exec("select.none", json!({}))?;
         Ok(json!({ "added": added, "removed": gone.len() }))
     }
 

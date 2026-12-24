@@ -3499,9 +3499,11 @@ name = "nodalia-assistant"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979#011120c7b1f10d776bd5383918013b0120861979"
 dependencies = [
+ "egui",
  "getrandom 0.4.3",
  "keyring",
  "nodalia-secrets",
+ "nodalia-theme",
  "serde_json",
  "ureq",
 ]
@@ -4658,6 +4660,7 @@ dependencies = [
  "image",
  "log",
  "muda",
+ "nodalia-assistant",
  "nodalia-caption",
  "nodalia-global-menu",
  "nodalia-print",
@@ -5229,12 +5232,14 @@ dependencies = [
  "egui_kittest",
  "image",
  "log",
+ "nodalia-assistant",
  "nodalia-caption",
  "nodalia-image-codecs",
  "nodalia-keymap",
  "nodalia-theme",
  "nodalia-ui",
  "nodalia-update",
+ "pluma-agent",
  "pluma-apischema",
  "pluma-brush",
  "pluma-cad",

@@ -42,6 +42,7 @@ fn a_whole_design_from_nothing_reads_back_looks_and_is_one_undo_step() {
     assert_eq!(list[3]["name"], "Headline");
     assert_eq!(list[3]["size"], 110.0);
     assert_eq!(list[4]["opacity"], 90.0);
+    assert_eq!(call(&mut s, "read_design", json!({})).unwrap()["selected"], json!([]));
 
     assert_eq!(call(&mut s, "review_design", json!({})).unwrap()["findings"], json!([]));
     let seen = Editor::new(&mut s, Lang::English).call_rich("view_design", &json!({"max_side": 300})).unwrap();

@@ -50,7 +50,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("engine", Class::Layer(5)),
     ("ui-egui", Class::Layer(6)),
     ("mcp", Class::Layer(6)),
-    ("agent", Class::Layer(6)),
+    ("agent", Class::Layer(5)),
     ("testkit", Class::Testkit),
     // L7 apps and tooling
     ("pluma", Class::Exempt),
@@ -79,6 +79,8 @@ pub const INTRA_LAYER_ORDER: &[&[&str]] = &[
     &["pathops", "effects"],
     &["pathops", "trace"],
     &["text", "effects"],
+    // The assistant's tools drive the engine's session.
+    &["engine", "agent"],
     &["render", "eps"],
     &["metafile", "eps"],
     // Non-native art in Illustrator editing data is a PDF, drawn by the PDF importer.

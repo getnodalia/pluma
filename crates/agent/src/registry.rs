@@ -70,7 +70,9 @@ impl Commands for Editor<'_> {
 
     fn allowed(&self, id: &str) -> Result<(), String> {
         if forbidden(id) {
-            Err(format!("`{id}` is not available to an agent: files, exports, the clipboard, recorded actions and settings are the person's to handle"))
+            Err(format!(
+                "`{id}` is not available to an agent: files, exports, the clipboard, recorded actions and settings are the person's to handle"
+            ))
         } else {
             Ok(())
         }

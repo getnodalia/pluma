@@ -14,14 +14,6 @@ pub fn text<'v>(input: &'v Value, key: &str) -> Result<Option<&'v str>, String> 
     }
 }
 
-pub fn flag(input: &Value, key: &str) -> Result<Option<bool>, String> {
-    match input.get(key) {
-        None | Some(Value::Null) => Ok(None),
-        Some(Value::Bool(b)) => Ok(Some(*b)),
-        Some(_) => Err(format!("`{key}` must be true or false")),
-    }
-}
-
 /// A number between `low` and `high`.
 pub fn number(input: &Value, key: &str, low: f64, high: f64) -> Result<Option<f64>, String> {
     let Some(v) = input.get(key).filter(|v| !v.is_null()) else { return Ok(None) };

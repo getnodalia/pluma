@@ -36,7 +36,10 @@ impl Editor<'_> {
         }
         let title = args::text(input, "name")?.unwrap_or("Design");
         let paper = if background == "transparent" { "transparent" } else { "white" };
-        self.exec("file.new", json!({"width": width, "height": height, "units": units, "name": title, "colorMode": "rgb", "backgroundContents": paper}))?;
+        self.exec(
+            "file.new",
+            json!({"width": width, "height": height, "units": units, "name": title, "colorMode": "rgb", "backgroundContents": paper}),
+        )?;
         if !matches!(background, "white" | "transparent") {
             self.compose(&json!({"elements": [{"type": "rect", "at": [0, 0, width, height], "fill": background, "name": "Background"}]}))?;
         }

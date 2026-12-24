@@ -67,7 +67,10 @@ pub fn own() -> Vec<ToolSpec> {
         tool(
             "view_design",
             "Look at an artboard as it is now. Do this after composing, and after any change that can be seen.",
-            object(json!({"max_side": number("Longest side of the picture in pixels, 128 to 2048"), "artboard": number("0-based, the first by default")}), &[]),
+            object(
+                json!({"max_side": number("Longest side of the picture in pixels, 128 to 2048"), "artboard": number("0-based, the first by default")}),
+                &[],
+            ),
             true,
             true,
         ),
