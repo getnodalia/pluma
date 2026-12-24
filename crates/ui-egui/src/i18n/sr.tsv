@@ -3641,6 +3641,16 @@ digits	Malayalam	Малајалам
 	Show Text Threads	Прикажи нити текста
 	Show The Home Screen When No Documents Are Open	Прикажи почетни екран када ниједан документ није отворен
 	Show Thumbnails of Recent Files	Прикажи сличице недавних датотека
+	Show the Loading Banner	Прикажи екран учитавања
+	Keep the banner on screen	Задржи банер на екрану
+	Shows a picture and the progress while Pluma opens.	Приказује слику и напредак док се Pluma отвара.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Најкраће време које екран учитавања остаје видљив, чак и ако је Pluma спремна раније.
+	Until the app is ready	Док апликација не буде спремна
+	At least 1 s	Најмање 1 с
+	At least 2 s	Најмање 2 с
+	At least 3 s	Најмање 3 с
+	At least 5 s	Најмање 5 с
+	Starting…	Покретање…
 	Clear Thumbnail Cache	Очисти кеш сличица
 	Show Thumbnail	Прикажи сличицу
 	Show Thumbnail View	Прикажи приказ сличица

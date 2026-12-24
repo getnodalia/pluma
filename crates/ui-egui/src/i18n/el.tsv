@@ -4338,6 +4338,16 @@ digits	Malayalam	Μαλαγιάλαμ
 	Show Text Threads	Εμφάνιση συνδέσεων κειμένου
 	Show The Home Screen When No Documents Are Open	Εμφάνιση αρχικής οθόνης όταν δεν υπάρχουν ανοιχτά έγγραφα
 	Show Thumbnails of Recent Files	Εμφάνιση μικρογραφιών των πρόσφατων αρχείων
+	Show the Loading Banner	Εμφάνιση οθόνης φόρτωσης
+	Keep the banner on screen	Διατήρηση του banner στην οθόνη
+	Shows a picture and the progress while Pluma opens.	Εμφανίζει μια εικόνα και την πρόοδο όσο ανοίγει το Pluma.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Ο ελάχιστος χρόνος που μένει η οθόνη φόρτωσης, ακόμη κι αν το Pluma είναι έτοιμο νωρίτερα.
+	Until the app is ready	Μέχρι να είναι έτοιμη η εφαρμογή
+	At least 1 s	Τουλάχιστον 1 δ
+	At least 2 s	Τουλάχιστον 2 δ
+	At least 3 s	Τουλάχιστον 3 δ
+	At least 5 s	Τουλάχιστον 5 δ
+	Starting…	Εκκίνηση…
 	Clear Thumbnail Cache	Εκκαθάριση της μνήμης cache μικρογραφιών
 	Show Thumbnail	Εμφάνιση μικρογραφίας
 	Show Thumbnail View	Εμφάνιση προβολής μικρογραφιών

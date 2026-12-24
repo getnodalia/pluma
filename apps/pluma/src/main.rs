@@ -71,6 +71,7 @@ mod printing;
 mod quit_windows;
 #[cfg(not(target_os = "macos"))]
 mod single_instance;
+mod splash;
 #[cfg(windows)]
 mod system_fonts;
 mod tablet;
@@ -538,183 +539,199 @@ fn main() -> std::process::ExitCode {
         run(
             options,
             Box::new(move |cc| {
-                PlumaApp::install_ime_reset_hooks(&cc.egui_ctx);
-                let mut session = Session::new();
-                // The profiles loaded before come back before the preferences name any of them.
-                prefs_dir::attach_profile_store(&mut session);
-                // Then Edit › Color Settings, which may name one of those profiles.
-                prefs_dir::attach_color_settings(&mut session);
-                // Before any plug-in loads: this launch's marker in the Launch folder next to the
-                // preferences (none for runs without preferences), and Safe Mode.
-                let launch_dir = prefs_path().filter(|_| prefs_enabled()).and_then(|p| Some(p.parent()?.join("Launch")));
-                let stopped = safe_mode::begin_launch(launch_dir.as_deref(), safe_mode_flag);
-                prefs_dir::attach_plugin_store(&mut session);
-                // File › Scripts lists the scripts of the Scripts folder next to the preferences.
-                prefs_dir::attach_scripts_dir(&mut session);
-                // File Info's metadata templates live in their own folder next to the preferences.
-                prefs_dir::attach_metadata_templates_dir(&mut session);
-                prefs_dir::attach_new_doc_profiles(&mut session);
-                prefs_dir::attach_script_data(&mut session);
-                let mut app = PlumaApp::new(session, services(cc.winit_window().cloned(), cc.egui_ctx.clone()));
-                app.set_startup_update_check(true);
-                load_prefs(&mut app, saved);
-                safe_mode::after_start(&mut app, stopped);
-                // The saved PDF presets live in their own folder (also read by pluma-cli),
-                // which takes over from the copy the preferences file used to hold.
-                prefs_dir::attach_pdf_preset_store(&mut app.session);
-                // The custom dictionary's words, kept in their own file next to the preferences.
-                prefs_dir::attach_custom_dictionary(&mut app.session);
-                // The custom arrowheads, kept in their own file next to the preferences.
-                prefs_dir::attach_arrowheads(&mut app.session);
-                // Fit the window to its monitor, or put it back where it was (still hidden).
                 let winit_window = cc.winit_window().cloned();
-                if let Some(w) = &winit_window {
-                    let g = window::restore(w, saved_window);
-                    app.ui.window = Some(g);
-                    #[cfg(windows)]
-                    set_taskbar_icon(w);
-                }
-                // Linux may not map the window before the first frames, so a saved maximize is retried then (#3635).
-                let pending_maximize = cfg!(target_os = "linux") && app.ui.window.as_ref().is_some_and(|g| g.maximized);
-                // User Defined swatch, graphic style, symbol and brush libraries live next to the preferences.
-                let swatches = prefs_path().and_then(|p| Some(p.parent()?.join("Swatches").to_string_lossy().to_string()));
-                app.session.swatch_libraries.set_user_dir(swatches);
-                let styles = prefs_path().and_then(|p| Some(p.parent()?.join("Graphic Styles").to_string_lossy().to_string()));
-                app.session.style_libraries.set_user_dir(styles);
-                let symbols = prefs_path().and_then(|p| Some(p.parent()?.join("Symbols").to_string_lossy().to_string()));
-                app.session.symbol_libraries.set_user_dir(symbols);
-                let brushes = prefs_path().and_then(|p| Some(p.parent()?.join("Brushes").to_string_lossy().to_string()));
-                app.session.brush_libraries.set_user_dir(brushes);
-                // With the User Defined libraries listed, the persistent library panels reopen.
-                pluma_ui_egui::panels::library_panel::restore(&mut app);
-                // So do the Libraries panel's libraries; runs without preferences (agents' test
-                // runs) keep theirs for the session only, never touching the user's.
-                if prefs_enabled() {
-                    let libraries = prefs_path().and_then(|p| Some(p.parent()?.join("Libraries").to_string_lossy().to_string()));
-                    app.session.libraries.set_dir(libraries);
-                }
-                // Data Recovery copies live next to the preferences too (none for runs without
-                // preferences, such as agents' test runs, unless the recoveryFolder preference is set).
-                if std::env::var_os("PLUMA_NO_PREFS").is_none() {
-                    let recovery = prefs_path().and_then(|p| Some(p.parent()?.join("Data Recovery").to_string_lossy().to_string()));
-                    app.session.recovery.set_default_folder(recovery);
-                }
-                let graphics_loss = GraphicsLoss::default();
-                #[cfg(feature = "wgpu")]
-                if let Some(rs) = &cc.wgpu_render_state {
-                    let summary = adapter_summary(&rs.adapter.get_info());
-                    log::info!("rendering with {summary} (power preference {power:?})");
-                    created.created(&cc.egui_ctx);
-                    if !gpu::skipped().is_empty() {
-                        // A processor chosen in Settings can be the one that can't show the window.
-                        if chosen_gpu {
-                            app.status(format!(
-                                "The graphics processor tried first couldn't show the window, so Pluma started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
-                            ));
-                        } else {
-                            app.status(format!("The graphics processor tried first couldn't show the window, so Pluma started again on {summary}"));
-                        }
-                    } else if let Some(crash) = &crash {
-                        app.status(match crash {
-                            gpu::Crash::Adapter { name, .. } => format!(
-                                "The last start of Pluma ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
-                            ),
-                            gpu::Crash::Listing => format!(
-                                "The last start of Pluma ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
-                            ),
-                        });
-                    }
-                    app.graphics_adapter = Some(summary);
-                    let (loss, ctx) = (graphics_loss.clone(), cc.egui_ctx.clone());
-                    rs.device.set_device_lost_callback(move |reason, msg| loss.report(&ctx, format!("{reason:?}: {msg}")));
-                }
-                // The hang report and Help › Copy Troubleshooting Info (`hang_watch`).
-                // The surface settings the options asked for; the driver resolves the present mode.
-                #[cfg(feature = "wgpu")]
-                let surface = cc
-                    .wgpu_render_state
-                    .as_ref()
-                    .map(|_| (format!("{:?}", requested_surface.present_mode), requested_surface.desired_maximum_frame_latency));
-                #[cfg(not(feature = "wgpu"))]
-                let surface = None;
-                let hang = std::sync::Arc::new(hang_watch::Shared {
-                    facts: hang_watch::Facts::new(
-                        |name| std::env::var(name).ok(),
-                        std::path::Path::new("/.flatpak-info").exists(),
-                        hang_watch::window_system(winit_window.as_deref()),
-                        app.graphics_adapter.clone(),
-                        hang_watch::surface(surface),
-                    ),
-                    started: std::time::Instant::now(),
-                    last: std::sync::Mutex::new(None),
-                    previous: previous_hang.clone(),
-                });
-                pluma_ui_egui::hang_beacon::watch_input(&pluma_ui_egui::hang_beacon::BEACON, &cc.egui_ctx);
-                hang_watch::start(log_dir().filter(|_| prefs_enabled()), hang.clone());
-                app.services.troubleshooting =
-                    Some(Box::new(move || hang_watch::troubleshooting(&hang, &pluma_ui_egui::hang_beacon::BEACON, std::time::SystemTime::now())));
-                // A message about the graphics processor, or a stopped plug-in, comes first.
-                if previous_hang.is_some() && app.ui.status.is_empty() {
-                    pluma_ui_egui::troubleshooting::last_session_stopped(&mut app);
-                }
-                app.titlebar_from_env = titlebar_from_env();
-                app.custom_titlebar = custom_titlebar;
-                app.caption_layout = caption_layout;
-                app.desktop_frame = !custom_titlebar;
-                app.desktop_keeps_frame = desktop_keeps_frame;
-                if let Some(port) = control_port {
-                    let rx = control_server::start(port, cc.egui_ctx.clone());
-                    app = app.with_control(rx).with_automation_roots(roots.clone());
-                    if let Some(roots) = &roots {
-                        // Everywhere the app doesn't say whose work it is (worker threads), the
-                        // roots hold: unconfined is only what the person at the keyboard does.
-                        file_access::confine_process(roots.clone());
-                        log::info!("control channel confined to the automation roots: {}", roots.describe());
-                    }
-                }
-                #[cfg(target_os = "macos")]
-                {
-                    open_documents::set_ui(&cc.egui_ctx);
-                    // The macOS menu bar, installed now so winit's default menu doesn't stay up.
-                    if !in_window_menus {
-                        app.services.native_menu = mac_menu::install(&cc.egui_ctx, &app);
-                    }
-                    mac_cursor::install(&cc.egui_ctx, winit_window.as_ref());
-                }
-                // The desktop's global menu (Nodalix's top bar), when it takes the menus.
-                #[cfg(target_os = "linux")]
-                if !in_window_menus {
-                    app.services.native_menu = linux_menu::install(&cc.egui_ctx, &app, on_wayland);
-                }
-                #[cfg(not(target_os = "macos"))]
-                {
-                    let _ = in_window_menus;
-                    single_instance::set_ui(&cc.egui_ctx);
-                }
-                app.services.native_input_hook = native_input_hook(&app);
-                let held_files = file_access::unconfined(|| open_or_hold(&mut app, files));
-                // The first frame is due from now (`gpu::watch_first_frame`).
-                #[cfg(feature = "wgpu")]
-                created.ready();
                 // The content and the pointer stay aligned on Windows (#1758).
                 let window_frame = window_frame::service(cc, custom_titlebar);
-                Ok(Box::new(App {
-                    host_caps_lock: caps_lock::HostCapsLock::new(winit_window.as_deref()),
-                    app,
-                    graphics_loss,
-                    graphics_lost: false,
-                    frames: 0,
-                    window_frame,
-                    winit_window,
-                    pending_maximize,
-                    maximize_tries: 8,
-                    held_files,
-                    monitors_listed: None,
-                    display_profile: Default::default(),
-                    frame_start: None,
-                    min_frame,
-                    last_frame_began: None,
-                }))
+                #[cfg(feature = "wgpu")]
+                let render_state = cc.wgpu_render_state.clone();
+                // An agent's run (`--control`) and one without preferences get the app at once.
+                let banner = if control_port.is_none() && prefs_enabled() { splash::banner(saved.as_ref()) } else { None };
+                // The banner's own first frame is what the graphics watchdog waits for.
+                #[cfg(feature = "wgpu")]
+                if banner.is_some() {
+                    created.created(&cc.egui_ctx);
+                    created.ready();
+                }
+                let load = move |ctx: &egui::Context, ()| {
+                    // Number fields and sliders follow the system's decimal mark.
+                    ctx.options_mut(|o| o.decimal_separator = nodalia_region::system().decimal);
+                    PlumaApp::install_ime_reset_hooks(ctx);
+                    let mut session = Session::new();
+                    // The profiles loaded before come back before the preferences name any of them.
+                    prefs_dir::attach_profile_store(&mut session);
+                    // Then Edit › Color Settings, which may name one of those profiles.
+                    prefs_dir::attach_color_settings(&mut session);
+                    // Before any plug-in loads: this launch's marker in the Launch folder next to the
+                    // preferences (none for runs without preferences), and Safe Mode.
+                    let launch_dir = prefs_path().filter(|_| prefs_enabled()).and_then(|p| Some(p.parent()?.join("Launch")));
+                    let stopped = safe_mode::begin_launch(launch_dir.as_deref(), safe_mode_flag);
+                    prefs_dir::attach_plugin_store(&mut session);
+                    // File › Scripts lists the scripts of the Scripts folder next to the preferences.
+                    prefs_dir::attach_scripts_dir(&mut session);
+                    // File Info's metadata templates live in their own folder next to the preferences.
+                    prefs_dir::attach_metadata_templates_dir(&mut session);
+                    prefs_dir::attach_new_doc_profiles(&mut session);
+                    prefs_dir::attach_script_data(&mut session);
+                    let mut app = PlumaApp::new(session, services(winit_window.clone(), ctx.clone()));
+                    app.set_startup_update_check(true);
+                    load_prefs(&mut app, saved);
+                    safe_mode::after_start(&mut app, stopped);
+                    // The saved PDF presets live in their own folder (also read by pluma-cli),
+                    // which takes over from the copy the preferences file used to hold.
+                    prefs_dir::attach_pdf_preset_store(&mut app.session);
+                    // The custom dictionary's words, kept in their own file next to the preferences.
+                    prefs_dir::attach_custom_dictionary(&mut app.session);
+                    // The custom arrowheads, kept in their own file next to the preferences.
+                    prefs_dir::attach_arrowheads(&mut app.session);
+                    // Fit the window to its monitor, or put it back where it was (still hidden).
+                    if let Some(w) = &winit_window {
+                        let g = window::restore(w, saved_window);
+                        app.ui.window = Some(g);
+                        #[cfg(windows)]
+                        set_taskbar_icon(w);
+                    }
+                    // Linux may not map the window before the first frames, so a saved maximize is retried then (#3635).
+                    let pending_maximize = cfg!(target_os = "linux") && app.ui.window.as_ref().is_some_and(|g| g.maximized);
+                    // User Defined swatch, graphic style, symbol and brush libraries live next to the preferences.
+                    let swatches = prefs_path().and_then(|p| Some(p.parent()?.join("Swatches").to_string_lossy().to_string()));
+                    app.session.swatch_libraries.set_user_dir(swatches);
+                    let styles = prefs_path().and_then(|p| Some(p.parent()?.join("Graphic Styles").to_string_lossy().to_string()));
+                    app.session.style_libraries.set_user_dir(styles);
+                    let symbols = prefs_path().and_then(|p| Some(p.parent()?.join("Symbols").to_string_lossy().to_string()));
+                    app.session.symbol_libraries.set_user_dir(symbols);
+                    let brushes = prefs_path().and_then(|p| Some(p.parent()?.join("Brushes").to_string_lossy().to_string()));
+                    app.session.brush_libraries.set_user_dir(brushes);
+                    // With the User Defined libraries listed, the persistent library panels reopen.
+                    pluma_ui_egui::panels::library_panel::restore(&mut app);
+                    // So do the Libraries panel's libraries; runs without preferences (agents' test
+                    // runs) keep theirs for the session only, never touching the user's.
+                    if prefs_enabled() {
+                        let libraries = prefs_path().and_then(|p| Some(p.parent()?.join("Libraries").to_string_lossy().to_string()));
+                        app.session.libraries.set_dir(libraries);
+                    }
+                    // Data Recovery copies live next to the preferences too (none for runs without
+                    // preferences, such as agents' test runs, unless the recoveryFolder preference is set).
+                    if std::env::var_os("PLUMA_NO_PREFS").is_none() {
+                        let recovery = prefs_path().and_then(|p| Some(p.parent()?.join("Data Recovery").to_string_lossy().to_string()));
+                        app.session.recovery.set_default_folder(recovery);
+                    }
+                    let graphics_loss = GraphicsLoss::default();
+                    #[cfg(feature = "wgpu")]
+                    if let Some(rs) = &render_state {
+                        let summary = adapter_summary(&rs.adapter.get_info());
+                        log::info!("rendering with {summary} (power preference {power:?})");
+                        created.created(ctx);
+                        if !gpu::skipped().is_empty() {
+                            // A processor chosen in Settings can be the one that can't show the window.
+                            if chosen_gpu {
+                                app.status(format!(
+                                    "The graphics processor tried first couldn't show the window, so Pluma started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
+                                ));
+                            } else {
+                                app.status(format!(
+                                    "The graphics processor tried first couldn't show the window, so Pluma started again on {summary}"
+                                ));
+                            }
+                        } else if let Some(crash) = &crash {
+                            app.status(match crash {
+                                gpu::Crash::Adapter { name, .. } => format!(
+                                    "The last start of Pluma ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                                ),
+                                gpu::Crash::Listing => format!(
+                                    "The last start of Pluma ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                                ),
+                            });
+                        }
+                        app.graphics_adapter = Some(summary);
+                        let (loss, ctx) = (graphics_loss.clone(), ctx.clone());
+                        rs.device.set_device_lost_callback(move |reason, msg| loss.report(&ctx, format!("{reason:?}: {msg}")));
+                    }
+                    // The hang report and Help › Copy Troubleshooting Info (`hang_watch`).
+                    // The surface settings the options asked for; the driver resolves the present mode.
+                    #[cfg(feature = "wgpu")]
+                    let surface = render_state
+                        .as_ref()
+                        .map(|_| (format!("{:?}", requested_surface.present_mode), requested_surface.desired_maximum_frame_latency));
+                    #[cfg(not(feature = "wgpu"))]
+                    let surface = None;
+                    let hang = std::sync::Arc::new(hang_watch::Shared {
+                        facts: hang_watch::Facts::new(
+                            |name| std::env::var(name).ok(),
+                            std::path::Path::new("/.flatpak-info").exists(),
+                            hang_watch::window_system(winit_window.as_deref()),
+                            app.graphics_adapter.clone(),
+                            hang_watch::surface(surface),
+                        ),
+                        started: std::time::Instant::now(),
+                        last: std::sync::Mutex::new(None),
+                        previous: previous_hang.clone(),
+                    });
+                    pluma_ui_egui::hang_beacon::watch_input(&pluma_ui_egui::hang_beacon::BEACON, ctx);
+                    hang_watch::start(log_dir().filter(|_| prefs_enabled()), hang.clone());
+                    app.services.troubleshooting =
+                        Some(Box::new(move || hang_watch::troubleshooting(&hang, &pluma_ui_egui::hang_beacon::BEACON, std::time::SystemTime::now())));
+                    // A message about the graphics processor, or a stopped plug-in, comes first.
+                    if previous_hang.is_some() && app.ui.status.is_empty() {
+                        pluma_ui_egui::troubleshooting::last_session_stopped(&mut app);
+                    }
+                    app.titlebar_from_env = titlebar_from_env();
+                    app.custom_titlebar = custom_titlebar;
+                    app.caption_layout = caption_layout;
+                    app.desktop_frame = !custom_titlebar;
+                    app.desktop_keeps_frame = desktop_keeps_frame;
+                    if let Some(port) = control_port {
+                        let rx = control_server::start(port, ctx.clone());
+                        app = app.with_control(rx).with_automation_roots(roots.clone());
+                        if let Some(roots) = &roots {
+                            // Everywhere the app doesn't say whose work it is (worker threads), the
+                            // roots hold: unconfined is only what the person at the keyboard does.
+                            file_access::confine_process(roots.clone());
+                            log::info!("control channel confined to the automation roots: {}", roots.describe());
+                        }
+                    }
+                    #[cfg(target_os = "macos")]
+                    {
+                        open_documents::set_ui(ctx);
+                        // The macOS menu bar, installed now so winit's default menu doesn't stay up.
+                        if !in_window_menus {
+                            app.services.native_menu = mac_menu::install(ctx, &app);
+                        }
+                        mac_cursor::install(ctx, winit_window.as_ref());
+                    }
+                    // The desktop's global menu (Nodalix's top bar), when it takes the menus.
+                    #[cfg(target_os = "linux")]
+                    if !in_window_menus {
+                        app.services.native_menu = linux_menu::install(ctx, &app, on_wayland);
+                    }
+                    #[cfg(not(target_os = "macos"))]
+                    {
+                        let _ = in_window_menus;
+                        single_instance::set_ui(ctx);
+                    }
+                    app.services.native_input_hook = native_input_hook(&app);
+                    let held_files = file_access::unconfined(|| open_or_hold(&mut app, files));
+                    // The first frame is due from now (`gpu::watch_first_frame`).
+                    #[cfg(feature = "wgpu")]
+                    created.ready();
+                    App {
+                        host_caps_lock: caps_lock::HostCapsLock::new(winit_window.as_deref()),
+                        app,
+                        graphics_loss,
+                        graphics_lost: false,
+                        frames: 0,
+                        window_frame,
+                        winit_window,
+                        pending_maximize,
+                        maximize_tries: 8,
+                        held_files,
+                        monitors_listed: None,
+                        display_profile: Default::default(),
+                        frame_start: None,
+                        min_frame,
+                        last_frame_began: None,
+                    }
+                };
+                Ok(Box::new(nodalia_splash::Boot::start(&cc.egui_ctx, banner, |_| (), load)))
             }),
         )
     });

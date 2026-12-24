@@ -4101,6 +4101,16 @@ theme	Appearance	Izgled
 	Show Slice Numbers	Prikaži brojeve isječaka
 	Show The Home Screen When No Documents Are Open	Prikaži početni ekran kad nijedan dokument nije otvoren
 	Show Thumbnails of Recent Files	Prikaži sličice nedavnih datoteka
+	Show the Loading Banner	Prikaži ekran učitavanja
+	Keep the banner on screen	Zadrži baner na ekranu
+	Shows a picture and the progress while Pluma opens.	Prikazuje sliku i napredak dok se Pluma otvara.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Najkraće vrijeme koje ekran učitavanja ostaje vidljiv, čak i ako je Pluma spremna ranije.
+	Until the app is ready	Dok aplikacija ne bude spremna
+	At least 1 s	Najmanje 1 s
+	At least 2 s	Najmanje 2 s
+	At least 3 s	Najmanje 3 s
+	At least 5 s	Najmanje 5 s
+	Starting…	Pokretanje…
 	Clear Thumbnail Cache	Očisti keš sličica
 	Show Tool Tips	Prikaži opise alata
 	Size/Leading	Veličina/prored

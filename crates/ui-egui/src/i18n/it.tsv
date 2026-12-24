@@ -3717,6 +3717,16 @@ digits	Malayalam	Malayalam
 	Show Text Threads	Mostra concatenamenti testo
 	Show The Home Screen When No Documents Are Open	Mostra la schermata iniziale quando non ci sono documenti aperti
 	Show Thumbnails of Recent Files	Mostra le miniature dei file recenti
+	Show the Loading Banner	Mostra il banner di caricamento
+	Keep the banner on screen	Mantieni il banner sullo schermo
+	Shows a picture and the progress while Pluma opens.	Mostra un'immagine e l'avanzamento mentre Pluma si apre.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Il tempo minimo in cui il banner di caricamento resta sullo schermo, anche se Pluma è pronto prima.
+	Until the app is ready	Finché l’app non è pronta
+	At least 1 s	Almeno 1 s
+	At least 2 s	Almeno 2 s
+	At least 3 s	Almeno 3 s
+	At least 5 s	Almeno 5 s
+	Starting…	Avvio in corso…
 	Clear Thumbnail Cache	Svuota la cache delle miniature
 	Show Thumbnail	Mostra miniatura
 	Show Thumbnail View	Mostra vista miniature

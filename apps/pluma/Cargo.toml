@@ -21,6 +21,7 @@ wgpu = ["eframe/wgpu", "dep:winsafe"]
 accessibility = ["eframe/accesskit"]
 
 [dependencies]
+nodalia-region.workspace = true
 pluma-engine = { workspace = true, features = ["bundled-fonts", "heif"] }
 pluma-ui-egui = { workspace = true }
 pluma-text = { workspace = true }
@@ -44,6 +45,8 @@ webbrowser = { workspace = true }
 # The window's monitors, size and position (the same winit eframe runs on).
 winit = { version = "0.30", default-features = false }
 nodalia-print = { workspace = true }
+# The loading banner (NDL), shared by the Engineering and Creator apps.
+nodalia-splash = { workspace = true, features = ["boot", "jpeg"] }
 
 [target.'cfg(windows)'.dependencies]
 clipboard-win = { workspace = true }

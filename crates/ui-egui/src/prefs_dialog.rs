@@ -73,6 +73,7 @@ fn settings() -> impl Iterator<Item = Setting> {
         "appTitleBar" => APP_TITLE_BAR_SHOWN,
         "linuxDisplayServer" => DISPLAY_SERVER_CHOICE,
         "monitorProfileDisplay" => !cfg!(target_arch = "wasm32"),
+        "showLoadingBanner" | "loadingBannerStay" => !cfg!(target_arch = "wasm32"),
         "lowLatencyDrawing" => !cfg!(target_arch = "wasm32"),
         _ => true,
     };

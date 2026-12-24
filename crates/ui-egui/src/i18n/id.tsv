@@ -3860,6 +3860,16 @@ theme	Appearance	Tampilan
 	Show Slice Numbers	Tampilkan nomor irisan
 	Show The Home Screen When No Documents Are Open	Tampilkan layar beranda saat tidak ada dokumen terbuka
 	Show Thumbnails of Recent Files	Tampilkan gambar mini file terbaru
+	Show the Loading Banner	Tampilkan spanduk pemuatan
+	Keep the banner on screen	Pertahankan banner di layar
+	Shows a picture and the progress while Pluma opens.	Menampilkan gambar dan kemajuan saat Pluma dibuka.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Waktu tersingkat spanduk pemuatan tetap di layar, meskipun Pluma siap lebih cepat.
+	Until the app is ready	Sampai aplikasi siap
+	At least 1 s	Minimal 1 dtk
+	At least 2 s	Minimal 2 dtk
+	At least 3 s	Minimal 3 dtk
+	At least 5 s	Minimal 5 dtk
+	Starting…	Memulai…
 	Clear Thumbnail Cache	Kosongkan cache gambar mini
 	Show Tool Tips	Tampilkan tips alat
 	Size/Leading	Ukuran/Leading

@@ -34,7 +34,7 @@ pub const PATH_TOOLS: &[ToolInfo] = &[
 ];
 
 /// Smart Pen's tool, a flyout group of its own.
-pub const SMART_PEN: &[ToolInfo] = &[ToolInfo { id: smart_pen::ID, label: "Smart Pen Tool", shortcut: None, icon: "spline-pointer" }];
+pub const SMART_PEN: &[ToolInfo] = &[ToolInfo { id: smart_pen::ID, label: "Smart Pen Tool", shortcut: None, icon: "dc-smart-pen" }];
 
 pub const CONTOUR: &[ToolInfo] = &[ToolInfo { id: contour::ID, label: "Contour Tool", shortcut: None, icon: "tool-contour" }];
 

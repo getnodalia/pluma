@@ -3575,6 +3575,16 @@ digits	Malayalam	Malayalam
 	Show Text Threads	Visa texttrådar
 	Show The Home Screen When No Documents Are Open	Visa startskärmen när inga dokument är öppna
 	Show Thumbnails of Recent Files	Visa miniatyrer av senaste filer
+	Show the Loading Banner	Visa laddningsbannern
+	Keep the banner on screen	Behåll bannern på skärmen
+	Shows a picture and the progress while Pluma opens.	Visar en bild och förloppet medan Pluma öppnas.
+	The shortest time the loading banner stays on screen, even when Pluma is ready sooner.	Den kortaste tid som laddningsbannern stannar på skärmen, även om Pluma är klart tidigare.
+	Until the app is ready	Tills appen är klar
+	At least 1 s	Minst 1 s
+	At least 2 s	Minst 2 s
+	At least 3 s	Minst 3 s
+	At least 5 s	Minst 5 s
+	Starting…	Startar…
 	Clear Thumbnail Cache	Töm miniatyrcachen
 	Show Thumbnail	Visa miniatyr
 	Show Thumbnail View	Visa miniatyrvy
