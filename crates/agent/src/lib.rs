@@ -9,6 +9,7 @@
 //! Files are the person's: every call runs with no folder to read or write, and the commands that
 //! open, save, export or print are not offered.
 
+#![cfg(not(target_arch = "wasm32"))]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 use std::sync::Arc;

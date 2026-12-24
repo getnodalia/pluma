@@ -9,7 +9,8 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
-[dependencies]
+# Desktop only, like the assistant that uses it: a browser has no keychain and no sockets.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 nodalia-assistant = { workspace = true }
 pluma-color = { workspace = true }
 pluma-doc = { workspace = true }
