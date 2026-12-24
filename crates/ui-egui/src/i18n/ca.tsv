@@ -8555,3 +8555,4 @@ breakText	Glyphs	Glifs
 @msg	{what} has no area and was left out	{what} no té àrea i s’ha deixat de banda
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} amb el seu sagnat i les seves marques no cap a l’àrea imprimible: s’imprimeix una còpia per full
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} amb el seu sagnat i les seves marques és més gran que l’àrea imprimible: part no s’imprimeix
+	Assistant	Assistent

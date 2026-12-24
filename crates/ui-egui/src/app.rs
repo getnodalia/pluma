@@ -112,6 +112,8 @@ impl PlumaApp {
             display_profile: Default::default(),
             perf: Perf::default(),
             dock_rt: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            assistant_rt: Default::default(),
             titlebar_inset: 0.0,
             last_effect: None,
             last_pathfinder: None,
@@ -194,6 +196,7 @@ impl PlumaApp {
             script_picked: Vec::new(),
             script_picked_left_out: false,
             pen_end: Default::default(),
+            pen_now: None,
             host_iteration: 0,
             #[cfg(test)]
             now_override: None,
@@ -333,6 +336,8 @@ impl PlumaApp {
         self.sync_views();
         self.refresh_replace_font_warning(false);
         updates_ui::tick(self, ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        self.tick_assistant(ctx);
         // Read the system clipboard only when that alone decides whether Paste is enabled. A
         // background thread reads it where the host installs one (an unresponsive owner must never
         // stall the frame loop); otherwise, or once that thread is gone, it is read here, at most a
@@ -621,6 +626,10 @@ impl PlumaApp {
         // A document that opened, closed or became active since Home was chosen replaces it.
         if self.ui.home.is_some_and(|k| k != menus::home_key(self)) {
             self.ui.home = None;
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if self.ui.screen_mode < 2 {
+            self.assistant_panel(ui);
         }
         // Home hides the tools, the bars and the panels: it fills the window under the app bar.
         let home = menus::home_showing(self);

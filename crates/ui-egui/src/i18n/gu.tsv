@@ -5253,3 +5253,4 @@ swatch	[Registration]	[રજિસ્ટ્રેશન]
 @msg	{what} has no area and was left out	{what} નો વિસ્તાર નથી અને તે છોડી દેવામાં આવ્યું
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	બ્લીડ અને માર્ક સાથેનું {what} છાપી શકાય તેવા વિસ્તારમાં બંધબેસતું નથી: તે દરેક શીટ દીઠ એક નકલ છાપે છે
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	બ્લીડ અને માર્ક સાથેનું {what} છાપી શકાય તેવા વિસ્તાર કરતાં મોટું છે: તેનો ભાગ છાપવામાં આવશે નહીં
+	Assistant	સહાયક

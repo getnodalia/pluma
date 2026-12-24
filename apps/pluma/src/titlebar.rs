@@ -2,15 +2,11 @@ use super::window;
 #[cfg(target_os = "linux")]
 use super::xwayland;
 
-/// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
-/// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
-/// `packaging/linux/dev.danielmiguelt.Pluma.desktop` so Wayland docks find the launcher icon.
-pub(crate) fn app_icon() -> egui::IconData {
-    #[cfg(target_os = "macos")]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/pluma-macos-512.png");
-    #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/dev.danielmiguelt.Pluma.png");
-    eframe::icon_data::from_png_bytes(png).unwrap_or_default()
+/// The app's icon, in the drawing the person chose in Preferences (La cara until they do). The
+/// macOS and Windows bundles carry the official one in `assets/app-icon`.
+pub(crate) fn app_icon() -> nodalia_app_icon::Chooser {
+    let dir = crate::prefs::prefs_path().filter(|_| crate::prefs::prefs_enabled()).and_then(|p| Some(p.parent()?.to_path_buf()));
+    nodalia_app_icon::Chooser::load(&nodalia_app_icon::apps::PLUMA, dir)
 }
 
 /// Windows shows a window's big icon (`ICON_BIG`) in the taskbar and Alt+Tab; eframe sets only the
@@ -18,7 +14,7 @@ pub(crate) fn app_icon() -> egui::IconData {
 #[cfg(windows)]
 pub(crate) fn set_taskbar_icon(w: &winit::window::Window) {
     use winit::platform::windows::WindowExtWindows as _;
-    let icon = app_icon();
+    let icon = app_icon().window_icon();
     // An icon that can't be made leaves the generic one: nothing else depends on it.
     if let Ok(i) = winit::window::Icon::from_rgba(icon.rgba, icon.width, icon.height) {
         w.set_taskbar_icon(Some(i));
@@ -223,7 +219,7 @@ pub(crate) fn native_options(custom_titlebar: bool) -> eframe::NativeOptions {
             .with_fullsize_content_view(true)
             .with_titlebar_shown(false)
             .with_title_shown(false)
-            .with_icon(app_icon())
+            .with_icon(app_icon().window_icon())
             .with_app_id("dev.danielmiguelt.Pluma"),
         ..Default::default()
     }

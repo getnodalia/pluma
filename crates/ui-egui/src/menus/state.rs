@@ -69,6 +69,8 @@ pub fn checked(app: &PlumaApp, id: &str, p: &Value) -> Option<bool> {
             .get("group")
             .and_then(Value::as_str)
             .is_some_and(|g| crate::chrome::CONTROL_BAR_GROUPS.contains(&g) && !app.ui.control_bar_hidden_groups.contains(g)),
+        #[cfg(not(target_arch = "wasm32"))]
+        "window.assistant" => app.assistant_open(),
         "window.toolbar" => app.ui.toolbar,
         "window.toolbarAdvanced" => app.ui.toolbar_advanced,
         "window.toolsBesideCanvas" => app.ui.tools_beside_canvas,
@@ -329,6 +331,10 @@ pub fn enabled(app: &PlumaApp, id: &str) -> bool {
             app.session.active().is_some() && crate::dialogs::perspective_presets::slot_preset(app, id).is_some()
         }
         "ui.perspectivePlane" => app.session.active().is_some(),
+        #[cfg(not(target_arch = "wasm32"))]
+        "window.assistant" => app.assistant_present(),
+        #[cfg(target_arch = "wasm32")]
+        "window.assistant" => false,
         "window.newWindow" => app.session.active().is_some(),
         // Tile and Cascade with two windows or more (documents, or views of one from New Window);
         // Float in Window for a current window under the tabs; Float All in Windows while a window

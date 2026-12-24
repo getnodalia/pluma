@@ -23,6 +23,7 @@ interface-fonts = []
 nodalia-ui = { workspace = true }
 nodalia-keymap = { workspace = true, features = ["egui"] }
 nodalia-caption = { workspace = true }
+nodalia-app-icon = { workspace = true }
 nodalia-theme = { workspace = true, features = ["creator"] }
 pluma-geom = { workspace = true }
 pluma-color = { workspace = true }
@@ -57,6 +58,8 @@ log = { workspace = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 nodalia-ui = { workspace = true, features = ["native-windows"] }
 nodalia-update = { workspace = true }
+nodalia-assistant = { workspace = true, features = ["egui"] }
+pluma-agent = { workspace = true }
 # The local date and time the status bar's Date and Time readout shows (`chrono::Local`). Already in
 # Cargo.lock with the time-zone crates `clock` uses.
 chrono = { workspace = true, features = ["clock"] }

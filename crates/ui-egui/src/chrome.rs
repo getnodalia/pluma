@@ -152,8 +152,12 @@ pub fn app_bar(app: &mut PlumaApp, ui: &mut Ui) {
             let shortcut = menus::shortcut_of("help.commandPalette").map(menus::shown_shortcut);
             let field = SearchField::new(ui, &t, shortcut);
             // Pluma shows no community button, so it takes no room.
+            #[cfg(not(target_arch = "wasm32"))]
+            let assistant_w = if app.assistant_offered() { BAR_ICON + ui.spacing().item_spacing.x + 8.0 } else { 0.0 };
+            #[cfg(target_arch = "wasm32")]
+            let assistant_w = 0.0;
             let fit = fit_right_group(&RightWidths {
-                room: (right.width() - safe_w).max(0.0),
+                room: (right.width() - safe_w - assistant_w).max(0.0),
                 safe_mode: safe.is_some(),
                 switcher: (ws.size().x + 36.0).clamp(112.0, 190.0),
                 field: field.width,
@@ -164,6 +168,11 @@ pub fn app_bar(app: &mut PlumaApp, ui: &mut Ui) {
             let (switcher, ws_w, arrange, learn) = (fit.switcher, fit.switcher_w, fit.arrange, fit.learn);
             let mut rui = ui.new_child(egui::UiBuilder::new().max_rect(right).layout(egui::Layout::right_to_left(egui::Align::Center)));
             let ui = &mut rui;
+            #[cfg(not(target_arch = "wasm32"))]
+            if app.assistant_offered() {
+                app.assistant_button(ui, BAR_ICON);
+                ui.add_space(8.0);
+            }
             // Workspace switcher: shows the current workspace, opens Window → Workspace.
             if switcher {
                 crate::workspaces::switcher(app, ui, ws_w);

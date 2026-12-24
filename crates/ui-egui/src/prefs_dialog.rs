@@ -22,12 +22,31 @@ pub const UI_FIELDS: &[(&str, &str, &str)] = &[
     ("__taskBar", "General", "Enable Contextual Task Bar"),
 ];
 
+/// The choice of the app's icon, which `nodalia-app-icon` keeps and applies at once. It is no engine
+/// preference: Reset, Export and OK leave it alone.
+const APP_ICON: &str = "__appIcon";
+
 /// The Units ▸ General value Reset Preferences put in the dialog, while it is still the field's value.
 const RESET_UNITS: &str = "__resetUnits";
 
 /// Whether User Interface shows Pluma Title Bar on Every Desktop (`appTitleBar`): Linux and the
 /// BSDs, where the desktop may draw the window's frame. macOS and Windows never read it.
 const APP_TITLE_BAR_SHOWN: bool = cfg!(not(any(target_arch = "wasm32", target_os = "macos", target_os = "windows")));
+
+/// The category of the assistant's settings, which are the suite's and not engine preferences.
+const ASSISTANT: &str = "Assistant";
+
+/// The engine's categories and, where the window has an assistant, the assistant's.
+fn shown_categories(app: &PlumaApp) -> impl Iterator<Item = &'static str> {
+    #[cfg(not(target_arch = "wasm32"))]
+    let assistant = app.assistant_present();
+    #[cfg(target_arch = "wasm32")]
+    let assistant = {
+        let _ = app;
+        false
+    };
+    PREF_CATEGORIES.iter().copied().chain(assistant.then_some(ASSISTANT))
+}
 
 pub fn open(app: &mut PlumaApp, category: Option<&str>) {
     // One field per preference key or group (the flattener presets have commands of their own).
@@ -37,7 +56,7 @@ pub fn open(app: &mut PlumaApp, category: Option<&str>) {
     if let Some(st) = app.session.active() {
         fields.insert("unitsGeneral".into(), json!(st.doc.units.key()));
     }
-    let cat = category.and_then(|c| PREF_CATEGORIES.iter().find(|x| x.eq_ignore_ascii_case(c))).copied().unwrap_or(PREF_CATEGORIES[0]);
+    let cat = category.and_then(|c| shown_categories(app).find(|x| x.eq_ignore_ascii_case(c))).unwrap_or(PREF_CATEGORIES[0]);
     fields.insert("__category".into(), json!(cat));
     fields.insert("__smartGuides".into(), json!(app.ui.view.smart_guides));
     fields.insert("__snapToGrid".into(), json!(app.ui.view.snap_to_grid));
@@ -79,7 +98,10 @@ fn settings() -> impl Iterator<Item = Setting> {
     };
     let prefs =
         PREF_SPECS.iter().filter(move |s| shown(s.key)).map(|s| Setting { key: s.key, category: s.category, section: s.section, label: s.label });
-    ui_fields.chain(prefs)
+    // The web build installs no icon to choose. Its label comes translated.
+    let label = nodalia_app_icon::texts(crate::i18n::current().code()).title;
+    let icon = (!cfg!(target_arch = "wasm32")).then_some(Setting { key: APP_ICON, category: "User Interface", section: "", label });
+    ui_fields.chain(prefs).chain(icon)
 }
 
 /// The settings whose label, section or category contains `query`, ignoring case, in the language
@@ -363,7 +385,8 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     let t = Tokens::get(ctx);
     let (mut ok, mut cancel, mut reset) = (false, false, false);
     let cat = d.str("__category");
-    let cat = PREF_CATEGORIES.iter().find(|c| **c == cat).copied().unwrap_or(PREF_CATEGORIES[0]);
+    let categories: Vec<&'static str> = shown_categories(app).collect();
+    let cat = categories.iter().find(|c| **c == cat).copied().unwrap_or(PREF_CATEGORIES[0]);
     crate::dialogs::modal::show(ctx, tl!("Preferences"), egui::Id::unique("dialog-preferences"), -20.0, 20, |ui| {
         ui.set_width(760.0);
         crate::dialogs::modal::heading(ui, tl!("Preferences"));
@@ -386,7 +409,7 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                             search_results(ui, &mut d, &query);
                             return;
                         }
-                        for c in PREF_CATEGORIES {
+                        for c in &categories {
                             if category_row(ui, tl!(*c), *c == cat).clicked() {
                                 d.fields.insert("__category".into(), json!(c));
                             }
@@ -403,6 +426,11 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 // The description line takes its height from the list, so the column stays FIELDS_HEIGHT tall.
                 let list_height = FIELDS_HEIGHT - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
                 let scroll = egui::ScrollArea::vertical().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
+                #[cfg(not(target_arch = "wasm32"))]
+                if cat == ASSISTANT {
+                    scroll.show(ui, |ui| app.assistant_preferences(ui));
+                    return;
+                }
                 let out = scroll.show(ui, |ui| category_fields(ui, app, &mut d, cat));
                 ui.add_space(DESCRIPTION_GAP);
                 description_line(ui, cat, out.inner_rect, &out.inner);
@@ -441,12 +469,12 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                     cancel = true;
                 }
                 ui.add_space(16.0);
-                let i = PREF_CATEGORIES.iter().position(|c| *c == cat).unwrap_or(0);
-                if ui.add_enabled(i + 1 < PREF_CATEGORIES.len(), egui::Button::new(tl!("Next"))).clicked() {
-                    d.fields.insert("__category".into(), json!(PREF_CATEGORIES[i + 1]));
+                let i = categories.iter().position(|c| *c == cat).unwrap_or(0);
+                if ui.add_enabled(i + 1 < categories.len(), egui::Button::new(tl!("Next"))).clicked() {
+                    d.fields.insert("__category".into(), json!(categories.get(i + 1)));
                 }
                 if ui.add_enabled(i > 0, egui::Button::new(tl!("Previous"))).clicked() {
-                    d.fields.insert("__category".into(), json!(PREF_CATEGORIES[i - 1]));
+                    d.fields.insert("__category".into(), json!(categories.get(i.saturating_sub(1))));
                 }
             });
         });
@@ -818,6 +846,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
         }
         found_paint(ui, d, mark);
         described.row(ui, sp.key, top);
+        app_icon_row(ui, d, sp.key);
     }
     described
 }
@@ -903,6 +932,22 @@ fn show_prefs(d: &mut Dialog, prefs: &Value) {
 /// Is one of the dialog's Units (General, Stroke, Type, East Asian Type) Picas?
 fn picas_in_use(d: &Dialog) -> bool {
     ["unitsGeneral", "unitsStroke", "unitsType", "unitsAsianType"].iter().any(|k| d.str(k) == pluma_doc::Unit::Picas.key())
+}
+
+/// User Interface › App Icon, under the row of `above` when that is the canvas colour: the drawings
+/// to choose from. A click changes the icon at once.
+fn app_icon_row(ui: &mut egui::Ui, d: &mut Dialog, above: &str) {
+    // The web build and a window that installed no icon have none to choose.
+    if above != "canvasColor" || !nodalia_app_icon::installed(ui.ctx()) {
+        return;
+    }
+    let language = crate::i18n::current().code();
+    let mark = found_mark(ui, d, APP_ICON);
+    // On a line of its own: beside the label the three drawings would wrap.
+    let t = Tokens::get(ui.ctx());
+    ui.label(egui::RichText::new(format!("{}{}", nodalia_app_icon::texts(language).title, tl!(":"))).color(t.text));
+    nodalia_app_icon::preferences(ui, language);
+    found_paint(ui, d, mark);
 }
 
 fn choice_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str, opts: &[(&str, &str)], v: &Value) {

@@ -40,8 +40,6 @@ mod hang_watch;
 mod linux_menu;
 #[cfg(target_os = "linux")]
 mod linux_screen_color;
-#[cfg(target_os = "linux")]
-mod linux_stylus;
 mod logging;
 #[cfg(all(target_os = "macos", feature = "wgpu"))]
 mod mac_color_space;
@@ -55,7 +53,6 @@ mod mac_menu;
 mod mac_save_format;
 #[cfg(target_os = "macos")]
 mod mac_screen_color;
-mod mac_tablet;
 #[cfg(target_os = "macos")]
 mod mac_window;
 #[cfg(target_os = "macos")]
@@ -74,14 +71,12 @@ mod single_instance;
 mod splash;
 #[cfg(windows)]
 mod system_fonts;
-mod tablet;
 mod window;
 mod window_frame;
 mod windows_alt_codes;
 #[cfg(windows)]
 mod windows_cores;
 mod windows_screen_color;
-mod windows_stylus;
 mod xwayland;
 
 use pluma_engine::Session;
@@ -275,7 +270,23 @@ fn read_command_line(
     Ok(CommandLine { files, in_window_menus, new_instance, safe_mode })
 }
 
+/// `pluma --mcp`: an agent started this copy to reach the window that is open. It carries its
+/// messages between standard input and output, and opens no window.
+fn agent_pipe() -> Option<std::process::ExitCode> {
+    nodalia_assistant::live::wanted().then(|| match nodalia_assistant::live::stdio("pluma", "Pluma") {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(e) => {
+            let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("pluma: {e}\n"));
+            std::process::ExitCode::FAILURE
+        }
+    })
+}
+
 fn main() -> std::process::ExitCode {
+    agent_pipe().unwrap_or_else(run)
+}
+
+fn run() -> std::process::ExitCode {
     // Before any thread starts: the pointer must find a cursor theme on Wayland (#2450).
     #[cfg(target_os = "linux")]
     cursor_theme::apply();
@@ -408,7 +419,7 @@ fn main() -> std::process::ExitCode {
     let options = native_options(custom_titlebar);
     // winit picks Wayland whenever `WAYLAND_DISPLAY` is set; Preferences › Performance › Linux
     // Display Server › X11 opens the window through XWayland instead, where file drops work (#1151),
-    // and the other choices do so when a pen is attached, where the pen draws (#2028, #4967).
+    // and x11WithPen does so when a pen is attached (#2028).
     // Whether the window opens on Wayland, where the desktop's global menu can take the menus.
     #[cfg(target_os = "linux")]
     let mut on_wayland = std::env::var_os("WAYLAND_DISPLAY").is_some_and(|d| !d.is_empty());
@@ -442,19 +453,16 @@ fn main() -> std::process::ExitCode {
     // Preferences › User Interface notes under System Title Bar when the desktop draws the frame
     // with it on or off.
     let desktop_keeps_frame = titlebar::desktop_keeps_frame(forced_to_x11);
-    // With Windows Ink, winit reports a pen as a touch and drops its barrel button and which end
-    // is down; the message hook notes each pointer contact and whether it starts with the barrel
-    // button held, and writes the pen's end into the pen feed (`windows_stylus`). It also notes the
-    // characters Alt + keypad codes type (`windows_alt_codes`).
+    // Notes the characters Alt + keypad codes type (`windows_alt_codes`).
     #[cfg(windows)]
     let options = {
         use winit::platform::windows::EventLoopBuilderExtWindows as _;
         let mut options = options;
         options.event_loop_builder = Some(Box::new(|builder| {
             builder.with_msg_hook(|msg| {
-                // Alt + keypad codes (#5108), which winit drops; neither hook consumes a message.
+                // Alt + keypad codes (#5108), which winit drops; the hook consumes no message.
                 windows_alt_codes::msg_hook(msg);
-                windows_stylus::msg_hook(msg)
+                false
             });
         }));
         options
@@ -525,20 +533,14 @@ fn main() -> std::process::ExitCode {
     #[cfg(not(feature = "wgpu"))]
     let min_frame = None;
     // A panic that ends the window (egui-wgpu's own, #502) is caught here: never a crash.
-    let run = |options: eframe::NativeOptions, app_creator: eframe::AppCreator<'_>| {
-        #[cfg(target_os = "linux")]
-        {
-            linux_stylus::run_native("Pluma", options, app_creator)
-        }
-        #[cfg(not(target_os = "linux"))]
-        {
-            eframe::run_native("Pluma", options, app_creator)
-        }
-    };
+    let run = |options: eframe::NativeOptions, app_creator: eframe::AppCreator<'_>| eframe::run_native("Pluma", options, app_creator);
     let outcome = pluma_engine::guard::catch_panic(|| {
         run(
             options,
             Box::new(move |cc| {
+                if let Err(e) = titlebar::app_icon().install(&cc.egui_ctx) {
+                    log::warn!("the app icon was not shown in the system: {e}");
+                }
                 let winit_window = cc.winit_window().cloned();
                 // The content and the pointer stay aligned on Windows (#1758).
                 let window_frame = window_frame::service(cc, custom_titlebar);
@@ -574,6 +576,7 @@ fn main() -> std::process::ExitCode {
                     prefs_dir::attach_script_data(&mut session);
                     let mut app = PlumaApp::new(session, services(winit_window.clone(), ctx.clone()));
                     app.set_startup_update_check(true);
+                    app.enable_assistant();
                     load_prefs(&mut app, saved);
                     safe_mode::after_start(&mut app, stopped);
                     // The saved PDF presets live in their own folder (also read by pluma-cli),

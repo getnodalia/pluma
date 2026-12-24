@@ -30,6 +30,16 @@ Effect ids from `effect.list` / `apply_effect` / `pluma://effect/{id}` (for exam
 
 A release `pluma-cli` on `PATH` can lag the checkout. Prefer `cargo install --path apps/pluma-cli --locked` and put `$CARGO_HOME/bin` first in the MCP client's environment, or set the client's `command` to that binary's absolute path (#6460).
 
+## The open window: `pluma --mcp`
+
+The desktop app has its own door for your agents, separate from `pluma-cli mcp`. Turn on **Preferences → Assistant → let agents use this app**, keep Pluma open, and register `pluma --mcp`:
+
+```bash
+claude mcp add pluma-window -- pluma --mcp
+```
+
+It gives the same tools as the assistant in the window (read, view and review the design, start one, compose it, and run commands), over a loopback connection with a new secret at each launch. Each call is one undo step, and agents cannot open, save or export files. It is off until you turn it on.
+
 ## Install and register
 
 From the repository root, with Rust 1.95+ and the platform's source-build prerequisites installed:

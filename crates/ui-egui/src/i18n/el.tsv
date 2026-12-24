@@ -8546,3 +8546,4 @@ swatch	[Registration]	[Καταχώριση]
 @msg	{what} has no area and was left out	Παραλείφθηκε, επειδή {what} δεν έχει εμβαδόν
 @msg	{what} with its bleed and marks doesn't fit the imageable area: it prints one copy per sheet	{what} με ξάκρισμα και σημάδια δεν χωρά στην εκτυπώσιμη περιοχή: εκτυπώνεται ένα αντίγραφο ανά φύλλο
 @msg	{what} with its bleed and marks is larger than the imageable area: part of it doesn't print	{what} με ξάκρισμα και σημάδια υπερβαίνει την εκτυπώσιμη περιοχή: μέρος του δεν εκτυπώνεται
+	Assistant	Βοηθός

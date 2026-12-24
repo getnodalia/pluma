@@ -340,7 +340,7 @@ impl Fill<'_> {
     /// The document point under pixel center `(x, y)`, or `None` behind the eye.
     fn flat_at(&self, x: f64, y: f64) -> Option<(f64, f64)> {
         let [u, v, w] = mul(&self.mapped.inverse, [x, y, 1.0]);
-        (w > 0.0 && w.is_finite()).then(|| (u / w, v / w)).filter(|(u, v)| u.is_finite() && v.is_finite())
+        (w > 0.0 && w.is_finite()).then_some((u / w, v / w)).filter(|(u, v)| u.is_finite() && v.is_finite())
     }
 
     /// The color of the panel at flat point `(u, v)`, `footprint` points across a pixel.
