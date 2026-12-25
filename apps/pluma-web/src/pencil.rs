@@ -70,6 +70,21 @@ struct Input<'a> {
     modifiers: egui::Modifiers,
 }
 
+/// A position in the page (`clientX`, `clientY`) on the canvas at `origin`, in egui points.
+fn canvas_pos(client: (f64, f64), origin: (f64, f64), zoom: f32) -> Pos2 {
+    egui::pos2((client.0 - origin.0) as f32 / zoom, (client.1 - origin.1) as f32 / zoom)
+}
+
+/// The event's `clientX` and `clientY` with their fraction, where the browser gives one. web-sys
+/// reads them as whole CSS pixels, which makes a pen's strokes step.
+#[cfg(target_arch = "wasm32")]
+fn client(e: &web_sys::PointerEvent) -> (f64, f64) {
+    let read = |name: &str, whole: i32| {
+        js_sys::Reflect::get(e, &name.into()).ok().and_then(|v| v.as_f64()).filter(|v| v.is_finite()).unwrap_or(f64::from(whole))
+    };
+    (read("clientX", e.client_x()), read("clientY", e.client_y()))
+}
+
 // Match eframe's button_from_mouse_event, including barrel/right and auxiliary buttons.
 fn button(number: i16) -> Option<PointerButton> {
     match number {
@@ -275,8 +290,8 @@ pub fn install(runner: &eframe::WebRunner, canvas: &web_sys::HtmlCanvasElement, 
             let on_canvas = e.target().is_some_and(|t| &t == canvas.unchecked_ref::<web_sys::EventTarget>());
             let rect = canvas.get_bounding_client_rect();
             let z = runner.egui_ctx().zoom_factor();
-            let pos = egui::pos2((e.client_x() as f32 - rect.left() as f32) / z, (e.client_y() as f32 - rect.top() as f32) / z);
-            let at = |x: i32, y: i32| egui::pos2((x as f32 - rect.left() as f32) / z, (y as f32 - rect.top() as f32) / z);
+            let origin = (rect.left(), rect.top());
+            let pos = canvas_pos(client(&e), origin, z);
             let coalesced: Vec<(Pos2, f32)> = if kind == "pointermove"
                 && e.pointer_type() == "pen"
                 // Safari before 17 hasn't it, and calling a missing method would abort the app.
@@ -285,7 +300,7 @@ pub fn install(runner: &eframe::WebRunner, canvas: &web_sys::HtmlCanvasElement, 
                 e.get_coalesced_events()
                     .iter()
                     .filter_map(|c| c.dyn_into::<web_sys::PointerEvent>().ok())
-                    .map(|c| (at(c.client_x(), c.client_y()), c.pressure().clamp(0.0, 1.0)))
+                    .map(|c| (canvas_pos(client(&c), origin, z), c.pressure().clamp(0.0, 1.0)))
                     .collect()
             } else {
                 vec![]
@@ -342,6 +357,12 @@ pub fn install(runner: &eframe::WebRunner, canvas: &web_sys::HtmlCanvasElement, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_pen_position_keeps_its_fraction() {
+        assert_eq!(canvas_pos((100.5, 40.25), (0.5, 0.0), 1.0), egui::pos2(100.0, 40.25));
+        assert_eq!(canvas_pos((13.0, 7.5), (1.0, 0.5), 2.0), egui::pos2(6.0, 3.5));
+    }
 
     fn input(pointer_type: &str, button: i16) -> Input<'_> {
         Input { pointer_type, id: 7, button, pressure: 0.6, modifiers: egui::Modifiers::default() }
