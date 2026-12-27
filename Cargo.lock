@@ -1484,6 +1484,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "embedded-io"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef1a6892d9eef45c8fa6b9e0086428a2cca8491aca8f787c534a3d6d0bcb3ced"
+
+[[package]]
+name = "embedded-io"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
+
+[[package]]
 name = "encoding_rs"
 version = "0.8.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2532,9 +2544,6 @@ dependencies = [
  "icu_properties",
  "icu_provider",
  "smallvec",
- "utf16_iter",
- "utf8_iter",
- "write16",
  "zerovec",
 ]
 
@@ -3533,7 +3542,15 @@ dependencies = [
 [[package]]
 name = "nodalia-codepage"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
+dependencies = [
+ "nodalia-codepage 1.0.0",
+]
+
+[[package]]
+name = "nodalia-codepage"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 
 [[package]]
 name = "nodalia-dds"
@@ -3556,7 +3573,7 @@ dependencies = [
  "encoding_rs",
  "kurbo 0.13.1",
  "log",
- "nodalia-codepage",
+ "nodalia-codepage 0.1.0",
  "thiserror 2.0.21",
 ]
 
@@ -3568,7 +3585,15 @@ source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c
 [[package]]
 name = "nodalia-fonts-build"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
+dependencies = [
+ "nodalia-fonts-build 1.0.0",
+]
+
+[[package]]
+name = "nodalia-fonts-build"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 
 [[package]]
 name = "nodalia-gif"
@@ -3598,7 +3623,15 @@ dependencies = [
 [[package]]
 name = "nodalia-i18n"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
+dependencies = [
+ "nodalia-i18n 1.0.0",
+]
+
+[[package]]
+name = "nodalia-i18n"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
 dependencies = [
  "fixed_decimal",
  "icu_decimal",
@@ -3611,11 +3644,10 @@ dependencies = [
  "icu_provider_adapters",
  "icu_provider_blob",
  "log",
+ "memchr",
  "objc2-foundation 0.3.2",
  "sys-locale",
- "unicode-bidi",
  "windows-registry",
- "writeable",
 ]
 
 [[package]]
@@ -3703,7 +3735,7 @@ source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c
 dependencies = [
  "chrono",
  "encoding_rs",
- "nodalia-codepage",
+ "nodalia-codepage 0.1.0",
 ]
 
 [[package]]
@@ -3829,7 +3861,7 @@ dependencies = [
  "flate2",
  "kurbo 0.13.1",
  "nodalia-image-codecs",
- "nodalia-xml",
+ "nodalia-xml 0.1.0",
  "quick-xml",
  "resvg 0.48.1",
  "roxmltree 0.21.2",
@@ -3865,8 +3897,8 @@ dependencies = [
  "epaint",
  "js-sys",
  "log",
- "nodalia-fonts-build",
- "nodalia-i18n",
+ "nodalia-fonts-build 0.1.0",
+ "nodalia-i18n 0.1.0",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -3921,11 +3953,18 @@ dependencies = [
 [[package]]
 name = "nodalia-xml"
 version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=1dee88b886156b2c81a104b6a43820135b26ae7a#1dee88b886156b2c81a104b6a43820135b26ae7a"
 dependencies = [
- "quick-xml",
+ "nodalia-xml 1.0.0",
+]
+
+[[package]]
+name = "nodalia-xml"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
+dependencies = [
+ "memchr",
  "serde",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -4873,7 +4912,7 @@ dependencies = [
  "nodalia-jxl",
  "nodalia-proof",
  "nodalia-stream-codecs",
- "nodalia-xml",
+ "nodalia-xml 1.0.0",
  "pluma-affinity",
  "pluma-apischema",
  "pluma-brush",
@@ -5047,7 +5086,7 @@ dependencies = [
  "nodalia-image-codecs",
  "nodalia-pdf",
  "nodalia-stream-codecs",
- "nodalia-xml",
+ "nodalia-xml 1.0.0",
  "objc2-core-foundation",
  "objc2-core-graphics",
  "pluma-brush",
@@ -5394,6 +5433,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6764c3b5dd454e283a30e6dfe78e9b31096d9e32036b5d1eaac7a6119ccb9a24"
 dependencies = [
  "cobs",
+ "embedded-io 0.4.0",
+ "embedded-io 0.6.1",
  "serde",
 ]
 
@@ -7483,12 +7524,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "utf16_iter"
-version = "1.0.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246"
-
-[[package]]
 name = "utf8-zero"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8536,12 +8571,6 @@ dependencies = [
  "log",
  "read-fonts 0.39.2",
 ]
-
-[[package]]
-name = "write16"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"
 
 [[package]]
 name = "writeable"

@@ -36,7 +36,7 @@ nodalia-plotter = { git = "https://github.com/getnodalia/foundation", rev = "803
 nodalia-dxf = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # WMF, EMF and EMF+ reader (nodalia-libs#778).
 nodalia-metafile = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-xml = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-xml = { git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12", version = "=1.0.0" }
 nodalia-image-codecs = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 nodalia-gif = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 nodalia-tiff = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
@@ -240,3 +240,11 @@ eframe = { git = "https://github.com/getnodalia/nodalia-ui", rev = "13949251df1c
 egui_demo_lib = { git = "https://github.com/getnodalia/nodalia-ui", rev = "13949251df1cbee85bc35f0b79ed975c2b29ece0" }
 egui_inspection = { git = "https://github.com/getnodalia/nodalia-ui", rev = "13949251df1cbee85bc35f0b79ed975c2b29ece0" }
 winit = { git = "https://github.com/getnodalia/nodalia-ui", rev = "13949251df1cbee85bc35f0b79ed975c2b29ece0" }
+
+# Temporary re-exports for legacy transitive consumers. Remove each patch when
+# its last 0.1 caller moves to Foundation 1.0 (see nodalia-design/compat/foundation).
+[patch."https://github.com/getnodalia/foundation"]
+nodalia-codepage = { git = "https://github.com/getnodalia/nodalia-design", rev = "1dee88b886156b2c81a104b6a43820135b26ae7a", version = "=0.1.0" }
+nodalia-fonts-build = { git = "https://github.com/getnodalia/nodalia-design", rev = "1dee88b886156b2c81a104b6a43820135b26ae7a", version = "=0.1.0" }
+nodalia-i18n = { git = "https://github.com/getnodalia/nodalia-design", rev = "1dee88b886156b2c81a104b6a43820135b26ae7a", version = "=0.1.0" }
+nodalia-xml = { git = "https://github.com/getnodalia/nodalia-design", rev = "1dee88b886156b2c81a104b6a43820135b26ae7a", version = "=0.1.0" }
