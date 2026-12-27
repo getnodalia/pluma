@@ -3531,6 +3531,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-base64"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=7b47de9b20ae5e3fbd68cf1120fbf906c6847a29#7b47de9b20ae5e3fbd68cf1120fbf906c6847a29"
+
+[[package]]
 name = "nodalia-caption"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=e862fd8e6151bde3903a45d0f659fd0087652011#e862fd8e6151bde3903a45d0f659fd0087652011"
@@ -3726,16 +3731,6 @@ dependencies = [
  "image",
  "kurbo 0.13.1",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "nodalia-mime"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
-dependencies = [
- "chrono",
- "encoding_rs",
- "nodalia-codepage 0.1.0",
 ]
 
 [[package]]
@@ -5171,9 +5166,9 @@ dependencies = [
  "flate2",
  "image",
  "kurbo 0.13.1",
+ "nodalia-base64",
  "nodalia-docpath",
  "nodalia-image-codecs",
- "nodalia-mime",
  "nodalia-svg",
  "pluma-brush",
  "pluma-color",
