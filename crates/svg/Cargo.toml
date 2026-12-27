@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 nodalia-svg = { workspace = true }
-nodalia-mime = { workspace = true }
+nodalia-base64 = { workspace = true }
 # Which paths stored in documents may be opened.
 nodalia-docpath = { workspace = true }
 pluma-geom = { workspace = true }

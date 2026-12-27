@@ -592,8 +592,8 @@ fn fnv1a_from(h: u64, bytes: &[u8]) -> u64 {
 
 /// Standard base64 (RFC 4648, with padding).
 pub fn base64_encode(data: &[u8]) -> String {
-    // SVG data URLs need one unwrapped line, not MIME's folded base64_lines variant.
-    nodalia_mime::transfer::base64(data)
+    // SVG data URLs require a single unwrapped line.
+    nodalia_base64::encode(data)
 }
 
 /// Escape text for XML content and attribute values.

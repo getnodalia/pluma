@@ -28,6 +28,9 @@ Resolved: fonts, translations and the shared libraries come from getnodalia/foun
 
 ## Reusable Nodalia components
 
+SVG data URLs use the padded, single-line encoder in Foundation’s `nodalia-base64`.
+The `pluma-svg` tests cover the binary alphabet, line length and both padding cases.
+
 getnodalia/foundation (vendored crates, fonts, translations, reusable workflows);
 getnodalia/nodalia-design (theme, icons).
 
