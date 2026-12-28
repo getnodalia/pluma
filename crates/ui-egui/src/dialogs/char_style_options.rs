@@ -1052,7 +1052,8 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
             .max_height(room)
             .min_scrolled_height(room)
             .max_width(content_w)
-            .auto_shrink([false, true])
+            // Keep the viewport and footer in place when switching from a short section to a long one.
+            .auto_shrink([false, false])
             .show(ui, |ui| {
                 ui.vertical(|ui| {
                     if d.str("section") == "basic" {
@@ -1077,8 +1078,7 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
                     }
                 });
             });
-        // `inner_rect` is the height offered before a short section shrinks the area to its content.
-        shown.inner_rect.height().min(shown.content_size.y)
+        shown.inner_rect.height()
     });
     let content_h = drawn.inner;
     let was = ui.ctx().data(|m| m.get_temp::<f32>(content_id(ui)));
@@ -1193,9 +1193,31 @@ mod tests {
         let width = ctx.memory(|m| m.area_rect(dialog)).expect("the dialog is drawn").width();
         assert!((700.0..=820.0).contains(&width), "the dialog keeps its 720-point width: {width}");
         let reset = texts.iter().find(|(text, _)| text == "Reset Panel").expect("the footer is drawn").1.top();
+        // A font can leave the next row completely outside the clip. Exercise the scroll instead
+        // of depending on a partially painted row below the viewport.
+        let at = texts.iter().find(|(text, _)| text == "Style Name:").unwrap().1.center();
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 560.0));
+        for _ in 0..8 {
+            let events = vec![
+                egui::Event::PointerMoved(at),
+                egui::Event::MouseWheel {
+                    unit: egui::MouseWheelUnit::Point,
+                    delta: egui::vec2(0.0, -40.0),
+                    phase: egui::TouchPhase::Move,
+                    modifiers: egui::Modifiers::NONE,
+                    source: egui::MouseWheelSource::Unknown,
+                },
+            ];
+            let mut out =
+                ctx.run_ui(egui::RawInput { screen_rect: Some(screen), events, ..Default::default() }, |ui| super::super::show(&mut app, ui.ctx()));
+            out.textures_delta.clear();
+        }
+        let after = frame_texts_in(&ctx, &mut app, 900.0, 560.0);
+        let footer = after.iter().find(|(text, _)| text == "Reset Panel").unwrap().1.top();
+        assert!((footer - reset).abs() <= 1.0, "scrolling moved the footer: {reset} -> {footer}");
         assert!(
-            texts.iter().any(|(text, rect)| text.contains(':') && rect.bottom() > reset + 1.0),
-            "the General list is taller than the scroll area and runs under the footer: {texts:?}"
+            after.iter().any(|(text, rect)| text.contains(':') && rect.bottom() < footer && !texts.iter().any(|(old, _)| old == text)),
+            "scrolling General reveals additional style attributes above the footer"
         );
         // A short section uses the same width.
         app.ui.dialog.as_mut().unwrap().fields.insert("section".into(), json!("basic"));
