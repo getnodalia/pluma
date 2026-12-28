@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     env:
       NODALIA_FONTS_DIR: ${{ github.workspace }}/nodalia-fonts
@@ -123,7 +123,7 @@ jobs:
   attach:
     needs: build
     if: inputs.tag != ''
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
