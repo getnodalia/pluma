@@ -715,6 +715,7 @@ pub fn interface_fonts() -> FontDefinitions {
     fonts.families.insert(FontFamily::Name(FONT_UI.into()), family(ui, &fallback));
     fonts.families.insert(FontFamily::Name(FONT_MONO.into()), family(mono, &mono_fallback));
     add_nodalia_fonts(&mut fonts);
+    #[cfg(feature = "interface-fonts")]
     nodalia_arco::install!(egui, fonts, UI);
     fonts
 }
