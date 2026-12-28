@@ -60,3 +60,45 @@ impl<W: Write> Write for Out<W> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Read;
+
+    #[test]
+    fn mixed_stream_is_one_member_across_block_boundaries() -> io::Result<()> {
+        let json = b"{\"layer\":42}\n".repeat(24000);
+        let image = vec![0x1f; 65536];
+        let tail = b"end";
+        let expected = [json.as_slice(), image.as_slice(), tail].concat();
+
+        let mut reference = Vec::new();
+        for stride in [37, 1 << 20] {
+            let mut output = Vec::new();
+            let mut stream = Out::Gz(Box::new(Gz::new(&mut output)?));
+            for chunk in json.chunks(stride) {
+                stream.write_all(chunk)?;
+            }
+            assert_eq!(stream.written(), Some(json.len() as u64));
+            stream.packed(true)?;
+            stream.write_all(&image)?;
+            stream.packed(false)?;
+            stream.write_all(tail)?;
+            assert_eq!(stream.written(), Some(expected.len() as u64));
+            stream.finish()?;
+
+            let mut reader = flate2::bufread::GzDecoder::new(output.as_slice());
+            let mut bytes = Vec::new();
+            reader.read_to_end(&mut bytes)?;
+            assert!(reader.into_inner().is_empty());
+            assert!(bytes == expected);
+            if reference.is_empty() {
+                reference = output;
+            } else {
+                assert!(reference == output);
+            }
+        }
+        Ok(())
+    }
+}

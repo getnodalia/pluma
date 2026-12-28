@@ -14,6 +14,6 @@ concurrency:
 
 jobs:
   provenance:
-    uses: getnodalia/foundation/.github/workflows/provenance.yml@7b47de9b20ae5e3fbd68cf1120fbf906c6847a29
+    uses: getnodalia/foundation/.github/workflows/provenance.yml@fc0d3a04c1276018d56ba4932df3cf24e4a1fdea
     with:
       app: pluma

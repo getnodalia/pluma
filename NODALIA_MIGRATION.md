@@ -28,6 +28,8 @@ Resolved: fonts, translations and the shared libraries come from getnodalia/foun
 
 ## Reusable Nodalia components
 
+Compressed native saves use Foundation gzip 1.0. Pluma keeps one member across JSON and embedded media. The reader and format versions are unchanged. The read path continues to use `flate2` for streaming decompression.
+
 The shared UI now depends directly on Foundation 1.0 for translations and font builds.
 SVG parsing and DXF text decoding use the same Foundation packages as the rest of the application.
 The [snapshot catalogue](https://github.com/getnodalia/foundation/blob/fe9cc98193667c786689be0b338d2c423c64c5fa/status/direct-libraries.json)

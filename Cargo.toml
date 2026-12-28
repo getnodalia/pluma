@@ -23,7 +23,7 @@ nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b
 nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["egui"] }
 # The `.pluma` envelope: its members, version, embedded images and the data after the JSON.
 nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "fc0d3a04c1276018d56ba4932df3cf24e4a1fdea", version = "=1.0.0" }
 # Native Affinity documents (nodalia-libs#914).
 nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # SVG parsing, limits, SVGZ and writer (nodalia-libs#778).

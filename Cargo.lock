@@ -3558,6 +3558,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-deflate"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=fc0d3a04c1276018d56ba4932df3cf24e4a1fdea#fc0d3a04c1276018d56ba4932df3cf24e4a1fdea"
+
+[[package]]
 name = "nodalia-docpath"
 version = "1.0.0"
 source = "git+https://github.com/getnodalia/foundation?rev=98a42a44e8260daa522c950fb3f2a79a62761b12#98a42a44e8260daa522c950fb3f2a79a62761b12"
@@ -3603,10 +3608,11 @@ dependencies = [
 
 [[package]]
 name = "nodalia-gzip"
-version = "0.1.0"
-source = "git+https://github.com/getnodalia/foundation?rev=0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7#0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=fc0d3a04c1276018d56ba4932df3cf24e4a1fdea#fc0d3a04c1276018d56ba4932df3cf24e4a1fdea"
 dependencies = [
- "flate2",
+ "nodalia-deflate",
+ "nodalia-inflate",
 ]
 
 [[package]]
@@ -3657,6 +3663,11 @@ dependencies = [
  "zune-jpeg",
  "zune-jpegxl",
 ]
+
+[[package]]
+name = "nodalia-inflate"
+version = "1.0.0"
+source = "git+https://github.com/getnodalia/foundation?rev=fc0d3a04c1276018d56ba4932df3cf24e4a1fdea#fc0d3a04c1276018d56ba4932df3cf24e4a1fdea"
 
 [[package]]
 name = "nodalia-jpeg"
