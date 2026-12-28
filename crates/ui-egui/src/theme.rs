@@ -716,12 +716,6 @@ pub fn interface_fonts() -> FontDefinitions {
     fonts.families.insert(FontFamily::Name(FONT_MONO.into()), family(mono, &mono_fallback));
     add_nodalia_fonts(&mut fonts);
     nodalia_arco::install!(egui, fonts, UI);
-    if let Some(stack) = fonts.families.get(&egui::FontFamily::Proportional).cloned() {
-        fonts.families.insert(egui::FontFamily::Name(FONT_UI.into()), stack);
-    }
-    if let Some(stack) = fonts.families.get(&egui::FontFamily::Monospace).cloned() {
-        fonts.families.insert(egui::FontFamily::Name(FONT_MONO.into()), stack);
-    }
     fonts
 }
 
