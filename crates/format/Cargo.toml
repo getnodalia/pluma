@@ -16,7 +16,6 @@ nodalia-gzip = { workspace = true }
 serde ={ workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-flate2 = { workspace = true }
 
 # A plain fsync where a volume refuses the full flush (`sync_file`, atomic.rs), and the replaced
 # file's access ACL on Linux (`keep_permissions`). Already in Cargo.lock (tempfile), so this adds
@@ -25,6 +24,8 @@ flate2 = { workspace = true }
 rustix = { workspace = true, features = ["std", "fs"] }
 
 [dev-dependencies]
+# Independent gzip fixtures and a cross-check for the production writer.
+flate2 = { workspace = true }
 pluma-testkit = { workspace = true }
 proptest = { workspace = true }
 pluma-geom = { workspace = true }
