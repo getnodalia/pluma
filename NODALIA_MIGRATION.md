@@ -28,6 +28,11 @@ Resolved: fonts, translations and the shared libraries come from getnodalia/foun
 
 ## Reusable Nodalia components
 
+The shared UI now depends directly on Foundation 1.0 for translations and font builds.
+SVG parsing and DXF text decoding use the same Foundation packages as the rest of the application.
+The [snapshot catalogue](https://github.com/getnodalia/foundation/blob/fe9cc98193667c786689be0b338d2c423c64c5fa/status/direct-libraries.json)
+records the source and dependency revisions. Keep the 0.x forwarding packages out of Cargo.lock when updating these libraries.
+
 SVG data URLs use the padded, single-line encoder in Foundation’s `nodalia-base64`.
 The `pluma-svg` tests cover the binary alphabet, line length and both padding cases.
 
