@@ -14,13 +14,13 @@ default = ["bundled-fonts", "interface-fonts"]
 # an embedder that supplies every document font at run time (`pluma_text::FontDb::add_font`);
 # the interface's own faces are `interface-fonts`.
 bundled-fonts = ["pluma-engine/bundled-fonts"]
-# The interface's own faces (theme.rs: Inter, Source Sans 3, JetBrains Mono, about 2 MB). Off, the
+# The interface's own faces (theme.rs: Arco, Emoji, Inter, Source Sans 3, JetBrains Mono). Off, the
 # panels and dialogs draw in egui's built-in fonts, which lack some symbols they show (→ ▾ ● ✓);
 # `theme::install_fonts` binds their families either way.
 interface-fonts = []
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "fc16246ffac003508b4afcb09c177f171c8f169b" }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
 nodalia-ui = { workspace = true }
 nodalia-keymap = { workspace = true, features = ["egui"] }
 nodalia-caption = { workspace = true }

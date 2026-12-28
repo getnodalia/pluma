@@ -12,7 +12,8 @@ use pluma_ui_egui::{PlumaApp, dialogs, theme};
 use serde_json::json;
 
 /// The faces `install_fonts` adds with the `interface-fonts` feature.
-const INTERFACE_FACES: [&str; 8] = [
+const INTERFACE_FACES: [&str; 9] = [
+    nodalia_arco::EMOJI_NAME,
     "Nodalia-UI-Regular",
     "Nodalia-UI-SemiBold",
     "Nodalia-UI-Mono",
