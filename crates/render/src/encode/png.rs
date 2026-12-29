@@ -1,7 +1,7 @@
 //! A PNG writer for raster exports: 8-bit RGBA (RGB when every pixel is opaque) or indexed
 //! (PNG-8: a palette of up to 256 colours, 1–8 bits per pixel), adaptive row filters, the
 //! resolution as a `pHYs` chunk and optional Adam7 interlacing (the image builds up progressively
-//! while it loads). Foundation compresses each filtered row into a single zlib stream.
+//! while it loads). Foundation filters rows and compresses them into a single zlib stream.
 
 use std::borrow::Cow;
 
@@ -124,7 +124,7 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
     let mut rows = |px: &[u8], w: u32, h: u32| {
         let packed = pack(px, w, h, bits);
         let stride = (w as usize * channels * bits as usize).div_ceil(8);
-        filter_rows(&packed, stride, h, bpp, |filter, line| {
+        nodalia_raster::filters::filter_rows(&packed, stride, bpp, |filter, line| {
             encoder.push(&mut data, &[filter]);
             encoder.push(&mut data, line);
             // IDAT boundaries do not reset the compressor, including between Adam7 passes.
@@ -134,16 +134,17 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
                 }
                 data.clear();
             }
-        });
+        })
+        .map_err(|error| format!("PNG row filtering failed: {error:?}"))
     };
     if o.interlaced {
         for pass in ADAM7 {
             if let Some((w, h, px)) = sub_image(pixels, width, height, channels, pass) {
-                rows(&px, w, h);
+                rows(&px, w, h)?;
             }
         }
     } else {
-        rows(pixels, width, height);
+        rows(pixels, width, height)?;
     }
     encoder.finish(&mut data);
     for part in data.chunks(IDAT_MAX) {
@@ -250,54 +251,21 @@ fn sub_image(px: &[u8], width: u32, height: u32, channels: usize, (x0, y0, dx, d
     Some((w, h, out))
 }
 
-/// Emit each row (`stride` bytes, `h` rows) as a filter type byte and filtered bytes,
-/// picking per row the filter with the smallest sum of absolute values (the usual heuristic).
-fn filter_rows(px: &[u8], stride: usize, h: u32, bpp: usize, mut emit: impl FnMut(u8, &[u8])) {
-    let zero = vec![0u8; stride];
-    let mut cand: [Vec<u8>; 5] = std::array::from_fn(|_| vec![0u8; stride]);
-    for y in 0..h as usize {
-        let cur = &px[y * stride..][..stride];
-        let prev = if y == 0 { &zero[..] } else { &px[(y - 1) * stride..][..stride] };
-        // The first pixel has no left neighbour (a = c = 0).
-        let (head, tail) = (bpp.min(stride), stride.saturating_sub(bpp));
-        let [none, sub, up, avg, pae] = &mut cand;
-        none.copy_from_slice(cur);
-        sub[..head].copy_from_slice(&cur[..head]);
-        for i in 0..stride {
-            up[i] = cur[i].wrapping_sub(prev[i]);
-        }
-        for i in 0..head {
-            avg[i] = cur[i].wrapping_sub(prev[i] / 2);
-            pae[i] = cur[i].wrapping_sub(paeth(0, prev[i], 0));
-        }
-        for j in 0..tail {
-            let i = j + bpp;
-            let (a, b, c) = (cur[j], prev[i], prev[j]);
-            sub[i] = cur[i].wrapping_sub(a);
-            avg[i] = cur[i].wrapping_sub(((a as u16 + b as u16) / 2) as u8);
-            pae[i] = cur[i].wrapping_sub(paeth(a, b, c));
-        }
-        let cost = |c: &[u8]| c.iter().map(|&v| (v as i8).unsigned_abs() as u64).sum::<u64>();
-        let best = (0..5).min_by_key(|&f| cost(&cand[f])).unwrap_or(0);
-        emit(best as u8, &cand[best]);
-    }
-}
-
-fn paeth(a: u8, b: u8, c: u8) -> u8 {
-    let p = a as i16 + b as i16 - c as i16;
-    let (pa, pb, pc) = ((p - a as i16).abs(), (p - b as i16).abs(), (p - c as i16).abs());
-    if pa <= pb && pa <= pc {
-        a
-    } else if pb <= pc {
-        b
-    } else {
-        c
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn narrow_gray_alpha_passes_preserve_every_sample() {
+        for width in [1, 2, 7, 9] {
+            let pixels: Vec<u8> = (0..width * 11).flat_map(|x| [x as u8, (255 - x) as u8]).collect();
+            for interlaced in [false, true] {
+                let png = encode_gray(&pixels, width, 11, &PngOptions { ppi: None, interlaced }).unwrap();
+                let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+                assert_eq!(decoded.to_luma_alpha8().as_raw(), &pixels);
+            }
+        }
+    }
 
     #[test]
     fn one_stream_spans_multiple_idat_chunks_with_and_without_interlacing() {
