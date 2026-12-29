@@ -547,7 +547,7 @@ impl ColorOut {
                     let stream = match shared {
                         Some(s) => s,
                         None => {
-                            let data = deflate(&icc).map_err(|e| PdfError::Write(format!("output intent profile: {e}")))?;
+                            let data = deflate(&icc);
                             let mut stream = format!("<</N {n}/Length {}/Filter/FlateDecode>>\nstream\n", data.len()).into_bytes();
                             stream.extend_from_slice(&data);
                             stream.extend_from_slice(b"\nendstream");
@@ -696,11 +696,8 @@ pub(crate) fn text_string(s: &str) -> String {
     }
 }
 
-pub(crate) fn deflate(data: &[u8]) -> std::io::Result<Vec<u8>> {
-    use std::io::Write;
-    let mut e = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
-    e.write_all(data)?;
-    e.finish()
+pub(crate) fn deflate(data: &[u8]) -> Vec<u8> {
+    nodalia_zlib::compress(data, 6)
 }
 
 /// How colour images' pixels are converted to the destination.

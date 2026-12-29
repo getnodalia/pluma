@@ -23,7 +23,7 @@ image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
 tiff = { workspace = true }
 # The strips of the CMYK TIFFs it writes, deflated on every core (`cmyk`).
-flate2 = { workspace = true }
+nodalia-zlib = { workspace = true }
 # 1-bit TIFFs compressed with CCITT Group 3 (Compression 2 and 3).
 nodalia-stream-codecs = { workspace = true }
 serde = { workspace = true }
@@ -32,6 +32,7 @@ thiserror = { workspace = true }
 chrono = { workspace = true }
 
 [dev-dependencies]
+flate2 = { workspace = true }
 # The CMYK JPEG reader `cmyk` had before nodalia-image-codecs, kept as the reference its inks match.
 zune-jpeg = { workspace = true }
 jpeg-encoder = { workspace = true }

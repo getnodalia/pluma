@@ -208,7 +208,7 @@ fn a_cmyk_jpeg_passes_through_open_and_every_pdf_export() {
 #[test]
 fn other_cmyk_images_keep_their_ink_amounts() {
     let inks: Vec<u8> = [[0, 0, 0, 0], [255, 0, 0, 0], [10, 20, 30, 40], [0, 102, 255, 0]].concat();
-    let z = |data: &[u8]| crate::output::deflate(data).unwrap();
+    let z = crate::output::deflate;
     let inverted: Vec<u8> = inks.iter().map(|v| 255 - v).collect();
     let wide: Vec<u8> = inks.iter().flat_map(|v| (*v as u16 * 257).to_be_bytes()).collect();
     let images = [
@@ -271,7 +271,7 @@ fn masked(d: &Document) -> Vec<(&ImageBlob, Option<MaskImage<'_>>)> {
 #[test]
 fn masked_cmyk_images_keep_their_inks_and_carry_the_mask_as_an_opacity_mask() {
     let inks = flat([0, 102, 255, 0], 4);
-    let z = |data: &[u8]| crate::output::deflate(data).unwrap();
+    let z = crate::output::deflate;
     // Object 6 (the first after the two images): a soft mask; image 2 a colour key masking its
     // first two pixels.
     let smask = stream("/Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceGray /BitsPerComponent 8", &[255, 128, 255, 128]);
@@ -955,7 +955,7 @@ fn a_cmyk_image_with_a_malformed_profile_is_written_untagged() {
 fn an_icc_based_cmyk_image_opens_with_its_profile() {
     let ink = [0u8, 102, 255, 0];
     let inks: Vec<u8> = [[0, 0, 0, 0], [255, 0, 0, 0], [10, 20, 30, 40], [0, 102, 255, 0]].concat();
-    let z = |data: &[u8]| crate::output::deflate(data).unwrap();
+    let z = crate::output::deflate;
     let inverted: Vec<u8> = inks.iter().map(|v| 255 - v).collect();
     let wide: Vec<u8> = inks.iter().flat_map(|v| (*v as u16 * 257).to_be_bytes()).collect();
     let icc = cmyk_profile(|_| {});
@@ -1029,7 +1029,7 @@ fn an_icc_based_cmyk_image_opens_with_its_profile() {
 #[test]
 fn an_icc_based_cmyk_image_with_a_profile_it_cant_carry_opens_untagged() {
     let inks: Vec<u8> = [[0, 0, 0, 0], [255, 0, 0, 0], [10, 20, 30, 40], [0, 102, 255, 0]].concat();
-    let z = |data: &[u8]| crate::output::deflate(data).unwrap();
+    let z = crate::output::deflate;
     let sized = |len: usize| {
         cmyk_profile(|i| {
             i.resize(len, 0);

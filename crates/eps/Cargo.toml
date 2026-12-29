@@ -33,7 +33,7 @@ pluma-render = { workspace = true }
 kurbo = { workspace = true }
 image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
-flate2 = { workspace = true }
+nodalia-zlib = { workspace = true }
 ruzstd = { workspace = true }
 # Images read through `CCITTFaxDecode`.
 nodalia-stream-codecs = { workspace = true }
@@ -45,6 +45,7 @@ memchr = { workspace = true }
 encoding_rs = { workspace = true }
 
 [dev-dependencies]
+flate2 = { workspace = true }
 pluma-testkit = { workspace = true }
 pluma-text = { workspace = true, features = ["test-fonts"] }
 # Tests: a Group 4 encoder and the T.4 run codes, to write CCITT test images.
