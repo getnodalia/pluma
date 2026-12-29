@@ -268,10 +268,18 @@ impl<'a> Archive<'a> {
         let bytes = match e.method {
             0 if e.packed != e.size || nodalia_inflate::crc32(data) != e.crc => return Err(damaged()),
             0 => data.to_vec(),
-            8 => nodalia_inflate::read_zip_member(data, e.size as u64, max as u64, e.crc).map_err(|error| match error {
-                nodalia_inflate::Error::Limit if e.size == max => ReadError::TooLarge(e.name.clone()),
-                _ => damaged(),
-            })?,
+            8 => {
+                // A forged size must not hide a violation of the caller's output limit.
+                // A mismatch within that limit is a damaged entry instead.
+                let out = nodalia_inflate::read_deflate(data, max as u64).map_err(|error| match error {
+                    nodalia_inflate::Error::Limit => ReadError::TooLarge(e.name.clone()),
+                    _ => damaged(),
+                })?;
+                if out.len() != e.size || nodalia_inflate::crc32(&out) != e.crc {
+                    return Err(damaged());
+                }
+                out
+            }
             m => return Err(ReadError::Method(e.name.clone(), m)),
         };
         Ok(Some(bytes))
@@ -339,6 +347,10 @@ mod limit_tests {
         assert_eq!(archive.entries[0].method, 8);
         assert!(matches!(archive.read("image", pixels.len() - 1), Err(ReadError::TooLarge(_))));
         assert_eq!(archive.read("image", pixels.len()).unwrap().as_ref(), Some(&pixels));
+        archive.entries[0].size = 100;
+        assert!(matches!(archive.read("image", pixels.len() - 1), Err(ReadError::TooLarge(_))));
+        assert!(matches!(archive.read("image", pixels.len()), Err(ReadError::Damaged(_))));
+        archive.entries[0].size = pixels.len();
         archive.entries[0].packed += 1;
         assert!(matches!(archive.read("image", pixels.len()), Err(ReadError::Damaged(_))));
     }
