@@ -43,7 +43,7 @@ impl Thumbnail {
         } else {
             ("DeviceRGB", Cow::Borrowed(self.rgb.as_slice()))
         };
-        let data = crate::output::deflate(&pixels).map_err(|e| PdfError::Write(format!("page thumbnail: {e}")))?;
+        let data = crate::output::deflate(&pixels);
         let mut out = format!("<</Width {w}/Height {h}/ColorSpace/{space}/BitsPerComponent 8/Filter/FlateDecode/Length {}>>\nstream\n", data.len())
             .into_bytes();
         out.extend_from_slice(&data);

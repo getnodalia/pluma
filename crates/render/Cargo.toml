@@ -23,7 +23,8 @@ nodalia-gif = { workspace = true }
 nodalia-image-codecs = { workspace = true }
 jpeg-encoder = { workspace = true }
 nodalia-stream-codecs = { workspace = true }
-flate2 = { workspace = true }
+nodalia-inflate = { workspace = true }
+nodalia-zlib = { workspace = true }
 log = { workspace = true }
 # Combining marks inside a lam-alef cluster (MIT OR Apache-2.0; already used by pluma-text).
 unicode-general-category = "1"
@@ -37,6 +38,7 @@ vello_cpu = { workspace = true, features = ["multithreading"] }
 winsafe = { version = "0.0.29", default-features = false, features = ["kernel"] }
 
 [dev-dependencies]
+flate2 = { workspace = true }
 # The TIFF LZW writer before nodalia-stream-codecs, the reference encode/tests_tiff.rs compares it with.
 weezl = "0.2"
 pluma-testkit = { workspace = true }

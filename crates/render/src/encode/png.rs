@@ -1,13 +1,9 @@
 //! A PNG writer for raster exports: 8-bit RGBA (RGB when every pixel is opaque) or indexed
 //! (PNG-8: a palette of up to 256 colours, 1–8 bits per pixel), adaptive row filters, the
 //! resolution as a `pHYs` chunk and optional Adam7 interlacing (the image builds up progressively
-//! while it loads). Chunks are written here; flate2 compresses the image data.
+//! while it loads). Foundation compresses each filtered row into a single zlib stream.
 
 use std::borrow::Cow;
-use std::io::Write as _;
-
-use flate2::Crc;
-use flate2::write::ZlibEncoder;
 
 use super::quantize::Indexed;
 
@@ -123,10 +119,22 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
     }
     // Filters work on whole bytes: a sub-byte pixel counts as one.
     let bpp = (channels * bits as usize / 8).max(1);
-    let mut raw = Vec::with_capacity(pixels.len() + height as usize * if o.interlaced { 2 } else { 1 });
+    let mut encoder = nodalia_zlib::Encoder::new(6);
+    let mut data = Vec::new();
     let mut rows = |px: &[u8], w: u32, h: u32| {
         let packed = pack(px, w, h, bits);
-        filter_rows(&packed, (w as usize * channels * bits as usize).div_ceil(8), h, bpp, &mut raw);
+        let stride = (w as usize * channels * bits as usize).div_ceil(8);
+        filter_rows(&packed, stride, h, bpp, |filter, line| {
+            encoder.push(&mut data, &[filter]);
+            encoder.push(&mut data, line);
+            // IDAT boundaries do not reset the compressor, including between Adam7 passes.
+            if data.len() >= IDAT_MAX {
+                for part in data.chunks(IDAT_MAX) {
+                    chunk(&mut out, b"IDAT", part);
+                }
+                data.clear();
+            }
+        });
     };
     if o.interlaced {
         for pass in ADAM7 {
@@ -137,8 +145,7 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
     } else {
         rows(pixels, width, height);
     }
-    let mut z = ZlibEncoder::new(Vec::with_capacity(raw.len() / 2), flate2::Compression::default());
-    let data = z.write_all(&raw).and_then(|()| z.finish()).map_err(|e| format!("PNG encoding failed: {e}"))?;
+    encoder.finish(&mut data);
     for part in data.chunks(IDAT_MAX) {
         chunk(&mut out, b"IDAT", part);
     }
@@ -222,10 +229,8 @@ fn chunk(out: &mut Vec<u8>, ty: &[u8; 4], data: &[u8]) {
     out.extend_from_slice(&(data.len() as u32).to_be_bytes());
     out.extend_from_slice(ty);
     out.extend_from_slice(data);
-    let mut crc = Crc::new();
-    crc.update(ty);
-    crc.update(data);
-    out.extend_from_slice(&crc.sum().to_be_bytes());
+    let crc = nodalia_inflate::extend_crc32(nodalia_inflate::crc32(ty), data);
+    out.extend_from_slice(&crc.to_be_bytes());
 }
 
 /// The pixels of one Adam7 pass as their own image (`None` when the pass is empty).
@@ -245,9 +250,9 @@ fn sub_image(px: &[u8], width: u32, height: u32, channels: usize, (x0, y0, dx, d
     Some((w, h, out))
 }
 
-/// Filter every row (`stride` bytes, `h` rows) into `out` (filter type byte + filtered bytes),
+/// Emit each row (`stride` bytes, `h` rows) as a filter type byte and filtered bytes,
 /// picking per row the filter with the smallest sum of absolute values (the usual heuristic).
-fn filter_rows(px: &[u8], stride: usize, h: u32, bpp: usize, out: &mut Vec<u8>) {
+fn filter_rows(px: &[u8], stride: usize, h: u32, bpp: usize, mut emit: impl FnMut(u8, &[u8])) {
     let zero = vec![0u8; stride];
     let mut cand: [Vec<u8>; 5] = std::array::from_fn(|_| vec![0u8; stride]);
     for y in 0..h as usize {
@@ -274,8 +279,7 @@ fn filter_rows(px: &[u8], stride: usize, h: u32, bpp: usize, out: &mut Vec<u8>) 
         }
         let cost = |c: &[u8]| c.iter().map(|&v| (v as i8).unsigned_abs() as u64).sum::<u64>();
         let best = (0..5).min_by_key(|&f| cost(&cand[f])).unwrap_or(0);
-        out.push(best as u8);
-        out.extend_from_slice(&cand[best]);
+        emit(best as u8, &cand[best]);
     }
 }
 
@@ -288,5 +292,43 @@ fn paeth(a: u8, b: u8, c: u8) -> u8 {
         b
     } else {
         c
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_stream_spans_multiple_idat_chunks_with_and_without_interlacing() {
+        let mut state = 0xabcdef01u32;
+        let mut pixels = vec![0u8; 640 * 480 * 4];
+        for byte in &mut pixels {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            *byte = state as u8;
+        }
+        for interlaced in [false, true] {
+            let options = PngOptions { ppi: None, interlaced };
+            let png = encode(&pixels, 640, 480, &options).unwrap();
+            let mut at = SIGNATURE.len();
+            let mut count = 0;
+            while at < png.len() {
+                let len = u32::from_be_bytes(png[at..at + 4].try_into().unwrap()) as usize;
+                let end = at + 8 + len;
+                let mut crc = flate2::Crc::new();
+                crc.update(&png[at + 4..end]);
+                assert_eq!(&png[end..end + 4], &crc.sum().to_be_bytes());
+                if &png[at + 4..at + 8] == b"IDAT" {
+                    assert!(len <= IDAT_MAX);
+                    count += 1;
+                }
+                at = end + 4;
+            }
+            assert!(count > 1);
+            let image = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(image.to_rgba8().as_raw(), &pixels);
+        }
     }
 }

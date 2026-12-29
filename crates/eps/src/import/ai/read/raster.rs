@@ -2,8 +2,6 @@
 //! up to a target number of pixels, averaged down in whole steps past it, and not read at all past
 //! the hard limits ([`Limits`]).
 
-use std::io::Write as _;
-
 /// Images up to this many pixels read as they always have: an RGBA PNG, or a CMYK TIFF.
 pub(super) const SMALL: u64 = 1 << 25;
 /// Most bytes of one image's samples, its alpha channel included.
@@ -176,13 +174,15 @@ pub(super) fn reduce(samples: &[u8], alpha: Option<&[u8]>, s: Shape, k: u64, inl
 /// A grayscale PNG of 1-bit rows as they are (`row` bytes each, a set bit white): `w` × `h`
 /// pixels without expanding them.
 pub(super) fn gray1_png(samples: &[u8], w: u32, h: u32, row: usize) -> Option<Vec<u8>> {
-    let mut z = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+    let mut data = Vec::new();
+    let mut z = nodalia_zlib::Encoder::new(6);
     for y in 0..h as usize {
-        // Filter type 0 (none), then the row.
-        z.write_all(&[0]).ok()?;
-        z.write_all(samples.get(y * row..(y + 1) * row)?).ok()?;
+        let start = y.checked_mul(row)?;
+        let line = samples.get(start..start.checked_add(row)?)?;
+        z.push(&mut data, &[0]);
+        z.push(&mut data, line);
     }
-    let data = z.finish().ok()?;
+    z.finish(&mut data);
     let mut png = b"\x89PNG\r\n\x1a\n".to_vec();
     // Bit depth 1, colour type 0 (gray), deflate, filter method 0, no interlacing.
     let ihdr = [&w.to_be_bytes()[..], &h.to_be_bytes(), &[1, 0, 0, 0, 0]].concat();
@@ -190,10 +190,8 @@ pub(super) fn gray1_png(samples: &[u8], w: u32, h: u32, row: usize) -> Option<Ve
         png.extend_from_slice(&u32::try_from(body.len()).ok()?.to_be_bytes());
         png.extend_from_slice(ty);
         png.extend_from_slice(body);
-        let mut crc = flate2::Crc::new();
-        crc.update(ty);
-        crc.update(body);
-        png.extend_from_slice(&crc.sum().to_be_bytes());
+        let crc = nodalia_inflate::extend_crc32(nodalia_inflate::crc32(ty), body);
+        png.extend_from_slice(&crc.to_be_bytes());
     }
     Some(png)
 }
