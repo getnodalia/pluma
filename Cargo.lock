@@ -4850,6 +4850,7 @@ dependencies = [
  "jpeg-encoder",
  "kurbo 0.13.1",
  "nodalia-image-codecs",
+ "nodalia-raster",
  "nodalia-stream-codecs",
  "nodalia-zlib",
  "pluma-color",

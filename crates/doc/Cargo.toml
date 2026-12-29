@@ -19,6 +19,7 @@ pluma-geom = { workspace = true }
 pluma-color = { workspace = true }
 kurbo = { workspace = true }
 image = { workspace = true }
+nodalia-raster = { workspace = true }
 # Image headers (PNG and JPEG sizes, `pixels::header_size`) and CMYK JPEG inks (`cmyk`).
 nodalia-image-codecs = { workspace = true }
 tiff = { workspace = true }
