@@ -5139,6 +5139,7 @@ dependencies = [
  "nodalia-image-codecs",
  "nodalia-inflate",
  "nodalia-psd",
+ "nodalia-raster",
  "nodalia-stream-codecs",
  "nodalia-tiff",
  "nodalia-zlib",
