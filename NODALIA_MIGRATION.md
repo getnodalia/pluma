@@ -28,6 +28,8 @@ Resolved: fonts, translations and the shared libraries come from getnodalia/foun
 
 ## Reusable Nodalia components
 
+PNG exports use the Foundation raster filters for both borrowed data and generated rows. Interlacing, opaque alpha removal and packing palette indices use four temporary scanlines regardless of image height. The compressor and output file have separate storage.
+
 Foundation 1.0 reads and writes native envelopes, inline assets and gzip streams. The editor and plug-ins share one format library. File and clipboard detection accept short compressed prefixes. Versions 1 to 4 and the existing read limits are preserved. The format crate uses `flate2` only in tests.
 
 The shared UI now depends directly on Foundation 1.0 for translations and font builds.

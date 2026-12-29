@@ -41,8 +41,7 @@ pub fn encode(rgba: &[u8], width: u32, height: u32, o: &PngOptions) -> Result<Ve
     let px = rgba.as_chunks::<4>().0;
     let opaque = px.iter().all(|p| p[3] == 255);
     let (channels, color_type) = if opaque { (3, 2) } else { (4, 6) };
-    let pixels: Cow<[u8]> = if opaque { Cow::Owned(px.iter().flat_map(|p| [p[0], p[1], p[2]]).collect()) } else { Cow::Borrowed(rgba) };
-    write(&pixels, width, height, Layout { channels, bits: 8, color_type }, &[], o)
+    write(rgba, width, height, Layout { channels, bits: 8, color_type }, &[], o)
 }
 
 /// Encode grey levels with alpha (two bytes a pixel, `width`×`height`, row-major) as a greyscale
@@ -53,11 +52,8 @@ pub fn encode_gray(gray_alpha: &[u8], width: u32, height: u32, o: &PngOptions) -
         return Err("PNG encoding failed: pixel buffer doesn't match the image size".into());
     }
     let px = gray_alpha.as_chunks::<2>().0;
-    if px.iter().all(|p| p[1] == 255) {
-        let levels: Vec<u8> = px.iter().map(|p| p[0]).collect();
-        return write(&levels, width, height, Layout { channels: 1, bits: 8, color_type: 0 }, &[], o);
-    }
-    write(gray_alpha, width, height, Layout { channels: 2, bits: 8, color_type: 4 }, &[], o)
+    let (channels, color_type) = if px.iter().all(|p| p[1] == 255) { (1, 0) } else { (2, 4) };
+    write(gray_alpha, width, height, Layout { channels, bits: 8, color_type }, &[], o)
 }
 
 /// Encode a palette image as an indexed PNG (colour type 3: `PLTE`, and `tRNS` for its
@@ -100,10 +96,10 @@ struct Layout {
 }
 
 /// Write the file: signature, `IHDR`, `pHYs`, the `extra` chunks, the filtered and compressed
-/// pixels (`layout.channels` bytes each, packed to `layout.bits` in the file) and `IEND`.
+/// pixels (including any source alpha, packed to the output layout) and `IEND`.
 fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8; 4], &[u8])], o: &PngOptions) -> Result<Vec<u8>, String> {
     let Layout { channels, bits, color_type } = layout;
-    let mut out = Vec::with_capacity(pixels.len() / 2 + 64);
+    let mut out = Vec::with_capacity((pixels.len() / 2).min(IDAT_MAX) + 64);
     out.extend_from_slice(SIGNATURE);
     let mut ihdr = Vec::with_capacity(13);
     ihdr.extend_from_slice(&width.to_be_bytes());
@@ -117,35 +113,52 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
     for (ty, data) in extra {
         chunk(&mut out, ty, data);
     }
-    // Filters work on whole bytes: a sub-byte pixel counts as one.
-    let bpp = (channels * bits as usize / 8).max(1);
     let mut encoder = nodalia_zlib::Encoder::new(6);
     let mut data = Vec::new();
-    let mut rows = |px: &[u8], w: u32, h: u32| {
-        let packed = pack(px, w, h, bits);
-        let stride = (w as usize * channels * bits as usize).div_ceil(8);
-        nodalia_raster::filters::filter_rows(&packed, stride, bpp, |filter, line| {
-            encoder.push(&mut data, &[filter]);
-            encoder.push(&mut data, line);
-            // IDAT boundaries do not reset the compressor, including between Adam7 passes.
-            if data.len() >= IDAT_MAX {
-                for part in data.chunks(IDAT_MAX) {
-                    chunk(&mut out, b"IDAT", part);
-                }
-                data.clear();
+    let mut emit = |filter, line: &[u8]| {
+        encoder.push(&mut data, &[filter]);
+        encoder.push(&mut data, line);
+        if data.len() >= IDAT_MAX {
+            for part in data.chunks(IDAT_MAX) {
+                chunk(&mut out, b"IDAT", part);
             }
-        })
-        .map_err(|error| format!("PNG row filtering failed: {error:?}"))
-    };
-    if o.interlaced {
-        for pass in ADAM7 {
-            if let Some((w, h, px)) = sub_image(pixels, width, height, channels, pass) {
-                rows(&px, w, h)?;
-            }
+            data.clear();
         }
+    };
+    // Opaque inputs retain their original alpha until each row is produced.
+    let source = channels + usize::from(matches!(color_type, 0 | 2));
+    let result = if !o.interlaced && bits == 8 && source == channels {
+        nodalia_raster::filters::filter_rows(pixels, width as usize * channels, channels, &mut emit)
     } else {
-        rows(pixels, width, height)?;
-    }
+        let passes = if o.interlaced { &ADAM7[..] } else { &[(0, 0, 1, 1)][..] };
+        passes.iter().try_for_each(|&(x0, y0, dx, dy)| {
+            let w = width.saturating_sub(x0).div_ceil(dx) as usize;
+            let h = height.saturating_sub(y0).div_ceil(dy) as usize;
+            if w == 0 || h == 0 {
+                return Ok(());
+            }
+            let stride = (w * channels).div_ceil(8 / bits as usize);
+            let input_stride = width as usize * source;
+            let fill = |i: usize, dest: &mut [u8]| {
+                let y = y0 as usize + i * dy as usize;
+                let row = &pixels[y * input_stride..][..input_stride];
+                let samples = row.chunks_exact(source).skip(x0 as usize).step_by(dx as usize);
+                if bits == 8 {
+                    for (dst, sample) in dest.chunks_exact_mut(channels).zip(samples) {
+                        dst.copy_from_slice(&sample[..channels]);
+                    }
+                } else {
+                    // Palette indices occupy the most significant bits first. Padding starts at zero.
+                    let per = 8 / bits as usize;
+                    for (x, sample) in samples.enumerate() {
+                        dest[x / per] |= (sample[0] & ((1 << bits) - 1)) << (8 - bits as usize * (x % per + 1));
+                    }
+                }
+            };
+            nodalia_raster::filters::filter_generated_rows(h, stride, channels, fill, &mut emit)
+        })
+    };
+    result.map_err(|error| format!("PNG row filtering failed: {error:?}"))?;
     encoder.finish(&mut data);
     for part in data.chunks(IDAT_MAX) {
         chunk(&mut out, b"IDAT", part);
@@ -234,26 +247,29 @@ fn chunk(out: &mut Vec<u8>, ty: &[u8; 4], data: &[u8]) {
     out.extend_from_slice(&crc.to_be_bytes());
 }
 
-/// The pixels of one Adam7 pass as their own image (`None` when the pass is empty).
-fn sub_image(px: &[u8], width: u32, height: u32, channels: usize, (x0, y0, dx, dy): (u32, u32, u32, u32)) -> Option<(u32, u32, Vec<u8>)> {
-    let w = width.saturating_sub(x0).div_ceil(dx);
-    let h = height.saturating_sub(y0).div_ceil(dy);
-    if w == 0 || h == 0 {
-        return None;
-    }
-    let mut out = Vec::with_capacity(w as usize * h as usize * channels);
-    for y in (y0..height).step_by(dy as usize) {
-        let row = &px[y as usize * width as usize * channels..][..width as usize * channels];
-        for x in (x0..width).step_by(dx as usize) {
-            out.extend_from_slice(&row[x as usize * channels..][..channels]);
-        }
-    }
-    Some((w, h, out))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn omitted_alpha_and_packed_passes_keep_odd_width_samples() {
+        let (width, height) = (17, 15);
+        for interlaced in [false, true] {
+            let options = PngOptions { ppi: None, interlaced };
+            let rgba: Vec<_> = (0..width * height).flat_map(|i| [i as u8, 41, 99, 255]).collect();
+            let png = encode(&rgba, width, height, &options).unwrap();
+            assert_eq!(png[25], 2);
+            let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(decoded.to_rgba8().as_raw(), &rgba);
+            let indices: Vec<_> = (0..width * height).map(|i| (i % 4) as u8).collect();
+            let palette = vec![[0, 0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3]];
+            let img = Indexed { width, height, palette, transparent: None, indices };
+            let png = encode_indexed(&img, &options).unwrap();
+            assert_eq!(png[24], 2);
+            let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(decoded.to_luma8().as_raw(), &img.indices);
+        }
+    }
 
     #[test]
     fn narrow_gray_alpha_passes_preserve_every_sample() {
