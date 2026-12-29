@@ -192,9 +192,7 @@ pub fn missing_placeholder() -> Option<Vec<u8>> {
         let cross = x.abs_diff(y) <= 1 || (x + y).abs_diff(last) <= 1;
         image::Rgba(if edge || cross { [200, 60, 60, 255] } else { [236, 236, 236, 255] })
     });
-    let mut png = Vec::new();
-    img.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
-    Some(png)
+    nodalia_raster::encode::rgba8(MISSING_SIDE, MISSING_SIDE, img.as_raw(), nodalia_raster::encode::Color::Untagged).ok()
 }
 
 /// `bytes` decoded and shrunk to fit [`PROXY_SIZE`] as a PNG; `None` when small enough already or
@@ -216,9 +214,25 @@ fn proxy_png(bytes: &[u8]) -> Option<Vec<u8>> {
 fn proxy_of(img: &image::DynamicImage) -> Option<Vec<u8>> {
     let (w, h) = crate::resample::fit_size(img.width(), img.height(), PROXY_SIZE, PROXY_SIZE);
     let small = crate::resample::averaged(img, w, h);
-    let mut png = Vec::new();
-    small.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
-    Some(png)
+    use image::DynamicImage as I;
+    use nodalia_raster::encode::{Color, Layout, samples8, samples16};
+    let color = Color::Untagged;
+    match &small {
+        I::ImageLuma8(p) => samples8(w, h, Layout::Gray, p.as_raw(), color),
+        I::ImageLumaA8(p) => samples8(w, h, Layout::GrayAlpha, p.as_raw(), color),
+        I::ImageRgb8(p) => samples8(w, h, Layout::Rgb, p.as_raw(), color),
+        I::ImageRgba8(p) => samples8(w, h, Layout::Rgba, p.as_raw(), color),
+        I::ImageLuma16(p) => samples16(w, h, Layout::Gray, p.as_raw(), color),
+        I::ImageLumaA16(p) => samples16(w, h, Layout::GrayAlpha, p.as_raw(), color),
+        I::ImageRgb16(p) => samples16(w, h, Layout::Rgb, p.as_raw(), color),
+        I::ImageRgba16(p) => samples16(w, h, Layout::Rgba, p.as_raw(), color),
+        _ => {
+            let mut png = Vec::new();
+            small.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
+            return Some(png);
+        }
+    }
+    .ok()
 }
 
 /// `n` and every descendant, opacity-mask art included.
@@ -570,6 +584,15 @@ mod tests {
         let mut same = d.clone();
         same.update_links_where(|_| false, |_| {});
         assert!(Arc::ptr_eq(&same.layers[0], &d.layers[0]));
+    }
+
+    #[test]
+    fn opaque_gray_proxy_keeps_sixteen_bit_values() {
+        let gray = image::ImageBuffer::from_pixel(17, 5, image::Luma([0x1234_u16]));
+        let png = proxy_of(&image::DynamicImage::ImageLuma16(gray)).unwrap();
+        let image = image::load_from_memory(&png).unwrap();
+        assert_eq!(image.color(), image::ColorType::L16);
+        assert!(image.to_luma16().pixels().all(|p| p.0 == [0x1234]));
     }
 
     #[test]

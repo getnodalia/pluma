@@ -5,6 +5,8 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-29 · `nodalia-raster` · Foundation encodes recoloured images, ink plates, linked previews and clipboard pixels. Grayscale conversion compacts the decoded buffer in place.
+
 2026-12-29 · `nodalia-raster` · Foundation reads PNG, JPEG, TIFF, WebP and BMP density. PNG edits keep the original pixel stream. JPEG keeps the JFIF preference with an EXIF fallback.
 
 Pure-Rust vector illustration app (egui), MIT OR Apache-2.0. Cargo git dependencies come from getnodalia/foundation and nodalia-design. The gate, FreeBSD,
