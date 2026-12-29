@@ -124,6 +124,8 @@ Ranked; detail in [docs/roadmap.md](docs/roadmap.md) and [docs/gaps.md](docs/gap
 
 ## Progress log
 
+- 2026-12-29 — Pluma reads and writes compressed native documents through Foundation gzip 1.0. JSON and embedded media share one member. The format versions and read limits are unchanged.
+
 - 2026-12-22: Pluma in the browser as a release: `release-web.yml` builds a size-optimised wasm, cuts it into parts a static host takes (`apps/pluma-web-boot`), opens the zip in headless Chrome and attaches it; getnodalia.com serves it at /pluma/web/. The web version keeps its preferences between visits. Headline numbers unchanged.
 - 2026-11-19: Template Gallery: File › Template Gallery… and a "Start from a template" row on Home open twelve original templates (poster, event flyer, letterhead, business card, brand board, app icon, seamless pattern, social post and story, video thumbnail, web banner, infographic) as new untitled documents with live text, named layers and artboards, written in Spanish and English and opened in the interface language; the cards wrap to the window's width and scroll. Commands `file.templates`, `file.newFromGallery`, `file.templateGallery`. Scores and estimates unchanged.
 - 2026-11-14: Built-in symbol library Weather Icons: adds a sixth procedural symbol library (Window › Symbol Libraries, the Symbols panel's Symbol Libraries Menu) containing six original vector symbols (Sun, Moon, Cloud, Rain, Thunder, Snow) generated in code without default 9-slice guides (part of Gap 5). Headline numbers unchanged.
@@ -239,6 +241,7 @@ The full earlier record of what landed is kept in [docs/roadmap.md](docs/roadmap
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-29 | minor | Pluma reads and writes compressed native documents through Foundation gzip 1.0. JSON and embedded media share one member. The format versions and read limits are unchanged. No change to parity scores or estimates. |
 | 2026-12-23 | minor | 0.10.0: Nodalia's own icon set (`nodalia_theme::icons::suite`) draws the tools and the panels, and the app icon is redrawn. Scores unchanged |
 | 2026-12-22 | minor | 0.7.4: PDF and `.ai` files with large CMYK images open on every core: a real 123 MB `.ai` goes from 93 s to 20 s |
 | 2026-12-16 | minor | 0.5.0: in the Nodalia scheme fill and stroke are the creator suite's round chips (a disc and a ring, drawn by the code that draws Lienzo's foreground and background) in the toolbar, the panels and the Control bar. Scores and estimates unchanged. |

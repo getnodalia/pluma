@@ -19,6 +19,7 @@ bundled-fonts = ["pluma-text/bundled-fonts"]
 heif = ["dep:heic-rs", "dep:rayon"]
 
 [dependencies]
+nodalia-gzip.workspace = true
 # Which paths stored in documents may be opened.
 nodalia-docpath = { workspace = true }
 nodalia-proof = { workspace = true }

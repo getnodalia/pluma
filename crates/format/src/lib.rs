@@ -995,6 +995,19 @@ mod tests {
         assert!(load_info(v1.as_bytes()).unwrap().1.is_old());
     }
 
+    #[test]
+    fn short_compressed_prefix_identifies_a_file_but_cannot_open_it() -> std::io::Result<()> {
+        let mut writer = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::none());
+        writer.write_all(br#"{"format":"drawcraft","version":2,"document":{}}"#)?;
+        writer.write_all(&[b' '; 4096])?;
+        let data = writer.finish()?;
+        let prefix = &data[..64];
+        assert!(sniff(prefix));
+        assert!(load(prefix).is_err());
+        assert!(!sniff(&prefix[..15]));
+        Ok(())
+    }
+
     /// A file is native when its top-level `format` member names Pluma, read as JSON reads
     /// it; the word elsewhere in the head does not count.
     #[test]
