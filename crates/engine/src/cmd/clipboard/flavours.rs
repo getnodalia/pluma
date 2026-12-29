@@ -104,7 +104,7 @@ fn unpacks_to_svg(head: &[u8]) -> bool {
     use std::io::Read as _;
     let mut raw = Vec::with_capacity(FILE_HEAD);
     // A stream cut short ends in an error after the bytes that unpacked: judge those.
-    let _ = flate2::read::GzDecoder::new(head).take(FILE_HEAD as u64).read_to_end(&mut raw);
+    let _ = nodalia_gzip::GzDecoder::new(head).take(FILE_HEAD as u64).read_to_end(&mut raw);
     let utf16 = |rest: &[u8], unit: fn([u8; 2]) -> u16| -> String {
         char::decode_utf16(rest.as_chunks::<2>().0.iter().map(|u| unit(*u))).map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER)).collect()
     };
