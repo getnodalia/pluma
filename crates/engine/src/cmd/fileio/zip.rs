@@ -4,10 +4,6 @@
 //! [`Archive`] reads the files of a ZIP archive, stored or deflated, as PKWARE's APPNOTE.TXT
 //! describes the format (<https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT>).
 
-use std::io::{Read as _, Write as _};
-
-use flate2::Crc;
-
 /// The DOS date of every entry: 1980-01-01, the earliest a ZIP date can say (no clock on the web,
 /// and a fixed date keeps archives of the same files identical).
 const DOS_DATE: u16 = (1 << 5) | 1;
@@ -39,14 +35,13 @@ pub fn store_aligned<N: AsRef<str>, B: AsRef<[u8]>>(files: &[(N, B)], align: usi
         let offset = u32::try_from(out.len()).map_err(|_| too_big())?;
         let size = u32::try_from(bytes.len()).map_err(|_| too_big())?;
         let name_len = u16::try_from(name.len()).map_err(|_| format!("file name too long to zip: {}", String::from_utf8_lossy(name)))?;
-        let mut crc = Crc::new();
-        crc.update(bytes);
+        let crc = nodalia_inflate::crc32(bytes);
         // The fields both headers share: flags, method (0: stored), time, date, CRC, sizes, name length.
         let mut shared = Vec::with_capacity(26);
         for v in [UTF8_NAMES, 0, 0, DOS_DATE] {
             shared.extend_from_slice(&v.to_le_bytes());
         }
-        for v in [crc.sum(), size, size] {
+        for v in [crc, size, size] {
             shared.extend_from_slice(&v.to_le_bytes());
         }
         shared.extend_from_slice(&name_len.to_le_bytes());
@@ -103,16 +98,18 @@ pub fn deflate<N: AsRef<str>, B: AsRef<[u8]>>(files: &[(N, B)], (time, date): (u
     let (mut out, mut central) = (Vec::new(), Vec::new());
     for (name, bytes) in files {
         let (name, bytes) = (name.as_ref(), bytes.as_ref());
-        let mut crc = Crc::new();
-        crc.update(bytes);
-        let mut enc = flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::default());
+        let crc = nodalia_inflate::crc32(bytes);
+        let mut enc = nodalia_deflate::Encoder::new(6);
+        let mut deflated = Vec::new();
         for chunk in bytes.chunks(DEFLATE_CHUNK) {
             if stop() {
                 return Err("stopped before the archive was finished".into());
             }
-            enc.write_all(chunk).map_err(|e| e.to_string())?;
+            enc.push(&mut deflated, chunk);
         }
-        let deflated = enc.finish().map_err(|e| e.to_string())?;
+        if !bytes.is_empty() {
+            enc.finish(&mut deflated);
+        }
         let (method, data): (u16, &[u8]) = if deflated.len() < bytes.len() { (8, &deflated) } else { (0, bytes) };
         let offset = u32::try_from(out.len()).map_err(|_| too_big())?;
         let (packed, size) = (u32::try_from(data.len()).map_err(|_| too_big())?, u32::try_from(bytes.len()).map_err(|_| too_big())?);
@@ -120,7 +117,7 @@ pub fn deflate<N: AsRef<str>, B: AsRef<[u8]>>(files: &[(N, B)], (time, date): (u
         // Version 2.0, UTF-8 names, method, time, date, CRC-32, sizes, name length, no extra field.
         let common =
             [&VERSION.to_le_bytes()[..], &UTF8_NAMES.to_le_bytes(), &method.to_le_bytes(), &time.to_le_bytes(), &date.to_le_bytes()].concat();
-        let sums = [crc.sum().to_le_bytes(), packed.to_le_bytes(), size.to_le_bytes()].concat();
+        let sums = [crc.to_le_bytes(), packed.to_le_bytes(), size.to_le_bytes()].concat();
         out.extend_from_slice(&0x0403_4b50u32.to_le_bytes());
         out.extend_from_slice(&common);
         out.extend_from_slice(&sums);
@@ -269,23 +266,14 @@ impl<'a> Archive<'a> {
         let start = e.local + 30 + len(name_len)? + len(extra)?;
         let data = start.checked_add(e.packed).and_then(|end| self.zip.get(start..end)).ok_or_else(damaged)?;
         let bytes = match e.method {
-            0 if e.packed != e.size => return Err(damaged()),
+            0 if e.packed != e.size || nodalia_inflate::crc32(data) != e.crc => return Err(damaged()),
             0 => data.to_vec(),
-            8 => {
-                let mut out = Vec::with_capacity(e.size);
-                flate2::read::DeflateDecoder::new(data).take((max as u64).saturating_add(1)).read_to_end(&mut out).map_err(|_| damaged())?;
-                if out.len() > max {
-                    return Err(ReadError::TooLarge(e.name.clone()));
-                }
-                out
-            }
+            8 => nodalia_inflate::read_zip_member(data, e.size as u64, max as u64, e.crc).map_err(|error| match error {
+                nodalia_inflate::Error::Limit if e.size == max => ReadError::TooLarge(e.name.clone()),
+                _ => damaged(),
+            })?,
             m => return Err(ReadError::Method(e.name.clone(), m)),
         };
-        let mut crc = Crc::new();
-        crc.update(&bytes);
-        if bytes.len() != e.size || crc.sum() != e.crc {
-            return Err(damaged());
-        }
         Ok(Some(bytes))
     }
 }
@@ -294,6 +282,8 @@ impl<'a> Archive<'a> {
 /// directory, checking every CRC and size) → `(name, bytes)`.
 #[cfg(test)]
 pub fn entries(zip: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
+    use std::io::Read as _;
+
     let u16_at = |at: usize| zip.get(at..at + 2).map(|b| u16::from_le_bytes([b[0], b[1]])).ok_or("truncated");
     let u32_at = |at: usize| zip.get(at..at + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).ok_or("truncated");
     let end = zip.len().checked_sub(22).ok_or("no end record")?;
@@ -325,7 +315,7 @@ pub fn entries(zip: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
         } else {
             data.to_vec()
         };
-        let mut c = Crc::new();
+        let mut c = flate2::Crc::new();
         c.update(&bytes);
         if c.sum() != crc || bytes.len() != size {
             return Err(format!("{name}: CRC or size mismatch"));
@@ -339,6 +329,19 @@ pub fn entries(zip: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
 #[cfg(test)]
 mod limit_tests {
     use super::*;
+
+    #[test]
+    fn native_archive_crosses_chunks_and_checks_the_member_boundary() {
+        let pixels = vec![47; DEFLATE_CHUNK + 421];
+        let packed = deflate(&[("image", &pixels)], FIXED_TIME, || false).unwrap();
+        assert_eq!(entries(&packed).unwrap()[0].1, pixels);
+        let mut archive = Archive::open(&packed, 1).unwrap();
+        assert_eq!(archive.entries[0].method, 8);
+        assert!(matches!(archive.read("image", pixels.len() - 1), Err(ReadError::TooLarge(_))));
+        assert_eq!(archive.read("image", pixels.len()).unwrap().as_ref(), Some(&pixels));
+        archive.entries[0].packed += 1;
+        assert!(matches!(archive.read("image", pixels.len()), Err(ReadError::Damaged(_))));
+    }
 
     #[test]
     fn max_files_round_trip_through_the_reader() {

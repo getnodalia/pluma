@@ -27,8 +27,6 @@ thiserror = { workspace = true }
 serde = { workspace = true }
 # Live effect params read from filters.
 serde_json = { workspace = true }
-# SVGZ (gzip, pure-Rust backend: builds for wasm).
-flate2 = { workspace = true }
 image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
 # Image data URLs decoded as usvg decodes them, within a byte limit (MIT OR Apache-2.0; already used by usvg).

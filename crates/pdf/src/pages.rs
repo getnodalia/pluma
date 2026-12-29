@@ -603,7 +603,7 @@ fn inflated(stream: &Stream<'_>, most: usize) -> Result<Vec<u8>, String> {
         [] if raw.len() <= most => out.extend_from_slice(&raw),
         [] => return Err(too_large()),
         [nodalia_pdf::syntax::Filter::FlateDecode] => {
-            flate2::read::ZlibDecoder::new(&*raw).take(limit).read_to_end(&mut out).map_err(|_| "its zlib compression is damaged".to_string())?;
+            nodalia_inflate::ZlibDecoder::new(&*raw).take(limit).read_to_end(&mut out).map_err(|_| "its zlib compression is damaged".to_string())?;
         }
         _ => return Err(unread()),
     }

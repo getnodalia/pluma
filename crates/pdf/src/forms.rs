@@ -151,7 +151,7 @@ impl Object<'_> {
         match self.dict.get(b"Filter") {
             None => out.extend_from_slice(data.get(..usize::try_from(limit).unwrap_or(usize::MAX).min(data.len()))?),
             Some(Obj::Name(b"FlateDecode")) => {
-                flate2::read::ZlibDecoder::new(data).take(limit).read_to_end(&mut out).ok()?;
+                nodalia_inflate::ZlibDecoder::new(data).take(limit).read_to_end(&mut out).ok()?;
             }
             Some(_) => return None,
         }
