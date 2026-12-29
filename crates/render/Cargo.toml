@@ -24,6 +24,7 @@ nodalia-image-codecs = { workspace = true }
 jpeg-encoder = { workspace = true }
 nodalia-stream-codecs = { workspace = true }
 nodalia-inflate = { workspace = true }
+nodalia-raster = { workspace = true }
 nodalia-zlib = { workspace = true }
 log = { workspace = true }
 # Combining marks inside a lam-alef cluster (MIT OR Apache-2.0; already used by pluma-text).

@@ -398,7 +398,7 @@ Depth here is "does the basic use work", not the area's full score.
 | Shape Builder | 5 | 70% | beginners lean on it; region detection failed on art of thousands of segments (#937's reproduced case, fixed, and its edge-source grid is bounded in memory; unconfirmed on the reporter's file) |
 | Pathfinder | 4 | 95% | exact booleans |
 | Place images, Image Trace | 4 | 85% | 13 trace presets |
-| Export PNG/JPG/SVG/PDF, print | 8 | 92% | PNG rows stream into Foundation zlib. PDF profiles and thumbnails use the same encoder. Art Optimized supersample closes Asset Export ghost borders (#983 / #1037) |
+| Export PNG/JPG/SVG/PDF, print | 8 | 92% | PNG rows stream through Foundation filters and zlib. Opaque and Adam7 exports avoid full temporary images. See `omitted_alpha_and_packed_passes_keep_odd_width_samples`. PDF profiles and thumbnails use the same encoder. Art Optimized supersample closes Asset Export ghost borders (#983 / #1037) |
 | Undo and redo | 4 | 100% | unlimited, property-tested |
 | Zoom, pan, fit | 4 | 95% | |
 | Artboards, basic | 4 | 88% | |
@@ -2929,6 +2929,7 @@ Foundation 1.0 reads and writes native envelopes, inline assets and gzip streams
 | Date | Change | Summary |
 |---|---|---|
 | 2026-12-29 | minor | Foundation reads PNG, JPEG, TIFF, WebP and BMP density. PNG edits keep the original pixel stream. JPEG keeps the JFIF preference with an EXIF fallback. |
+| 2026-12-29 | minor | Stream PNG palette packing, opaque alpha removal and Adam7 rows. Test odd widths in both interlace modes. No score change. |
 | 2026-12-29 | minor | Foundation decodes gzip parts in the web fallback. The streaming test checks for output before EOF and rejects trailing data. The NodUI repository URL follows its rename at the same revision. |
 | 2026-12-29 | minor | Foundation compresses PNG scanlines, CMYK TIFF strips and PDF streams. Multi-chunk PNG tests compare every RGBA sample with an independent decoder, with and without Adam7. |
 | 2026-12-29 | minor | Foundation reads compressed EPS, Illustrator, PSD and PDF data and handles archive CRCs and DEFLATE. EPS tests check the instruction after the stream. ZIP tests cover the entry boundary. |
