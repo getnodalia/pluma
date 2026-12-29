@@ -212,12 +212,21 @@ fn proxy_png(bytes: &[u8]) -> Option<Vec<u8>> {
 
 /// Decoded image `img` shrunk to fit [`PROXY_SIZE`] as a PNG.
 fn proxy_of(img: &image::DynamicImage) -> Option<Vec<u8>> {
-    let (w, h) = crate::resample::fit_size(img.width(), img.height(), PROXY_SIZE, PROXY_SIZE);
-    let small = crate::resample::averaged(img, w, h);
+    // Preserve native samples when the decoded surface already fits. A
+    // header probe and the actual decoder can disagree about dimensions.
+    let resized;
+    let small = if img.width().max(img.height()) > PROXY_SIZE {
+        let (w, h) = crate::resample::fit_size(img.width(), img.height(), PROXY_SIZE, PROXY_SIZE);
+        resized = crate::resample::averaged(img, w, h);
+        &resized
+    } else {
+        img
+    };
+    let (w, h) = (small.width(), small.height());
     use image::DynamicImage as I;
     use nodalia_raster::encode::{Color, Layout, samples8, samples16};
     let color = Color::Untagged;
-    match &small {
+    match small {
         I::ImageLuma8(p) => samples8(w, h, Layout::Gray, p.as_raw(), color),
         I::ImageLumaA8(p) => samples8(w, h, Layout::GrayAlpha, p.as_raw(), color),
         I::ImageRgb8(p) => samples8(w, h, Layout::Rgb, p.as_raw(), color),
@@ -592,7 +601,21 @@ mod tests {
         let png = proxy_of(&image::DynamicImage::ImageLuma16(gray)).unwrap();
         let image = image::load_from_memory(&png).unwrap();
         assert_eq!(image.color(), image::ColorType::L16);
-        assert!(image.to_luma16().pixels().all(|p| p.0 == [0x1234]));
+        let pixels = image.to_luma16();
+        assert_eq!(pixels.dimensions(), (17, 5));
+        assert!(pixels.pixels().all(|p| p.0 == [0x1234]));
+    }
+
+    #[test]
+    fn large_gray_proxy_preserves_the_resampled_sixteen_bit_values() {
+        let gray = image::ImageBuffer::from_fn(512, 16, |x, y| image::Luma([(x * 113 + y * 137) as u16]));
+        let source = image::DynamicImage::ImageLuma16(gray);
+        let expected = source.thumbnail_exact(256, 8);
+        let png = proxy_of(&source).unwrap();
+        let decoded = image::load_from_memory(&png).unwrap();
+        assert_eq!(decoded.color(), image::ColorType::L16);
+        assert_eq!((decoded.width(), decoded.height()), (256, 8));
+        assert_eq!(decoded.as_bytes(), expected.as_bytes());
     }
 
     #[test]
