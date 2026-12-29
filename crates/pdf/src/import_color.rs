@@ -572,7 +572,7 @@ fn lab_profile(profile: &Stream<'_>) -> bool {
     match profile.filters().as_slice() {
         [] => head.extend(raw.iter().take(20)),
         [nodalia_pdf::syntax::Filter::FlateDecode] => {
-            let _ = flate2::read::ZlibDecoder::new(&*raw).take(20).read_to_end(&mut head); // a damaged profile reads as not Lab
+            let _ = nodalia_inflate::ZlibDecoder::new(&*raw).take(20).read_to_end(&mut head); // a damaged profile reads as not Lab
         }
         _ => return false,
     }

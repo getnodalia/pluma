@@ -19,6 +19,8 @@ bundled-fonts = ["pluma-text/bundled-fonts"]
 heif = ["dep:heic-rs", "dep:rayon"]
 
 [dependencies]
+nodalia-inflate = { workspace = true }
+nodalia-deflate = { workspace = true }
 nodalia-gzip.workspace = true
 # Which paths stored in documents may be opened.
 nodalia-docpath = { workspace = true }
@@ -54,7 +56,6 @@ jxl-color = { workspace = true }
 jxl-grid = { workspace = true }
 # Pure Rust, no unsafe; pinned at the version lienzo-heif uses.
 heic-rs = { version = "=0.1.4", default-features = false, features = ["std"], optional = true }
-flate2 = { workspace = true }
 chrono = { workspace = true }
 # The XML parts of Word documents placed as type (place/docx.rs).
 nodalia-xml = { workspace = true }
@@ -86,6 +87,7 @@ heic-rs = { version = "=0.1.4", default-features = false, features = ["std", "pa
 rayon = { version = "1.12", optional = true }
 
 [dev-dependencies]
+flate2 = { workspace = true }
 # JPEG XL files for the `.jxl` open and place tests.
 zune-jpegxl = { workspace = true }
 zune-core = { workspace = true }

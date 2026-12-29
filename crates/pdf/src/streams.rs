@@ -74,13 +74,20 @@ fn bad_predictor(params: &Dict<'_>) -> bool {
 /// `data` inflated, up to one byte past `max` (zlib, or raw deflate as the reader also takes);
 /// `None` when it is damaged before that.
 fn inflate(data: &[u8], max: usize) -> Option<Vec<u8>> {
-    let read = |mut r: Box<dyn Read + '_>| {
-        let mut out = vec![];
-        // (Damaged data: what came out before the damage still counts.)
-        let done = r.by_ref().take(max as u64 + 1).read_to_end(&mut out).is_ok();
-        (done || out.len() > max).then_some(out)
-    };
-    read(Box::new(flate2::read::ZlibDecoder::new(data))).or_else(|| read(Box::new(flate2::read::DeflateDecoder::new(data))))
+    let limit = max.saturating_add(1);
+    let mut out = Vec::new();
+    let mut zlib = nodalia_inflate::ZlibDecoder::new(data).take(limit as u64);
+    if zlib.read_to_end(&mut out).is_ok() || out.len() > max {
+        return Some(out);
+    }
+    // Some writers omit the zlib wrapper. Keep the same one-byte overflow
+    // signal, including when a later block is malformed.
+    drop(out);
+    match nodalia_inflate::read_deflate_record(data, limit) {
+        Ok((bytes, _)) => Some(bytes),
+        Err(nodalia_inflate::Error::Limit) => nodalia_inflate::read_zip_prefix(data, limit).ok(),
+        Err(_) => None,
+    }
 }
 
 /// `data` decoded from LZW, up to `max`. `early`: the code length grows one code
@@ -757,6 +764,10 @@ mod tests {
         let mut e = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
         std::io::Write::write_all(&mut e, &[7; 1000]).unwrap();
         assert_eq!(inflate(&e.finish().unwrap(), MAX_DECODED).unwrap(), [7; 1000]);
+        let raw = [203, 72, 205, 201, 201, 7, 0];
+        assert_eq!(inflate(&raw, 5).unwrap(), b"hello");
+        assert_eq!(inflate(&raw, 2).unwrap(), b"hel");
+        assert!(inflate(&raw[..6], 5).is_none());
         // "-----A---B" in LZW, as the specification's example writes it (7.4.4.2).
         let lzw_example = [0x80, 0x0B, 0x60, 0x50, 0x22, 0x0C, 0x0C, 0x85, 0x01];
         assert_eq!(lzw(&lzw_example, true, MAX_DECODED).unwrap(), b"-----A---B");

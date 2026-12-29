@@ -202,7 +202,7 @@ impl Codec {
         let mut out = Vec::new();
         match self {
             Codec::Zlib => {
-                flate2::read::ZlibDecoder::new(data).take(max + 1).read_to_end(&mut out).map_err(|_| damaged("its zlib compression"))?;
+                nodalia_inflate::ZlibDecoder::new(data).take(max + 1).read_to_end(&mut out).map_err(|_| damaged("its zlib compression"))?;
             }
             Codec::Zstd => {
                 // The data may be several frames one after the other, padded with zeros. A frame

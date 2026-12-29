@@ -395,7 +395,7 @@ fn channel_data(data: &[u8], h: &Header<'_>, channels: usize, row: usize) -> Res
 /// psd-tools, MIT, reads it: <https://github.com/psd-tools/psd-tools>, `compression/__init__.py`).
 fn inflate(src: &[u8], wanted: usize, predicted: bool, depth: u16, row: usize) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
-    flate2::read::ZlibDecoder::new(src)
+    nodalia_inflate::ZlibDecoder::new(src)
         .take(wanted as u64)
         .read_to_end(&mut out)
         .map_err(|e| format!("the PSD file's image data can't be read: {e}"))?;

@@ -9,6 +9,7 @@ description = "Pluma Encapsulated PostScript: a hand-written EPS writer (PostScr
 workspace = true
 
 [dependencies]
+nodalia-inflate = { workspace = true }
 nodalia-eps = { workspace = true }
 nodalia-ps = { workspace = true }
 pluma-geom = { workspace = true }

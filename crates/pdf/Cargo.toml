@@ -13,6 +13,7 @@ workspace = true
 read-count = []
 
 [dependencies]
+nodalia-inflate = { workspace = true }
 pluma-geom = { workspace = true }
 pluma-doc = { workspace = true }
 pluma-effects = { workspace = true }

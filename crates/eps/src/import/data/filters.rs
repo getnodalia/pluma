@@ -53,25 +53,26 @@ fn run_length(raw: &[u8]) -> Res<(Vec<u8>, usize)> {
 
 /// zlib data inflated, and how many bytes of `raw` it took.
 fn flate(raw: &[u8]) -> Res<(Vec<u8>, usize)> {
-    let mut z = flate2::Decompress::new(true);
-    let mut out = Vec::with_capacity(raw.len().saturating_mul(3).min(MAX_DATA));
-    loop {
-        let before = (z.total_in(), z.total_out());
-        if out.capacity() - out.len() < 64 * 1024 {
-            out.reserve(256 * 1024);
-        }
-        let input = raw.get(z.total_in() as usize..).unwrap_or_default();
-        let status = z.decompress_vec(input, &mut out, flate2::FlushDecompress::None).map_err(|_| PsError::Ps("ioerror", "FlateDecode".into()))?;
-        if out.len() > MAX_DATA {
-            return Err(PsError::Limit("decoded data is too large"));
-        }
-        match status {
-            flate2::Status::StreamEnd => break,
-            _ if (z.total_in(), z.total_out()) == before => break,
-            _ => {}
-        }
+    let (out, rest) = nodalia_inflate::read_zlib_bounded_record(raw, MAX_DATA).map_err(|error| match error {
+        nodalia_inflate::Error::Limit => PsError::Limit("decoded data is too large"),
+        _ => PsError::Ps("ioerror", "FlateDecode".into()),
+    })?;
+    Ok((out, raw.len() - rest.len()))
+}
+
+#[test]
+fn flate_leaves_the_following_operators_and_checks_the_trailer() {
+    let stream = [120, 156, 203, 72, 205, 201, 201, 7, 0, 6, 44, 2, 21];
+    let mut bytes = stream.to_vec();
+    bytes.extend_from_slice(b" showpage");
+    let Ok((text, used)) = flate(&bytes) else { panic!("valid zlib record") };
+    assert_eq!(text, b"hello");
+    assert_eq!(&bytes[used..], b" showpage");
+    for cut in 0..stream.len() {
+        assert!(flate(&stream[..cut]).is_err());
     }
-    Ok((out, z.total_in() as usize))
+    bytes[12] ^= 1;
+    assert!(flate(&bytes).is_err());
 }
 
 /// LZW data (`EarlyChange` 1) decoded, and how many bytes of `raw` it took.
