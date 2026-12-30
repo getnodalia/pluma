@@ -88,6 +88,13 @@ fn dynamic(img: nodalia_image_codecs::Image) -> Option<image::DynamicImage> {
 /// a format whose header says only its size (TGA, ICO and the like) counts RGBA.
 pub fn decoded_layout(bytes: &[u8], format: nodalia_image_codecs::Format) -> Option<(u32, u32, u64)> {
     use nodalia_image_codecs::{Format as F, RasterColorType as T};
+    // A PNG's tRNS can add a complete alpha sample, even for RGB16.
+    // Keep the existing probes below for APNG and header-only estimates.
+    if format == F::Png
+        && let Ok(h) = nodalia_raster::png::decode::header(bytes)
+    {
+        return Some((h.width, h.height, h.bytes_per_pixel()));
+    }
     if let Some(i) = nodalia_image_codecs::inspect_raster(bytes).ok().flatten() {
         let deep = i.bits_per_sample > 8 && i.color_type != T::Indexed;
         let channels = match i.color_type {
@@ -153,6 +160,17 @@ mod tests {
         let (img, profile) = decode_image(Format::Png, &bytes, 4096).unwrap();
         assert_eq!(profile.as_deref(), Some(icc.as_slice()));
         assert_eq!(img.as_rgb16().unwrap().as_raw(), &[2, 259, 65534]);
+    }
+
+    #[test]
+    fn png_transparency_key_counts_a_full_16_bit_alpha_sample() {
+        let mut bytes = samples16(2, 1, Layout::Rgb, &[1, 259, 0x1234, 1, 259, 0x1235], Color::Untagged).unwrap();
+        // One transparent truecolour key with a precomputed CRC.
+        bytes.splice(33..33, b"\0\0\0\x06tRNS\0\x01\x01\x03\x12\x34\xb0\x7c\x73\x7b".iter().copied());
+        assert_eq!(decoded_layout(&bytes, Format::Png), Some((2, 1, 8)));
+        assert!(decode_within(&bytes, 15).unwrap().is_none());
+        let (img, _) = decode_within(&bytes, 16).unwrap().unwrap();
+        assert_eq!(img.as_rgba16().unwrap().as_raw(), &[1, 259, 0x1234, 0, 1, 259, 0x1235, 65535]);
     }
 
     #[test]

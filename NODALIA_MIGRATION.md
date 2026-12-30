@@ -5,6 +5,8 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-30 · `nodalia-raster` · Foundation measures expanded PNG samples before the first IDAT payload and streams reduced previews with a checked final row. Tests cover a 16-bit transparency key, a one-byte budget shortfall and a damaged final checksum.
+
 2026-12-30 · `nodalia-raster` · Foundation reads static PNG samples, including Adam7, packed palettes, transparency and 16-bit channels. Foundation also reads bounded ICC profiles. APNG and nonstandard profiles retain the compatibility reader.
 
 2026-12-29 · `nodalia-raster` · Foundation encodes recoloured images, ink plates, linked previews and clipboard pixels. Grayscale conversion compacts the decoded buffer in place.

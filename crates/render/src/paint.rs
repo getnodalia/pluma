@@ -295,11 +295,7 @@ fn reduction(bytes: &[u8], allowance: u64) -> Option<Reduction> {
     let to = fitted_dims(w, h, allowance)?;
     // A PNG that isn't interlaced or animated (and upright in pre-pixel EXIF) is read a row at a time when the reader's buffers fit the allowance.
     let row_scratch = if format == F::Png {
-        let streamed = nodalia_image_codecs::PngDecodeRows::new_streaming(bytes, &png_streaming_limits(allowance))
-            .ok()
-            .filter(|dec| dec.streamable())
-            .and_then(|dec| png_row_scratch(&dec.header()));
-        streamed.or_else(|| png_row_scratch_from_header(bytes, w, h, total_bytes)).filter(|&s| s <= allowance)
+        png_stream_header(bytes, &png_streaming_limits(allowance)).and_then(|header| png_row_scratch(header, to.0)).filter(|&s| s <= allowance)
     } else {
         None
     };
@@ -321,69 +317,31 @@ fn png_streaming_limits(source_pixels: u64) -> nodalia_image_codecs::Limits {
 /// How many rows of an image decoded whole [`reduced_pixmap`] converts to RGBA at a time.
 const BAND: u32 = 16;
 
-/// The bytes of rows already read that png 0.18's reader keeps in its stream buffer, at least,
-/// before it moves the rest of the buffer back to the start.
-const PNG_KEPT_ROWS: u64 = 128 << 10;
-
-/// The deflate window png 0.18's reader keeps after the rows it has unfiltered, and the step its
-/// stream buffer grows by.
-const PNG_WINDOW_AND_STEP: u64 = (32 << 10) + (8 << 10);
-
-/// The most memory `nodalia-image-codecs`'s PNG row decoder takes in its buffers to read its image
-/// a row at a time: the stream buffer holds the rows already read up to [`PNG_KEPT_ROWS`] or four
-/// rows, whichever is more, the previous and current rows, and [`PNG_WINDOW_AND_STEP`]. The buffer
-/// grows by doubling its reservation, and while it grows its old reservation and the new one, up
-/// to twice the size it holds, are both allocated: three times that size at most. A copy of a
-/// stored row and the row given out come on top. `None` when a row given out doesn't fit memory.
-fn png_row_scratch(hdr: &nodalia_image_codecs::PngHeader) -> Option<u64> {
-    let out = u64::from(hdr.width).checked_mul(hdr.layout.channels() as u64)?.checked_mul(hdr.sample.bytes() as u64)?;
-    png_row_scratch_for_row(out)
-}
-
-/// The row decoder rejects a truncated PNG's tiny IDAT before it can report its header. For a
-/// size estimate, the image decoder still gives us the declared output bytes; use those only when
-/// the PNG header says it is a static, non-interlaced image, the format the renderer can stream.
-fn png_row_scratch_from_header(bytes: &[u8], width: u32, height: u32, total_bytes: u64) -> Option<u64> {
-    const SIG: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
-    if bytes.get(..8)? != SIG || height == 0 || !total_bytes.is_multiple_of(u64::from(height)) {
+/// Rows are already in display order for non-interlaced static PNGs.
+/// Consult the orientation-aware reader only when EXIF precedes IDAT.
+fn png_stream_header(bytes: &[u8], limits: &nodalia_image_codecs::Limits) -> Option<nodalia_raster::png::decode::Header> {
+    let hdr = nodalia_raster::png::decode::header(bytes).ok()?;
+    if hdr.interlaced || hdr.width > limits.max_width || hdr.height > limits.max_height {
         return None;
     }
-    let mut at = 8usize;
-    let mut header = false;
-    loop {
-        let len = u32::from_be_bytes(bytes.get(at..at + 4)?.try_into().ok()?) as usize;
-        let kind = bytes.get(at + 4..at + 8)?;
-        let data_at = at.checked_add(8)?;
-        let end = data_at.checked_add(len)?;
-        let data = bytes.get(data_at..end)?;
-        match kind {
-            b"IHDR" if len == 13 && !header => {
-                header = true;
-                if at != 8
-                    || u32::from_be_bytes(data[..4].try_into().ok()?) != width
-                    || u32::from_be_bytes(data[4..8].try_into().ok()?) != height
-                    || data[12] != 0
-                {
-                    return None;
-                }
-            }
-            b"acTL" | b"eXIf" => return None,
-            b"IDAT" if header => {
-                let row = total_bytes / u64::from(height);
-                return row.checked_add(1).and_then(png_row_scratch_for_row);
-            }
-            _ => {}
-        }
-        at = end.checked_add(4)?; // CRC
+    let pixels = u64::from(hdr.width) * u64::from(hdr.height);
+    if pixels > limits.max_pixels || pixels.checked_mul(hdr.bytes_per_pixel())? > limits.max_alloc {
+        return None;
     }
+    if hdr.has_exif && !nodalia_image_codecs::PngDecodeRows::new_streaming(bytes, limits).ok()?.streamable() {
+        return None;
+    }
+    Some(hdr)
 }
 
-fn png_row_scratch_for_row(out: u64) -> Option<u64> {
-    // A filter byte and the row's samples.
-    let stored = 1u64.checked_add(out)?;
-    let kept = (stored * 4).next_multiple_of(64).max(PNG_KEPT_ROWS);
-    let stream = kept + stored * 2 + PNG_WINDOW_AND_STEP;
-    Some(stream * 3 + stored + out)
+/// Two packed rows and one expanded row. Packed bytes per pixel can
+/// never exceed the expanded count. Allow 256 KiB for the zlib history
+/// and its growth, input, tables and palette. Include the four running
+/// sums and count per output column used by Shrink.
+fn png_row_scratch(hdr: nodalia_raster::png::decode::Header, columns: u32) -> Option<u64> {
+    let out = u64::from(hdr.width).checked_mul(hdr.bytes_per_pixel())?;
+    usize::try_from(out).ok()?;
+    out.checked_mul(3)?.checked_add(256 << 10)?.checked_add(40 * u64::from(columns))
 }
 
 /// The largest size of at most `w`×`h` pixels, keeping their proportions, whose pixels take at most
@@ -420,58 +378,50 @@ fn shrunk(bytes: &[u8], r: &Reduction) -> Option<vello_cpu::Pixmap> {
 fn shrunk_with_png_limits(bytes: &[u8], r: &Reduction, png_limits: &nodalia_image_codecs::Limits) -> Option<vello_cpu::Pixmap> {
     let mut shrink = Shrink::new(r.size, r.to);
     if r.rows {
-        use nodalia_image_codecs::{ChannelLayout, CodecError, Format, PngDecodeRows, SampleType};
-        let mut dec = PngDecodeRows::new_streaming(bytes, png_limits).ok()?;
-        if !dec.streamable() {
+        use nodalia_raster::{encode::Layout, png::decode::Rows};
+        let hdr = png_stream_header(bytes, png_limits)?;
+        if (hdr.width, hdr.height) != r.size {
             return None;
         }
-        let hdr = dec.header();
-        // Yield after each row and stop once all pixels have arrived. The pinned decoder's
-        // first tail batch only locates a text chunk; later batches inflate/retain its value.
-        // Never run those batches: the renderer needs pixels, not ancillary text. Its underlying
-        // PNG reader also ignores text chunks before IDAT, so neither location retains text.
-        for _ in 0..hdr.height {
-            let _extras = dec
-                .step_stream::<CodecError>(1, &mut || false, &mut |_y, row| {
-                    match (hdr.layout, hdr.sample) {
-                        (ChannelLayout::Gray, SampleType::U8) => shrink.row(row.iter().map(|&g| [g, g, g, 255])),
-                        (ChannelLayout::GrayA, SampleType::U8) => shrink.row(row.as_chunks::<2>().0.iter().map(|&[g, a]| [g, g, g, a])),
-                        (ChannelLayout::Rgb, SampleType::U8) => shrink.row(row.as_chunks::<3>().0.iter().map(|&[r, g, b]| [r, g, b, 255])),
-                        (ChannelLayout::Rgba, SampleType::U8) => shrink.row(row.as_chunks::<4>().0.iter().copied()),
-                        (ChannelLayout::Gray, SampleType::U16) => shrink.row(row.as_chunks::<2>().0.iter().map(|&g| {
-                            let v = (u16::from_ne_bytes(g) >> 8) as u8;
-                            [v, v, v, 255]
-                        })),
-                        (ChannelLayout::GrayA, SampleType::U16) => shrink.row(row.as_chunks::<4>().0.iter().map(|&[g0, g1, a0, a1]| {
-                            let g = (u16::from_ne_bytes([g0, g1]) >> 8) as u8;
-                            let a = (u16::from_ne_bytes([a0, a1]) >> 8) as u8;
-                            [g, g, g, a]
-                        })),
-                        (ChannelLayout::Rgb, SampleType::U16) => shrink.row(row.as_chunks::<6>().0.iter().map(|&[r0, r1, g0, g1, b0, b1]| {
-                            [
-                                (u16::from_ne_bytes([r0, r1]) >> 8) as u8,
-                                (u16::from_ne_bytes([g0, g1]) >> 8) as u8,
-                                (u16::from_ne_bytes([b0, b1]) >> 8) as u8,
-                                255,
-                            ]
-                        })),
-                        (ChannelLayout::Rgba, SampleType::U16) => {
-                            shrink.row(row.as_chunks::<8>().0.iter().map(|&[r0, r1, g0, g1, b0, b1, a0, a1]| {
-                                [
-                                    (u16::from_ne_bytes([r0, r1]) >> 8) as u8,
-                                    (u16::from_ne_bytes([g0, g1]) >> 8) as u8,
-                                    (u16::from_ne_bytes([b0, b1]) >> 8) as u8,
-                                    (u16::from_ne_bytes([a0, a1]) >> 8) as u8,
-                                ]
-                            }))
-                        }
-                        _ => {
-                            return Err(CodecError::Unsupported { format: Format::Png, reason: "unsupported PNG channel layout".into() });
-                        }
-                    }
-                    Ok(())
-                })
-                .ok()?;
+        let mut dec = Rows::progressive(bytes, png_limits.max_pixels, png_limits.max_alloc).ok()?;
+        let mut data = Vec::new();
+        data.try_reserve_exact(dec.row_bytes()).ok()?;
+        data.resize(dec.row_bytes(), 0u8);
+        // Keep only this row and the predictor history. The final row
+        // validates the trailer before any reduced pixmap is returned.
+        while dec.read_row(&mut data).ok()? {
+            let row = data.as_slice();
+            match (hdr.layout, hdr.deep) {
+                (Layout::Gray, false) => shrink.row(row.iter().map(|&g| [g, g, g, 255])),
+                (Layout::GrayAlpha, false) => shrink.row(row.as_chunks::<2>().0.iter().map(|&[g, a]| [g, g, g, a])),
+                (Layout::Rgb, false) => shrink.row(row.as_chunks::<3>().0.iter().map(|&[r, g, b]| [r, g, b, 255])),
+                (Layout::Rgba, false) => shrink.row(row.as_chunks::<4>().0.iter().copied()),
+                (Layout::Gray, true) => shrink.row(row.as_chunks::<2>().0.iter().map(|&g| {
+                    let v = (u16::from_ne_bytes(g) >> 8) as u8;
+                    [v, v, v, 255]
+                })),
+                (Layout::GrayAlpha, true) => shrink.row(row.as_chunks::<4>().0.iter().map(|&[g0, g1, a0, a1]| {
+                    let g = (u16::from_ne_bytes([g0, g1]) >> 8) as u8;
+                    let a = (u16::from_ne_bytes([a0, a1]) >> 8) as u8;
+                    [g, g, g, a]
+                })),
+                (Layout::Rgb, true) => shrink.row(row.as_chunks::<6>().0.iter().map(|&[r0, r1, g0, g1, b0, b1]| {
+                    [
+                        (u16::from_ne_bytes([r0, r1]) >> 8) as u8,
+                        (u16::from_ne_bytes([g0, g1]) >> 8) as u8,
+                        (u16::from_ne_bytes([b0, b1]) >> 8) as u8,
+                        255,
+                    ]
+                })),
+                (Layout::Rgba, true) => shrink.row(row.as_chunks::<8>().0.iter().map(|&[r0, r1, g0, g1, b0, b1, a0, a1]| {
+                    [
+                        (u16::from_ne_bytes([r0, r1]) >> 8) as u8,
+                        (u16::from_ne_bytes([g0, g1]) >> 8) as u8,
+                        (u16::from_ne_bytes([b0, b1]) >> 8) as u8,
+                        (u16::from_ne_bytes([a0, a1]) >> 8) as u8,
+                    ]
+                })),
+            }
         }
     } else {
         let img = decode_as(drawn_format(bytes)?, bytes, allowance()).ok()?;
@@ -732,6 +682,21 @@ mod tests {
         assert_eq!((rows.header().width, rows.header().height), (w, h));
         assert!(rows.streamable());
         assert!(nodalia_image_codecs::PngDecodeRows::new_streaming(&bytes, &png_streaming_limits(149_999_999)).is_err());
+    }
+
+    #[test]
+    fn reduced_png_checks_the_final_idat_before_returning_pixels() {
+        use nodalia_raster::encode::{Color, Layout, samples16};
+        let mut bytes = samples16(2, 1, Layout::Rgba, &[51400, 7710, 7710, 65535, 0, 0, 0, 0], Color::Untagged).unwrap();
+        let r = Reduction { size: (2, 1), to: (1, 1), rows: true, scratch: 0 };
+        let mut limits = png_streaming_limits(2);
+        let reduced = shrunk_with_png_limits(&bytes, &r, &limits).unwrap();
+        assert!(red_at_its_coverage(&reduced));
+        limits.max_alloc = 15;
+        assert!(shrunk_with_png_limits(&bytes, &r, &limits).is_none());
+        let crc = bytes.len() - 13;
+        bytes[crc] ^= 1;
+        assert!(shrunk_with_png_limits(&bytes, &r, &png_streaming_limits(2)).is_none());
     }
 
     #[test]
