@@ -10,6 +10,9 @@ This product bundles third-party material under its own licenses, listed below. 
 list (author, source, license) is in ASSETS.md.
 
 - Source Sans 3 and Source Serif 4 (assets/fonts/Source*) — SIL Open Font License 1.1. See assets/fonts/OFL-SourceSans3.txt, OFL-SourceSerif4.txt.
+- Nodalia Arco and Nodalia Arco Mono, with their Korean, Arabic and Armenian faces (the interface typefaces, compiled in by nodalia-design's
+  nodalia-arco crate) — SIL Open Font License 1.1, Copyright 2026 The Nodalia Project Authors
+  (https://github.com/getnodalia/foundation). The licence text is nodalia_arco::LICENCE.
 - Inter (assets/fonts/Inter-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.
 - JetBrains Mono (assets/fonts/JetBrainsMono-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-JetBrainsMono.txt.
 - egui's default fonts, compiled into the app through the epaint_default_fonts crate — Ubuntu Light

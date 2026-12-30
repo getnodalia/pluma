@@ -12,7 +12,7 @@ use pluma_ui_egui::{PlumaApp, dialogs, theme};
 use serde_json::json;
 
 /// The faces `install_fonts` adds with the `interface-fonts` feature.
-const INTERFACE_FACES: [&str; 5] = ["Inter", "Inter-SemiBold", "SourceSans3", "SourceSans3-Semibold", "JetBrainsMono"];
+const INTERFACE_FACES: [&str; 6] = ["Arco", "Arco-SemiBold", "Arco-Mono", "Inter", "SourceSans3", "SourceSans3-Semibold"];
 
 /// A context with the interface's fonts installed and nothing else done to it.
 fn context() -> egui::Context {
@@ -47,10 +47,10 @@ fn every_family_the_panels_draw_in_is_bound() {
     let named = |name: &str| family(FontFamily::Name(name.into()));
     if cfg!(feature = "interface-fonts") {
         assert_eq!(installed, INTERFACE_FACES);
-        assert_eq!(named(theme::FONT_UI)[0], "Inter");
-        assert_eq!(named(theme::FONT_UI_SEMIBOLD)[0], "Inter-SemiBold");
-        assert_eq!(named(theme::FONT_MONO)[0], "JetBrainsMono");
-        assert_eq!(family(FontFamily::Proportional)[0], "Inter");
+        assert_eq!(named(theme::FONT_UI)[0], "Arco");
+        assert_eq!(named(theme::FONT_UI_SEMIBOLD)[0], "Arco-SemiBold");
+        assert_eq!(named(theme::FONT_MONO)[0], "Arco-Mono");
+        assert_eq!(family(FontFamily::Proportional)[0], "Arco");
     } else {
         assert!(installed.is_empty(), "{installed:?}");
         let egui = egui::FontDefinitions::default();

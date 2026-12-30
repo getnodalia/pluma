@@ -713,10 +713,20 @@ pub fn interface_fonts() -> FontDefinitions {
     fonts.families.insert(FontFamily::Proportional, family(ui.clone(), &fallback));
     fonts.families.insert(FontFamily::Name(FONT_UI_SEMIBOLD.into()), family(semi, &fallback));
     fonts.families.insert(FontFamily::Name(FONT_UI.into()), family(ui, &fallback));
+    // egui's own monospace family leads with the same face, so code reads the same everywhere.
+    if !mono.is_empty() {
+        fonts.families.insert(FontFamily::Monospace, family(mono.clone(), &mono_fallback));
+    }
     fonts.families.insert(FontFamily::Name(FONT_MONO.into()), family(mono, &mono_fallback));
     add_nodalia_fonts(&mut fonts);
+    #[cfg(feature = "interface-fonts")]
+    add_scripts(&mut fonts);
     fonts
 }
+
+/// Arco's size against its nominal one.
+#[cfg(feature = "interface-fonts")]
+const ARCO_SCALE: f32 = 0.92;
 
 /// The interface's own faces, added to `fonts`: the names of the regular, semibold and monospace
 /// faces that head their families, in order.
@@ -726,15 +736,31 @@ fn interface_faces(fonts: &mut FontDefinitions) -> (Vec<&'static str>, Vec<&'sta
         f.font_data.insert(name.to_owned(), Arc::new(FontData::from_static(bytes)));
     };
     add(fonts, "SourceSans3", include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf"));
-    // Inter is drawn a little smaller than its size: its letters are wider than Source Sans's, and
-    // the panels are laid out for those.
-    let inter =
-        |bytes: &'static [u8]| Arc::new(FontData::from_static(bytes).tweak(egui::epaint::text::FontTweak { scale: 0.92, ..Default::default() }));
-    fonts.font_data.insert("Inter".to_owned(), inter(include_bytes!("../../../assets/fonts/Inter-Regular.ttf")));
-    fonts.font_data.insert("Inter-SemiBold".to_owned(), inter(include_bytes!("../../../assets/fonts/Inter-SemiBold.ttf")));
+    // Nodalia Arco draws the interface, a little smaller than its size: its letters are wider than
+    // Source Sans's, and the panels are laid out for those. Inter and Source Sans, which documents
+    // use too, stay behind it for the few signs it lacks.
+    let scaled = |bytes: &'static [u8]| {
+        Arc::new(FontData::from_static(bytes).tweak(egui::epaint::text::FontTweak { scale: ARCO_SCALE, ..Default::default() }))
+    };
+    fonts.font_data.insert("Inter".to_owned(), scaled(include_bytes!("../../../assets/fonts/Inter-Regular.ttf")));
+    let [regular, _, semibold, _] = nodalia_arco::UI;
+    fonts.font_data.insert("Arco".to_owned(), scaled(regular));
+    fonts.font_data.insert("Arco-SemiBold".to_owned(), scaled(semibold));
+    add(fonts, "Arco-Mono", nodalia_arco::MONO);
     add(fonts, "SourceSans3-Semibold", include_bytes!("../../../assets/fonts/SourceSans3-Semibold.ttf"));
-    add(fonts, "JetBrainsMono", include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf"));
-    (vec!["Inter", "SourceSans3"], vec!["Inter-SemiBold", "SourceSans3-Semibold"], vec!["JetBrainsMono"])
+    (vec!["Arco", "Inter", "SourceSans3"], vec!["Arco-SemiBold", "SourceSans3-Semibold"], vec!["Arco-Mono"])
+}
+
+/// Korean, Arabic and Armenian in Arco's own drawing, right behind it and at its scale.
+#[cfg(feature = "interface-fonts")]
+fn add_scripts(fonts: &mut FontDefinitions) {
+    let mut fonts = fonts;
+    nodalia_arco::scripts!(egui, fonts);
+    for (name, _) in nodalia_arco::SCRIPTS.into_iter().chain(nodalia_arco::SCRIPTS_STRONG) {
+        if let Some(data) = fonts.font_data.get_mut(name) {
+            Arc::make_mut(data).tweak.scale = ARCO_SCALE;
+        }
+    }
 }
 
 /// Without the `interface-fonts` feature the interface has no faces of its own: every family is egui's.

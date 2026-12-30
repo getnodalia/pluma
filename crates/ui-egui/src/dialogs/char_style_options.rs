@@ -1085,6 +1085,9 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
     ui.ctx().data_mut(|m| m.insert_temp(content_id(ui), content_h));
     if was.is_none_or(|was| (was - content_h).abs() > 0.5) {
         ui.ctx().request_repaint();
+        // The window was placed for the height it had: placed again before it shows, a section
+        // longer than the last one doesn't push the buttons below the screen for a frame.
+        ui.ctx().request_discard("the section's height changed");
     }
     reset_button(ui, d);
     match edited_attrs(d) {
