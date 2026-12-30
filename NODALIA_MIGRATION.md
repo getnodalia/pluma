@@ -5,6 +5,8 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-30 · `nodalia-raster` · Foundation reads standard Windows BMP and QOI into the final RGB or RGBA buffer. Tests cover palette expansion, transparent RGB, truncated data and separate sample and placement allowances. RLE and profiled BMP retain the compatibility reader.
+
 2026-12-30 · `nodalia-raster` · Foundation reduces RGBA8 pictures with a single intermediate row for triangle filtering. Tests compare opaque and alpha-weighted reductions with the reference filter, including asymmetric and one-pixel outputs.
 
 2026-12-30 · `nodalia-raster` · Image Trace reads static PNG samples in stored coordinates and encodes straight RGBA with Foundation. For non-interlaced sources the reduction and outline mask use one source line at a time. Tests cover clear colours, uneven block boundaries, deep alpha and a damaged final checksum.
