@@ -1,3 +1,5 @@
+pub(super) mod png;
+
 /// Errors decoding a raster.
 #[derive(Debug, thiserror::Error)]
 pub enum TraceError {
@@ -61,6 +63,9 @@ pub(crate) fn trace_header(bytes: &[u8], max_pixels: u64, max_alloc: u64) -> Res
         return Err(TraceError::TooLarge { width, height, max: max_pixels >> 20 });
     }
     let limits = Limits { max_pixels, max_alloc, ..Limits::default() };
+    if let Some(info) = png::inspection(bytes, &limits)? {
+        return Ok(Some(info));
+    }
     let rows = PngDecodeRows::new_streaming(bytes, &limits).map_err(decode_err)?;
     let h = rows.header();
     let color_type = match h.layout {
@@ -116,46 +121,93 @@ pub(crate) fn fit_size(w: u32, h: u32, max: u64) -> (u32, u32) {
 /// clear pixel next to an opaque one does not darken or tint it. A wholly clear block (every alpha
 /// 0) keeps the plain mean of its colors.
 pub(crate) fn box_reduced(rgba: &[u8], w: u32, h: u32, nw: u32, nh: u32) -> Vec<u8> {
-    let span = |i: u32, n: u32, of: u32| {
-        let at = |i: u32| usize::try_from(u64::from(i) * u64::from(of) / u64::from(n.max(1))).unwrap_or(usize::MAX);
-        let start = at(i);
-        start..at(i + 1).max(start + 1)
-    };
-    let cols: Vec<_> = (0..nw).map(|x| span(x, nw, w)).collect();
-    let mut out = Vec::with_capacity(nw as usize * nh as usize * 4);
-    // Per output column: the alpha-weighted color sums, the alpha sum and the plain color sums.
-    let mut sums = vec![[0u64; 7]; cols.len()];
+    let mut filter = BoxFilter::new(w, nw, nh);
     let row_len = w as usize * 4;
     for ty in 0..nh {
         let rows = span(ty, nh, h);
-        sums.fill([0; 7]);
+        if rows.len() == 1
+            && let Some(row) = rgba.get(rows.start * row_len..rows.end * row_len)
+        {
+            filter.single(row);
+            continue;
+        }
         for y in rows.clone() {
             let Some(row) = rgba.get(y * row_len..(y + 1) * row_len) else { break };
-            for (s, c) in sums.iter_mut().zip(&cols) {
-                let px = row.get(c.start * 4..c.end * 4).unwrap_or_default();
-                for &[r, g, b, a] in px.as_chunks::<4>().0 {
-                    let a64 = u64::from(a);
-                    s[0] += u64::from(r) * a64;
-                    s[1] += u64::from(g) * a64;
-                    s[2] += u64::from(b) * a64;
-                    s[3] += a64;
-                    s[4] += u64::from(r);
-                    s[5] += u64::from(g);
-                    s[6] += u64::from(b);
-                }
-            }
+            filter.add(row);
         }
-        for (s, c) in sums.iter().zip(&cols) {
-            let count = (rows.len() * c.len()).max(1) as u64;
-            let mean = |v: u64, n: u64| u8::try_from((v + n / 2) / n).unwrap_or(u8::MAX);
-            if s[3] == 0 {
-                out.extend_from_slice(&[mean(s[4], count), mean(s[5], count), mean(s[6], count), 0]);
+        filter.emit(rows.len());
+    }
+    filter.out
+}
+
+fn span(i: u32, n: u32, of: u32) -> std::ops::Range<usize> {
+    let at = |i: u32| usize::try_from(u64::from(i) * u64::from(of) / u64::from(n.max(1))).unwrap_or(usize::MAX);
+    let start = at(i);
+    start..at(i + 1).max(start + 1)
+}
+
+// Share block boundaries, weighting and rounding between in-memory and streamed input.
+struct BoxFilter {
+    cols: Vec<std::ops::Range<usize>>,
+    sums: Vec<[u64; 7]>,
+    out: Vec<u8>,
+}
+impl BoxFilter {
+    fn new(w: u32, nw: u32, nh: u32) -> Self {
+        let cols: Vec<_> = (0..nw).map(|x| span(x, nw, w)).collect();
+        Self { sums: vec![[0; 7]; cols.len()], cols, out: Vec::with_capacity(nw as usize * nh as usize * 4) }
+    }
+
+    // When the source is only slightly over the cap, many output pixels
+    // cover exactly one input pixel. A copy preserves even hidden RGB at
+    // zero alpha. Only horizontal merges need the full weighted average.
+    fn single(&mut self, row: &[u8]) {
+        for c in &self.cols {
+            let px = row.get(c.start * 4..c.end * 4).unwrap_or_default();
+            if px.len() == 4 {
+                self.out.extend_from_slice(px);
             } else {
-                out.extend_from_slice(&[mean(s[0], s[3]), mean(s[1], s[3]), mean(s[2], s[3]), mean(s[3], count)]);
+                let mut sums = [0; 7];
+                accumulate(&mut sums, px);
+                average(&mut self.out, &sums, c.len().max(1) as u64);
             }
         }
     }
-    out
+
+    fn add(&mut self, row: &[u8]) {
+        for (s, c) in self.sums.iter_mut().zip(&self.cols) {
+            let px = row.get(c.start * 4..c.end * 4).unwrap_or_default();
+            accumulate(s, px);
+        }
+    }
+
+    fn emit(&mut self, height: usize) {
+        for (s, c) in self.sums.iter().zip(&self.cols) {
+            average(&mut self.out, s, (height * c.len()).max(1) as u64);
+        }
+        self.sums.fill([0; 7]);
+    }
+}
+
+fn accumulate(s: &mut [u64; 7], px: &[u8]) {
+    for &[r, g, b, a] in px.as_chunks::<4>().0 {
+        let a64 = u64::from(a);
+        s[0] += u64::from(r) * a64;
+        s[1] += u64::from(g) * a64;
+        s[2] += u64::from(b) * a64;
+        s[3] += a64;
+        s[4] += u64::from(r);
+        s[5] += u64::from(g);
+        s[6] += u64::from(b);
+    }
+}
+fn average(out: &mut Vec<u8>, s: &[u64; 7], count: u64) {
+    let mean = |v: u64, n: u64| u8::try_from((v + n / 2) / n).unwrap_or(u8::MAX);
+    if s[3] == 0 {
+        out.extend_from_slice(&[mean(s[4], count), mean(s[5], count), mean(s[6], count), 0]);
+    } else {
+        out.extend_from_slice(&[mean(s[0], s[3]), mean(s[1], s[3]), mean(s[2], s[3]), mean(s[3], count)]);
+    }
 }
 
 /// An RGBA8 raster (row-major, top row first).
@@ -230,6 +282,9 @@ impl Raster {
         } else if gif_first_frame_pixels(bytes).is_some_and(|p| p > MAX_PIXELS) {
             return Err(TraceError::TooLarge { width: 0, height: 0, max: MAX_PIXELS >> 20 });
         }
+        if let Some(raster) = png::read(bytes, MAX_PIXELS, nodalia_image_codecs::Limits::default().max_alloc, MAX_PIXELS)? {
+            return Ok(raster);
+        }
         let opts = nodalia_image_codecs::DecodeOptions {
             // Match rendering and trace placement: coordinates refer to stored pixels.
             keep_orientation: true,
@@ -247,7 +302,8 @@ impl Raster {
     /// [`MAX_PIXELS`] instead of being refused: a 300 ppi scan of a poster traces at slightly
     /// less than its own resolution. The caller maps the result back with `width` / `height`.
     pub fn decode_to_fit(bytes: &[u8]) -> Result<Self, TraceError> {
-        if let Some(info) = trace_header(bytes, MAX_SOURCE_PIXELS, if cfg!(target_arch = "wasm32") { 512 << 20 } else { MAX_SOURCE_PIXELS * 4 })? {
+        let max_alloc = if cfg!(target_arch = "wasm32") { 512 << 20 } else { MAX_SOURCE_PIXELS * 4 };
+        if let Some(info) = trace_header(bytes, MAX_SOURCE_PIXELS, max_alloc)? {
             if info.width == 0 || info.height == 0 {
                 return Err(TraceError::Empty);
             }
@@ -264,16 +320,15 @@ impl Raster {
         } else if gif_first_frame_pixels(bytes).is_some_and(|p| p > MAX_SOURCE_PIXELS) {
             return Err(TraceError::TooLarge { width: 0, height: 0, max: MAX_SOURCE_PIXELS >> 20 });
         }
+        if let Some(raster) = png::read(bytes, MAX_SOURCE_PIXELS, max_alloc, MAX_PIXELS)? {
+            return Ok(raster);
+        }
         // Decoded within the allocation the source limit needs; the web keeps file import's 512 MB.
         // A deeper image (16 bits a channel) that needs more fails with a decode error.
         let opts = nodalia_image_codecs::DecodeOptions {
             // Match rendering and trace placement: coordinates refer to stored pixels.
             keep_orientation: true,
-            limits: nodalia_image_codecs::Limits {
-                max_pixels: MAX_SOURCE_PIXELS,
-                max_alloc: if cfg!(target_arch = "wasm32") { 512 << 20 } else { MAX_SOURCE_PIXELS * 4 },
-                ..nodalia_image_codecs::Limits::default()
-            },
+            limits: nodalia_image_codecs::Limits { max_pixels: MAX_SOURCE_PIXELS, max_alloc, ..nodalia_image_codecs::Limits::default() },
         };
         let img = nodalia_image_codecs::decode_with(bytes, &opts).map_err(|e| TraceError::Decode(e.to_string()))?;
         let (w, h) = (img.width(), img.height());
@@ -294,11 +349,7 @@ impl Raster {
     }
     /// Encode as PNG.
     pub fn encode_png(&self) -> Vec<u8> {
-        let Ok(img) = nodalia_image_codecs::Image::from_u8(self.width, self.height, nodalia_image_codecs::ChannelLayout::Rgba, self.rgba.clone())
-        else {
-            return Vec::new();
-        };
-        nodalia_image_codecs::encode(&img, nodalia_image_codecs::Format::Png, &Default::default()).unwrap_or_default()
+        nodalia_raster::encode::rgba8(self.width, self.height, &self.rgba, nodalia_raster::encode::Color::Untagged).unwrap_or_default()
     }
     /// Pixel `(x, y)`; transparent black outside the raster (or past the end of a raster whose
     /// fields were set to a size its bytes don't have).
