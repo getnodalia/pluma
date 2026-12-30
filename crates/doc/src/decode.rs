@@ -1,4 +1,4 @@
-//! Images decoded through nodalia-image-codecs as the image crate gave them (#778): the renderer,
+//! Decode static PNG samples in Foundation and keep the metadata and animation reader for ICC and APNG. The renderer,
 //! File › Open and Place, SVG import, and embedded and linked images read their pixels with
 //! [`decode_image`] and [`decode_within`], and size them from their header with [`decoded_layout`].
 
@@ -10,6 +10,19 @@ pub type DecodedImage = (image::DynamicImage, Option<Vec<u8>>);
 /// The renderer, File › Open and Place, SVG import, and embedded and linked images read images
 /// with it.
 pub fn decode_image(format: nodalia_image_codecs::Format, bytes: &[u8], allowance: u64) -> Result<DecodedImage, nodalia_image_codecs::CodecError> {
+    if format == nodalia_image_codecs::Format::Png {
+        use nodalia_image_codecs::CodecError;
+        use nodalia_raster::png::decode::{Decoder, Error};
+        let problem = |error| match error {
+            Error::Limit => CodecError::LimitExceeded("PNG samples exceed the image allowance".into()),
+            _ => CodecError::Malformed { format, message: "invalid PNG samples or chunk sequence".into() },
+        };
+        match Decoder::new(bytes, u64::MAX, allowance) {
+            Ok(reader) if !reader.has_icc() => return static_png(&reader).map(|pixels| (pixels, None)).map_err(problem),
+            Ok(_) | Err(Error::Unsupported) => {}
+            Err(e) => return Err(problem(e)),
+        }
+    }
     let opts = nodalia_image_codecs::DecodeOptions {
         limits: nodalia_image_codecs::Limits { max_width: u32::MAX, max_height: u32::MAX, max_pixels: u64::MAX, max_alloc: allowance },
         keep_orientation: true,
@@ -93,4 +106,47 @@ pub fn decoded_layout(bytes: &[u8], format: nodalia_image_codecs::Format) -> Opt
         _ => return None,
     };
     Some((be(16)?, be(20)?, channels * if depth == 16 { 2 } else { 1 }))
+}
+
+// ImageBuffer takes ownership of the final samples. A 16-bit image
+// never needs a second image-sized allocation for endian conversion.
+fn static_png(reader: &nodalia_raster::png::decode::Decoder<'_>) -> Result<image::DynamicImage, nodalia_raster::png::decode::Error> {
+    use image::{DynamicImage as D, ImageBuffer};
+    use nodalia_raster::{encode::Layout, png::decode::Error};
+    let (w, h) = reader.dimensions();
+    macro_rules! wrap {
+        ($image:ident,$read:ident) => {
+            ImageBuffer::from_raw(w, h, reader.$read()?).map(D::$image).ok_or(Error::Invalid)
+        };
+    }
+    match (reader.is_16_bit(), reader.layout()) {
+        (false, Layout::Gray) => wrap!(ImageLuma8, samples8),
+        (false, Layout::GrayAlpha) => wrap!(ImageLumaA8, samples8),
+        (false, Layout::Rgb) => wrap!(ImageRgb8, samples8),
+        (false, Layout::Rgba) => wrap!(ImageRgba8, samples8),
+        (true, Layout::Gray) => wrap!(ImageLuma16, samples16),
+        (true, Layout::GrayAlpha) => wrap!(ImageLumaA16, samples16),
+        (true, Layout::Rgb) => wrap!(ImageRgb16, samples16),
+        (true, Layout::Rgba) => wrap!(ImageRgba16, samples16),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use nodalia_image_codecs::{CodecError, Format};
+    use nodalia_raster::encode::{Color, Layout, samples16};
+
+    #[test]
+    fn png_native_samples_and_exact_allowance() {
+        let levels = [1, 0, 511, 65535, 65534, 64];
+        let bytes = samples16(3, 1, Layout::GrayAlpha, &levels, Color::Untagged).unwrap();
+        let (img, icc) = decode_image(Format::Png, &bytes, 12).unwrap();
+        assert_eq!(img.as_luma_alpha16().unwrap().as_raw(), &levels);
+        assert!(icc.is_none());
+        assert!(matches!(decode_image(Format::Png, &bytes, 11), Err(CodecError::LimitExceeded(_))));
+        // The entire pixel stream survives this truncation. A second,
+        // permissive reader must not silently accept the missing IEND.
+        assert!(matches!(decode_image(Format::Png, &bytes[..bytes.len() - 12], 12), Err(CodecError::Malformed { .. })));
+    }
 }
