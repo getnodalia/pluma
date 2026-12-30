@@ -1,4 +1,4 @@
-//! Decode static PNG samples in Foundation and keep the metadata and animation reader for ICC and APNG. The renderer,
+//! Decode static PNG samples and embedded profiles in Foundation. The renderer,
 //! File › Open and Place, SVG import, and embedded and linked images read their pixels with
 //! [`decode_image`] and [`decode_within`], and size them from their header with [`decoded_layout`].
 
@@ -18,8 +18,16 @@ pub fn decode_image(format: nodalia_image_codecs::Format, bytes: &[u8], allowanc
             _ => CodecError::Malformed { format, message: "invalid PNG samples or chunk sequence".into() },
         };
         match Decoder::new(bytes, u64::MAX, allowance) {
-            Ok(reader) if !reader.has_icc() => return static_png(&reader).map(|pixels| (pixels, None)).map_err(problem),
-            Ok(_) | Err(Error::Unsupported) => {}
+            Ok(reader) => {
+                let budget = allowance.min(8 << 20) as usize;
+                let profile = if reader.has_icc() { nodalia_raster::png::color::hints(bytes).icc(budget) } else { None };
+                // Keep the existing metadata policy for a nonstandard or very large
+                // profile. Do not silently drop it on a successful pixel decode.
+                if !reader.has_icc() || profile.is_some() {
+                    return static_png(&reader).map(|pixels| (pixels, profile)).map_err(problem);
+                }
+            }
+            Err(Error::Unsupported) => {}
             Err(e) => return Err(problem(e)),
         }
     }
@@ -136,6 +144,16 @@ mod tests {
     use super::*;
     use nodalia_image_codecs::{CodecError, Format};
     use nodalia_raster::encode::{Color, Layout, samples16};
+
+    #[test]
+    fn png_keeps_the_embedded_profile_beside_native_samples() {
+        let icc = b"embedded profile fixture";
+        let color = Color::Profile { icc, cicp: [12, 13, 0, 1] };
+        let bytes = samples16(1, 1, Layout::Rgb, &[2, 259, 65534], color).unwrap();
+        let (img, profile) = decode_image(Format::Png, &bytes, 4096).unwrap();
+        assert_eq!(profile.as_deref(), Some(icc.as_slice()));
+        assert_eq!(img.as_rgb16().unwrap().as_raw(), &[2, 259, 65534]);
+    }
 
     #[test]
     fn png_native_samples_and_exact_allowance() {

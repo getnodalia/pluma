@@ -22,17 +22,17 @@ nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b
 # desktop. The `egui` feature adds `nodalia_window::decorate`. (nodalia-libs#217.)
 nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["egui"] }
 # The `.pluma` envelope: its members, version, embedded images and the data after the JSON.
-nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
-nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
-nodalia-deflate = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
-nodalia-inflate = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
-nodalia-zlib = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
-nodalia-raster = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
+nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
+nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
+nodalia-deflate = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
+nodalia-inflate = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
+nodalia-zlib = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
+nodalia-raster = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
 # Native Affinity documents (nodalia-libs#914).
 nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # SVG parsing, limits, SVGZ and writer (nodalia-libs#778).
 nodalia-svg = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27", features = ["tree"] }
-nodalia-base64 = { git = "https://github.com/getnodalia/foundation", rev = "8c1e046a095e3137727fec238b1b5d4af38ac8b4", version = "=1.0.0" }
+nodalia-base64 = { git = "https://github.com/getnodalia/foundation", rev = "ce9f90fd6bda31fd0f47a0d1db60365734beda62", version = "=1.0.0" }
 # EPS container, previews, ASCII85 and DSC comments (nodalia-libs#778).
 nodalia-eps = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
 # DXF tags, reader and writer (nodalia-libs#778, #926, #927).

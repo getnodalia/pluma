@@ -2928,7 +2928,7 @@ Foundation 1.0 reads and writes native envelopes, inline assets and gzip streams
 
 | Date | Change | Summary |
 |---|---|---|
-| 2026-12-30 | minor | Foundation reads static PNG samples, including Adam7, packed palettes, transparency and 16-bit channels. APNG and embedded ICC profiles retain the metadata-aware reader. |
+| 2026-12-30 | minor | Foundation reads static PNG samples, including Adam7, packed palettes, transparency and 16-bit channels. Foundation also reads bounded ICC profiles. APNG and nonstandard profiles retain the compatibility reader. |
 | 2026-12-29 | minor | Foundation encodes recoloured images, ink plates, linked previews and clipboard pixels. Grayscale conversion compacts the decoded buffer in place. |
 | 2026-12-29 | minor | Foundation reads PNG, JPEG, TIFF, WebP and BMP density. PNG edits keep the original pixel stream. JPEG keeps the JFIF preference with an EXIF fallback. |
 | 2026-12-29 | minor | Stream PNG palette packing, opaque alpha removal and Adam7 rows. Test odd widths in both interlace modes. No score change. |
