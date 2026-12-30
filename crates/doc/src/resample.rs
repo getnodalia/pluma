@@ -12,7 +12,7 @@ use image::{DynamicImage, RgbaImage};
 /// How [`resized`] makes each new pixel from the old ones.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Resample {
-    /// `image`'s filtered resampling with this filter.
+    /// Filtered resampling. Foundation handles RGBA8 triangle reductions.
     Filter(FilterType),
     /// The mean of the old pixels each new one covers ([`averaged`]).
     Average,
@@ -34,6 +34,12 @@ pub fn resized(img: DynamicImage, w: u32, h: u32, how: Resample) -> DynamicImage
         Resample::Filter(f) => f,
     };
     if f == FilterType::Nearest || opaque(&img) {
+        if f == FilterType::Triangle
+            && let Some(src) = img.as_rgba8()
+            && let Some(out) = triangle(src, w, h)
+        {
+            return DynamicImage::ImageRgba8(out);
+        }
         return img.resize_exact(w, h, f);
     }
     let mut rgba = img.into_rgba8();
@@ -43,7 +49,9 @@ pub fn resized(img: DynamicImage, w: u32, h: u32, how: Resample) -> DynamicImage
             *c = times_alpha(*c, *a);
         }
     }
-    let mut out = image::imageops::resize(&rgba, w, h, f);
+    let reduced = if f == FilterType::Triangle { triangle(&rgba, w, h) } else { None };
+    let mut out = reduced.unwrap_or_else(|| image::imageops::resize(&rgba, w, h, f));
+    drop(rgba);
     for p in out.pixels_mut() {
         let [r, g, b, a] = &mut p.0;
         for c in [r, g, b] {
@@ -51,6 +59,15 @@ pub fn resized(img: DynamicImage, w: u32, h: u32, how: Resample) -> DynamicImage
         }
     }
     DynamicImage::ImageRgba8(out)
+}
+
+// Both the opaque path and the premultiplied path share the same arithmetic.
+// Upscaling and unsupported geometries retain the general resampler.
+fn triangle(src: &RgbaImage, w: u32, h: u32) -> Option<RgbaImage> {
+    let bytes = nodalia_raster::reduce::triangle_rgba8(src, src.dimensions(), (w, h)).ok()?;
+    let mut output = RgbaImage::from_raw(w, h, bytes)?;
+    output.set_color_space(src.color_space()).ok()?;
+    Some(output)
 }
 
 /// [`resized`] to the largest size that fits `w` × `h` pixels and keeps `img`'s proportions, the
@@ -209,6 +226,32 @@ mod tests {
         let gray = image::GrayAlphaImage::from_fn(3, 1, |x, _| image::LumaA(if x == 1 { [0, 0] } else { [200, 255] }));
         let out = averaged(&DynamicImage::ImageLumaA8(gray), 2, 1).into_rgba8();
         assert_eq!(out.into_raw(), [[200, 200, 200, 170], [200, 200, 200, 170]].concat());
+    }
+
+    #[test]
+    fn triangle_reductions_match_the_reference_after_alpha_weighting() {
+        for opaque in [false, true] {
+            let rgba = RgbaImage::from_fn(29, 11, |x, y| image::Rgba([(x * 9) as u8, (y * 23) as u8, 201, if opaque { 255 } else { (x * y) as u8 }]));
+            let mut premul = rgba.clone();
+            for p in premul.pixels_mut() {
+                let [r, g, b, a] = &mut p.0;
+                for c in [r, g, b] {
+                    *c = times_alpha(*c, *a);
+                }
+            }
+            for (w, h) in [(1, 1), (12, 9), (29, 3), (3, 11)] {
+                let mut reference = image::imageops::resize(&premul, w, h, FilterType::Triangle);
+                for p in reference.pixels_mut() {
+                    let [r, g, b, a] = &mut p.0;
+                    for c in [r, g, b] {
+                        *c = over_alpha(*c, *a);
+                    }
+                }
+                let actual = resized(DynamicImage::ImageRgba8(rgba.clone()), w, h, Resample::Filter(FilterType::Triangle));
+                assert_eq!(actual.into_rgba8(), reference);
+            }
+            assert!(triangle(&rgba, 30, 11).is_none());
+        }
     }
 
     #[test]
