@@ -181,10 +181,8 @@ impl Separated {
     /// prints; `None` when it can't be written.
     pub fn plate_png(&self, plate: &str, own: &dyn Fn(&str) -> bool, equivalent: &dyn Fn(&InkPlate) -> [f32; 4]) -> Option<ImageBlob> {
         let gray: Vec<u8> = self.coverage_as(plate, own, equivalent).into_iter().map(|v| 255 - v).collect();
-        let img = image::GrayImage::from_raw(self.width, self.height, gray)?;
-        let mut png = Vec::new();
-        img.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
-        Some(ImageBlob::png(png))
+        use nodalia_raster::encode::{Color, Layout, samples8};
+        samples8(self.width, self.height, Layout::Gray, &gray, Color::Untagged).ok().map(ImageBlob::png)
     }
 
     fn data_len(&self) -> usize {
@@ -427,6 +425,8 @@ mod tests {
         assert_eq!(s.coverage("Magenta", &own), [0, 0], "nothing of the spot on a process plate");
         assert_eq!(s.coverage("Cyan", &own), [255, 0]);
         assert_eq!(s.coverage("Black", &own), [0, 0]);
+        let plate = s.plate_png("Spot Orange", &own, &|p| p.cmyk).unwrap();
+        assert_eq!(image::load_from_memory(&plate.bytes).unwrap().to_luma8().into_raw(), [127, 255]);
         let process = |_: &str| false;
         assert_eq!(s.coverage("Spot Orange", &process), [0, 0]);
         assert_eq!(s.coverage("Magenta", &process), [77, 0]);

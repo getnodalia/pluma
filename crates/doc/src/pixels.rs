@@ -86,9 +86,8 @@ impl ImageBlob {
         if !changed {
             return None;
         }
-        let mut png = Vec::new();
-        img.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
-        Some(Self::png(png))
+        drop(memo);
+        nodalia_raster::encode::rgba8(img.width(), img.height(), img.as_raw(), nodalia_raster::encode::Color::Untagged).ok().map(Self::png)
     }
 
     /// For each of `picks`, at most its budget of the image's pixels (at least one), spread evenly
@@ -143,27 +142,32 @@ impl ImageBlob {
         let (width, height) = img.dimensions();
         let mut memo: HashMap<[u8; 3], u8> = HashMap::new();
         let mut changed = self.gray_source().is_none();
-        let mut opaque = true;
-        let mut gray_alpha = Vec::with_capacity(img.len() / 2);
-        for px in img.pixels() {
-            let rgb = [px.0[0], px.0[1], px.0[2]];
+        use nodalia_raster::encode::{Color, Layout, samples8};
+        let opaque = img.pixels().all(|p| p.0[3] == 255);
+        let len = (width as usize).checked_mul(height as usize)?.checked_mul(4)?;
+        let mut storage = img.into_raw();
+        let samples = storage.get_mut(..len)?;
+        // One or two bytes replace each four-byte pixel. Read its alpha
+        // before writing, so even the first output may overlap the input.
+        let mut dst = 0;
+        for src in (0..samples.len()).step_by(4) {
+            let rgb = [samples[src], samples[src + 1], samples[src + 2]];
+            let alpha = samples[src + 3];
             let level = *memo.entry(rgb).or_insert_with(|| f(rgb));
-            changed |= px.0[3] > 0 && [level; 3] != rgb;
-            opaque &= px.0[3] == 255;
-            gray_alpha.extend_from_slice(&[level, px.0[3]]);
+            changed |= alpha > 0 && [level; 3] != rgb;
+            samples[dst] = level;
+            dst += 1;
+            if !opaque {
+                samples[dst] = alpha;
+                dst += 1;
+            }
         }
         if !changed {
             return None;
         }
-        let mut png = Vec::new();
-        let mut out = Cursor::new(&mut png);
-        if opaque {
-            let levels = gray_alpha.iter().step_by(2).copied().collect();
-            image::GrayImage::from_raw(width, height, levels)?.write_to(&mut out, image::ImageFormat::Png).ok()?;
-        } else {
-            image::GrayAlphaImage::from_raw(width, height, gray_alpha)?.write_to(&mut out, image::ImageFormat::Png).ok()?;
-        }
-        Some(Self::png(png))
+        drop(memo);
+        let layout = if opaque { Layout::Gray } else { Layout::GrayAlpha };
+        samples8(width, height, layout, &samples[..dst], Color::Untagged).ok().map(Self::png)
     }
 }
 
@@ -514,6 +518,28 @@ mod tests {
         let b = blob(&[[255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255], [9, 9, 9, 255]], 4, 1);
         assert_eq!(b.sample_object(5.0, 1.5, (8, 2), 1), Some([0, 0, 255, 255]));
         assert_eq!(b.sample_object(1.0, 0.0, (4, 1), 1), b.sample(1.0, 0.0, 1), "the same size: the same pixels");
+    }
+
+    #[test]
+    fn grayscale_compaction_keeps_odd_rows_and_visits_each_colour_once() {
+        for alpha in [0, 1, 128, 255] {
+            let a = [15, 20, 10, 255];
+            let b = [47, 55, 60, alpha];
+            let c = [15, 20, 10, alpha];
+            let input = [a, b, a, c, a, b];
+            let source = blob(&input, 3, 2);
+            let mut visits = Vec::new();
+            let mapped = source
+                .map_gray(|rgb| {
+                    visits.push(rgb);
+                    rgb[0]
+                })
+                .unwrap();
+            assert_eq!(visits, [[15, 20, 10], [47, 55, 60]]);
+            assert_eq!(mapped.gray_source().unwrap().alpha, alpha != 255);
+            assert_eq!(pixels(&mapped), input.map(|[r, _, _, a]| [r, r, r, a]));
+            assert!(mapped.map_gray(|rgb| rgb[0]).is_none());
+        }
     }
 
     #[test]
