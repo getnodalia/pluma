@@ -81,7 +81,7 @@ pub(super) fn read(bytes: &[u8], max_pixels: u64, max_alloc: u64, target: u64) -
 
 // Keep just the mask and one converted line, including for 16-bit alpha
 // and transparency keys. Interlacing needs the compatibility reader here.
-pub(super) fn alpha(bytes: &[u8], max_pixels: u64, max_alloc: u64) -> Result<Option<(u32, u32, Vec<u8>)>, TraceError> {
+pub(crate) fn alpha(bytes: &[u8], max_pixels: u64, max_alloc: u64) -> Result<Option<(u32, u32, Vec<u8>)>, TraceError> {
     if !bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
         return Ok(None);
     }
