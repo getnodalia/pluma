@@ -35,8 +35,8 @@ fn write(files: &Mutex<Files>, path: &str) -> pluma_engine::Result<()> {
 }
 
 fn app(format: &str, kind: ErrorKind) -> (PlumaApp, Arc<Mutex<Files>>) {
-    // The native format's id is the file signature `vectorcraft`; its files are `.pluma`.
-    let extension = if format == "vectorcraft" { "pluma" } else { format };
+    // The native format's id is the file signature `vectorcraft`; its files are `.plu`.
+    let extension = if format == "vectorcraft" { "plu" } else { format };
     let files = Arc::new(Mutex::new(Files { original: format!("/locked/Poster.{extension}"), kind: Some(kind), ..Default::default() }));
     let typed = files.clone();
     let ordinary = files.clone();
@@ -305,7 +305,7 @@ fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
         app.run("artboard.new", json!({"x": 100, "y": 0, "width": 40, "height": 40, "name": "B"})).unwrap();
         app.session.doc_mut().unwrap().save_options.insert("separateArtboards".into(), json!(true));
         let before = state(&app);
-        let there = ["/locked/Poster-B.pluma", "/elsewhere/Poster-B.pluma"];
+        let there = ["/locked/Poster-B.plu", "/elsewhere/Poster-B.plu"];
         app.services.exists = Some(Arc::new(move |path| there.contains(&path)));
         app.services.write_shared = Some(Arc::new(|_, _| panic!("typed writer required")));
         app.session.prefs.background_save = in_background;
@@ -315,7 +315,7 @@ fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
         background::wait_all(&mut app);
         let d = app.ui.dialog.as_ref().expect("ask before writing the existing artboard file");
         assert_eq!(d.kind, dialogs::confirm::REPLACE_FILES);
-        assert_eq!(d.fields["files"], json!(["/locked/Poster-B.pluma"]));
+        assert_eq!(d.fields["files"], json!(["/locked/Poster-B.plu"]));
         assert!(files.lock().unwrap().attempts.is_empty());
         assert!(shown.requests().is_empty());
         assert_eq!(state(&app), before);
@@ -327,27 +327,27 @@ fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
         background::wait_all(&mut app);
         dialogs::confirm(&mut app).unwrap();
         background::wait_all(&mut app);
-        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.pluma"]);
+        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.plu"]);
         assert_eq!(state(&app), before);
         let requests = shown.requests();
         let [picks::PickRequest::Save(pick)] = requests.as_slice() else { panic!("expected one fallback panel: {requests:?}") };
-        assert_eq!(pick.name, "Poster.pluma");
+        assert_eq!(pick.name, "Poster.plu");
 
-        shown.answer(&["/elsewhere/Poster.pluma"]);
+        shown.answer(&["/elsewhere/Poster.plu"]);
         poll(&mut app);
         background::wait_all(&mut app);
         let d = app.ui.dialog.as_ref().expect("the retry also checks its destination's artboard file");
         assert_eq!(d.kind, dialogs::confirm::REPLACE_FILES);
-        assert_eq!(d.fields["files"], json!(["/elsewhere/Poster-B.pluma"]));
-        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.pluma"]);
+        assert_eq!(d.fields["files"], json!(["/elsewhere/Poster-B.plu"]));
+        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.plu"]);
         assert_eq!(state(&app), before);
         dialogs::confirm(&mut app).unwrap();
         background::wait_all(&mut app);
         assert_eq!(
             files.lock().unwrap().attempts,
-            ["/locked/Poster.pluma", "/elsewhere/Poster.pluma", "/elsewhere/Poster-Artboard-1.pluma", "/elsewhere/Poster-B.pluma"]
+            ["/locked/Poster.plu", "/elsewhere/Poster.plu", "/elsewhere/Poster-Artboard-1.plu", "/elsewhere/Poster-B.plu"]
         );
-        assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/elsewhere/Poster.pluma"));
+        assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/elsewhere/Poster.plu"));
         assert!(!app.session.doc().unwrap().is_dirty());
         assert!(shown.requests().is_empty() && app.ui.dialog.is_none());
     }

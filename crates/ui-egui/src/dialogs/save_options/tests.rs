@@ -74,7 +74,7 @@ fn save_as_svg_opens_svg_options_then_writes_svg() {
     let pick = &picks.borrow()[0];
     let labels: Vec<&str> = pick.filters.iter().map(|f| f.0.as_str()).collect();
     assert_eq!(labels, ["Pluma", "Pluma Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
-    assert_eq!(pick.name, "Untitled-1.pluma");
+    assert_eq!(pick.name, "Untitled-1.plu");
     let d = dialog(&app);
     assert_eq!((d.kind.as_str(), d.str("path").as_str(), d.str("mode").as_str()), ("svgOptions", "art.svg", "save"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
@@ -242,11 +242,11 @@ fn the_enter_that_closed_the_save_panel_does_not_confirm_the_options() {
 
 #[test]
 fn save_a_copy_and_template_suggest_their_names() {
-    let (mut app, written, picks) = desktop("copy.pluma");
+    let (mut app, written, picks) = desktop("copy.plu");
     let folder = Folder::adopt(pluma_testkit::temp_dir("save-template-dialog"));
     app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
     app.run("file.saveCopy", json!({})).unwrap();
-    assert_eq!(picks.borrow()[0].name, "Untitled-1 copy.pluma");
+    assert_eq!(picks.borrow()[0].name, "Untitled-1 copy.plu");
     assert!(app.ui.dialog.is_none(), "the native format has no options");
     assert!(pluma_format::sniff(&written.borrow()[0].1));
     assert!(pluma_format::pdf_content(&written.borrow()[0].1).is_some());
@@ -312,7 +312,7 @@ fn the_native_options_have_no_precision_row() {
 #[test]
 fn save_as_template_replaces_a_save_formats_extension() {
     let folder = Folder::adopt(pluma_testkit::temp_dir("save-template-ext"));
-    for (picked, saved) in [("card.pdf", "card.vctemplate"), ("card.pluma", "card.vctemplate"), ("card.svg", "card.vctemplate")] {
+    for (picked, saved) in [("card.pdf", "card.vctemplate"), ("card.plu", "card.vctemplate"), ("card.svg", "card.vctemplate")] {
         let (mut app, written, _) = desktop(picked);
         app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
         app.run("file.saveAsTemplate", json!({})).unwrap();
@@ -327,7 +327,7 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     app.run("file.saveAs", json!({})).unwrap();
     let d = dialog(&app);
-    assert_eq!((heading(d).as_str(), d.str("path").as_str(), d.str("format").as_str()), ("Save As", "Untitled-1.pluma", "vectorcraft"));
+    assert_eq!((heading(d).as_str(), d.str("path").as_str(), d.str("format").as_str()), ("Save As", "Untitled-1.plu", "vectorcraft"));
     frame(&mut app, false);
     let mut d = app.ui.dialog.take().unwrap();
     switch_format(&mut app, &mut d, "pdf");
@@ -590,7 +590,7 @@ fn native_version_is_a_menu_of_the_versions_pluma_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (pluma_format::MIN_VERSION..=pluma_format::VERSION).rev().collect();
     assert_eq!(listed, writable, "every version Pluma writes, newest first");
-    let (mut app, written, _) = desktop("art.pluma");
+    let (mut app, written, _) = desktop("art.plu");
     assert_eq!(app.run("file.saveAs", json!({})).unwrap()["pending"], KIND);
     let text = crate::tests_labels::painted_text(&mut app, |app, ui| super::super::show(app, ui.ctx()));
     assert!(text.contains("Pluma 0.8 and later (version 4)"), "{text}");
@@ -610,7 +610,7 @@ fn native_version_is_a_menu_of_the_versions_pluma_writes() {
 /// so in the "Can't save" alert, in the reason's words without the command's, and writes nothing.
 #[test]
 fn a_refused_save_says_so_in_an_alert() {
-    let (mut app, written, _) = desktop("art.pluma");
+    let (mut app, written, _) = desktop("art.plu");
     assert_eq!(app.run("file.saveAs", json!({})).unwrap()["pending"], KIND);
     app.ui.dialog.as_mut().unwrap().fields.insert("version".into(), json!(55));
     frame(&mut app, false);
@@ -618,7 +618,7 @@ fn a_refused_save_says_so_in_an_alert() {
     let d = dialog(&app);
     assert_eq!(
         (d.kind.as_str(), d.str("message").as_str(), d.str("detail").as_str()),
-        (crate::dialogs::confirm::MESSAGE, "Can't save “art.pluma”.", "can't save version 55: Pluma writes versions 1 to 4")
+        (crate::dialogs::confirm::MESSAGE, "Can't save “art.plu”.", "can't save version 55: Pluma writes versions 1 to 4")
     );
     assert!(written.borrow().is_empty());
     let st = app.session.active().unwrap();

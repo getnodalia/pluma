@@ -650,7 +650,7 @@ mod tests {
 
     fn placed(key: &str) -> PlacedDocument {
         PlacedDocument {
-            link: LinkInfo::new("/art/logo.pluma"),
+            link: LinkInfo::new("/art/logo.plu"),
             key: key.into(),
             bounding: false,
             page_box: PageBox::Crop,
@@ -718,7 +718,7 @@ mod tests {
         let n = Node::new(NodeId(3), NodeKind::PlacedDocument(Box::new(placed("doc1-1"))));
         let v = serde_json::to_value(&n).unwrap();
         assert_eq!(v["kind"]["type"], "placeddocument");
-        assert_eq!(v["kind"]["link"]["path"], "/art/logo.pluma");
+        assert_eq!(v["kind"]["link"]["path"], "/art/logo.plu");
         // The box of a PDF page is written only when it isn't the crop box.
         assert!(v["kind"].get("page_box").is_none(), "{v}");
         let back: Node = serde_json::from_value(v).unwrap();

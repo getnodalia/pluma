@@ -293,7 +293,7 @@ fn another_documents_swatches_load_as_a_library() {
     let mut s = session();
     run(&mut s, "swatch.new", json!({"name": "Signal", "color": "#ff3300"}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let r = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Poster.pluma"}));
+    let r = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Poster.plu"}));
     assert_eq!(r["name"], "Poster");
     let (_, lib) = cmd::swatchlib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert!(lib.swatch("Signal").is_some() && lib.swatch("[None]").is_none());
@@ -326,7 +326,7 @@ fn another_documents_pattern_swatches_of_one_pattern_add_as_separate_swatches() 
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.pluma"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.plu"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "More tiles", "Turned tiles"]}));
     assert_eq!(r["added"], json!(["Tiles", "More tiles", "Turned tiles"]), "{r}");
@@ -361,7 +361,7 @@ fn a_pattern_swatch_named_after_its_pattern_reuses_one_added_in_the_same_call() 
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.pluma"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.plu"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Dots"]}));
     assert_eq!((&r["added"], &r["existing"]), (&json!(["Tiles"]), &json!(["Tiles"])), "{r}");
@@ -395,7 +395,7 @@ fn a_pattern_painted_with_another_pattern_is_not_matched_by_the_inner_patterns_n
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.pluma"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.plu"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     s.edit("Pattern", |d, _| {
         make(d, 5.0);
@@ -437,7 +437,7 @@ fn a_color_a_pattern_brings_is_not_added_twice_in_one_call() {
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.pluma"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.plu"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Inks"]}));
     let d = doc(&s);
@@ -470,7 +470,7 @@ fn a_library_pattern_keeps_its_global_color_when_the_document_has_that_name_in_a
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.pluma"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.plu"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Ink"]}));
@@ -633,7 +633,7 @@ fn loaded_libraries_copy_into_the_user_folder_without_replacing_files() {
     // A document's swatches and a library loaded from data are written as .vcswatches.
     run(&mut s, "swatch.new", json!({"name": "Signal", "color": "#ff3300"}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let poster = elsewhere.join("Poster.pluma");
+    let poster = elsewhere.join("Poster.plu");
     std::fs::write(&poster, pluma_format::base64_decode(&b64).unwrap()).unwrap();
     let loaded = run(&mut s, "swatch.library.load", json!({ "path": poster.to_string_lossy() }))["library"].clone();
     let r = run(&mut s, "swatch.library.copyToUser", json!({ "library": loaded }));

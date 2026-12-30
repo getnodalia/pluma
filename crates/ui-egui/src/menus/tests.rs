@@ -1305,12 +1305,12 @@ fn recent_files_track_opens_and_saves() {
         },
     );
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    let (a, b) = (dir.join("a.pluma"), dir.join("b.pluma"));
+    let (a, b) = (dir.join("a.plu"), dir.join("b.plu"));
     for p in [&a, &b, &a] {
         app.run("file.saveAs", json!({"path": p.to_string_lossy()})).unwrap();
     }
     assert_eq!(app.ui.recent_files, [a.to_string_lossy(), b.to_string_lossy()]);
-    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.pluma");
+    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.plu");
     assert!(enabled(&app, "file.openRecent2") && !enabled(&app, "file.openRecent3"));
     app.run("file.openRecent2", json!({})).unwrap();
     assert_eq!(app.session.documents().len(), 2);

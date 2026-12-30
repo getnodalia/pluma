@@ -316,7 +316,7 @@ mod tests {
     #[test]
     fn data_sets_warn_about_a_recorded_save_left_in_place() {
         let mut app = PlumaApp::new(Session::new(), Default::default());
-        app.ui.action_sets[0].actions[0].steps.push(("document.save".into(), json!({"path": "/x/a.pluma"})));
+        app.ui.action_sets[0].actions[0].steps.push(("document.save".into(), json!({"path": "/x/a.plu"})));
         let mut d = Dialog::new(KIND, initial_fields(0, 0, "Test"));
         d.fields["source"] = json!("datasets");
         d.fields["destinationFolder"] = json!("/out");

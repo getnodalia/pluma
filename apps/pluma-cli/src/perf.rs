@@ -97,7 +97,7 @@ fn native_io(doc: &Document) -> Result<(), String> {
             if compressed != preview || pluma_format::preview(&bytes).is_some() != preview {
                 return Err("native save did not apply the requested preview/compression options".into());
             }
-            let args = json!({"name":"perf.pluma","dataBase64":data});
+            let args = json!({"name":"perf.plu","dataBase64":data});
             let mut opened = pluma_engine::Session::new();
             let start = Instant::now();
             opened.execute("document.open", &args).map_err(|e| e.to_string())?;
@@ -537,14 +537,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
     rows.push(("hit test (per click)", hits, 2.0));
 
     let mut bytes = vec![];
-    rows.push(("save .pluma", median_ms(3, || bytes = pluma_format::save_file(&doc)), 300.0));
+    rows.push(("save .plu", median_ms(3, || bytes = pluma_format::save_file(&doc)), 300.0));
     let mut failed = None;
     let open = median_ms(3, || {
         if let Err(e) = pluma_format::load(&bytes) {
-            failed = Some(format!("open .pluma: {e}"));
+            failed = Some(format!("open .plu: {e}"));
         }
     });
-    rows.push(("open .pluma", open, 300.0));
+    rows.push(("open .plu", open, 300.0));
     let svg_opts = pluma_svg::ExportOptions::default();
     rows.push(("export SVG", median_ms(3, || drop(pluma_svg::export(&doc, &svg_opts))), 500.0));
 

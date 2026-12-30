@@ -252,7 +252,7 @@ fn a_saved_library_reopens_and_its_symbols_join_another_document_in_one_step() {
     s.symbol_libraries.set_user_dir(Some(dir.to_string_lossy().to_string()));
     // Saving the Badge brings the Star it nests, not Dots.
     let r = run(&mut s, "symbol.saveLibrary", json!({"user": true, "name": "Signs", "names": ["Badge"]}));
-    assert_eq!((r["library"].as_str(), r["count"].as_u64()), (Some("user/Signs.pluma"), Some(2)));
+    assert_eq!((r["library"].as_str(), r["count"].as_u64()), (Some("user/Signs.plu"), Some(2)));
     let path = r["path"].as_str().unwrap().to_string();
     let list = run(&mut s, "symbol.libraries", json!({}));
     let user: Vec<&Value> = list["libraries"].as_array().unwrap().iter().filter(|l| l["category"] == "user").collect();
@@ -265,7 +265,7 @@ fn a_saved_library_reopens_and_its_symbols_join_another_document_in_one_step() {
     assert!(saved.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())));
     // Loading the file gives that User Defined library.
     let r = run(&mut s, "symbol.loadLibrary", json!({ "path": path }));
-    assert_eq!((r["library"].as_str(), r["name"].as_str()), (Some("user/Signs.pluma"), Some("Signs")));
+    assert_eq!((r["library"].as_str(), r["name"].as_str()), (Some("user/Signs.plu"), Some("Signs")));
 
     // Into a new document: Badge and the Star in it, with Badge's registration, as one step.
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
@@ -286,7 +286,7 @@ fn a_saved_library_reopens_and_its_symbols_join_another_document_in_one_step() {
     run(&mut s, "edit.redo", json!({}));
     // Again: already there, so no step.
     let before = undo_len(&s);
-    let r = run(&mut s, "symbol.addFromLibrary", json!({"library": "user/Signs.pluma", "names": ["Badge", "Star", "Badge"]}));
+    let r = run(&mut s, "symbol.addFromLibrary", json!({"library": "user/Signs.plu", "names": ["Badge", "Star", "Badge"]}));
     assert_eq!((strs(&r["names"]), strs(&r["existing"])), (vec!["Badge", "Star"], vec!["Badge", "Star"]));
     assert_eq!((undo_len(&s), symbols(&s).len()), (before, 2));
     assert_eq!(run(&mut s, "symbol.list", json!({}))["current"], "Badge");
@@ -297,7 +297,7 @@ fn a_saved_library_reopens_and_its_symbols_join_another_document_in_one_step() {
 fn a_library_file_brings_patterns_renames_clashes_and_places_an_instance() {
     let dir = folder("file");
     std::fs::create_dir_all(&dir).unwrap();
-    let file = dir.join("Kit.pluma");
+    let file = dir.join("Kit.plu");
     let mut s = kit();
     let r = run(&mut s, "symbol.saveLibrary", json!({"path": file.to_string_lossy()}));
     assert_eq!(r["count"].as_u64(), Some(3));
@@ -342,7 +342,7 @@ fn other_documents_symbols_load_and_unreadable_files_are_errors() {
     let mut s = kit();
     // Another document's symbols load as a library, without its art.
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let r = run(&mut s, "symbol.loadLibrary", json!({"dataBase64": b64, "name": "Poster.pluma"}));
+    let r = run(&mut s, "symbol.loadLibrary", json!({"dataBase64": b64, "name": "Poster.plu"}));
     assert_eq!((r["name"].as_str(), r["count"].as_u64()), (Some("Poster"), Some(3)));
     let (_, lib) = cmd::symbollib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert!(lib.doc.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())));
@@ -352,10 +352,10 @@ fn other_documents_symbols_load_and_unreadable_files_are_errors() {
     assert_eq!(r["count"].as_u64(), Some(1), "{r}");
     // Files that aren't documents, missing files and damaged native files are errors.
     assert!(s.execute("symbol.loadLibrary", &json!({"data": "hello", "name": "x.txt"})).is_err());
-    assert!(s.execute("symbol.loadLibrary", &json!({"path": "/no/such/Library.pluma"})).is_err());
+    assert!(s.execute("symbol.loadLibrary", &json!({"path": "/no/such/Library.plu"})).is_err());
     let dir = folder("bad");
     std::fs::create_dir_all(&dir).unwrap();
-    let bad = dir.join("Broken.pluma");
+    let bad = dir.join("Broken.plu");
     std::fs::write(&bad, b"{\"format\": \"vectorcraft\", \"doc\": 7").unwrap();
     assert!(s.execute("symbol.loadLibrary", &json!({"path": bad.to_string_lossy()})).is_err());
     // A damaged file in the user folder isn't listed.

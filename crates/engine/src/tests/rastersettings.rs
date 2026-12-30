@@ -538,7 +538,7 @@ fn reopen_with_ppi(s: &mut Session, ppi: f64) {
     let mut d = (*s.doc().unwrap().doc).clone();
     d.raster_effects_ppi = ppi;
     let data = pluma_format::base64_encode(&pluma_format::save_file(&d));
-    s.execute("document.open", &json!({"name": "ppi.pluma", "dataBase64": data})).unwrap();
+    s.execute("document.open", &json!({"name": "ppi.plu", "dataBase64": data})).unwrap();
 }
 
 #[test]

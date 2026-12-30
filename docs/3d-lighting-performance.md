@@ -26,9 +26,9 @@ pluma-cli run \
   --cmd paint.setFill --params '{"color":"#ffffff"}' \
   --cmd paint.setStroke --params '{"none":true}' \
   --cmd effect.apply --params '{"effect":"threeD.inflate","item":null,"params":{"rotationX":-20,"rotationY":25,"rotationZ":0,"ambient":15,"volume":50,"depth":0,"cap":true,"bothSides":false,"lights":[{"color":"#ff8040","intensity":70,"rotation":135,"height":35,"softness":15},{"color":"#4080ff","intensity":65,"rotation":-35,"height":25,"softness":10}]}}' \
-  --cmd document.save --params '{"path":"/tmp/inflate-two-lights.pluma"}'
+  --cmd document.save --params '{"path":"/tmp/inflate-two-lights.plu"}'
 
-pluma-cli bench /tmp/inflate-two-lights.pluma --size 1200x1200 --iters 5
+pluma-cli bench /tmp/inflate-two-lights.plu --size 1200x1200 --iters 5
 pluma-cli perf
 ```
 
@@ -55,8 +55,8 @@ All six `perf` runs exited successfully, with no busy-machine warning and every 
 | render: background refresh after a pan | 48.18 | 46.71 | 100 |
 | render: 400% zoom, 2880×1800 | 13.45 | 13.68 | 16 |
 | hit test (per click) | 0.43 | 0.42 | 2 |
-| save .pluma | 52.78 | 52.15 | 300 |
-| open .pluma | 143.84 | 142.55 | 300 |
+| save .plu | 52.78 | 52.15 | 300 |
+| open .plu | 143.84 | 142.55 | 300 |
 | export SVG | 207.37 | 206.25 | 500 |
 | Pathfinder Unite, 1,000 paths | 43.18 | 43.29 | 150 |
 | handle drag, 5,000-anchor path (per move) | 0.94 | 0.84 | 8 |
@@ -103,7 +103,7 @@ White light: extruded type with a cove bevel, an Inflate, an Extrude & Bevel (Cl
 The type is set in Source Sans 3, which a build has only with nodalia-fonts (`NODALIA_FONTS_DIR`, see `docs/development.md` › Fonts); without it the type falls back to another face. To reproduce, save the commands as `scene.jsonl` and, with each build:
 
 ```
-pluma-cli run --commands scene.jsonl --export scene.pluma
-pluma-cli bench scene.pluma --iters 20
-/usr/bin/time -p pluma-cli run --in scene.pluma --export scene.png
+pluma-cli run --commands scene.jsonl --export scene.plu
+pluma-cli bench scene.plu --iters 20
+/usr/bin/time -p pluma-cli run --in scene.plu --export scene.png
 ```

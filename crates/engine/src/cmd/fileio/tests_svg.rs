@@ -272,7 +272,7 @@ fn save_writes_svg_and_remembers_its_options() {
     assert!(text.contains("<style>") && pluma_testkit::svg_shapes(&text) == 2, "Save reuses the options: {text}");
     assert!(s.execute("document.save", &json!({"path": dir.join("x.png").to_string_lossy()})).is_err(), "PNG is an export");
     // A native save switches back.
-    let native = dir.join("doc.pluma").to_string_lossy().to_string();
+    let native = dir.join("doc.plu").to_string_lossy().to_string();
     s.execute("document.save", &json!({"path": native})).unwrap();
     assert!(pluma_format::sniff(&std::fs::read(&native).unwrap()));
     assert_eq!(

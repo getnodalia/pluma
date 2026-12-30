@@ -1297,13 +1297,13 @@ mod tests {
     }
 
     /// With the destination folder the same as the source folder, a save's artboard files do not
-    /// replace another source file: `a.pluma` would also write `a-Artboard-1.pluma`, so
+    /// replace another source file: `a.plu` would also write `a-Artboard-1.plu`, so
     /// it is saved as `a-2`.
     #[test]
     fn batch_does_not_save_artboard_files_over_another_source_file() {
         let src = tmp("in-place-artboards");
         let mut s = Session::new();
-        for (name, width) in [("a.pluma", 20), ("a-Artboard-1.pluma", 30)] {
+        for (name, width) in [("a.plu", 20), ("a-Artboard-1.plu", 30)] {
             s.execute("file.new", &json!({"width": width, "height": 20, "artboards": 1})).unwrap();
             s.execute("document.save", &json!({"path": src.join(name).to_string_lossy()})).unwrap();
         }
@@ -1318,8 +1318,8 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&src), ["a-2-Artboard-1.pluma", "a-2.pluma", "a-Artboard-1-Artboard-1.pluma", "a-Artboard-1.pluma", "a.pluma"], "{r}");
-        s.execute("document.open", &json!({"path": src.join("a-Artboard-1.pluma").to_string_lossy()})).unwrap();
+        assert_eq!(file_names(&src), ["a-2-Artboard-1.plu", "a-2.plu", "a-Artboard-1-Artboard-1.plu", "a-Artboard-1.plu", "a.plu"], "{r}");
+        s.execute("document.open", &json!({"path": src.join("a-Artboard-1.plu").to_string_lossy()})).unwrap();
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.width(), 30.0, "{r}");
     }
 
@@ -1475,7 +1475,7 @@ mod tests {
             std::fs::create_dir_all(f).unwrap();
         }
         let mut s = with_data_sets(&["Alpha", "Beta"]);
-        let own = outside.join("doc.pluma").to_string_lossy().into_owned();
+        let own = outside.join("doc.plu").to_string_lossy().into_owned();
         s.execute("document.save", &json!({"path": own})).unwrap();
         let roots = AutomationRoots::new(&[inside.as_path()], &[inside.as_path()]).unwrap();
         let root = crate::cmd::findfiles::plain(std::fs::canonicalize(&inside).unwrap()).display().to_string();
@@ -1486,7 +1486,7 @@ mod tests {
             assert_eq!((r["failed"].as_u64(), r["processed"].as_array().map(Vec::len)), (Some(rows), Some(rows as usize)), "{r}");
             for row in r["processed"].as_array().unwrap() {
                 let e = row["error"].as_str().unwrap_or_default();
-                let want = format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.pluma");
+                let want = format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.plu");
                 assert_eq!(e, want, "{r}");
             }
             assert!(!r.to_string().contains(&hidden), "{r}");
@@ -1529,17 +1529,17 @@ mod tests {
     #[test]
     fn batch_data_set_naming_choices_and_omitted_default() {
         for (i, (naming, want)) in [
-            (Some("fileNumber"), ["source001.pluma", "source002.pluma"]),
-            (Some("fileDataSetName"), ["source_Alpha.pluma", "source_Beta.pluma"]),
-            (Some("dataSetName"), ["Alpha.pluma", "Beta.pluma"]),
-            (None, ["source_Alpha.pluma", "source_Beta.pluma"]),
+            (Some("fileNumber"), ["source001.plu", "source002.plu"]),
+            (Some("fileDataSetName"), ["source_Alpha.plu", "source_Beta.plu"]),
+            (Some("dataSetName"), ["Alpha.plu", "Beta.plu"]),
+            (None, ["source_Alpha.plu", "source_Beta.plu"]),
         ]
         .into_iter()
         .enumerate()
         {
             let dest = tmp(&format!("choice-{i}"));
             let mut s = with_data_sets(&["Alpha", "Beta"]);
-            let saved = tmp(&format!("saved-{i}")).join("source.pluma");
+            let saved = tmp(&format!("saved-{i}")).join("source.plu");
             s.execute("document.save", &json!({"path": saved.to_string_lossy()})).unwrap();
             let r = named_batch(&mut s, &dest, naming);
             assert_eq!(r["failed"], 0, "{r}");
@@ -1571,10 +1571,10 @@ mod tests {
         let dest = tmp("unsaved-number");
         let mut s = with_data_sets(&["Alpha"]);
         assert_eq!(named_batch(&mut s, &dest, Some("fileNumber"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled001.pluma"]);
+        assert_eq!(file_names(&dest), ["Untitled001.plu"]);
         let dest = tmp("unsaved-name");
         assert_eq!(named_batch(&mut s, &dest, Some("fileDataSetName"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled_Alpha.pluma"]);
+        assert_eq!(file_names(&dest), ["Untitled_Alpha.plu"]);
         let run = Run {
             label: "Test",
             steps: &[],
@@ -1595,14 +1595,14 @@ mod tests {
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &clear, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&clear), ["a-b-2.pluma", "a-b.pluma"]);
+        assert_eq!(file_names(&clear), ["a-b-2.plu", "a-b.plu"]);
         let dest = tmp("choice-collision");
-        std::fs::write(dest.join("a-b.pluma"), b"keep").unwrap();
+        std::fs::write(dest.join("a-b.plu"), b"keep").unwrap();
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(std::fs::read(dest.join("a-b.pluma")).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["a-b-2.pluma", "a-b-3.pluma", "a-b.pluma"]);
+        assert_eq!(std::fs::read(dest.join("a-b.plu")).unwrap(), b"keep");
+        assert_eq!(file_names(&dest), ["a-b-2.plu", "a-b-3.plu", "a-b.plu"]);
     }
 
     #[test]
@@ -1611,7 +1611,7 @@ mod tests {
         let mut s = with_data_sets(&["CON"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["CON-.pluma"]);
+        assert_eq!(file_names(&dest), ["CON-.plu"]);
     }
 
     #[test]
@@ -1663,9 +1663,9 @@ mod tests {
         let dest = tmp("choice-remembered-separate-dest");
         let mut s = Session::new();
         s.execute("file.new", &json!({"width": 20, "height": 20, "artboards": 2})).unwrap();
-        s.execute("document.save", &json!({"path": source.join("source.pluma").to_string_lossy(), "separateArtboards": true})).unwrap();
-        assert!(source.join("source-Artboard-1.pluma").exists());
-        let existing = dest.join("Alpha-Artboard-1.pluma");
+        s.execute("document.save", &json!({"path": source.join("source.plu").to_string_lossy(), "separateArtboards": true})).unwrap();
+        assert!(source.join("source-Artboard-1.plu").exists());
+        let existing = dest.join("Alpha-Artboard-1.plu");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -1680,7 +1680,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.pluma", "Alpha-2-Artboard-2.pluma", "Alpha-2.pluma", "Alpha-Artboard-1.pluma",]);
+        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.plu", "Alpha-2-Artboard-2.plu", "Alpha-2.plu", "Alpha-Artboard-1.plu",]);
     }
 
     #[test]
@@ -1692,14 +1692,14 @@ mod tests {
         s.execute(
             "document.save",
             &json!({
-                "path": source.join("source.pluma").to_string_lossy(),
+                "path": source.join("source.plu").to_string_lossy(),
                 "separateArtboards": true
             }),
         )
         .unwrap();
-        assert!(source.join("source-Artboard-1.pluma").exists());
+        assert!(source.join("source-Artboard-1.plu").exists());
 
-        let existing = dest.join("Alpha-Artboard-1.pluma");
+        let existing = dest.join("Alpha-Artboard-1.plu");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -1714,7 +1714,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.pluma", "Alpha-2.pluma", "Alpha-Artboard-1.pluma"]);
+        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.plu", "Alpha-2.plu", "Alpha-Artboard-1.plu"]);
     }
 
     #[test]
@@ -1760,7 +1760,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(unrelated).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.pluma", "Alpha-Artboard-2.pluma", "Alpha-photo.png", "Alpha.pluma"]);
+        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.plu", "Alpha-Artboard-2.plu", "Alpha-photo.png", "Alpha.plu"]);
     }
 
     #[test]
@@ -1781,8 +1781,8 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert!(dest.join("Alpha-Artboard-1.pluma").exists());
-        assert!(dest.join("Alpha-Artboard-1-2.pluma").exists());
+        assert!(dest.join("Alpha-Artboard-1.plu").exists());
+        assert!(dest.join("Alpha-Artboard-1-2.plu").exists());
     }
 
     #[test]
@@ -1875,7 +1875,7 @@ mod tests {
         let mut s = with_data_sets(&[".", ".."]);
         let r = named_batch(&mut s, &output, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&output), ["Untitled001.pluma", "Untitled002.pluma"]);
+        assert_eq!(file_names(&output), ["Untitled001.plu", "Untitled002.plu"]);
     }
 
     #[test]
@@ -1932,7 +1932,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_..-y.pluma", "Untitled_a", "Untitled_a-..-..-x.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_..-y.plu", "Untitled_a", "Untitled_a-..-..-x.plu"], "{r}");
         assert_eq!(file_names(&root), ["out"], "nothing is written outside the destination folder");
     }
 
@@ -1954,7 +1954,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a-b.pluma", "Untitled_c-d.pluma", "Untitled_e-f.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a-b.plu", "Untitled_c-d.plu", "Untitled_e-f.plu"], "{r}");
         // Override Export points each data set's export at the destination folder under the same name.
         let r = s
             .execute(
@@ -1990,7 +1990,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a-b.pluma", "Untitled_c-d-e-.pluma", "Untitled_f-g-h.pluma", "Untitled_i-j.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a-b.plu", "Untitled_c-d-e-.plu", "Untitled_f-g-h.plu", "Untitled_i-j.plu"], "{r}");
     }
 
     #[test]
@@ -2009,7 +2009,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_A-B-3.pluma", "Untitled_a-b-2.pluma", "Untitled_a-b.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_A-B-3.plu", "Untitled_a-b-2.plu", "Untitled_a-b.plu"], "{r}");
     }
 
     /// A saved document with a text object bound to `Name` and two data sets, `A` and `B`.
@@ -2035,14 +2035,14 @@ mod tests {
 
     #[test]
     fn batch_save_and_close_over_data_sets_saves_each_over_the_template_and_warns() {
-        let path = tmp("save-close-sets").join("template.pluma");
+        let path = tmp("save-close-sets").join("template.plu");
         let mut s = saved_with_two_data_sets(&path);
         std::fs::write(&path, b"stale").unwrap();
         let r = save_and_close_over_data_sets(&mut s).unwrap();
         assert_eq!((r["count"].as_u64(), r["failed"].as_u64()), (Some(2), Some(0)), "{r}");
         assert_eq!(r["warning"], ONE_FILE_WARNING, "{r}");
         assert_ne!(std::fs::read(&path).unwrap(), b"stale", "the template's file is saved over");
-        assert_eq!(file_names(path.parent().unwrap()), ["template.pluma"], "{r}");
+        assert_eq!(file_names(path.parent().unwrap()), ["template.plu"], "{r}");
         let st = s.doc().unwrap();
         assert_eq!(st.doc.variables.active_dataset.as_deref(), Some("B"), "the last data set is applied");
         assert_eq!(st.path.as_deref(), Some(path.to_string_lossy().as_ref()), "the template stays open");
@@ -2051,7 +2051,7 @@ mod tests {
 
     #[test]
     fn batch_warns_when_a_recorded_save_writes_one_file_for_every_data_set() {
-        let path = tmp("recorded-save-sets").join("template.pluma");
+        let path = tmp("recorded-save-sets").join("template.plu");
         let mut s = saved_with_two_data_sets(&path);
         let save = json!([{"command": "document.save", "params": {}}]);
         let r = s.execute("action.batch", &json!({"source": "datasets", "commands": save})).unwrap();
@@ -2076,7 +2076,7 @@ mod tests {
                 "commands": [{"command": "document.save", "params": {}}]
             })
         };
-        let path = tmp("redirected-save-close").join("template.pluma");
+        let path = tmp("redirected-save-close").join("template.plu");
         let mut s = saved_with_two_data_sets(&path);
         let bytes = std::fs::read(&path).unwrap();
         let dest = tmp("redirected-save-close-dest");
@@ -2087,7 +2087,7 @@ mod tests {
         let r = s.execute("action.batch", &p).unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert!(r.get("warning").is_none(), "{r}");
-        assert_eq!(file_names(&dest), ["template_A.pluma", "template_B.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["template_A.plu", "template_B.plu"], "{r}");
         assert_eq!(std::fs::read(&path).unwrap(), bytes, "the template's file stays as it was");
         // A document never saved gets its files from the redirected save too.
         let mut unsaved = with_data_sets(&["a", "b"]);
@@ -2095,7 +2095,7 @@ mod tests {
         let r = unsaved.execute("action.batch", &save_close(&dest)).unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert!(r.get("warning").is_none(), "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a.pluma", "Untitled_b.pluma"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a.plu", "Untitled_b.plu"], "{r}");
         // A template save writes a copy: Save and Close still saves over the document's own file.
         let mut template = save_close(&dest);
         template["commands"] = json!([{"command": "document.save", "params": {"format": "template"}}]);
@@ -2105,7 +2105,7 @@ mod tests {
         assert!(msg.ends_with("the document has never been saved"), "{msg}");
         // A recorded Save As with its own path gives a never-saved document its file, the same one
         // for every data set.
-        let one = tmp("save-as-then-close").join("one.pluma");
+        let one = tmp("save-as-then-close").join("one.plu");
         let p = json!({
             "source": "datasets",
             "destination": "saveAndClose",
@@ -2119,7 +2119,7 @@ mod tests {
 
     #[test]
     fn one_file_rule_covers_save_and_close_and_steps_left_in_place() {
-        let saved = saved_with_two_data_sets(&tmp("one-file-rule").join("template.pluma"));
+        let saved = saved_with_two_data_sets(&tmp("one-file-rule").join("template.plu"));
         let unsaved = with_data_sets(&["a"]);
         let with = |extra: Value| {
             let mut p = json!({"source": "datasets", "commands": [{"command": "document.export", "params": {"path": "/x/a.png"}}]});
@@ -2139,7 +2139,7 @@ mod tests {
         assert!(!with(json!({"destination": "folder", "destinationFolder": "/out", "commands": saved_as["commands"]})));
         assert!(!with(json!({"commands": [{"command": "file.saveAs", "params": {}}]})), "no path: the data comes back");
         assert!(!with(json!({"commands": [{"command": "document.export", "params": {"format": "png"}}]})), "no path: the data comes back");
-        let copy = json!([{"command": "file.saveCopy", "params": {"path": "/x/a.pluma"}}]);
+        let copy = json!([{"command": "file.saveCopy", "params": {"path": "/x/a.plu"}}]);
         assert!(with(json!({"destination": "folder", "destinationFolder": "/out", "commands": copy})), "Override Save leaves copies alone");
         let save = |format: Option<&str>| {
             let params = format.map_or(json!({}), |f| json!({"format": f}));
@@ -2173,7 +2173,7 @@ mod tests {
     #[test]
     fn batch_refuses_save_and_close_over_data_sets_of_a_converted_or_recovered_document() {
         for converted in [true, false] {
-            let path = tmp(if converted { "converted-sets" } else { "recovered-sets" }).join("template.pluma");
+            let path = tmp(if converted { "converted-sets" } else { "recovered-sets" }).join("template.plu");
             let mut s = saved_with_two_data_sets(&path);
             let bytes = std::fs::read(&path).unwrap();
             let (active, revision) = {

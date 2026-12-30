@@ -440,7 +440,7 @@ fn opening_measures_inline_graphics_of_composite_type_in_its_own_definition() {
     let bytes = pluma_format::save_file(&s.doc().unwrap().doc);
     let mut s = session();
     s.execute("type.compositeFonts.set", &json!({"fonts": [font("CF Inline")]})).unwrap();
-    let file = crate::cmd::fileio::read_for_open("inline.pluma", &bytes, None, &json!({}), false, false).unwrap();
+    let file = crate::cmd::fileio::read_for_open("inline.plu", &bytes, None, &json!({}), false, false).unwrap();
     crate::cmd::fileio::open_read(&mut s, file).unwrap();
     assert!((text(&s, id).cached_bounds.unwrap().width() - width).abs() < 1e-6);
 }
@@ -454,7 +454,7 @@ fn opening_measures_type_read_in_a_composite_font_closed_since() {
     let bytes = pluma_format::save_file(&s.doc().unwrap().doc);
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
     s.execute("type.compositeFonts.set", &json!({"fonts": [font("CF Gone")]})).unwrap();
-    let file = crate::cmd::fileio::read_for_open("gone.pluma", &bytes, None, &json!({}), false, false).unwrap();
+    let file = crate::cmd::fileio::read_for_open("gone.plu", &bytes, None, &json!({}), false, false).unwrap();
     assert!(s.close_document(1));
     crate::cmd::fileio::open_read(&mut s, file).unwrap();
     let actual = text(&s, id);
@@ -470,7 +470,7 @@ fn an_opened_file_measures_its_type_in_its_own_composite_fonts() {
     let (bytes, id, width) = full_roman_file("CF Opened");
     let mut s = session();
     s.execute("type.compositeFonts.set", &json!({"fonts": [font("CF Opened")]})).unwrap();
-    let file = crate::cmd::fileio::read_for_open("opened.pluma", &bytes, None, &json!({}), false, false).unwrap();
+    let file = crate::cmd::fileio::read_for_open("opened.plu", &bytes, None, &json!({}), false, false).unwrap();
     crate::cmd::fileio::open_read(&mut s, file).unwrap();
     let actual = text(&s, id);
     assert!((actual.cached_bounds.unwrap().width() - width).abs() < 1e-6);
@@ -540,7 +540,7 @@ fn an_opened_file_draws_its_dimension_labels_in_its_own_composite_fonts() {
     let (bytes, id, center) = dimension_file("CF Dimension");
     let mut s = session();
     s.execute("type.compositeFonts.set", &json!({"fonts": [font("CF Dimension")]})).unwrap();
-    let file = crate::cmd::fileio::read_for_open("dimension.pluma", &bytes, None, &json!({}), false, false).unwrap();
+    let file = crate::cmd::fileio::read_for_open("dimension.plu", &bytes, None, &json!({}), false, false).unwrap();
     crate::cmd::fileio::open_read(&mut s, file).unwrap();
     let opened = label(&s.doc().unwrap().doc, id);
     assert!(label_in_cmyk(&opened));
@@ -568,7 +568,7 @@ fn an_opened_file_flows_its_threads_in_its_own_composite_fonts() {
     // A new front document without the font: the font database no longer holds it.
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
     assert!(pluma_text::FontDb::global().composite_font("CF Threaded").is_none());
-    let file = crate::cmd::fileio::read_for_open("threaded.pluma", &bytes, None, &json!({}), false, false).unwrap();
+    let file = crate::cmd::fileio::read_for_open("threaded.plu", &bytes, None, &json!({}), false, false).unwrap();
     crate::cmd::fileio::open_read(&mut s, file).unwrap();
     assert_eq!(text(&s, a).plain_text(), first);
 }

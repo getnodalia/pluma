@@ -27,7 +27,7 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/pluma/pluma-dark.jpg" width="100%" alt="Pluma in its dark theme with a still life open: a teal vase, a terracotta bowl, a white sphere and an ochre bottle on a table; the tools on the left, the Properties panel on the right, hints and the status bar at the bottom">
-  <br><sub><b>Still life</b> (<a href="examples/still-life.pluma">examples/still-life.pluma</a>): shapes shaded with gradients and soft shadows, drawn and saved in Pluma.</sub>
+  <br><sub><b>Still life</b> (<a href="examples/still-life.plu">examples/still-life.plu</a>): shapes shaded with gradients and soft shadows, drawn and saved in Pluma.</sub>
 </p>
 
 ---
@@ -74,7 +74,7 @@ rounded islands on the window colour, bold icons, and the suite's own window con
 - **Templates.** A gallery of twelve original templates (poster, flyer, letterhead, business card,
   brand board, app icon, pattern, social posts, web banner and more) from File › Template Gallery
   or Home, each opening with live text, named layers and artboards.
-- **Files.** Its own `.pluma` documents, SVG, PDF, EPS and Affinity import, and export to SVG, PDF,
+- **Files.** Its own `.plu` documents, SVG, PDF, EPS and Affinity import, and export to SVG, PDF,
   PNG and more.
 - **Updates from the app.** Pluma tells you when a new version is out and installs it for you.
 - **34 languages.** English and 33 translations, from Arabic and Hebrew (right to left) to Japanese and Traditional Chinese, switched live.
@@ -103,7 +103,7 @@ You need Rust 1.95 or later.
 ```bash
 git clone https://github.com/getnodalia/pluma.git
 cd pluma
-cargo run --release -p pluma -- examples/still-life.pluma
+cargo run --release -p pluma -- examples/still-life.plu
 ```
 
 ## Agents and the command line
@@ -112,7 +112,7 @@ Every menu item and tool is a command, so scripts and agents can do anything a p
 
 ```bash
 pluma-cli mcp                                      # MCP server on stdio
-pluma-cli convert poster.pluma poster.pdf          # convert or export
+pluma-cli convert poster.plu poster.pdf          # convert or export
 pluma-cli run --cmd shape.rectangle --params '{"x":10,"y":10,"width":100,"height":50}' --export out.png
 ```
 

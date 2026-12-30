@@ -1,5 +1,5 @@
 //! Save Brush Library: a name and where it goes: the user library folder (listed under Window →
-//! Brush Libraries → User Defined) or a `.pluma` file picked in a save dialog (a download on
+//! Brush Libraries → User Defined) or a `.plu` file picked in a save dialog (a download on
 //! the web). OK runs `brush.saveLibrary`.
 //!
 //! Fields: `name`, `user` (save to the user library folder), `selectedOnly` and `names` (the

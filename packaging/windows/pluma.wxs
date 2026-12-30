@@ -110,6 +110,7 @@
 
         <!-- "Open with": Windows reads only the value names under OpenWithProgids; the data is
              ignored (WiX rejects an empty Value, so it repeats the ProgId). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\.plu\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.pluma\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.vectorcraft\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.drawcraft\OpenWithProgids" Name="Pluma.Document" Value="Pluma.Document" Type="string" />
@@ -137,6 +138,7 @@
 
         <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities" Name="ApplicationName" Value="Pluma" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities" Name="ApplicationDescription" Value="Pluma vector illustration app" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".plu" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".pluma" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".vectorcraft" Value="Pluma.Document" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Pluma\Capabilities\FileAssociations" Name=".drawcraft" Value="Pluma.Document" Type="string" />

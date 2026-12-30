@@ -1,6 +1,6 @@
-//! The native `.pluma` format.
+//! The native `.plu` format.
 //!
-//! A `.pluma` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
+//! A `.plu` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
 //! by its magic bytes on open, whatever the version):
 //! ```json
 //! { "format": "vectorcraft", "version": 3, "generator": "Pluma 0.1.0",
@@ -83,13 +83,15 @@ pub const MAX_BLOBS: u64 = if cfg!(target_arch = "wasm32") { 1 << 30 } else { 4 
 const MAX_UNPACKED: u64 = 512 << 20;
 
 /// The file name extension Pluma saves documents, brush and symbol libraries with.
-pub const EXTENSION: &str = "pluma";
+pub const EXTENSION: &str = "plu";
 /// The `"format"` a document's header names. It is the file's signature, so it outlived the
 /// extension: every file written since version 3 carries it, and readers check it.
 pub const FORMAT_ID: &str = nodalia_pluma_format::EXTENSION;
-/// Extensions of documents saved before Pluma had its own (`.pluma`, `.drawcraft`). They
+/// Extensions documents were saved with before (`.pluma`, `.vectorcraft`, `.drawcraft`). They
 /// open like any other; Save As offers [`EXTENSION`].
-pub const OLDER_EXTENSIONS: [&str; 2] = [FORMAT_ID, LEGACY_EXTENSION];
+pub const OLDER_EXTENSIONS: [&str; 3] = [NAME_EXTENSION, FORMAT_ID, LEGACY_EXTENSION];
+/// The extension that spelled out the app's name, used before [`EXTENSION`].
+pub const NAME_EXTENSION: &str = "pluma";
 
 /// Is `ext` (without the dot, any case) a native document extension?
 pub fn is_native_ext(ext: &str) -> bool {
@@ -874,7 +876,7 @@ mod tests {
         assert!(legacy.contains("\"drawcraft\""));
         assert!(sniff(legacy.as_bytes()));
         assert_eq!(load(legacy.as_bytes()).unwrap().artboards[0].rect, d.artboards[0].rect);
-        assert!(is_native_name("old/Poster.DrawCraft") && is_native_name("new.pluma") && !is_native_name("x.svg"));
+        assert!(is_native_name("old/Poster.DrawCraft") && is_native_name("new.plu") && is_native_name("old/Poster.pluma") && !is_native_name("x.svg"));
         assert!(load(br#"{"format":"other","version":1,"document":{}}"#).is_err());
     }
 

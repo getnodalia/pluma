@@ -1307,7 +1307,7 @@ fn save_and_close_apply_a_merge_on_another_thread_first() {
         crate::canvas::dispatch(&mut app, &at(PointerKind::Down), view);
         crate::canvas::dispatch(&mut app, &at(PointerKind::Up), view);
         assert!(app.session.tool_editing() && !app.session.doc().unwrap().is_dirty(), "{then}");
-        let path = dir.join(if then == "file.exportAs" { "a.svg" } else { "a.pluma" });
+        let path = dir.join(if then == "file.exportAs" { "a.svg" } else { "a.plu" });
         let p = if then == "file.close" { json!({}) } else { json!({"path": path.to_string_lossy()}) };
         let r = app.run(then, p).unwrap();
         assert!(!app.session.tool_editing(), "{then}");

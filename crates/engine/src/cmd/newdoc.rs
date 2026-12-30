@@ -932,9 +932,14 @@ impl Session {
         self.new_doc_profile_dir.as_deref().filter(|_| !cfg!(target_arch = "wasm32"))
     }
 
-    /// The file of profile `name`, whether or not it exists.
+    /// The file of profile `name`, whether or not it exists. A profile saved under the older
+    /// extension stays where it is.
     fn profile_path(&self, name: &str) -> Option<std::path::PathBuf> {
-        Some(self.new_doc_profile_dir()?.join(format!("{name}.{}", pluma_format::EXTENSION)))
+        let dir = self.new_doc_profile_dir()?;
+        let file = |ext: &str| dir.join(format!("{name}.{ext}"));
+        let current = file(pluma_format::EXTENSION);
+        let older = file(pluma_format::NAME_EXTENSION);
+        Some(if !current.is_file() && older.is_file() { older } else { current })
     }
 
     /// Whether profile `name` has a file, which `file.newProfiles.reset` deletes.

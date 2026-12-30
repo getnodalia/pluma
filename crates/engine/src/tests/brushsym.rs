@@ -860,7 +860,7 @@ fn a_repeated_brush_name_is_numbered_when_the_document_opens() {
     s.execute("brush.apply", &json!({"name": "Nib", "ids": [a.0]})).unwrap();
     let saved = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "a.pluma", "dataBase64": saved})).unwrap();
+    o.execute("document.open", &json!({"name": "a.plu", "dataBase64": saved})).unwrap();
     let names = |o: &mut Session| -> Vec<String> {
         let list = o.execute("brush.list", &json!({})).unwrap();
         list["brushes"].as_array().unwrap().iter().map(|b| b["name"].as_str().unwrap().to_string()).collect()

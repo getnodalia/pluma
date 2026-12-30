@@ -868,7 +868,7 @@ fn structured_junk() {
         ("document.open", json!({"name": "x.svg", "dataBase64": "!!!"})),
         ("document.open", json!({"name": "x.svg", "dataBase64": "PHN2Zz4="})),
         ("document.open", json!({"name": "x.pdf", "dataBase64": "JVBERi0xLjQK"})),
-        ("document.open", json!({"name": "x.pluma", "dataBase64": "e30="})),
+        ("document.open", json!({"name": "x.plu", "dataBase64": "e30="})),
         ("document.activate", json!({"index": 99})),
         ("document.move", json!({"from": 99, "to": 0})),
         ("document.move", json!({"from": 0, "to": u64::MAX})),
@@ -1383,15 +1383,15 @@ fn recovery_commands_with_a_damaged_store_and_junk_params() {
     use std::sync::Arc;
     let store = Arc::new(MemoryStore::default());
     for (name, bytes) in [
-        ("1-1/bad-1.pluma", &b"{not json"[..]),
+        ("1-1/bad-1.plu", &b"{not json"[..]),
         ("1-1/bad-1.json", b"[1, 2"),
-        ("1-1/gz-1.pluma", &[0x1f, 0x8b, 0, 1, 2][..]),
+        ("1-1/gz-1.plu", &[0x1f, 0x8b, 0, 1, 2][..]),
         ("1-1/meta-only.json", br#"{"title": 5, "path": [], "saved": "x"}"#),
         ("2-1/heartbeat", b"not a number"),
-        ("2-1/x.pluma", b"{}"),
-        ("../escape.pluma", b"{}"),
-        ("no-area.pluma", b"{}"),
-        ("/.pluma", b"{}"),
+        ("2-1/x.plu", b"{}"),
+        ("../escape.plu", b"{}"),
+        ("no-area.plu", b"{}"),
+        ("/.plu", b"{}"),
     ] {
         store.write(name, bytes).unwrap();
     }

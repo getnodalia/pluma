@@ -134,7 +134,7 @@ fn javascript_file_replies_hide_paths_outside_read_roots() {
     for f in [outside.as_str(), inside.as_str(), url, "lib/rel.js"] {
         run(&mut s, "svgInteractivity.addFile", json!({ "file": f }));
     }
-    save(&mut s, &away.file("poster.pluma"));
+    save(&mut s, &away.file("poster.plu"));
     let stored = s.doc().unwrap().doc.svg_scripts.clone();
     let shown = json!(["menu.js", inside, url, "rel.js"]);
     let info = confined(&mut s, &[&home], &[], "svgInteractivity.info", json!({})).unwrap();
@@ -316,7 +316,7 @@ fn svg_output_keeps_linked_javascript_files_a_caller_may_read() {
     for file in [inside.as_str(), "lib/tools.js", url] {
         run(&mut s, "svgInteractivity.addFile", json!({"file": file}));
     }
-    run(&mut s, "file.saveAs", json!({"path": home.file("doc.pluma")}));
+    run(&mut s, "file.saveAs", json!({"path": home.file("doc.plu")}));
     let roots = crate::file_access::AutomationRoots::new(&[&home.0], &[&home.0]).unwrap().unwrap();
     let svg = |s: &mut Session, format: &str| {
         let r = crate::file_access::confine(Some(&roots), || s.execute("document.serialize", &json!({"format": format}))).unwrap();
@@ -362,7 +362,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     let a = rect(&mut s, 10.0);
     run(&mut s, "svgInteractivity.addFile", json!({"file": script}));
     run(&mut s, "assets.add", json!({"ids": [a.0]}));
-    let own = home.file("own.pluma");
+    let own = home.file("own.plu");
     run(&mut s, "file.saveAs", json!({"path": own}));
     let before = std::fs::read(&own).unwrap();
     rect(&mut s, 50.0);
@@ -392,7 +392,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     refused(&mut s, "document.export", json!({"format": "pdf", "path": file("export.pdf")}));
     refused(&mut s, "document.export", json!({"format": "ai", "path": file("export.ai")}));
     refused(&mut s, "document.export", json!({"format": "eps", "path": file("export.eps")}));
-    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.pluma")}));
+    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.plu")}));
     refused(&mut s, "document.exportPdf", json!({}));
     refused(&mut s, "document.exportPdf", json!({"path": file("direct.pdf")}));
     refused(&mut s, "document.exportEps", json!({"path": file("direct.eps")}));
@@ -402,7 +402,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     // A saved `.ai` file has the artboards as its pages, whatever `useArtboards` says.
     refused(&mut s, "file.saveAs", json!({"path": file("save-as-art.ai"), "useArtboards": false}));
     refused(&mut s, "file.saveAs", json!({"path": file("save-as.eps")}));
-    refused(&mut s, "file.saveCopy", json!({"path": file("copy.pluma")}));
+    refused(&mut s, "file.saveCopy", json!({"path": file("copy.plu")}));
     refused(&mut s, "file.saveAsTemplate", json!({}));
     refused(&mut s, "file.saveAsTemplate", json!({"format": "ait"}));
     refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "vectorcraft"}]}));
@@ -413,7 +413,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     refused(&mut s, "file.package", json!({}));
     assert_eq!(std::fs::read(&own).unwrap(), before, "the document's own file is left as it was");
     let written: Vec<_> = std::fs::read_dir(&home.0).unwrap().map(|e| e.unwrap().file_name()).collect();
-    assert_eq!(written, ["own.pluma"]);
+    assert_eq!(written, ["own.plu"]);
     assert_eq!(s.doc().unwrap().doc.svg_scripts, [script]);
 }
 
@@ -469,7 +469,7 @@ fn confined_output_without_the_document_or_with_scripts_the_caller_may_read_is_w
     for file in kept {
         run(&mut s, "svgInteractivity.addFile", json!({"file": file}));
     }
-    run(&mut s, "file.saveAs", json!({"path": home.file("doc.pluma")}));
+    run(&mut s, "file.saveAs", json!({"path": home.file("doc.plu")}));
     for format in ["vectorcraft", "pdf"] {
         let r = written(&mut s, "document.serialize", json!({"format": format}));
         assert_eq!(carried_scripts(&r), kept, "{format}");

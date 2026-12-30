@@ -10,7 +10,7 @@ use crate::{EngineError, READ_ONLY_LOCATION, Session};
 #[test]
 fn readonly_error_is_typed_and_other_writers_keep_their_error() {
     let dir = pluma_testkit::TempDir::new("save-refusal");
-    let path = dir.join("Poster.pluma").to_string_lossy().into_owned();
+    let path = dir.join("Poster.plu").to_string_lossy().into_owned();
     for kind in [ErrorKind::PermissionDenied, ErrorKind::ReadOnlyFilesystem, ErrorKind::StorageFull, ErrorKind::NotFound, ErrorKind::Other] {
         let typed = write_save_file_with(&path, &mut |_| Err(io::Error::new(kind, "injected"))).unwrap_err();
         let ordinary = write_file_with(&path, &mut |_| Err(io::Error::new(kind, "injected"))).unwrap_err();

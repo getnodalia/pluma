@@ -285,6 +285,13 @@ impl<L: LibraryFile> Libraries<L> {
                 .user_dir()
                 .ok_or_else(|| bad(cmd, "no user library folder here (save with a path, or without one to get the data)"))?
                 .to_string();
+            // A library saved under the older extension is replaced where it is, not listed twice.
+            let has = |e: &str| {
+                let file = library_file_name(name, e).to_lowercase();
+                library_files(&dir, L::EXTS).iter().any(|p| file_name(p).to_lowercase() == file)
+            };
+            let older = pluma_format::NAME_EXTENSION;
+            let ext = if ext == pluma_format::EXTENSION && !has(ext) && has(older) { older } else { ext };
             let mut file = library_file_name(name, ext);
             // `COM¹` is saved as `COM¹-`, which can be another library's own name, and a library put
             // under a numbered name holds a file another name can ask for: such a file is kept.

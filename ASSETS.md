@@ -85,8 +85,8 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/fonts/OFL-JetBrainsMono.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSans3.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSerif4.txt` | (licence text) | upstream project | — |  |
-| `docs/images/dusk-poster.png` | VectorCraft contributors | Rendered by Pluma from `examples/dusk-poster.pluma` | MIT OR Apache-2.0 |  |
-| `examples/dusk-poster.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `docs/images/dusk-poster.png` | VectorCraft contributors | Rendered by Pluma from `examples/dusk-poster.plu` | MIT OR Apache-2.0 |  |
+| `examples/dusk-poster.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
 | `examples/dusk-poster.svg` | VectorCraft contributors | SVG export of the above | MIT OR Apache-2.0 |  |
 | `crates/engine/src/cmd/gallery/poster.svg` | Pluma contributors (Nodalia) | Original artwork for the Template Gallery, drawn for this repository from plain shapes, gradients and Inter text; no third-party artwork | MIT OR Apache-2.0 | Built-in template `poster` (`file.newFromGallery`) |
 | `crates/engine/src/cmd/gallery/business-card.svg` | Pluma contributors (Nodalia) | Original artwork for the Template Gallery, drawn for this repository from plain shapes, gradients and Inter text; no third-party artwork | MIT OR Apache-2.0 | Built-in template `business-card` (`file.newFromGallery`) |
@@ -100,30 +100,30 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `crates/engine/src/cmd/gallery/pattern.svg` | Pluma contributors (Nodalia) | Original artwork for the Template Gallery, drawn for this repository from plain shapes, gradients and Inter text; no third-party artwork | MIT OR Apache-2.0 | Built-in template `pattern` (`file.newFromGallery`) |
 | `crates/engine/src/cmd/gallery/brand-board.svg` | Pluma contributors (Nodalia) | Original artwork for the Template Gallery, drawn for this repository from plain shapes, gradients and Inter text; no third-party artwork | MIT OR Apache-2.0 | Built-in template `brand-board` (`file.newFromGallery`) |
 | `crates/engine/src/cmd/gallery/infographic.svg` | Pluma contributors (Nodalia) | Original artwork for the Template Gallery, drawn for this repository from plain shapes, gradients and Inter text; no third-party artwork | MIT OR Apache-2.0 | Built-in template `infographic` (`file.newFromGallery`) |
-| `docs/images/shot-1-neon.png` | VectorCraft contributors | Screenshot of Pluma itself (Pluma/Lucide UI icons only), editing `examples/neon-drive.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-2-ribbons.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/ribbons.pluma` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-1-neon.png` | VectorCraft contributors | Screenshot of Pluma itself (Pluma/Lucide UI icons only), editing `examples/neon-drive.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-2-ribbons.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/ribbons.plu` | MIT OR Apache-2.0 |  |
 | `docs/images/template-gallery.png` | Pluma contributors (Nodalia) | Screenshot of Pluma itself showing the built-in templates (our own art, Pluma/NDL icons and Inter text only) | MIT OR Apache-2.0 | Template Gallery dialog |
 | `docs/images/template-home.png` | Pluma contributors (Nodalia) | Screenshot of Pluma itself showing the built-in templates (our own art, Pluma/NDL icons and Inter text only) | MIT OR Apache-2.0 | Home screen's template row |
-| `docs/images/shot-3-sheet.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/feature-sheet.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-4-bezier.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/feature-sheet.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/ui-dark.png` | Pluma contributors | Screenshot of Pluma itself in the Nodalia dark theme, editing `examples/neon-drive.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/ui-light.png` | Pluma contributors | Screenshot of Pluma itself in the Nodalia light theme, editing `examples/neon-drive.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-5-perspective.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/perspective-city.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-6-revolve.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/still-life.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-7-dimensions.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/bracket-drawing.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/art-still-life.png` | VectorCraft contributors | Rendered by Pluma from `examples/still-life.pluma` | MIT OR Apache-2.0 |  |
-| `examples/still-life.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
-| `examples/bracket-drawing.pluma` | VectorCraft contributors | Original drawing built through the Pluma command API | MIT OR Apache-2.0 |  |
-| `docs/images/art-neon-drive.png` | VectorCraft contributors | Rendered by Pluma from `examples/neon-drive.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/art-ribbons.png` | VectorCraft contributors | Rendered by Pluma from `examples/ribbons.pluma` | MIT OR Apache-2.0 |  |
-| `docs/images/art-pathfinder.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.pluma` (artboard 1) | MIT OR Apache-2.0 |  |
-| `docs/images/art-mesh.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.pluma` (artboard 2) | MIT OR Apache-2.0 |  |
-| `docs/images/art-repeat.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.pluma` (artboard 3) | MIT OR Apache-2.0 |  |
-| `docs/images/art-envelope.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.pluma` (artboard 4) | MIT OR Apache-2.0 |  |
-| `examples/neon-drive.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
-| `examples/ribbons.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
-| `examples/feature-sheet.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
-| `examples/perspective-city.pluma` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `docs/images/shot-3-sheet.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/feature-sheet.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-4-bezier.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/feature-sheet.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/ui-dark.png` | Pluma contributors | Screenshot of Pluma itself in the Nodalia dark theme, editing `examples/neon-drive.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/ui-light.png` | Pluma contributors | Screenshot of Pluma itself in the Nodalia light theme, editing `examples/neon-drive.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-5-perspective.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/perspective-city.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-6-revolve.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/still-life.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-7-dimensions.png` | VectorCraft contributors | Screenshot of Pluma itself, editing `examples/bracket-drawing.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/art-still-life.png` | VectorCraft contributors | Rendered by Pluma from `examples/still-life.plu` | MIT OR Apache-2.0 |  |
+| `examples/still-life.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `examples/bracket-drawing.plu` | VectorCraft contributors | Original drawing built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `docs/images/art-neon-drive.png` | VectorCraft contributors | Rendered by Pluma from `examples/neon-drive.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/art-ribbons.png` | VectorCraft contributors | Rendered by Pluma from `examples/ribbons.plu` | MIT OR Apache-2.0 |  |
+| `docs/images/art-pathfinder.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.plu` (artboard 1) | MIT OR Apache-2.0 |  |
+| `docs/images/art-mesh.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.plu` (artboard 2) | MIT OR Apache-2.0 |  |
+| `docs/images/art-repeat.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.plu` (artboard 3) | MIT OR Apache-2.0 |  |
+| `docs/images/art-envelope.png` | VectorCraft contributors | Rendered by Pluma from `examples/feature-sheet.plu` (artboard 4) | MIT OR Apache-2.0 |  |
+| `examples/neon-drive.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `examples/ribbons.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `examples/feature-sheet.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
+| `examples/perspective-city.plu` | VectorCraft contributors | Original artwork built through the Pluma command API | MIT OR Apache-2.0 |  |
 | `crates/engine/tests/fixtures/jpeg2000/checker.jp2` | VectorCraft contributors | Original test image authored for Pluma's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `3de9c2bb5b8aaec241d939b795002a68eb3d50e41d51c43368000804ad3de057` |
 | `crates/engine/tests/fixtures/jpeg2000/checker-raw.j2k` | VectorCraft contributors | Original test image authored for Pluma's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `76fa51ab8ccbc2534098b26b8e7fe16dd886e2b6298ba52d06a6b1bde9b61d9e` |
 | `crates/engine/tests/fixtures/jpeg2000/checker-300ppi.jp2` | VectorCraft contributors | Original test image authored for Pluma's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `1b1aeed8975d3cdc832da6ecf5855852d07d0c490105121e61a8aefb31af009b` |

@@ -932,7 +932,7 @@ fn a_paragraph_continued_into_the_next_frame_starts_it_without_its_first_line_in
     s.execute("text.editRange", &json!({"id": a, "start": 0, "end": 0, "insert": "NEW "})).unwrap();
     assert_eq!(first_line(&s, b), (true, 0.0, 0));
     // Saved and opened: a native file re-flows its threads, a restored document keeps its text.
-    for name in ["thread.pluma", "thread.eps"] {
+    for name in ["thread.plu", "thread.eps"] {
         let bytes = if name.ends_with(".eps") {
             let r = s.execute("document.exportEps", &json!({})).unwrap();
             pluma_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap()
@@ -1560,7 +1560,7 @@ fn the_anti_aliasing_method_is_set_for_each_frame_of_a_thread() {
     joined.execute("text.thread.remove", &json!({})).unwrap();
     assert_eq!((method(&joined, first_id), method(&joined, second_id)), (Some(Crisp), Some(Strong)), "unthreading keeps both methods");
     let first: [TypeAntiAlias; 2] = [Crisp, Hard];
-    for (one, name) in [(first, "old.pluma"), ([Hard, Crisp], "old.pluma"), (first, "old.eps"), ([Hard, Crisp], "old.eps")] {
+    for (one, name) in [(first, "old.plu"), ([Hard, Crisp], "old.plu"), (first, "old.eps"), ([Hard, Crisp], "old.eps")] {
         for (id, m) in [(a, one[0]), (b, one[1])] {
             let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
             let Some(NodeKind::Text(t)) = doc.node_mut(NodeId(id)).map(|n| &mut n.kind) else { panic!("not text") };
@@ -1584,7 +1584,7 @@ fn the_anti_aliasing_method_is_set_for_each_frame_of_a_thread() {
 #[test]
 fn a_thread_saved_with_differing_frames_opens_with_the_first_frames_setting() {
     let (mut s, a, b) = quoted_thread();
-    for (first, name) in [(true, "old.pluma"), (false, "old.pluma"), (true, "old.eps"), (false, "old.eps")] {
+    for (first, name) in [(true, "old.plu"), (false, "old.plu"), (true, "old.eps"), (false, "old.eps")] {
         for (id, on) in [(a, first), (b, !first)] {
             let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
             let Some(NodeKind::Text(t)) = doc.node_mut(NodeId(id)).map(|n| &mut n.kind) else { panic!("not text") };
@@ -1700,7 +1700,7 @@ fn a_thread_takes_its_first_frames_type_orientation() {
 fn a_thread_saved_with_differing_orientations_opens_with_the_first_frames() {
     let (mut s, a, b) = setup();
     s.execute("text.thread.create", &json!({})).unwrap();
-    for (first, name) in [(true, "old.pluma"), (false, "old.pluma"), (true, "old.eps"), (false, "old.eps")] {
+    for (first, name) in [(true, "old.plu"), (false, "old.plu"), (true, "old.eps"), (false, "old.eps")] {
         for (id, on) in [(a, first), (b, !first)] {
             let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
             let Some(NodeKind::Text(t)) = doc.node_mut(NodeId(id)).map(|n| &mut n.kind) else { panic!("not text") };

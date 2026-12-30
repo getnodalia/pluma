@@ -541,7 +541,7 @@ fn the_dry_media_library_holds_grainy_art_brushes_with_bounded_art() {
     // Saved as a library and loaded back: the same brushes, in the document's order.
     let saved = run(&mut s, "brush.saveLibrary", json!({ "names": names, "name": "Dry" }));
     let b64 = saved["dataBase64"].as_str().unwrap().to_string();
-    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Dry.pluma"}));
+    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Dry.plu"}));
     let (_, reopened) = cmd::brushlib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert_eq!(reopened.len(), lib.len());
     for b in &lib.brushes {
@@ -615,7 +615,7 @@ fn the_bristle_brushes_library_covers_every_tip_shape_within_the_bristle_ranges(
     // Saved as a library and loaded back: the same brushes, in the same order.
     let saved = run(&mut s, "brush.saveLibrary", json!({ "names": names, "name": "Bristles" }));
     let b64 = saved["dataBase64"].as_str().unwrap().to_string();
-    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Bristles.pluma"}));
+    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Bristles.plu"}));
     let (_, reopened) = cmd::brushlib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert_eq!(reopened.brushes, lib.brushes);
 }
@@ -626,7 +626,7 @@ fn a_saved_library_reopens_and_its_brushes_join_another_document_in_one_step() {
     let mut s = kit();
     s.brush_libraries.set_user_dir(Some(dir.to_string_lossy().to_string()));
     let r = run(&mut s, "brush.saveLibrary", json!({"user": true, "name": "Inks", "names": ["My Nib", "Dotted Band"]}));
-    assert_eq!((r["library"].as_str(), r["count"].as_u64()), (Some("user/Inks.pluma"), Some(2)));
+    assert_eq!((r["library"].as_str(), r["count"].as_u64()), (Some("user/Inks.plu"), Some(2)));
     let path = r["path"].as_str().unwrap().to_string();
     let list = run(&mut s, "brush.libraries", json!({}));
     let user: Vec<&Value> = list["libraries"].as_array().unwrap().iter().filter(|l| l["category"] == "user").collect();
@@ -640,7 +640,7 @@ fn a_saved_library_reopens_and_its_brushes_join_another_document_in_one_step() {
     assert!(saved.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())));
     // Loading the file gives that User Defined library.
     let r = run(&mut s, "brush.loadLibrary", json!({ "path": path }));
-    assert_eq!((r["library"].as_str(), r["name"].as_str()), (Some("user/Inks.pluma"), Some("Inks")));
+    assert_eq!((r["library"].as_str(), r["name"].as_str()), (Some("user/Inks.plu"), Some("Inks")));
 
     // Into a new document: Dotted Band and its pattern, as one step.
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
@@ -662,7 +662,7 @@ fn a_saved_library_reopens_and_its_brushes_join_another_document_in_one_step() {
     run(&mut s, "edit.redo", json!({}));
     // Again: already there, so no step and no copy.
     let before = undo_len(&s);
-    let r = run(&mut s, "brush.addFromLibrary", json!({"library": "user/Inks.pluma", "names": ["Dotted Band", "My Nib", "Dotted Band"]}));
+    let r = run(&mut s, "brush.addFromLibrary", json!({"library": "user/Inks.plu", "names": ["Dotted Band", "My Nib", "Dotted Band"]}));
     assert_eq!((strs(&r["names"]), strs(&r["existing"]), strs(&r["added"])), (vec!["Dotted Band", "My Nib"], vec!["Dotted Band"], vec!["My Nib"]));
     assert_eq!(undo_len(&s), before + 1, "My Nib was new");
     let before = undo_len(&s);
@@ -767,7 +767,7 @@ fn other_documents_brushes_load_and_unreadable_files_are_errors() {
     // Another document's brushes load as a library, without its art.
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
     let count = brushes(&s).len();
-    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Poster.pluma"}));
+    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Poster.plu"}));
     assert_eq!((r["name"].as_str(), r["count"].as_u64()), (Some("Poster"), Some(count as u64)));
     let (_, lib) = cmd::brushlib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert!(lib.doc.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())));
@@ -778,10 +778,10 @@ fn other_documents_brushes_load_and_unreadable_files_are_errors() {
     assert_eq!(r["count"].as_u64(), Some(pluma_brush::defaults().len() as u64), "{r}");
     // Files that aren't documents, missing files and damaged native files are errors.
     assert!(s.execute("brush.loadLibrary", &json!({"data": "hello", "name": "x.txt"})).is_err());
-    assert!(s.execute("brush.loadLibrary", &json!({"path": "/no/such/Library.pluma"})).is_err());
+    assert!(s.execute("brush.loadLibrary", &json!({"path": "/no/such/Library.plu"})).is_err());
     let dir = folder("bad");
     std::fs::create_dir_all(&dir).unwrap();
-    let bad = dir.join("Broken.pluma");
+    let bad = dir.join("Broken.plu");
     std::fs::write(&bad, b"{\"format\": \"vectorcraft\", \"doc\": 7").unwrap();
     assert!(s.execute("brush.loadLibrary", &json!({"path": bad.to_string_lossy()})).is_err());
     // A damaged file in the user folder isn't listed.
@@ -814,7 +814,7 @@ fn a_library_file_that_repeats_a_brush_name_loads_with_the_later_one_numbered() 
     pluma_brush::store(&mut file, &[nib(1.0), nib(2.0)]);
     let b64 = pluma_format::base64_encode(&pluma_format::save_file(&file));
     let mut s = session();
-    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Nibs.pluma"}));
+    let r = run(&mut s, "brush.loadLibrary", json!({"dataBase64": b64, "name": "Nibs.plu"}));
     let library = r["library"].as_str().unwrap().to_string();
     let listed = run(&mut s, "brush.library", json!({ "library": library }));
     let names: Vec<&str> = listed["brushes"].as_array().unwrap().iter().map(|b| b["name"].as_str().unwrap()).collect();
@@ -823,4 +823,23 @@ fn a_library_file_that_repeats_a_brush_name_loads_with_the_later_one_numbered() 
     assert_eq!(strs(&r["added"]), ["Nib 2"]);
     let size = |b: Brush| if let BrushKind::Calligraphic(c) = b.kind { c.size } else { 0.0 };
     assert_eq!(size(brush(&s, "Nib 2")), 2.0);
+}
+
+/// A user library saved under the extension that spelled out the app's name is still listed, and
+/// saving it again replaces that file instead of adding a second library of the same name.
+#[test]
+fn a_user_library_saved_under_the_older_extension_is_replaced_not_duplicated() {
+    let dir = folder("older-extension");
+    let mut s = kit();
+    s.brush_libraries.set_user_dir(Some(dir.to_string_lossy().to_string()));
+    let save = json!({"user": true, "name": "Inks", "names": ["My Nib", "Dotted Band"]});
+    run(&mut s, "brush.saveLibrary", save.clone());
+    std::fs::rename(dir.join("Inks.plu"), dir.join("Inks.pluma")).unwrap();
+    let r = run(&mut s, "brush.saveLibrary", save);
+    assert_eq!(r["library"], "user/Inks.pluma");
+    let list = run(&mut s, "brush.libraries", json!({}));
+    let user = list["libraries"].as_array().unwrap().iter().filter(|l| l["category"] == "user").count();
+    assert_eq!(user, 1, "{list}");
+    assert!(!dir.join("Inks.plu").exists());
+    let _ = std::fs::remove_dir_all(&dir);
 }

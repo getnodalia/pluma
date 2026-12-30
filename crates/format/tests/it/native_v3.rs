@@ -1,4 +1,4 @@
-//! `.pluma` v3: compression, pruning unused images, keys from newer versions, colour
+//! `.plu` v3: compression, pruning unused images, keys from newer versions, colour
 //! profiles as a document field, saving for older versions and the embedded preview.
 
 use std::io::Write as _;

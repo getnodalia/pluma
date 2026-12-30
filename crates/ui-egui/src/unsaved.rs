@@ -146,12 +146,12 @@ mod tests {
     use pluma_engine::Session;
     use std::sync::{Arc, Mutex};
 
-    /// An app whose Save As picks `out.pluma` and records written paths.
+    /// An app whose Save As picks `out.plu` and records written paths.
     fn app() -> (PlumaApp, Arc<Mutex<Vec<String>>>) {
         let written = Arc::new(Mutex::new(vec![]));
         let w = written.clone();
         let services = crate::Services {
-            pick_save: Some(Box::new(|_: &crate::FilePick| Some("out.pluma".to_string()))),
+            pick_save: Some(Box::new(|_: &crate::FilePick| Some("out.plu".to_string()))),
             write: Some(Box::new(move |p: &str, _: &[u8]| {
                 w.lock().unwrap().push(p.to_string());
                 Ok(())
@@ -207,7 +207,7 @@ mod tests {
         // Save writes the file (Save As for an untitled document), then closes it.
         app.run("file.close", json!({ "index": 0 })).unwrap();
         confirm(&mut app).unwrap();
-        assert_eq!(*written.lock().unwrap(), vec!["out.pluma".to_string()]);
+        assert_eq!(*written.lock().unwrap(), vec!["out.plu".to_string()]);
         assert_eq!((docs(&app), app.views.len()), (1, 1));
     }
 
@@ -245,7 +245,7 @@ mod tests {
         let [a, _, c] = front_and_modified_background_tab(&mut app);
         close(&mut app, 1).unwrap();
         confirm(&mut app).unwrap();
-        assert_eq!(*written.lock().unwrap(), vec!["out.pluma".to_string()]);
+        assert_eq!(*written.lock().unwrap(), vec!["out.plu".to_string()]);
         let uids: Vec<u64> = app.session.documents().iter().map(|d| d.uid).collect();
         assert_eq!((uids, front_uid(&app)), (vec![a, c], Some(a)));
     }
@@ -356,7 +356,7 @@ mod tests {
         assert_eq!(quit(&mut app), json!({"ok": true, "result": {"pending": KIND}}));
         assert_eq!((pending(&app), app.ui.status.as_str()), (Some(0), ""));
         app.ui.dialog = None;
-        app.run("file.save", json!({"path": "/docs/saved.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.plu"})).unwrap();
         assert_eq!(quit(&mut app), json!({"ok": true, "result": null}));
         assert_eq!(app.ui.status, "quit");
     }

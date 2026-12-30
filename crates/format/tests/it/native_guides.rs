@@ -1,4 +1,4 @@
-//! Ruler guides in `.pluma` files of every version: the saved `guides` list becomes ruler
+//! Ruler guides in `.plu` files of every version: the saved `guides` list becomes ruler
 //! guide nodes on their layers when a file opens, and is written back as the same list.
 
 use pluma_doc::{Document, LayerColor, Node, NodeId};

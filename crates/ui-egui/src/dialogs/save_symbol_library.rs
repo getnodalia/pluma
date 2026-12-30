@@ -1,5 +1,5 @@
 //! Save Symbol Library: a name and where it goes: the user library folder (listed under Window →
-//! Symbol Libraries → User Defined) or a `.pluma` file picked in a save dialog (a download
+//! Symbol Libraries → User Defined) or a `.plu` file picked in a save dialog (a download
 //! on the web). OK runs `symbol.saveLibrary`.
 //!
 //! Fields: `name`, `user` (save to the user library folder), `selectedOnly` and `names` (the

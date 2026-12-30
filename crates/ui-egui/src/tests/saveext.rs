@@ -120,8 +120,8 @@ fn save_panels_show_the_file_type_they_write() {
 fn saves_add_the_format_extension_to_a_bare_name() {
     let (mut app, w) = saving_app("/tmp/Untitled-1");
     app.run("file.save", json!({})).unwrap();
-    assert_eq!(last(&w), "/tmp/Untitled-1.pluma");
-    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/Untitled-1.pluma"));
+    assert_eq!(last(&w), "/tmp/Untitled-1.plu");
+    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/Untitled-1.plu"));
     let (mut app, w) = saving_app("/tmp/copy");
     app.run("file.saveCopy", json!({"format": "svg", "svg": {}})).unwrap();
     assert_eq!(last(&w), "/tmp/copy.svg");
@@ -163,13 +163,13 @@ fn saved_from(app: &mut PlumaApp, shown: &crate::tests_picks::Shown, written: &W
 fn the_file_type_picked_in_the_save_dialog_decides_the_format() {
     for (answer, expected) in [
         (&["/art/poster", "ai"][..], "/art/poster.ai"),
-        (&["/art/Untitled-1.pluma", "ai"], "/art/Untitled-1.ai"),
+        (&["/art/Untitled-1.plu", "ai"], "/art/Untitled-1.ai"),
         (&["/art/poster.SVG", "ai"], "/art/poster.SVG"),
         (&["/art/poster.foo", "ai"], "/art/poster.foo.ai"),
         (&["/art/poster.ai", "vectorcraft"], "/art/poster.ai"),
         (&["/art/poster", "svg"], "/art/poster.svg"),
         // A dialog that doesn't say, as on Windows and macOS: the default format's extension.
-        (&["/art/poster"], "/art/poster.pluma"),
+        (&["/art/poster"], "/art/poster.plu"),
     ] {
         let (mut app, shown, written) = portal_app();
         assert_eq!(saved_from(&mut app, &shown, &written, "file.save", answer), expected, "{answer:?}");
@@ -177,13 +177,13 @@ fn the_file_type_picked_in_the_save_dialog_decides_the_format() {
 }
 
 /// The suggested name's extension typed in another case still gets the picked type's
-/// (`Untitled-1.PLUMA` with .ai picked is saved as `Untitled-1.ai`), and the picked type's
+/// (`Untitled-1.PLU` with .ai picked is saved as `Untitled-1.ai`), and the picked type's
 /// own extension typed in another case stays as typed (`a.AI` with .ai picked).
 #[test]
 fn the_suggested_names_extension_in_another_case_gets_the_picked_types() {
     for (cmd, answer, expected) in [
-        ("file.save", &["/art/Untitled-1.PLUMA", "ai"][..], "/art/Untitled-1.ai"),
-        ("file.save", &["/art/Untitled-1.Pluma", "svg"], "/art/Untitled-1.svg"),
+        ("file.save", &["/art/Untitled-1.PLU", "ai"][..], "/art/Untitled-1.ai"),
+        ("file.save", &["/art/Untitled-1.Plu", "svg"], "/art/Untitled-1.svg"),
         ("file.saveAsTemplate", &["/art/Untitled-1.VCTemplate", "ait"], "/art/Untitled-1.ait"),
     ] {
         let (mut app, shown, written) = portal_app();
@@ -196,15 +196,15 @@ fn the_suggested_names_extension_in_another_case_gets_the_picked_types() {
 }
 
 /// A name typed with the extension of a format the save does not write has it replaced, with or
-/// without a picked type: `card.ait` and `card.png` are saved as `card.pluma`, not
-/// `card.ait.pluma`. An extension that names no format stays part of the name.
+/// without a picked type: `card.ait` and `card.png` are saved as `card.plu`, not
+/// `card.ait.plu`. An extension that names no format stays part of the name.
 #[test]
 fn a_typed_extension_of_a_format_the_save_does_not_write_is_replaced() {
     for (cmd, answer, expected) in [
-        ("file.save", &["/art/card.ait"][..], "/art/card.pluma"),
-        ("file.save", &["/art/card.png"], "/art/card.pluma"),
-        ("file.save", &["/art/My.Card.PNG"], "/art/My.Card.pluma"),
-        ("file.save", &["/art/notes.v2"], "/art/notes.v2.pluma"),
+        ("file.save", &["/art/card.ait"][..], "/art/card.plu"),
+        ("file.save", &["/art/card.png"], "/art/card.plu"),
+        ("file.save", &["/art/My.Card.PNG"], "/art/My.Card.plu"),
+        ("file.save", &["/art/notes.v2"], "/art/notes.v2.plu"),
         ("file.save", &["/art/card.png", "ai"], "/art/card.ai"),
         ("file.saveCopy", &["/art/card.tif", "svg"], "/art/card.svg"),
         ("file.saveAsTemplate", &["/art/card.ai"], "/art/card.vctemplate"),
@@ -221,12 +221,12 @@ fn a_typed_extension_of_a_format_the_save_does_not_write_is_replaced() {
 #[test]
 fn a_replaced_extension_asks_before_replacing_a_file_there() {
     let (mut app, shown, written) = portal_app();
-    app.services.exists = Some(std::sync::Arc::new(|p: &str| p == "/art/card.pluma"));
-    assert_eq!(saved_from(&mut app, &shown, &written, "file.save", &["/art/card.png"]), "/art/card.pluma");
+    app.services.exists = Some(std::sync::Arc::new(|p: &str| p == "/art/card.plu"));
+    assert_eq!(saved_from(&mut app, &shown, &written, "file.save", &["/art/card.png"]), "/art/card.plu");
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.kind.as_str()), Some(dialogs::confirm::REPLACE));
     assert!(written.borrow().is_empty());
     dialogs::confirm(&mut app).unwrap();
-    assert_eq!(*written.borrow(), ["/art/card.pluma"]);
+    assert_eq!(*written.borrow(), ["/art/card.plu"]);
 }
 
 /// Save As to the type picked asks for that format's options: the .ai options (Version first),
@@ -246,9 +246,9 @@ fn a_document_in_another_format_saves_as_the_type_picked() {
     let (mut app, shown, written) = portal_app();
     app.run("file.saveAs", json!({"path": "/art/a.ai", "options": {}})).unwrap();
     assert_eq!(*written.borrow(), ["/art/a.ai"]);
-    assert_eq!(saved_from(&mut app, &shown, &written, "file.saveAs", &["/art/poster", "vectorcraft"]), "/art/poster.pluma");
+    assert_eq!(saved_from(&mut app, &shown, &written, "file.saveAs", &["/art/poster", "vectorcraft"]), "/art/poster.plu");
     dialogs::cancel(&mut app);
-    assert_eq!(saved_from(&mut app, &shown, &written, "file.saveAs", &["/art/a.ai", "vectorcraft"]), "/art/a.pluma");
+    assert_eq!(saved_from(&mut app, &shown, &written, "file.saveAs", &["/art/a.ai", "vectorcraft"]), "/art/a.plu");
     dialogs::cancel(&mut app);
     assert_eq!(saved_from(&mut app, &shown, &written, "file.saveCopy", &["/art/copy", "svg"]), "/art/copy.svg");
     dialogs::cancel(&mut app);
@@ -300,18 +300,18 @@ fn on_disk(tag: &str, typed: &str) -> (PlumaApp, std::path::PathBuf) {
     (app, dir)
 }
 
-/// `card` typed in the save panel becomes `card.pluma`, a file the panel did not ask about:
+/// `card` typed in the save panel becomes `card.plu`, a file the panel did not ask about:
 /// Save asks before replacing it, Cancel leaves it as it was, and OK replaces it.
 #[test]
 fn a_name_given_its_extension_asks_before_replacing_a_file_there() {
     let (mut app, dir) = on_disk("ask", "card");
-    let card = dir.join("card.pluma");
+    let card = dir.join("card.plu");
     let path = card.to_string_lossy().into_owned();
     std::fs::write(&card, b"the old card").unwrap();
     assert!(app.run("file.save", json!({})).is_err(), "nothing is saved while it asks");
-    let d = app.ui.dialog.clone().expect("Save asks before replacing card.pluma");
+    let d = app.ui.dialog.clone().expect("Save asks before replacing card.plu");
     assert_eq!((d.kind.as_str(), d.str("path")), (dialogs::confirm::REPLACE, path.clone()));
-    assert!(d.str("message").contains("card.pluma") && d.str("detail").contains("card"), "{d:?}");
+    assert!(d.str("message").contains("card.plu") && d.str("detail").contains("card"), "{d:?}");
     dialogs::cancel(&mut app);
     assert!(app.ui.dialog.is_none());
     assert_eq!(std::fs::read(&card).unwrap(), b"the old card", "Cancel leaves the file as it was");
@@ -329,7 +329,7 @@ fn a_name_given_its_extension_asks_before_replacing_a_file_there() {
 #[test]
 fn the_enter_that_closed_the_save_panel_does_not_replace_the_file() {
     let (mut app, dir) = on_disk("enter", "card");
-    let card = dir.join("card.pluma");
+    let card = dir.join("card.plu");
     std::fs::write(&card, b"the old card").unwrap();
     assert!(app.run("file.save", json!({})).is_err());
     let ctx = egui::Context::default();
@@ -356,13 +356,13 @@ fn a_name_given_its_extension_writes_at_once_when_no_file_is_there() {
     let (mut app, dir) = on_disk("fresh", "fresh");
     app.run("file.save", json!({})).unwrap();
     assert!(app.ui.dialog.is_none());
-    assert!(dir.join("fresh.pluma").exists());
+    assert!(dir.join("fresh.plu").exists());
     let _ = std::fs::remove_dir_all(&dir);
-    let (mut app, dir) = on_disk("typed", "card.pluma");
-    std::fs::write(dir.join("card.pluma"), b"the old card").unwrap();
+    let (mut app, dir) = on_disk("typed", "card.plu");
+    std::fs::write(dir.join("card.plu"), b"the old card").unwrap();
     app.run("file.save", json!({})).unwrap();
     assert!(app.ui.dialog.is_none());
-    assert_ne!(std::fs::read(dir.join("card.pluma")).unwrap(), b"the old card");
+    assert_ne!(std::fs::read(dir.join("card.plu")).unwrap(), b"the old card");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

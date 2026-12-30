@@ -25,7 +25,7 @@ pub struct Pending {
     id: u64,
     /// Where it is.
     pub path: String,
-    /// What the status bar shows ("Opening Poster.pluma").
+    /// What the status bar shows ("Opening Poster.plu").
     pub label: String,
     done: Receiver<Result<ReadFile, String>>,
     /// The automation roots in force where the open started: the document is installed under

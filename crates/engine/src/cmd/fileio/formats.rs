@@ -366,7 +366,7 @@ pub const FORMATS: &[Format] = &[
     Format {
         id: "vectorcraft",
         label: "Pluma",
-        extensions: &[pluma_format::EXTENSION, pluma_format::FORMAT_ID, pluma_format::LEGACY_EXTENSION],
+        extensions: &[pluma_format::EXTENSION, pluma_format::NAME_EXTENSION, pluma_format::FORMAT_ID, pluma_format::LEGACY_EXTENSION],
         mime: "application/json",
         read: true,
         write: true,
@@ -538,6 +538,7 @@ pub const FORMATS: &[Format] = &[
 
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
+    "plu",
     "pluma",
     "vectorcraft",
     "drawcraft",
@@ -636,6 +637,7 @@ const WORD_EXTS: &[&str] = &["docx", "doc"];
 /// Every extension File → Place reads: [`OPEN_EXTS`], [`TEXT_EXTS`], [`RTF_EXTS`],
 /// [`DOCX_EXTS`] and [`DOC_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
+    "plu",
     "pluma",
     "vectorcraft",
     "drawcraft",
