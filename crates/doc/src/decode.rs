@@ -1,15 +1,54 @@
-//! Decode static PNG samples and embedded profiles in Foundation. The renderer,
+//! Decode static PNG, BMP and QOI samples and embedded profiles in Foundation. The renderer,
 //! File › Open and Place, SVG import, and embedded and linked images read their pixels with
 //! [`decode_image`] and [`decode_within`], and size them from their header with [`decoded_layout`].
 
 /// Decoded pixels, as stored and as the image crate gave them, and the ICC profile the file embeds.
 pub type DecodedImage = (image::DynamicImage, Option<Vec<u8>>);
 
+// BMP and QOI expand into their final RGB or RGBA allocation. Other BMP
+// variants (including embedded profiles) stay on the compatibility path.
+fn bitmap(
+    format: nodalia_image_codecs::Format,
+    bytes: &[u8],
+) -> Result<Option<nodalia_raster::decode::Decoder<'_>>, nodalia_image_codecs::CodecError> {
+    use nodalia_image_codecs::Format;
+    use nodalia_raster::decode::{Decoder, Error};
+    let reader = match format {
+        Format::Bmp => Decoder::bmp(bytes),
+        Format::Qoi => Decoder::qoi(bytes),
+        _ => return Ok(None),
+    };
+    match reader {
+        Ok(d) => Ok(Some(d)),
+        Err(Error::Unsupported) => Ok(None),
+        Err(e) => Err(bitmap_error(format, e)),
+    }
+}
+
+fn bitmap_error(format: nodalia_image_codecs::Format, error: nodalia_raster::decode::Error) -> nodalia_image_codecs::CodecError {
+    use nodalia_image_codecs::CodecError;
+    match error {
+        nodalia_raster::decode::Error::Limit => CodecError::LimitExceeded(format!("{format:?} samples exceed the image allowance")),
+        _ => CodecError::Malformed { format, message: "invalid bitmap header or pixel data".into() },
+    }
+}
+
 /// `bytes` decoded as `format` within `allowance` bytes, the pixels as stored (not turned
 /// upright) and as the image crate gave them ([`dynamic`]), with the ICC profile the file embeds.
 /// The renderer, File › Open and Place, SVG import, and embedded and linked images read images
 /// with it.
 pub fn decode_image(format: nodalia_image_codecs::Format, bytes: &[u8], allowance: u64) -> Result<DecodedImage, nodalia_image_codecs::CodecError> {
+    if let Some(reader) = bitmap(format, bytes)? {
+        use image::{DynamicImage, ImageBuffer};
+        let (w, h) = reader.dimensions();
+        let data = reader.samples8(allowance).map_err(|e| bitmap_error(format, e))?;
+        let img = if reader.layout() == nodalia_raster::encode::Layout::Rgb {
+            ImageBuffer::from_raw(w, h, data).map(DynamicImage::ImageRgb8)
+        } else {
+            ImageBuffer::from_raw(w, h, data).map(DynamicImage::ImageRgba8)
+        };
+        return img.map(|image| (image, None)).ok_or_else(|| bitmap_error(format, nodalia_raster::decode::Error::Invalid));
+    }
     if format == nodalia_image_codecs::Format::Png {
         use nodalia_image_codecs::CodecError;
         use nodalia_raster::png::decode::{Decoder, Error};
@@ -88,6 +127,10 @@ fn dynamic(img: nodalia_image_codecs::Image) -> Option<image::DynamicImage> {
 /// a format whose header says only its size (TGA, ICO and the like) counts RGBA.
 pub fn decoded_layout(bytes: &[u8], format: nodalia_image_codecs::Format) -> Option<(u32, u32, u64)> {
     use nodalia_image_codecs::{Format as F, RasterColorType as T};
+    if let Some(d) = bitmap(format, bytes).ok()? {
+        let (w, h) = d.dimensions();
+        return Some((w, h, d.bytes_per_pixel()));
+    }
     // A PNG's tRNS can add a complete alpha sample, even for RGB16.
     // Keep the existing probes below for APNG and header-only estimates.
     if format == F::Png
@@ -151,6 +194,25 @@ mod tests {
     use super::*;
     use nodalia_image_codecs::{CodecError, Format};
     use nodalia_raster::encode::{Color, Layout, samples16};
+
+    #[test]
+    fn bitmap_placement_keeps_native_channels_and_enforces_both_limits() {
+        let rgb = [11, 12, 13, 1, 2, 3];
+        let bmp = nodalia_raster::bmp::indexed(2, 1, &[1, 0], &[[1, 2, 3], [11, 12, 13]]).unwrap();
+        let qoi = nodalia_raster::qoi::samples8(2, 1, Layout::Rgb, &rgb).unwrap();
+        for (f, data) in [(Format::Bmp, bmp), (Format::Qoi, qoi)] {
+            assert_eq!(decoded_layout(&data, f), Some((2, 1, 3)));
+            assert_eq!(decode_image(f, &data, 6).unwrap().0.as_bytes(), rgb);
+            assert!(matches!(decode_image(f, &data, 5), Err(CodecError::LimitExceeded(_))));
+            assert!(decode_within(&data, 7).unwrap().is_none());
+            assert_eq!(decode_within(&data, 8).unwrap().unwrap().0.as_bytes(), rgb);
+            assert!(decode_image(f, &data[..data.len() - 1], 8).is_err());
+        }
+        let rgba = [77, 99, 12, 0, 20, 40, 60, 128];
+        let bmp = nodalia_raster::bmp::samples8(2, 1, Layout::Rgba, &rgba).unwrap();
+        assert_eq!(decoded_layout(&bmp, Format::Bmp), Some((2, 1, 4)));
+        assert_eq!(decode_image(Format::Bmp, &bmp, 8).unwrap().0.as_bytes(), rgba);
+    }
 
     #[test]
     fn png_keeps_the_embedded_profile_beside_native_samples() {
