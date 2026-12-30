@@ -72,9 +72,15 @@ pub(super) fn read(bytes: &[u8], max_pixels: u64, max_alloc: u64, target: u64) -
             if !rows.read_rgba8(&mut line).map_err(bad)? {
                 return Err(bad(Error::Invalid));
             }
-            filter.add(&line);
+            if src.len() == 1 {
+                filter.single(&line);
+            } else {
+                filter.add(&line);
+            }
         }
-        filter.emit(src.len());
+        if src.len() > 1 {
+            filter.emit(src.len());
+        }
     }
     Raster::new(nw, nh, filter.out).map(Some)
 }
@@ -116,6 +122,14 @@ mod tests {
             let result = read(&bytes, 77, 308, target).unwrap().unwrap();
             assert_eq!(result, Raster::fitted(&raster, target));
         }
+    }
+
+    #[test]
+    fn one_row_preserves_hidden_rgb_and_weights_neighbours() {
+        let raster = Raster::new(4, 1, vec![101, 56, 89, 0, 9, 8, 7, 1, 255, 0, 0, 0, 4, 91, 9, 255]).unwrap();
+        let reduced = read(&raster.encode_png(), 4, 16, 3).unwrap().unwrap();
+        assert_eq!((reduced.width, reduced.height), (3, 1));
+        assert_eq!(reduced.rgba, [101, 56, 89, 0, 9, 8, 7, 1, 4, 91, 9, 128]);
     }
 
     #[test]

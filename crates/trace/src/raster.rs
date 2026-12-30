@@ -125,6 +125,12 @@ pub(crate) fn box_reduced(rgba: &[u8], w: u32, h: u32, nw: u32, nh: u32) -> Vec<
     let row_len = w as usize * 4;
     for ty in 0..nh {
         let rows = span(ty, nh, h);
+        if rows.len() == 1
+            && let Some(row) = rgba.get(rows.start * row_len..rows.end * row_len)
+        {
+            filter.single(row);
+            continue;
+        }
         for y in rows.clone() {
             let Some(row) = rgba.get(y * row_len..(y + 1) * row_len) else { break };
             filter.add(row);
@@ -152,33 +158,55 @@ impl BoxFilter {
         Self { sums: vec![[0; 7]; cols.len()], cols, out: Vec::with_capacity(nw as usize * nh as usize * 4) }
     }
 
+    // When the source is only slightly over the cap, many output pixels
+    // cover exactly one input pixel. A copy preserves even hidden RGB at
+    // zero alpha. Only horizontal merges need the full weighted average.
+    fn single(&mut self, row: &[u8]) {
+        for c in &self.cols {
+            let px = row.get(c.start * 4..c.end * 4).unwrap_or_default();
+            if px.len() == 4 {
+                self.out.extend_from_slice(px);
+            } else {
+                let mut sums = [0; 7];
+                accumulate(&mut sums, px);
+                average(&mut self.out, &sums, c.len().max(1) as u64);
+            }
+        }
+    }
+
     fn add(&mut self, row: &[u8]) {
         for (s, c) in self.sums.iter_mut().zip(&self.cols) {
             let px = row.get(c.start * 4..c.end * 4).unwrap_or_default();
-            for &[r, g, b, a] in px.as_chunks::<4>().0 {
-                let a64 = u64::from(a);
-                s[0] += u64::from(r) * a64;
-                s[1] += u64::from(g) * a64;
-                s[2] += u64::from(b) * a64;
-                s[3] += a64;
-                s[4] += u64::from(r);
-                s[5] += u64::from(g);
-                s[6] += u64::from(b);
-            }
+            accumulate(s, px);
         }
     }
 
     fn emit(&mut self, height: usize) {
         for (s, c) in self.sums.iter().zip(&self.cols) {
-            let count = (height * c.len()).max(1) as u64;
-            let mean = |v: u64, n: u64| u8::try_from((v + n / 2) / n).unwrap_or(u8::MAX);
-            if s[3] == 0 {
-                self.out.extend_from_slice(&[mean(s[4], count), mean(s[5], count), mean(s[6], count), 0]);
-            } else {
-                self.out.extend_from_slice(&[mean(s[0], s[3]), mean(s[1], s[3]), mean(s[2], s[3]), mean(s[3], count)]);
-            }
+            average(&mut self.out, s, (height * c.len()).max(1) as u64);
         }
         self.sums.fill([0; 7]);
+    }
+}
+
+fn accumulate(s: &mut [u64; 7], px: &[u8]) {
+    for &[r, g, b, a] in px.as_chunks::<4>().0 {
+        let a64 = u64::from(a);
+        s[0] += u64::from(r) * a64;
+        s[1] += u64::from(g) * a64;
+        s[2] += u64::from(b) * a64;
+        s[3] += a64;
+        s[4] += u64::from(r);
+        s[5] += u64::from(g);
+        s[6] += u64::from(b);
+    }
+}
+fn average(out: &mut Vec<u8>, s: &[u64; 7], count: u64) {
+    let mean = |v: u64, n: u64| u8::try_from((v + n / 2) / n).unwrap_or(u8::MAX);
+    if s[3] == 0 {
+        out.extend_from_slice(&[mean(s[4], count), mean(s[5], count), mean(s[6], count), 0]);
+    } else {
+        out.extend_from_slice(&[mean(s[0], s[3]), mean(s[1], s[3]), mean(s[2], s[3]), mean(s[3], count)]);
     }
 }
 
