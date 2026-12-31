@@ -52,10 +52,8 @@ impl Rgba {
 
     /// As PNG bytes.
     pub fn to_png(&self) -> Result<Vec<u8>, String> {
-        let img = nodalia_image_codecs::Image::from_u8(self.width, self.height, nodalia_image_codecs::ChannelLayout::Rgba, self.pixels.clone())
-            .map_err(|_| "the image's pixels don't match its size")?;
-        nodalia_image_codecs::encode(&img, nodalia_image_codecs::Format::Png, &nodalia_image_codecs::EncodeOptions::default())
-            .map_err(|e| e.to_string())
+        nodalia_raster::encode::rgba8(self.width, self.height, &self.pixels, nodalia_raster::encode::Color::Untagged)
+            .map_err(|_| "the image's pixels don't match its size".to_owned())
     }
 }
 
@@ -131,6 +129,24 @@ mod tests {
         // 3 × 2: red, green, blue / half-transparent black, transparent, white.
         let pixels = vec![255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0, 128, 0, 0, 0, 0, 255, 255, 255, 255];
         Rgba { width: 3, height: 2, pixels }
+    }
+
+    #[test]
+    fn png_keeps_straight_alpha_and_hidden_rgb() {
+        let pixels = vec![47, 21, 93, 0, 255, 17, 7, 85, 0, 128, 241, 255, 3, 5, 7, 1];
+        let img = Rgba { width: 2, height: 2, pixels };
+        let png = img.to_png().unwrap();
+        let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap().to_rgba8();
+        assert_eq!(decoded.dimensions(), (2, 2));
+        assert_eq!(decoded.as_raw(), &img.pixels);
+    }
+
+    #[test]
+    fn png_rejects_mismatched_bitmaps() {
+        for (width, height, len) in [(0, 1, 0), (1, 0, 0), (2, 2, 15), (2, 2, 17), (u32::MAX, u32::MAX, 4)] {
+            let img = Rgba { width, height, pixels: vec![0; len] };
+            assert_eq!(img.to_png().unwrap_err(), "the image's pixels don't match its size");
+        }
     }
 
     #[test]

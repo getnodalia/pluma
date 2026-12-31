@@ -1775,15 +1775,31 @@ fn a_tiff_preview_sits_behind_the_binary_header() {
 }
 
 #[test]
+fn a_malformed_thumbnail_is_omitted_without_losing_the_eps() {
+    let d = doc_with(|d| vec![red_rect(d)]);
+    for (width, height, len) in [(0, 1, 0), (1, 0, 0), (2, 1, 7), (2, 1, 9), (u32::MAX, u32::MAX, 4)] {
+        let bad = Raster { width, height, rgba: vec![0; len] };
+        let out = export(&d, &opts(&d), None, Some(&bad)).unwrap();
+        assert!(super::thumbnail(&out.bytes).is_none());
+        assert!(out.setting_notes.iter().any(|note| note.contains("the thumbnail image is malformed")));
+        checked_page(&text(&out));
+    }
+}
+
+#[test]
 fn the_native_document_and_thumbnail_come_back() {
     let d = doc_with(|d| vec![red_rect(d)]);
+    let thumb =
+        Raster { width: 3, height: 2, rgba: vec![12, 31, 92, 0, 241, 19, 53, 127, 3, 5, 7, 1, 0, 0, 0, 255, 255, 0, 3, 254, 21, 31, 51, 255] };
     let native: Vec<u8> = (0..20_000u32).flat_map(|i| (i % 251).to_le_bytes()).collect();
     for kind in [Preview::None, Preview::TiffColor] {
         let o = EpsOptions { native: Some(native.clone()), preview: kind, ..opts(&d) };
-        let out = export(&d, &o, Some(&preview()), Some(&preview())).unwrap();
+        let out = export(&d, &o, Some(&preview()), Some(&thumb)).unwrap();
         assert_eq!(super::native(&out.bytes).as_deref(), Some(&native[..]));
         let png = super::thumbnail(&out.bytes).unwrap();
-        assert_eq!(image::load_from_memory(&png).unwrap().to_rgba8().dimensions(), (3, 2));
+        let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap().to_rgba8();
+        assert_eq!(decoded.dimensions(), (3, 2));
+        assert_eq!(decoded.as_raw(), &thumb.rgba);
         let ps = text(&out);
         checked_page(&ps);
         assert!(ps.find("%Pluma_BeginData: thumbnail").unwrap() < ps.find("%%BeginProlog").unwrap());

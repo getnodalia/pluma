@@ -5,6 +5,10 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-31 · `nodalia-raster` · EPS thumbnails and imported TIFF or EPSI previews use Foundation for PNG output. EMF, WMF and PICT bitmaps use the same encoder. Thumbnails and metafile bitmaps lend the straight RGBA buffer to the encoder, removing one full copy. TIFF and JPEG input still use the existing decoders.
+
+An isolated macOS test encoded a 4096 × 3072 image with the same Raster encoder in fresh processes, with and without a copy. Avoiding the copy reduced median peak RSS by about 48 MiB across two series of seven alternating pairs. This measures the copy in isolation. An independent PNG decoder recovered all 6,139,110 pixels across 96 samples, including RGB under zero alpha. The two encoder implementations may produce different compressed bytes.
+
 2026-12-31 · `nodalia-raster` · Foundation reads RLE4, RLE8, RGB555 and RGB565. Sampling BMP and QOI now fills the final RGBA buffer directly. Tests cover header-only dimensions, exact allowances and truncated payloads.
 
 A Linux release harness compared the two sampling paths in fresh processes, with the input already in memory. Median peak RSS over three runs for a 6000 × 4000 two-colour pattern was 188,528 → 118,384 KiB for 8-bit indexed BMP and 165,744 → 95,564 KiB for RGB QOI. Both paths checked every pixel against the same pattern. This measures the removal of one temporary RGB image, not the memory footprint of the editor.
