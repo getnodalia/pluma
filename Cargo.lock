@@ -4698,7 +4698,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "pluma"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "arboard",
  "block2 0.6.2",
@@ -4753,7 +4753,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-affinity"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "crc32fast",
  "nodalia-affinity",
@@ -4763,7 +4763,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-agent"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "nodalia-assistant",
  "pluma-color",
@@ -4776,14 +4776,14 @@ dependencies = [
 
 [[package]]
 name = "pluma-apischema"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "pluma-brush"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "kurbo 0.13.1",
  "pluma-color",
@@ -4795,7 +4795,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-cad"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "image",
  "kurbo 0.13.1",
@@ -4814,7 +4814,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-cli"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "log",
  "objc2-core-foundation",
@@ -4837,7 +4837,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-color"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "kurbo 0.13.1",
  "moxcms",
@@ -4849,7 +4849,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-doc"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "chrono",
  "flate2",
@@ -4872,7 +4872,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-effects"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "image",
  "kurbo 0.13.1",
@@ -4893,7 +4893,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-engine"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "cfb",
  "chrono",
@@ -4956,7 +4956,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-eps"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "encoding_rs",
  "fax",
@@ -4989,7 +4989,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-format"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "flate2",
  "nodalia-gzip",
@@ -5007,7 +5007,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-geom"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "kurbo 0.13.1",
  "pluma-testkit",
@@ -5019,7 +5019,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-js"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "chrono",
  "getrandom 0.4.3",
@@ -5029,7 +5029,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-mcp"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "image",
  "log",
@@ -5049,7 +5049,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-metafile"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "image",
  "kurbo 0.13.1",
@@ -5065,7 +5065,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-pathops"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "kurbo 0.13.1",
  "linesweeper",
@@ -5077,7 +5077,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-pdf"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "aes 0.8.4",
  "chrono",
@@ -5115,7 +5115,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-plugins"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "log",
  "nodalia-image-codecs",
@@ -5134,7 +5134,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-render"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "flate2",
  "image",
@@ -5168,7 +5168,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-scriptcheck"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "proptest",
  "unicode-properties",
@@ -5176,7 +5176,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-svg"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "data-url",
  "image",
@@ -5206,7 +5206,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-testkit"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "fax",
  "kurbo 0.13.1",
@@ -5224,7 +5224,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-text"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "harfrust 0.13.3",
  "icu_segmenter",
@@ -5247,7 +5247,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-three-d"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "pluma-geom",
  "pluma-pathops",
@@ -5256,7 +5256,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-tools"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "kurbo 0.13.1",
  "nodalia-image-codecs",
@@ -5273,7 +5273,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-trace"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "image",
  "kurbo 0.13.1",
@@ -5287,7 +5287,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-ui-egui"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -5333,7 +5333,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-web"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "eframe",
  "egui",
@@ -5353,7 +5353,7 @@ dependencies = [
 
 [[package]]
 name = "pluma-web-boot"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "flate2",
  "js-sys",
@@ -8712,7 +8712,7 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 
 [[package]]
 name = "xtask"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "serde_json",
 ]
