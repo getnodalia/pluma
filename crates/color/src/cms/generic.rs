@@ -110,6 +110,99 @@ pub fn swop_like() -> GenericCmykParams {
     }
 }
 
+/// The FOGRA39 press (coated paper, ISO 12647-2:2004), fitted to Fogra's characterisation data: its paper, its 15 solids and
+/// overprints and the tone value increase of each ink at 40% and 50% are read from the data's
+/// patches; the 330% ink limit is the condition's usual one, and the black curve is Pluma's.
+pub fn fogra39() -> GenericCmykParams {
+    GenericCmykParams {
+        name: super::FOGRA39,
+        paper: Lab::new(95.0, 0.0, -2.0),
+        primaries: [
+            Lab::new(58.2, -38.7, -50.4), // C
+            Lab::new(50.9, 77.3, -1.9),   // M
+            Lab::new(25.8, 23.0, -46.8),  // CM
+            Lab::new(93.7, -5.2, 98.1),   // Y
+            Lab::new(53.0, -67.9, 29.2),  // CY
+            Lab::new(49.8, 71.1, 50.8),   // MY
+            Lab::new(24.8, 0.0, 0.7),     // CMY
+            Lab::new(17.4, 0.0, 0.6),     // K
+            Lab::new(11.6, -8.6, -10.1),  // CK
+            Lab::new(11.6, 14.6, 1.9),    // MK
+            Lab::new(9.0, 6.1, -5.7),     // CMK
+            Lab::new(17.1, -3.2, 12.7),   // YK
+            Lab::new(12.6, -13.5, 4.2),   // CYK
+            Lab::new(12.6, 9.0, 8.1),     // MYK
+            Lab::new(9.8, -0.1, 2.6),     // CMYK
+        ],
+        tvi50: [0.114, 0.137, 0.144, 0.171],
+        tvi40: [0.105, 0.123, 0.131, 0.160],
+        tac: 3.3,
+        bg: swop_like().bg,
+    }
+}
+
+/// The FOGRA51 press (coated paper (PC1), ISO 12647-2:2013), fitted to Fogra's characterisation data: its paper, its 15 solids and
+/// overprints and the tone value increase of each ink at 40% and 50% are read from the data's
+/// patches; the 300% ink limit is the condition's usual one, and the black curve is Pluma's.
+pub fn fogra51() -> GenericCmykParams {
+    GenericCmykParams {
+        name: super::FOGRA51,
+        paper: Lab::new(95.0, 1.5, -6.0),
+        primaries: [
+            Lab::new(59.4, -37.4, -49.3), // C
+            Lab::new(50.9, 77.5, -1.7),   // M
+            Lab::new(26.6, 21.4, -45.8),  // CM
+            Lab::new(93.7, -5.7, 99.3),   // Y
+            Lab::new(52.4, -69.6, 28.2),  // CY
+            Lab::new(50.9, 71.3, 50.0),   // MY
+            Lab::new(25.0, -2.0, 0.4),    // CMY
+            Lab::new(17.4, -0.4, 1.4),    // K
+            Lab::new(13.4, -4.0, -4.7),   // CK
+            Lab::new(14.6, 8.8, 5.9),     // MK
+            Lab::new(12.7, 5.6, 1.5),     // CMK
+            Lab::new(16.8, -3.8, 8.2),    // YK
+            Lab::new(14.3, -8.8, 4.6),    // CYK
+            Lab::new(15.4, 3.2, 8.8),     // MYK
+            Lab::new(14.0, 0.1, 6.5),     // CMYK
+        ],
+        tvi50: [0.140, 0.153, 0.158, 0.159],
+        tvi40: [0.133, 0.146, 0.151, 0.152],
+        tac: 3.0,
+        bg: swop_like().bg,
+    }
+}
+
+/// The FOGRA52 press (uncoated paper (PC5), ISO 12647-2:2013), fitted to Fogra's characterisation data: its paper, its 15 solids and
+/// overprints and the tone value increase of each ink at 40% and 50% are read from the data's
+/// patches; the 300% ink limit is the condition's usual one, and the black curve is Pluma's.
+pub fn fogra52() -> GenericCmykParams {
+    GenericCmykParams {
+        name: super::FOGRA52,
+        paper: Lab::new(93.5, 2.5, -10.0),
+        primaries: [
+            Lab::new(63.1, -25.3, -41.5), // C
+            Lab::new(58.7, 61.6, 2.2),    // M
+            Lab::new(41.7, 9.0, -27.1),   // CM
+            Lab::new(93.8, -5.3, 82.3),   // Y
+            Lab::new(56.0, -45.3, 17.6),  // CY
+            Lab::new(56.7, 57.3, 32.0),   // MY
+            Lab::new(37.6, -0.6, 0.4),    // CMY
+            Lab::new(35.6, 0.1, 4.6),     // K
+            Lab::new(32.8, -2.7, 0.8),    // CK
+            Lab::new(32.6, 7.0, 6.5),     // MK
+            Lab::new(30.5, 3.0, 3.8),     // CMK
+            Lab::new(35.5, -2.5, 10.8),   // YK
+            Lab::new(31.9, -5.2, 6.2),    // CYK
+            Lab::new(30.8, 4.0, 8.3),     // MYK
+            Lab::new(28.9, 0.6, 5.3),     // CMYK
+        ],
+        tvi50: [0.202, 0.210, 0.219, 0.220],
+        tvi40: [0.205, 0.214, 0.223, 0.223],
+        tac: 3.0,
+        bg: swop_like().bg,
+    }
+}
+
 /// Gamut boundary descriptor: max chroma per (L, hue) cell in media-relative Lab.
 struct Gbd {
     cmax: Vec<f32>,

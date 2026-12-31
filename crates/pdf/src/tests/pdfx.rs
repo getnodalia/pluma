@@ -325,3 +325,22 @@ fn verify_skips_names_in_strings_and_comments() {
     let after = "<</Title(a(b)c)/BM/Multiply>>";
     assert!(matches!(verify(&file(after), Standard::PdfX3), Err(PdfError::Unsupported(m)) if m.contains("blend modes")));
 }
+
+/// The stock PDF/X presets name a registered press condition and embed a profile for it (they
+/// used to leave the output intent blank, which wrote Pluma's generic model as the condition).
+#[test]
+fn the_stock_pdfx_presets_name_fogra39() {
+    let d = doc(&[Color::cmyk(0.1, 0.2, 0.3, 0.4), Color::rgb(0.2, 0.4, 0.8)]);
+    for (name, standard) in [("PDF/X-1a:2001", Standard::PdfX1a), ("PDF/X-3:2002", Standard::PdfX3), ("PDF/X-4:2010", Standard::PdfX4)] {
+        let preset = builtin_preset(name).unwrap();
+        assert_eq!(preset.settings.standard, standard);
+        let mut o = PdfOptions::uncompressed();
+        o.settings = preset.settings;
+        o.created = Some(1_700_000_000);
+        let t = text(&export(&d, &o).unwrap());
+        for want in ["/OutputConditionIdentifier(FOGRA39)", "/RegistryName(http://www.color.org)", "/DestOutputProfile"] {
+            assert!(t.contains(want), "{name}: {want}");
+        }
+        assert!(!t.contains("SWOP-like"), "{name}: names the generic model");
+    }
+}

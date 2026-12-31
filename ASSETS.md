@@ -16,6 +16,12 @@
 | `crates/text/patterns/hyph-or.tex` | Santhosh Thottingal | https://github.com/hyphenation/tex-hyphen/blob/5684c0f51c0b81133db2efbe60a408b4155a3ff5/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/hyph-or.tex | MIT (selected option) | Unmodified; full license in file |
 | `crates/text/patterns/hyph-as.tex` | Santhosh Thottingal | https://github.com/hyphenation/tex-hyphen/blob/5684c0f51c0b81133db2efbe60a408b4155a3ff5/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/hyph-as.tex | MIT (selected option) | Unmodified; full license in file |
 
+## Press characterisation data
+
+| Asset | Author | Source | Licence | Notes |
+|---|---|---|---|---|
+| Numbers in `crates/color/src/cms/generic.rs` (`fogra39`, `fogra51`, `fogra52`) and 19 reference patches per condition in `crates/color/src/cms/tests_press.rs` | Fogra (Forschungsgesellschaft Druck e.V.) | https://fogra.org/en/downloads/work-tools/characterisation-data (FOGRA39, FOGRA51 and FOGRA52 characterisation data) | Free use and redistribution with Fogra named as the source; "FOGRAxx" identifies the reference data only | Paper, solids and overprints, and ink tone curves fitted from the data's patches; the data files themselves are not committed. No Fogra or ECI profile is used or embedded: the profiles Pluma writes are generated from its own models |
+
 Every non-code asset in this repository (icons, images, fonts, example art, colour profiles, presets) is listed here with its author, source and licence. `cargo xtask assets` (part of `cargo xtask ci`) fails if an asset file is missing from this table.
 
 **Policy (mandatory):** Pluma contains **no Adobe iconography, images, artwork, presets, swatch/brush/symbol/pattern libraries or ICC profiles**. Every asset is either original work by VectorCraft contributors, or third-party material under an open licence (OSI open source, public domain / CC0, or Creative Commons that allows redistribution), and it is attributed below. Screenshots of Adobe software are never committed.
