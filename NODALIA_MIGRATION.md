@@ -5,6 +5,10 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-31 · `nodalia-raster` · Foundation reads RLE4, RLE8, RGB555 and RGB565. Sampling BMP and QOI now fills the final RGBA buffer directly. Tests cover header-only dimensions, exact allowances and truncated payloads.
+
+A Linux release harness compared the two sampling paths in fresh processes, with the input already in memory. Median peak RSS over three runs for a 6000 × 4000 two-colour pattern was 188,528 → 118,384 KiB for 8-bit indexed BMP and 165,744 → 95,564 KiB for RGB QOI. Both paths checked every pixel against the same pattern. This measures the removal of one temporary RGB image, not the memory footprint of the editor.
+
 2026-12-30 · `nodalia-raster` · Foundation reads standard Windows BMP and QOI into the final RGB or RGBA buffer. Tests cover palette expansion, transparent RGB, truncated data and separate sample and placement allowances. RLE and profiled BMP retain the compatibility reader.
 
 2026-12-30 · `nodalia-raster` · Foundation reduces RGBA8 pictures with a single intermediate row for triangle filtering. Tests compare opaque and alpha-weighted reductions with the reference filter, including asymmetric and one-pixel outputs.
