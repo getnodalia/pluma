@@ -15,21 +15,44 @@ pub const MAX_RASTER_ALLOC: u64 = if cfg!(target_arch = "wasm32") { 512 << 20 } 
 /// pixels to sample from it at most, and the pixel centres to take ([`ImageBlob::sample_pixels`]).
 pub type PixelPick<'a> = (Option<[f64; 4]>, usize, &'a dyn Fn(f64, f64) -> bool);
 
+// Only the formats for which Foundation can directly fill an RGBA image.
+// Other BMP variants and unrelated formats still use the general reader.
+fn native_bitmap(bytes: &[u8]) -> Result<Option<nodalia_raster::decode::Decoder<'_>>, nodalia_image_codecs::CodecError> {
+    use nodalia_image_codecs::Format;
+    let format = if bytes.starts_with(b"BM") {
+        Format::Bmp
+    } else if bytes.starts_with(b"qoif") {
+        Format::Qoi
+    } else {
+        return Ok(None);
+    };
+    crate::decode::bitmap(format, bytes)
+}
+
 /// The pixels of encoded image `bytes` as RGBA; `None` when they can't be decoded, would take
 /// more than `max` bytes as RGBA, or need more than `max` bytes to decode. The size is read from
 /// the header first: the decoder's limit is on the file's samples, and a gray image is a quarter
 /// of what it becomes here (#1717).
 fn rgba_within(bytes: &[u8], max: u64) -> Option<image::RgbaImage> {
+    // These samples are at most four bytes per pixel. Decode straight to
+    // RGBA so sampling a paletted BMP never also holds a full RGB copy.
+    if let Some(reader) = native_bitmap(bytes).ok()? {
+        let (w, h) = reader.dimensions();
+        return image::RgbaImage::from_raw(w, h, reader.rgba8(max).ok()?);
+    }
     Some(crate::decode::decode_within(bytes, max).ok()??.0.into_rgba8())
 }
 
-/// An image file's stored size in pixels, read from its header by nodalia-image-codecs without
+/// An image file's stored size in pixels, read from its header by Foundation without
 /// decoding any pixels: PNG's IHDR, a JPEG's frame, a TIFF's first full-resolution page, a
 /// still or animated WebP's canvas, BMP's header ([`nodalia_image_codecs::probe_allocation_size`],
 /// with no size limit), and a GIF's logical screen and the other formats' headers
 /// ([`nodalia_image_codecs::probe_size`]). Not turned by an EXIF orientation. `None` when no header
 /// gives a size.
 pub fn header_size(bytes: &[u8]) -> Option<(u32, u32)> {
+    if let Ok(Some(reader)) = native_bitmap(bytes) {
+        return Some(reader.dimensions());
+    }
     if nodalia_image_codecs::detect(bytes) == Some(nodalia_image_codecs::Format::Gif) {
         // A GIF frame may be larger than the logical screen the image crate gave as its size.
         return nodalia_image_codecs::probe_size(bytes).ok();
@@ -236,6 +259,9 @@ impl ImageBlob {
     /// The width and height in pixels the image's file says it has; `None` for data that isn't an
     /// image the decoder reads. Reads only its header.
     pub fn pixel_size(&self) -> Option<(u32, u32)> {
+        if let Some(reader) = native_bitmap(&self.bytes).ok()? {
+            return Some(reader.dimensions());
+        }
         image::ImageReader::new(Cursor::new(self.bytes.as_slice())).with_guessed_format().ok()?.into_dimensions().ok()
     }
 
@@ -376,6 +402,28 @@ fn sample_pixels(img: &image::RgbaImage, x: f64, y: f64, size: u32) -> Option<[u
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bitmap_sampling_uses_the_final_rgba_allowance() {
+        use nodalia_image_codecs::Format;
+        use nodalia_raster::encode::Layout;
+        let mut bmp = nodalia_raster::bmp::indexed(3, 1, &[1, 0, 1], &[[10, 20, 30], [40, 50, 60]]).unwrap();
+        bmp[28] = 4;
+        bmp[30] = 2;
+        bmp[62..].copy_from_slice(&[3, 0x10, 0, 1]);
+        let rgb = [40, 50, 60, 10, 20, 30, 40, 50, 60];
+        let qoi = nodalia_raster::qoi::samples8(3, 1, Layout::Rgb, &rgb).unwrap();
+        for (f, data) in [(Format::Bmp, bmp), (Format::Qoi, qoi)] {
+            let header = &data[..if f == Format::Bmp { 62 } else { 14 }];
+            assert!(native_bitmap(header).unwrap().is_some());
+            assert_eq!(header_size(header), Some((3, 1)));
+            assert_eq!(ImageBlob::new("application/octet-stream", header.to_vec()).pixel_size(), Some((3, 1)));
+            assert_eq!(crate::decode::decode_image(f, &data, 9).unwrap().0.as_bytes(), rgb);
+            assert!(rgba_within(&data, 11).is_none());
+            assert_eq!(rgba_within(&data, 12).unwrap().as_raw(), &[40, 50, 60, 255, 10, 20, 30, 255, 40, 50, 60, 255]);
+            assert!(rgba_within(&data[..data.len() - 1], 12).is_none());
+        }
+    }
 
     fn blob(px: &[[u8; 4]], w: u32, h: u32) -> ImageBlob {
         let img = image::RgbaImage::from_raw(w, h, px.concat()).unwrap();

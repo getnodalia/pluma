@@ -7,7 +7,7 @@ pub type DecodedImage = (image::DynamicImage, Option<Vec<u8>>);
 
 // BMP and QOI expand into their final RGB or RGBA allocation. Other BMP
 // variants (including embedded profiles) stay on the compatibility path.
-fn bitmap(
+pub(super) fn bitmap(
     format: nodalia_image_codecs::Format,
     bytes: &[u8],
 ) -> Result<Option<nodalia_raster::decode::Decoder<'_>>, nodalia_image_codecs::CodecError> {
