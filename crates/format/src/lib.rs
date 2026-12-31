@@ -876,7 +876,9 @@ mod tests {
         assert!(legacy.contains("\"drawcraft\""));
         assert!(sniff(legacy.as_bytes()));
         assert_eq!(load(legacy.as_bytes()).unwrap().artboards[0].rect, d.artboards[0].rect);
-        assert!(is_native_name("old/Poster.DrawCraft") && is_native_name("new.plu") && is_native_name("old/Poster.pluma") && !is_native_name("x.svg"));
+        assert!(
+            is_native_name("old/Poster.DrawCraft") && is_native_name("new.plu") && is_native_name("old/Poster.pluma") && !is_native_name("x.svg")
+        );
         assert!(load(br#"{"format":"other","version":1,"document":{}}"#).is_err());
     }
 
