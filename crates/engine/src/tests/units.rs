@@ -253,7 +253,7 @@ fn files_that_record_units_keep_them_whatever_the_general_unit() {
     let mut s = general_in("Millimeters");
     assert_eq!(opened_units(&mut s, "inches.ai", &postscript_ai("%AI5_RulerUnits: 0\n")), Unit::Inches, "a .ai's ruler units");
     assert_eq!(opened_units(&mut s, "points.ai", &postscript_ai("%AI5_RulerUnits: 2\n")), Unit::Points, "ruler units in points are kept too");
-    assert_eq!(opened_units(&mut s, "saved.pluma", &exported("Inches", "vectorcraft")), Unit::Inches, "a native file");
+    assert_eq!(opened_units(&mut s, "saved.plu", &exported("Inches", "vectorcraft")), Unit::Inches, "a native file");
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="2in" height="1in" viewBox="0 0 144 72"><rect width="10" height="10"/></svg>"#;
     assert_eq!(opened_units(&mut s, "inches.svg", svg.as_bytes()), Unit::Inches, "an SVG's root size");
 }

@@ -80,7 +80,7 @@ fn png(n: u8) -> Vec<u8> {
     out
 }
 
-/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.pluma`; the
+/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.plu`; the
 /// files are then deleted and the document opened again → each file's bytes.
 fn opened_without(app: &mut PlumaApp, root: &Path, names: &[&str]) -> Vec<Vec<u8>> {
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
@@ -91,7 +91,7 @@ fn opened_without(app: &mut PlumaApp, root: &Path, names: &[&str]) -> Vec<Vec<u8
         app.run("file.place", json!({"path": path})).unwrap();
         files.push(png(n));
     }
-    let doc = at(root, "doc/doc.pluma");
+    let doc = at(root, "doc/doc.plu");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -339,7 +339,7 @@ fn copy_takes_an_image_in_a_symbol_into_the_documents_folder() {
     write(&orig, &png(3));
     let placed = app.run("file.place", json!({"path": orig})).unwrap()["ids"][0].clone();
     app.run("symbol.new", json!({"name": "Mark", "ids": [placed]})).unwrap();
-    let doc = at(&root, "doc/doc.pluma");
+    let doc = at(&root, "doc/doc.plu");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     write(&at(&root, "found/a.png"), &png(3));
@@ -364,14 +364,14 @@ fn copy_leaves_placed_documents_where_they_are() {
     let mut app = app_for(&root);
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
-    let badge = at(&root, "orig/badge.pluma");
+    let badge = at(&root, "orig/badge.plu");
     std::fs::create_dir_all(badge.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": badge})).unwrap();
-    let found = at(&root, "found/badge.pluma");
+    let found = at(&root, "found/badge.plu");
     write(&found, &std::fs::read(&badge).unwrap());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("file.place", json!({"path": badge, "link": true})).unwrap();
-    let doc = at(&root, "doc/doc.pluma");
+    let doc = at(&root, "doc/doc.plu");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -383,7 +383,7 @@ fn copy_leaves_placed_documents_where_they_are() {
     app.ui.dialog.as_mut().unwrap().fields.insert("copy".into(), json!(true));
     let r = super::super::confirm(&mut app).unwrap();
     assert_eq!((r["relinked"].as_array().unwrap().len(), &r["failed"]), (1, &json!([])), "{r}");
-    assert!(!at(&root, "doc/badge.pluma").exists());
+    assert!(!at(&root, "doc/badge.plu").exists());
     assert_eq!(app.run("links.check", json!({})).unwrap()["links"][0]["path"], json!(found));
 }
 

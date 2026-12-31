@@ -550,7 +550,7 @@ fn swatch_names(s: &Session) -> Vec<String> {
 fn edit_print_profile(s: &mut Session, dir: &std::path::Path) {
     // Edit writes the shipped profile and opens it.
     s.execute("file.newProfiles.edit", &json!({"name": "print"})).unwrap();
-    assert!(dir.join("Print.pluma").is_file());
+    assert!(dir.join("Print.plu").is_file());
     assert_eq!(s.doc().unwrap().doc.color_mode, ColorMode::Cmyk);
     s.execute("swatch.new", &json!({"name": "Brand Red", "color": "#cc2200"})).unwrap();
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 40, "height": 40})).unwrap();
@@ -724,7 +724,7 @@ fn the_profile_follows_the_preset_access_and_reset() {
     let listed = crate::file_access::confine(Some(&roots), || s.execute("file.newProfiles", &json!({}))).unwrap();
     assert!(listed["profiles"].as_array().unwrap().iter().all(|p| p.get("customized").is_none() && p.get("path").is_none()), "{listed}");
     assert!(crate::file_access::confine(Some(&roots), || s.execute("file.newProfiles.edit", &json!({"name": "Web"}))).is_err());
-    assert!(!dir.join("Web.pluma").exists());
+    assert!(!dir.join("Web.plu").exists());
     let _ = std::fs::remove_dir_all(&elsewhere);
     // A saved preset made from a Print preset keeps the profile.
     s.execute("file.newPresets.save", &json!({"name": "Zine", "preset": "A5"})).unwrap();
@@ -803,7 +803,7 @@ fn profile_errors_name_the_file_by_its_name_outside_the_read_roots() {
     let elsewhere = dir.with_extension("elsewhere");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::create_dir_all(&elsewhere).unwrap();
-    let whole = dir.join("Print.pluma").to_string_lossy().to_string();
+    let whole = dir.join("Print.plu").to_string_lossy().to_string();
     let run = |s: &mut Session, roots: &std::sync::Arc<crate::file_access::AutomationRoots>, cmd: &str| {
         crate::file_access::confine(Some(roots), || s.execute(cmd, &json!({"name": "Print"}))).unwrap_err().to_string()
     };
@@ -811,17 +811,17 @@ fn profile_errors_name_the_file_by_its_name_outside_the_read_roots() {
     let read_only = crate::file_access::AutomationRoots::new(&[elsewhere.as_path()], &[]).unwrap().unwrap();
     for cmd in ["file.newProfiles.edit", "file.newProfiles.reset"] {
         let e = run(&mut s, &read_only, cmd);
-        assert!(e.ends_with(": Print.pluma") && !e.contains(&whole), "{cmd}: {e}");
+        assert!(e.ends_with(": Print.plu") && !e.contains(&whole), "{cmd}: {e}");
     }
     // Write access without read access: edit is refused, and nothing is written.
     let write_only = crate::file_access::AutomationRoots::new(&[elsewhere.as_path()], &[dir.as_path()]).unwrap().unwrap();
     let e = run(&mut s, &write_only, "file.newProfiles.edit");
-    assert!(e.contains("outside the read root") && e.ends_with(": Print.pluma") && !e.contains(&whole), "{e}");
-    assert!(!dir.join("Print.pluma").exists());
+    assert!(e.contains("outside the read root") && e.ends_with(": Print.plu") && !e.contains(&whole), "{e}");
+    assert!(!dir.join("Print.plu").exists());
     // A file reset cannot delete (a folder in its place) is named by its file name too.
-    std::fs::create_dir_all(dir.join("Print.pluma")).unwrap();
+    std::fs::create_dir_all(dir.join("Print.plu")).unwrap();
     let e = run(&mut s, &write_only, "file.newProfiles.reset");
-    assert!(e.starts_with("Print.pluma: ") && !e.contains(&whole), "{e}");
+    assert!(e.starts_with("Print.plu: ") && !e.contains(&whole), "{e}");
     // Inside the read roots the error names the whole path.
     let inside = crate::file_access::AutomationRoots::new(&[dir.as_path()], &[dir.as_path()]).unwrap().unwrap();
     let e = run(&mut s, &inside, "file.newProfiles.reset");
@@ -837,7 +837,7 @@ fn the_new_document_links_from_the_profile_file() {
     let (mut s, dir) = with_profiles("links");
     edit_print_profile(&mut s, &dir);
     assert_eq!(s.execute("file.new", &json!({"preset": "A4"})).unwrap()["profile"], "Print");
-    let file = dir.join("Print.pluma").to_string_lossy().to_string();
+    let file = dir.join("Print.plu").to_string_lossy().to_string();
     assert_eq!(s.doc().unwrap().links_from.as_deref(), Some(file.as_str()));
     s.execute("file.new", &json!({"preset": "Web 1920×1080"})).unwrap();
     assert_eq!(s.doc().unwrap().links_from, None);
@@ -867,7 +867,7 @@ fn a_profile_brings_the_color_profile_its_file_carries() {
     let elsewhere = format!("Profile RGB elsewhere {}", std::process::id());
     assert!(cms::profile(&elsewhere).is_none());
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("Web.pluma"), file.replace(&name, &elsewhere)).unwrap();
+    std::fs::write(dir.join("Web.plu"), file.replace(&name, &elsewhere)).unwrap();
     let r = s.execute("file.new", &json!({"preset": "Web 1920×1080"})).unwrap();
     assert!(r["profile"] == "Web" && r.get("warnings").is_none(), "{r}");
     assert_eq!(cms::profile(&elsewhere).map(|p| p.kind), Some(cms::ProfileKind::Rgb));
@@ -879,7 +879,7 @@ fn a_profile_brings_the_color_profile_its_file_carries() {
     let broken = format!("Profile RGB broken {}", std::process::id());
     let mut v: Value = serde_json::from_str(&file.replace(&name, &broken)).unwrap();
     v["profiles"][&broken]["data"] = json!("AAAA");
-    std::fs::write(dir.join("Web.pluma"), serde_json::to_vec(&v).unwrap()).unwrap();
+    std::fs::write(dir.join("Web.plu"), serde_json::to_vec(&v).unwrap()).unwrap();
     let r = s.execute("file.new", &json!({"preset": "Web 1920×1080"})).unwrap();
     assert!(r["profile"] == "Web" && r["warnings"][0].as_str().unwrap_or_default().contains(&broken), "{r}");
     let _ = std::fs::remove_dir_all(&dir);
@@ -891,14 +891,14 @@ fn a_damaged_or_oversized_profile_leaves_the_defaults_and_is_reported() {
     s.execute("file.new", &json!({"preset": "Letter", "profile": null})).unwrap();
     let defaults = swatch_names(&s);
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("Print.pluma"), b"not a document").unwrap();
+    std::fs::write(dir.join("Print.plu"), b"not a document").unwrap();
     let r = s.execute("file.new", &json!({"preset": "Letter"})).unwrap();
     assert_eq!(r["profileError"]["profile"], "Print", "{r}");
     assert!(!r["profileError"]["reason"].as_str().unwrap_or("").is_empty(), "{r}");
     assert!(r.get("profile").is_none());
     assert_eq!(swatch_names(&s), defaults);
     // Past the limit the file is not read at all (a sparse file of that length).
-    let big = std::fs::File::create(dir.join("Web.pluma")).unwrap();
+    let big = std::fs::File::create(dir.join("Web.plu")).unwrap();
     big.set_len(crate::cmd::newdoc::MAX_PROFILE_BYTES + 1).unwrap();
     drop(big);
     let r = s.execute("file.new", &json!({"preset": "Web 1920×1080"})).unwrap();
@@ -939,4 +939,18 @@ fn the_new_layer_takes_an_id_no_profile_art_has() {
     assert_ne!(d.layers[0].id, pluma_doc::NodeId(next));
     // Ids given out later skip the symbol's art too.
     assert!(d.peek_next_id() > d.layers[0].id.0 && d.peek_next_id() > next);
+}
+
+/// A profile edited before documents were saved as `.plu` still starts its category's documents.
+#[test]
+fn a_profile_saved_under_the_older_extension_is_still_used() {
+    let (mut s, dir) = with_profiles("older-extension");
+    edit_print_profile(&mut s, &dir);
+    std::fs::rename(dir.join("Print.plu"), dir.join("Print.pluma")).unwrap();
+    let listed = s.execute("file.newProfiles", &json!({})).unwrap();
+    assert_eq!(listed["profiles"][2]["customized"], true, "{listed}");
+    let r = s.execute("file.new", &json!({"preset": "A4"})).unwrap();
+    assert_eq!(r["profile"], "Print", "{r}");
+    assert!(swatch_names(&s).contains(&"Brand Red".to_string()));
+    let _ = std::fs::remove_dir_all(&dir);
 }

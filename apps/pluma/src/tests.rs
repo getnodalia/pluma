@@ -430,6 +430,7 @@ fn the_windows_installer_registers_every_associated_format() {
 /// (one row per type): shared-mime-info's, or one that `dev.danielmiguelt.Pluma.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
+    ("plu", "application/x-pluma"),
     ("pluma", "application/x-pluma"),
     ("vectorcraft", "application/x-pluma"),
     ("drawcraft", "application/x-pluma"),

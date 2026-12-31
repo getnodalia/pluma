@@ -137,13 +137,13 @@ fn dialogs(app: &mut PlumaApp, ui: &mut egui::Ui) {
     crate::dialogs::show(app, ui.ctx());
 }
 
-/// The active document written to `Poster.pluma` in a folder of its own named after `tag`
+/// The active document written to `Poster.plu` in a folder of its own named after `tag`
 /// → (the folder, the file).
 fn saved_document(app: &mut PlumaApp, tag: &str) -> (std::path::PathBuf, String) {
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let dir = std::env::temp_dir().join(format!("vc-picks-{tag}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let file = dir.join("Poster.pluma");
+    let file = dir.join("Poster.plu");
     std::fs::write(&file, pluma_format::base64_decode(&b64).unwrap()).unwrap();
     (dir, file.to_string_lossy().into_owned())
 }
@@ -639,7 +639,7 @@ fn preset_dialogs_export_asks_off_the_ui_thread() {
 #[test]
 fn a_sheets_answer_given_its_extension_asks_before_replacing() {
     let (mut app, shown, written) = app();
-    app.services.exists = Some(std::sync::Arc::new(|p: &str| p == "/art/card.pluma"));
+    app.services.exists = Some(std::sync::Arc::new(|p: &str| p == "/art/card.plu"));
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     assert!(app.run("file.save", json!({})).is_err());
     shown.answer(&["/art/card"]);
@@ -649,7 +649,7 @@ fn a_sheets_answer_given_its_extension_asks_before_replacing() {
     poll(&mut app);
     assert_eq!(app.ui.status, "");
     crate::dialogs::confirm(&mut app).unwrap();
-    assert_eq!(*written.borrow(), ["/art/card.pluma"]);
+    assert_eq!(*written.borrow(), ["/art/card.plu"]);
     assert!(shown.requests().is_empty(), "{:?}", shown.requests());
 }
 
@@ -914,7 +914,7 @@ fn save_changes_answers_for_its_own_document() {
     modified(&mut app);
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     modified(&mut app);
-    app.session.active_mut().unwrap().path = Some("/art/c.pluma".into());
+    app.session.active_mut().unwrap().path = Some("/art/c.plu".into());
     let uids: Vec<u64> = app.session.documents().iter().map(|d| d.uid).collect();
     app.run("file.closeAll", json!({})).unwrap();
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.fields["uid"].clone()), Some(json!(uids[1])), "asks about A");
@@ -922,9 +922,9 @@ fn save_changes_answers_for_its_own_document() {
     assert!(crate::dialogs::confirm(&mut app).is_err());
     assert!(matches!(shown.requests().as_slice(), [PickRequest::Save(_)]));
     app.run("file.close", json!({"index": 0})).unwrap();
-    shown.answer(&["/art/a.pluma"]);
+    shown.answer(&["/art/a.plu"]);
     poll(&mut app);
-    assert_eq!(*written.borrow(), ["/art/a.pluma"], "{}", app.ui.status);
+    assert_eq!(*written.borrow(), ["/art/a.plu"], "{}", app.ui.status);
     assert_eq!(app.session.documents().iter().map(|d| d.uid).collect::<Vec<_>>(), [uids[2]], "A closed, C untouched");
     let d = app.ui.dialog.as_ref().expect("Save Changes asks about C next");
     assert_eq!((d.kind.as_str(), &d.fields["uid"]), (crate::unsaved::KIND, &json!(uids[2])));
@@ -945,9 +945,9 @@ fn save_changes_answered_by_a_save_dialog_keeps_the_front_document() {
     app.run("file.close", json!({"index": 1})).unwrap();
     assert!(crate::dialogs::confirm(&mut app).is_err());
     assert!(matches!(shown.requests().as_slice(), [PickRequest::Save(_)]));
-    shown.answer(&["/art/b.pluma"]);
+    shown.answer(&["/art/b.plu"]);
     poll(&mut app);
-    assert_eq!(*written.borrow(), ["/art/b.pluma"], "{}", app.ui.status);
+    assert_eq!(*written.borrow(), ["/art/b.plu"], "{}", app.ui.status);
     assert_eq!(app.session.documents().iter().map(|d| d.uid).collect::<Vec<_>>(), [uids[0], uids[2]]);
     assert_eq!(app.session.active().map(|d| d.uid), Some(uids[0]), "A is in front again");
 }
@@ -1258,7 +1258,7 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     let root = std::fs::canonicalize(pluma_testkit::temp_dir("missing-fonts-refused")).unwrap();
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("text.create", json!({"x": 10, "y": 40, "text": "Type", "font": "Findme Sans 3"})).unwrap();
-    let doc = root.join("doc.pluma");
+    let doc = root.join("doc.plu");
     app.run("document.save", json!({"path": doc.to_string_lossy()})).unwrap();
     app.session.execute("file.close", &json!({})).unwrap();
     crate::io::open_path(&mut app, &doc.to_string_lossy()).unwrap();

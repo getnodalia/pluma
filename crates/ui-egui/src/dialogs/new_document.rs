@@ -1771,13 +1771,13 @@ mod tests {
         assert_eq!(h.get_all_by_label("Reset").filter(|b| !b.accesskit_node().is_disabled()).count(), 1);
         h.get_all_by_label("Reset").find(|b| !b.accesskit_node().is_disabled()).unwrap().click();
         h.run_steps(3);
-        assert!(!dir.join("Web.pluma").exists());
+        assert!(!dir.join("Web.plu").exists());
         // Edit on the third row (Print).
         h.get_all_by_label("Edit").nth(2).unwrap().click();
         h.run_steps(3);
         assert!(h.state().ui.dialog.is_none(), "{:?}", h.state().ui.status);
         assert_eq!(h.state().session.active().unwrap().doc.title, "Print");
-        assert!(dir.join("Print.pluma").is_file());
+        assert!(dir.join("Print.plu").is_file());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

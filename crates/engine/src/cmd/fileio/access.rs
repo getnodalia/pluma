@@ -571,8 +571,8 @@ pub(crate) fn drive_share_of(path: &str, final_path: impl FnOnce(&str) -> Option
     })
 }
 
-/// The path of `document` (on a drive, `Z:\jobs\doc.pluma`) on the network share the drive is
-/// mapped to (`\\server\share\jobs\doc.pluma`), when its folder is on one and automation may
+/// The path of `document` (on a drive, `Z:\jobs\doc.plu`) on the network share the drive is
+/// mapped to (`\\server\share\jobs\doc.plu`), when its folder is on one and automation may
 /// read the folder. The folder's final path ([`std::fs::canonicalize`]) names the share as
 /// `\\?\UNC\server\share\…`.
 #[cfg(windows)]

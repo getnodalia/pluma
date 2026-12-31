@@ -506,8 +506,8 @@ fn swatch_library_documents_without_swatches_or_damaged_are_refused() {
     })
     .unwrap();
     let b64 = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
-    let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.pluma"})).unwrap_err().to_string();
-    assert!(e.contains("`Bare.pluma` has no swatches of its own"), "{e}");
+    let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.plu"})).unwrap_err().to_string();
+    assert!(e.contains("`Bare.plu` has no swatches of its own"), "{e}");
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &format!("0 0 0 1 k\n{}f\n", ai::rect(10.0, 50.0, 40.0, 90.0))));
     let p = json!({"dataBase64": pluma_format::base64_encode(&ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f")), "name": "art.ai"});
     let e = s.execute("swatch.library.load", &p).unwrap_err().to_string();

@@ -493,7 +493,7 @@ fn warped_type_in_a_symbol_reopens_unchanged() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("pluma-1738-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("warped.pluma");
+    let path = dir.join("warped.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
     o.execute("document.open", &json!({"path": path})).unwrap();
@@ -675,7 +675,7 @@ fn a_saved_envelope_of_type_reopens_mapped_from_its_glyphs() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("pluma-envelope-ink-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("type.pluma");
+    let path = dir.join("type.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
     o.execute("document.open", &json!({"path": path})).unwrap();

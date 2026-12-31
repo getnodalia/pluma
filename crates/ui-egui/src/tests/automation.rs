@@ -69,7 +69,7 @@ fn control_requests_stay_inside_the_roots() {
     assert!(base.join("out/a.png").is_file());
     for (method, params) in [
         ("app.export", json!({"path": s(base.join("outside/a.png")), "format": "png"})),
-        ("app.save", json!({"path": s(base.join("outside/a.pluma"))})),
+        ("app.save", json!({"path": s(base.join("outside/a.plu"))})),
         ("ui.render", json!({"path": s(base.join("outside/r.png"))})),
         // Refused at once, not when the frame comes.
         ("ui.screenshot", json!({"path": s(base.join("outside/w.png"))})),
@@ -101,10 +101,10 @@ fn control_saves_take_the_native_save_options() {
         assert!(r["result"].get("pending").is_none() && app.ui.dialog.is_none(), "no dialog opens: {r}");
         std::fs::read(path).unwrap()
     };
-    assert_eq!(saved(&mut app, "gz.pluma", json!({"compress": true}))[..2], [0x1f, 0x8b]);
-    let v3: Value = serde_json::from_slice(&saved(&mut app, "v3.pluma", json!({"version": 3}))).unwrap();
+    assert_eq!(saved(&mut app, "gz.plu", json!({"compress": true}))[..2], [0x1f, 0x8b]);
+    let v3: Value = serde_json::from_slice(&saved(&mut app, "v3.plu", json!({"version": 3}))).unwrap();
     assert_eq!(v3["version"], 3);
-    assert!(pluma_format::preview(&saved(&mut app, "p.pluma", json!({"preview": true}))).is_some());
+    assert!(pluma_format::preview(&saved(&mut app, "p.plu", json!({"preview": true}))).is_some());
     let _ = std::fs::remove_dir_all(base);
 }
 
@@ -115,7 +115,7 @@ fn control_saves_take_the_native_save_options() {
 fn control_saves_leave_out_the_documents_file_outside_the_read_root() {
     let (mut app, tx, base) = confined("save-own");
     app.run("file.new", json!({"width": 100, "height": 50})).unwrap();
-    let own = s(base.join("out/doc.pluma"));
+    let own = s(base.join("out/doc.plu"));
     app.run("file.saveAs", json!({"path": own})).unwrap();
     for (method, params) in [("app.save", json!({})), ("engine.execute", json!({"command": "file.save", "params": {}}))] {
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
@@ -139,18 +139,18 @@ fn control_saves_keep_the_given_path_beside_a_hidden_library() {
     let library = s(base.join("outside/b.svg"));
     app.ui.color_guide_limit = format!("loaded/{library}");
     app.run("file.new", json!({"width": 100, "height": 50})).unwrap();
-    let own = s(base.join("out/doc.pluma"));
+    let own = s(base.join("out/doc.plu"));
     app.run("file.saveAs", json!({"path": own})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
     let r = request(&mut app, &tx, "app.save", json!({}));
     assert!(r["result"].get("path").is_none() && !r.to_string().contains(&s(base.join("out"))), "{r}");
     let r = request(&mut app, &tx, "app.save", json!({"path": own}));
     assert_eq!(r["result"]["path"], json!(own), "{r}");
-    let split = s(base.join("out/split.pluma"));
+    let split = s(base.join("out/split.plu"));
     let r = request(&mut app, &tx, "engine.execute", json!({"command": "file.save", "params": {"path": split, "separateArtboards": true}}));
     assert_eq!(r["result"]["path"], json!(split), "{r}");
     assert_eq!(r["result"]["files"][0], json!(split), "{r}");
-    let batched = s(base.join("out/batched.pluma"));
+    let batched = s(base.join("out/batched.plu"));
     let steps = json!({"commands": [{"command": "document.save", "params": {"path": batched}}]});
     let r = request(&mut app, &tx, "engine.execute", json!({"command": "command.batch", "params": steps}));
     assert_eq!(r["result"]["results"][0]["path"], json!(batched), "{r}");
@@ -162,7 +162,7 @@ fn control_saves_keep_the_given_path_beside_a_hidden_library() {
     assert_eq!(r["result"], "from b.svg", "{r}");
     let r = request(&mut app, &tx, "ui.inspect", json!({}));
     assert_eq!(r["result"]["ui"]["color_guide_limit"], "loaded/b.svg", "{r}");
-    let refused = s(base.join("outside/c.pluma"));
+    let refused = s(base.join("outside/c.plu"));
     let r = request(&mut app, &tx, "app.save", json!({"path": refused, "wait": true}));
     assert!(r["error"].as_str().is_some_and(|e| e.contains("outside the write root") && !e.contains(&refused)), "{r}");
     let _ = std::fs::remove_dir_all(base);
@@ -176,7 +176,7 @@ fn control_saves_with_wait_reply_with_the_write_roots_refusal() {
     let shared: SharedWriteFn = std::sync::Arc::new(|p: &str, b: &[u8]| pluma_format::write_atomic(Path::new(p), b).map_err(|e| e.to_string()));
     let (mut app, tx, base) = confined_with("wait", Some(shared));
     app.run("file.new", json!({"width": 100, "height": 50})).unwrap();
-    for (method, name) in [("app.save", "a.pluma"), ("app.export", "a.svg")] {
+    for (method, name) in [("app.save", "a.plu"), ("app.export", "a.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": s(base.join("outside").join(name)), "wait": true}));
         assert!(r["error"].as_str().is_some_and(|e| e.contains("outside the write root")), "{method}: {r}");
         let path = base.join("out").join(name);
@@ -184,7 +184,7 @@ fn control_saves_with_wait_reply_with_the_write_roots_refusal() {
         assert_eq!(r["ok"], true, "{method}: {r}");
         assert!(r["result"].get("background").is_none() && path.is_file(), "{method}: written before the reply: {r}");
     }
-    let r = request(&mut app, &tx, "app.save", json!({"path": s(base.join("outside/b.pluma"))}));
+    let r = request(&mut app, &tx, "app.save", json!({"path": s(base.join("outside/b.plu"))}));
     assert_eq!(r["result"]["background"], true, "{r}");
     crate::background::wait_all(&mut app);
     assert!(app.ui.status.contains("outside the write root"), "{}", app.ui.status);
@@ -288,7 +288,7 @@ fn control_native_export_refuses_a_linked_javascript_file_outside_the_read_root(
         ("app.export", json!({"path": out("a.pdf"), "wait": true})),
         ("app.export", json!({"path": out("a.ai"), "wait": true})),
         ("app.export", json!({"format": "eps"})),
-        ("engine.execute", json!({"command": "file.exportAs", "params": {"path": out("a.pluma"), "format": "vectorcraft"}})),
+        ("engine.execute", json!({"command": "file.exportAs", "params": {"path": out("a.plu"), "format": "vectorcraft"}})),
     ] {
         let r = request(&mut app, &tx, method, params.clone());
         let e = r["error"].as_str().unwrap_or_default();
@@ -299,8 +299,8 @@ fn control_native_export_refuses_a_linked_javascript_file_outside_the_read_root(
     let r = request(&mut app, &tx, "app.export", json!({"path": out("b.pdf"), "preserveEditing": false, "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
     // The person at the keyboard isn't confined.
-    app.run("file.exportAs", json!({"path": out("a.pluma"), "format": "vectorcraft"})).unwrap();
-    let native = pluma_format::load(&std::fs::read(out("a.pluma")).unwrap()).unwrap();
+    app.run("file.exportAs", json!({"path": out("a.plu"), "format": "vectorcraft"})).unwrap();
+    let native = pluma_format::load(&std::fs::read(out("a.plu")).unwrap()).unwrap();
     assert_eq!(native.svg_scripts, [script]);
     let _ = std::fs::remove_dir_all(base);
 }

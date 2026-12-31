@@ -74,29 +74,11 @@ fn payload(head: &[u8]) -> Option<Payload> {
     }
 }
 
-/// Gzip inflated a chunk at a time, for browsers that can't do it themselves.
+/// Stream the packaged module with the same decoder as native documents.
+/// Use the full wasm32 address range as the total output ceiling.
 #[cfg(any(target_arch = "wasm32", test))]
-struct Inflater(flate2::write::GzDecoder<Vec<u8>>);
-
-#[cfg(any(target_arch = "wasm32", test))]
-impl Inflater {
-    fn new() -> Self {
-        Inflater(flate2::write::GzDecoder::new(Vec::new()))
-    }
-
-    /// What the next `chunk` of the gzip stream inflates to (often nothing: the decoder holds on
-    /// to input until it has a whole block).
-    fn push(&mut self, chunk: &[u8]) -> std::io::Result<Vec<u8>> {
-        std::io::Write::write_all(&mut self.0, chunk)?;
-        Ok(std::mem::take(self.0.get_mut()))
-    }
-
-    /// The rest, once the stream has ended. An error when it ended early or its checksum is
-    /// wrong, the same as the browser's inflater gives.
-    fn finish(&mut self) -> std::io::Result<Vec<u8>> {
-        self.0.try_finish()?;
-        Ok(std::mem::take(self.0.get_mut()))
-    }
+fn download_decoder() -> nodalia_inflate::GzipFeed {
+    nodalia_inflate::GzipFeed::new(u32::MAX as usize)
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -111,7 +93,7 @@ mod boot {
         StreamPipeOptions, TransformStream, TransformStreamDefaultController, Transformer, WritableStream, WritableStreamDefaultWriter,
     };
 
-    use super::{HEAD, Inflater, Payload};
+    use super::{HEAD, Payload, download_decoder};
 
     /// Where packaging puts the app, next to this module's own files.
     const PARTS: &str = "./app/parts.txt";
@@ -180,7 +162,7 @@ mod boot {
 
     /// A gzip inflater with the shape of `DecompressionStream`, running in this module.
     fn own_inflater() -> Result<TransformStream, JsValue> {
-        let inflater = Rc::new(RefCell::new(Inflater::new()));
+        let inflater = Rc::new(RefCell::new(download_decoder()));
         let last = inflater.clone();
         let busy = || JsValue::from_str("the inflater is in use");
         let transform = Closure::<dyn FnMut(JsValue, TransformStreamDefaultController) -> Result<(), JsValue>>::new(
@@ -388,7 +370,7 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{HEAD, Inflater, MARKER, Payload, is_spanish, parts, payload};
+    use super::{HEAD, MARKER, Payload, download_decoder, is_spanish, parts, payload};
 
     fn gzip(bytes: &[u8]) -> Vec<u8> {
         let mut z = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
@@ -415,7 +397,7 @@ mod tests {
     fn the_inflater_gives_back_the_bytes_however_the_stream_is_cut() {
         let (plain, packed) = (sample(), gzip(&sample()));
         for cut in [1, 7, 4096, 65_536, packed.len()] {
-            let mut inflater = Inflater::new();
+            let mut inflater = download_decoder();
             let mut out = Vec::new();
             for chunk in packed.chunks(cut) {
                 out.extend(inflater.push(chunk).expect("push"));
@@ -425,13 +407,29 @@ mod tests {
         }
     }
 
+    #[test]
+    fn large_downloads_stream_early_and_refuse_excess_data() {
+        let plain = sample();
+        let packed = gzip(&plain);
+        let mut decoder = download_decoder();
+        let mut out = decoder.push(&packed[..packed.len() / 2]).expect("first half");
+        assert!(!out.is_empty() && out.len() < plain.len());
+        out.extend(decoder.push(&packed[packed.len() / 2..]).expect("second half"));
+        out.extend(decoder.finish().expect("trailer"));
+        assert_eq!(out, plain);
+        let mut extra = packed;
+        extra.push(0);
+        let mut decoder = download_decoder();
+        assert!(decoder.push(&extra).and_then(|_| decoder.finish()).is_err());
+    }
+
     /// A download that stops early, or whose bytes changed on the way, must fail (the boot module
     /// then tries again), never start a damaged app.
     #[test]
     fn the_inflater_refuses_a_short_or_damaged_stream() {
         let packed = gzip(&sample());
         let run = |bytes: &[u8]| -> std::io::Result<Vec<u8>> {
-            let mut inflater = Inflater::new();
+            let mut inflater = download_decoder();
             let mut out = inflater.push(bytes)?;
             out.extend(inflater.finish()?);
             Ok(out)

@@ -1237,7 +1237,7 @@ mod tests {
     fn brushed_strokes_in_a_placed_documents_art_count() {
         let d = Document::new(200.0, 200.0);
         let placed = pluma_doc::PlacedDocument {
-            link: pluma_doc::LinkInfo::new("/art/placed.pluma"),
+            link: pluma_doc::LinkInfo::new("/art/placed.plu"),
             key: "placed-1".into(),
             bounding: false,
             page_box: pluma_doc::placed_document::PageBox::Crop,

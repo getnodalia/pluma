@@ -407,7 +407,7 @@ fn headless_end_to_end() {
     assert!(svg.contains("<svg") && (svg.contains("<rect") || svg.contains("<path")), "{svg}");
 
     // Save native, open it back.
-    let dc = dir.file("out.pluma");
+    let dc = dir.file("out.plu");
     assert_eq!(call(&mut s, 7, "save_file", json!({"path": dc.to_str().unwrap()}))["isError"], false);
     let r = call(&mut s, 8, "open_file", json!({"path": dc.to_str().unwrap()}));
     assert_eq!(r["isError"], false, "{r}");
@@ -845,7 +845,7 @@ fn add_text_sets_writing_direction_for_every_kind() {
 fn save_file_describes_the_formats_it_writes() {
     let tools = tool_definitions();
     let d = tools.iter().find(|t| t["name"] == "save_file").and_then(|t| t["description"].as_str()).unwrap();
-    for ext in [".pluma", ".vctemplate", ".pdf", ".svg", ".svgz", ".ai"] {
+    for ext in [".plu", ".vctemplate", ".pdf", ".svg", ".svgz", ".ai"] {
         assert!(d.contains(ext), "{ext}: {d}");
     }
     assert!(d.contains("its own format"), "{d}");
@@ -1144,7 +1144,7 @@ fn remote_file_tools_send_absolute_paths() {
     let given = given.to_str().unwrap();
     call(&mut s, 1, "open_file", json!({"path": "rel/in.svg"}));
     call(&mut s, 2, "open_file", json!({"path": given}));
-    call(&mut s, 3, "save_file", json!({"path": "rel/out.pluma"}));
+    call(&mut s, 3, "save_file", json!({"path": "rel/out.plu"}));
     call(&mut s, 4, "export", json!({"path": "rel/out.png", "scale": 2}));
     call(&mut s, 5, "export", json!({"format": "svg", "options": {"path": "rel/opt.svg"}}));
     call(&mut s, 6, "screenshot", json!({"path": "rel/shot.png"}));
@@ -1156,7 +1156,7 @@ fn remote_file_tools_send_absolute_paths() {
     assert_eq!(methods, ["app.open", "app.open", "app.save", "engine.execute", "engine.execute", "ui.render", "engine.execute"]);
     assert_eq!(seen[0]["params"]["path"], abs("rel/in.svg"));
     assert_eq!(seen[1]["params"]["path"], given);
-    assert_eq!(seen[2]["params"]["path"], abs("rel/out.pluma"));
+    assert_eq!(seen[2]["params"]["path"], abs("rel/out.plu"));
     assert_eq!(seen[3]["params"]["params"]["path"], abs("rel/out.png"));
     // The format still comes from the extension the agent gave: a raster export keeps `scale`.
     assert_eq!(seen[3]["params"]["params"]["scale"], 2);
@@ -1188,7 +1188,7 @@ fn relative_to_cwd(p: &std::path::Path) -> Option<std::path::PathBuf> {
 fn headless_file_tools_take_relative_paths() {
     let dir = TempFolder::new("relative-paths");
     let mut s = server();
-    let file = dir.file("relative.pluma");
+    let file = dir.file("relative.plu");
     let Some(rel) = relative_to_cwd(&file) else { return };
     let rel = rel.to_str().unwrap();
     assert!(std::path::Path::new(rel).is_relative());
@@ -1221,14 +1221,14 @@ fn headless_file_tools_send_paths_as_given() {
     let seen = Rc::new(RefCell::new(Vec::new()));
     let mut s = Server::new(Box::new(Recording(seen.clone())));
     call(&mut s, 1, "open_file", json!({"path": "rel/in.svg"}));
-    call(&mut s, 2, "save_file", json!({"path": "rel/out.pluma"}));
+    call(&mut s, 2, "save_file", json!({"path": "rel/out.plu"}));
     call(&mut s, 3, "export", json!({"path": "rel/out.png"}));
     call(&mut s, 4, "export", json!({"format": "svg", "options": {"path": "rel/opt.svg"}}));
     call(&mut s, 5, "screenshot", json!({"path": "rel/shot.png"}));
     let seen = seen.borrow();
     assert_eq!(seen.len(), 5, "{seen:?}");
     assert_eq!(seen[0]["path"], "rel/in.svg");
-    assert_eq!(seen[1]["path"], "rel/out.pluma");
+    assert_eq!(seen[1]["path"], "rel/out.plu");
     assert_eq!(seen[2]["params"]["path"], "rel/out.png");
     assert_eq!(seen[3]["params"]["path"], "rel/opt.svg");
     assert_eq!(seen[4]["path"], "rel/shot.png");

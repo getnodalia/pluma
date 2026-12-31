@@ -87,7 +87,7 @@ fn pdf_contents(bytes: &[u8]) -> (usize, usize) {
     (images, paths)
 }
 
-/// The JSON of a `.pluma` file (the data after it left out).
+/// The JSON of a `.plu` file (the data after it left out).
 fn file_json(bytes: &[u8]) -> Value {
     let end = bytes.windows(pluma_format::BLOB_MAGIC.len()).position(|w| w == pluma_format::BLOB_MAGIC).unwrap_or(bytes.len());
     serde_json::from_slice(&bytes[..end]).unwrap()
@@ -96,7 +96,7 @@ fn file_json(bytes: &[u8]) -> Value {
 #[test]
 fn a_document_places_linked_by_default_at_its_artboard_size() {
     let dir = Folder::new("placed-basic");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -105,7 +105,7 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
     assert_eq!(bounds(&s, id), Rect::new(150.0, 125.0, 250.0, 175.0));
     assert_eq!((p.link.path.as_str(), p.link.page), (src.as_str(), Some(1)));
     let n = s.doc().unwrap().doc.node(id).unwrap();
-    assert_eq!((n.name.as_deref(), n.kind_label()), (Some("logo.pluma"), "Placed Document"));
+    assert_eq!((n.name.as_deref(), n.kind_label()), (Some("logo.plu"), "Placed Document"));
     assert!(near(centre_colour(&s.doc().unwrap().doc), RED));
     // It moves and scales like any object.
     s.execute("object.move", &json!({"dx": 10, "dy": 0})).unwrap();
@@ -115,7 +115,7 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
     let layer = d.layers[0].id;
     let id2 = d.alloc_id();
     d.insert(Some(layer), 0, Node::path(id2, shapes::rectangle(Rect::new(10.0, 10.0, 40.0, 30.0)), look(RED))).unwrap();
-    let small = dir.file("small.pluma");
+    let small = dir.file("small.plu");
     write(&small, &pluma_format::save_file(&d));
     let r = s.execute("file.place", &json!({"path": small, "crop": "bounding", "at": [200, 150]})).unwrap();
     let p = placed(&s, NodeId(r["ids"][0].as_u64().unwrap()));
@@ -125,11 +125,11 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
 #[test]
 fn without_link_or_a_file_a_document_places_as_an_editable_copy() {
     let dir = Folder::new("placed-copy");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let data = pluma_format::base64_encode(&std::fs::read(&src).unwrap());
-    for p in [json!({"path": src, "link": false}), json!({"name": "logo.pluma", "dataBase64": data})] {
+    for p in [json!({"path": src, "link": false}), json!({"name": "logo.plu", "dataBase64": data})] {
         let r = s.execute("file.place", &p).unwrap();
         assert_eq!(r["linked"], false, "{r}");
         let n = s.doc().unwrap().doc.node(NodeId(r["ids"][0].as_u64().unwrap())).unwrap();
@@ -141,7 +141,7 @@ fn without_link_or_a_file_a_document_places_as_an_editable_copy() {
 #[test]
 fn a_placed_document_is_vectors_in_every_output() {
     let dir = Folder::new("placed-outputs");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     place(&mut s, &src);
@@ -184,18 +184,18 @@ fn a_placed_document_is_vectors_in_every_output() {
 #[test]
 fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
     let dir = Folder::new("placed-saved");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     // Content of its own: files read are cached by content, and this one is removed.
     source(&src, 100.0, 50.0, RED, 2);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster/poster.pluma");
+    let doc_path = dir.file("poster/poster.plu");
     std::fs::create_dir_all(dir.file("poster")).unwrap();
     save(&mut s, &doc_path);
     let saved: Value = serde_json::from_slice(&std::fs::read(&doc_path).unwrap()).unwrap();
     let kind = &saved["document"]["layers"][0]["kind"]["children"][0]["kind"];
     assert_eq!(kind["type"], "placeddocument");
-    assert_eq!(kind["link"]["relative"], "../logo.pluma");
+    assert_eq!(kind["link"]["relative"], "../logo.plu");
     let key = kind["key"].as_str().unwrap();
     let entry = &saved["images"][key];
     assert_eq!((entry["proxy"].as_bool(), entry["mime"].as_str()), (Some(true), Some("image/jpeg")), "the preview, as JPEG (opaque)");
@@ -243,11 +243,11 @@ fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
 fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
     for missing in [false, true] {
         let dir = Folder::new(&format!("placed-ai-editable-{missing}"));
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, &format!("placed-ai-editable-{missing}"));
         let mut s = session();
         let id = place(&mut s, &src);
-        let parent = dir.file("parent.pluma");
+        let parent = dir.file("parent.plu");
         save(&mut s, &parent);
         if missing {
             std::fs::remove_file(&src).unwrap();
@@ -285,7 +285,7 @@ fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
                 assert_eq!(placed(&s, id), original, "export leaves the source intact");
                 if missing {
                     assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], 1);
-                    let replacement = dir.file("replacement.pluma");
+                    let replacement = dir.file("replacement.plu");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     let relinked = restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap();
                     assert_eq!(relinked["relinked"], json!([id.0]));
@@ -299,18 +299,18 @@ fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
 #[test]
 fn ai_export_public_aliases_preserve_missing_placed_links() {
     let dir = Folder::new("placed-ai-public-aliases-latest");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     star_source(&src, "placed-ai-public-aliases-latest-unique");
     let mut s = session();
     let id = place(&mut s, &src);
-    let parent = dir.file("parent.pluma");
+    let parent = dir.file("parent.plu");
     save(&mut s, &parent);
     std::fs::remove_file(&src).unwrap();
     open(&mut s, &parent);
     let original = placed(&s, id);
     assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
 
-    for alias in ["vectorcraft", ".pluma", "PLUMA", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"] {
+    for alias in ["vectorcraft", ".plu", "PLUMA", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"] {
         let canonical = cmd::fileio::format(alias).unwrap().id;
         let enc = cmd::fileio::encode_all(&s.doc().unwrap().doc, alias, &json!({"pdfCompatible": false, "includeLinked": false})).unwrap();
         let bytes = &enc.files[0].1;
@@ -330,11 +330,11 @@ fn ai_export_public_aliases_preserve_missing_placed_links() {
 #[test]
 fn ai_editing_copy_warns_about_missing_placed_files() {
     let dir = Folder::new("placed-ai-editing-copy-missing");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     star_source(&src, "placed-ai-editing-copy-missing-unique");
     let mut s = session();
     place(&mut s, &src);
-    let parent = dir.file("parent.pluma");
+    let parent = dir.file("parent.plu");
     save(&mut s, &parent);
     std::fs::remove_file(&src).unwrap();
     open(&mut s, &parent);
@@ -354,7 +354,7 @@ fn ai_editing_copy_warns_about_missing_placed_files() {
 fn native_included_links_keep_missing_placed_documents_editable() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("native-included-links-{missing}"));
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, &format!("native-included-links-{missing}"));
         let source_bytes = std::fs::read(&src).unwrap();
         let mut s = session();
@@ -363,7 +363,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.pluma", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.plu", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -387,11 +387,11 @@ fn native_included_links_keep_missing_placed_documents_editable() {
                     if missing && include_linked {
                         let mut restored = Session::new();
                         restored
-                            .execute("document.open", &json!({"name": "included.pluma", "dataBase64": pluma_format::base64_encode(&bytes)}))
+                            .execute("document.open", &json!({"name": "included.plu", "dataBase64": pluma_format::base64_encode(&bytes)}))
                             .unwrap();
                         assert_eq!(placed(&restored, id), original);
                         assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], 1);
-                        let replacement = dir.file("replacement.pluma");
+                        let replacement = dir.file("replacement.plu");
                         source(&replacement, 100.0, 50.0, BLUE, 1);
                         assert_eq!(
                             restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap()["relinked"],
@@ -411,7 +411,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
 fn a_confined_export_does_not_reuse_full_art_read_for_another_caller() {
     let dir = Folder::new("placed-confined");
     let other = Folder::new("placed-confined-other");
-    let src = dir.file("src.pluma");
+    let src = dir.file("src.plu");
     source(&src, 100.0, 50.0, BLUE, 0);
     let mut s = session();
     place(&mut s, &src);
@@ -432,11 +432,11 @@ fn a_confined_export_does_not_reuse_full_art_read_for_another_caller() {
 #[test]
 fn a_document_saved_with_previews_outputs_its_files_art() {
     let dir = Folder::new("placed-preview-output");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let key = placed(&s, id).key;
@@ -456,7 +456,7 @@ fn a_document_saved_with_previews_outputs_its_files_art() {
 #[test]
 fn a_changed_file_is_modified_and_update_links_reads_it_again() {
     let dir = Folder::new("placed-update");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -488,11 +488,11 @@ fn a_changed_file_is_modified_and_update_links_reads_it_again() {
 #[test]
 fn update_links_on_open_reads_a_modified_file_again() {
     let dir = Folder::new("placed-open");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     place(&mut s, &src);
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     source(&src, 100.0, 50.0, BLUE, 1);
     // Ask When Modified (the default): reported, left as it was.
@@ -511,7 +511,7 @@ fn update_links_on_open_reads_a_modified_file_again() {
 #[test]
 fn a_placed_document_without_its_bytes_or_a_hash_is_reported_not_read() {
     let dir = Folder::new("placed-no-hash");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -529,7 +529,7 @@ fn a_placed_document_without_its_bytes_or_a_hash_is_reported_not_read() {
 #[test]
 fn relink_points_a_placed_document_at_another_file() {
     let dir = Folder::new("placed-relink");
-    let (a, b) = (dir.file("a.pluma"), dir.file("b.pluma"));
+    let (a, b) = (dir.file("a.plu"), dir.file("b.plu"));
     source(&a, 100.0, 50.0, RED, 0);
     source(&b, 100.0, 50.0, BLUE, 0);
     let mut s = session();
@@ -545,12 +545,12 @@ fn relink_points_a_placed_document_at_another_file() {
 #[test]
 fn relink_missing_in_folder_finds_placed_documents_except_with_copy() {
     let dir = Folder::new("placed-missing-folder");
-    let (doc_file, pic) = (dir.file("art/a.pluma"), dir.file("art/photo.png"));
+    let (doc_file, pic) = (dir.file("art/a.plu"), dir.file("art/photo.png"));
     write(&pic, &crate::tests_links::png(60, 30, RED));
     source(&doc_file, 100.0, 50.0, RED, 0);
     let mut s = session();
     let (placed_id, image_id) = (place(&mut s, &doc_file), place(&mut s, &pic));
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     std::fs::remove_file(&doc_file).unwrap();
     std::fs::remove_file(&pic).unwrap();
@@ -558,7 +558,7 @@ fn relink_missing_in_folder_finds_placed_documents_except_with_copy() {
     let found = dir.0.join("found");
     let chosen = found.join("renamed.png").to_string_lossy().into_owned();
     write(&chosen, &crate::tests_links::png(60, 30, BLUE));
-    source(&found.join("a.pluma").to_string_lossy(), 100.0, 50.0, BLUE, 0);
+    source(&found.join("a.plu").to_string_lossy(), 100.0, 50.0, BLUE, 0);
     let p = json!({"ids": [image_id.0], "path": chosen, "scope": "missingInFolder", "copy": true});
     let r = s.execute("links.relink", &p).unwrap();
     assert_eq!(r["relinked"], json!([image_id.0]), "{r}");
@@ -724,7 +724,7 @@ fn link_pages_is_refused_without_a_path_for_other_files_and_with_a_password_or_o
     let src = dir.file("flyer.pdf");
     pdf_source(&src, "pdf", &[RED, BLUE], 0);
     let bytes = std::fs::read(&src).unwrap();
-    let logo = dir.file("logo.pluma");
+    let logo = dir.file("logo.plu");
     source(&logo, 100.0, 50.0, RED, 0);
     let mut s = Session::new();
     let cases = [
@@ -780,7 +780,7 @@ fn a_linked_pdf_page_outputs_as_vectors_after_the_document_reopens() {
     pdf_source(&src, "pdf", &[RED], 3);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let key = placed(&s, id).key;
@@ -810,7 +810,7 @@ fn saving_and_reopening_keeps_a_linked_pdf_pages_number_and_box() {
     let before = placed(&s, id);
     assert_eq!((before.link.page, before.page_box), (Some(2), pluma_doc::PageBox::Media), "{before:?}");
     assert!(near(centre_colour(&s.doc().unwrap().doc), BLUE), "page 2");
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     let saved = file_json(&std::fs::read(&doc_path).unwrap());
     let kind = &saved["document"]["layers"][0]["kind"]["children"][0]["kind"];
@@ -1044,7 +1044,7 @@ fn a_linked_eps_file_outputs_as_vectors_and_shows_its_preview_without_its_file()
     let bytes = std::fs::read(&src).unwrap();
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     // Without its file: missing, shown and output as its preview, and not embedded.
     std::fs::remove_file(&src).unwrap();
@@ -1089,7 +1089,7 @@ fn a_postscript_ai_file_places_linked_like_an_eps_file() {
     assert!(near(centre_colour(&s.doc().unwrap().doc), BLUE));
     // Saved with its preview only and reopened without its file, it is still listed as PostScript.
     let bytes = std::fs::read(&src).unwrap();
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     std::fs::remove_file(&src).unwrap();
     open(&mut s, &doc_path);
@@ -1107,7 +1107,7 @@ fn a_postscript_ai_file_places_linked_like_an_eps_file() {
 #[test]
 fn a_placed_document_inside_a_placed_document_outputs_from_its_own_file() {
     let dir = Folder::new("placed-nested");
-    let (logo, card) = (dir.file("logo.pluma"), dir.file("card.pluma"));
+    let (logo, card) = (dir.file("logo.plu"), dir.file("card.plu"));
     source(&logo, 100.0, 50.0, RED, 0);
     // The card places the logo, and is saved with the logo's preview only.
     let mut s = session();
@@ -1126,7 +1126,7 @@ fn a_placed_document_inside_a_placed_document_outputs_from_its_own_file() {
 #[test]
 fn documents_that_place_each_other_dont_loop() {
     let dir = Folder::new("placed-loop");
-    let (a, b) = (dir.file("a.pluma"), dir.file("b.pluma"));
+    let (a, b) = (dir.file("a.plu"), dir.file("b.plu"));
     source(&a, 100.0, 50.0, RED, 0);
     // B places A; A then places B.
     let mut s = session();
@@ -1148,7 +1148,7 @@ fn documents_that_place_each_other_dont_loop() {
 #[test]
 fn what_cant_be_placed_linked_is_an_error() {
     let dir = Folder::new("placed-errors");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let place = |s: &mut Session, p: Value| s.execute("file.place", &p).unwrap_err().to_string();
@@ -1156,7 +1156,7 @@ fn what_cant_be_placed_linked_is_an_error() {
     assert!(e.contains("page 2") && e.contains("1 artboard"), "{e}");
     let e = place(&mut s, json!({"path": src, "crop": "art"}));
     assert!(e.contains("crop"), "{e}");
-    let empty = dir.file("empty.pluma");
+    let empty = dir.file("empty.plu");
     write(&empty, &pluma_format::save_file(&Document::new(100.0, 50.0)));
     let e = place(&mut s, json!({"path": empty, "crop": "bounding"}));
     assert!(e.contains("no art to place"), "{e}");
@@ -1171,7 +1171,7 @@ fn what_cant_be_placed_linked_is_an_error() {
 #[test]
 fn a_placed_documents_resources_stay_its_own() {
     let dir = Folder::new("placed-symbols");
-    let src = dir.file("badge.pluma");
+    let src = dir.file("badge.plu");
     star_source(&src, "star");
     let mut s = session();
     parent_star(&mut s);
@@ -1195,7 +1195,7 @@ fn a_placed_documents_resources_stay_its_own() {
 #[test]
 fn saved_for_older_apps_with_a_precision_the_placed_art_is_rounded_too() {
     let dir = Folder::new("placed-precision");
-    let src = dir.file("triangle.pluma");
+    let src = dir.file("triangle.plu");
     let mut d = Document::new(100.0, 100.0);
     let layer = d.layers[0].id;
     let id = d.alloc_id();
@@ -1246,7 +1246,7 @@ fn saved_for_older_apps_with_a_precision_the_placed_art_is_rounded_too() {
 #[test]
 fn saved_for_older_apps_placed_documents_in_brush_art_become_their_art() {
     let dir = Folder::new("placed-brush-older");
-    let src = dir.file("badge.pluma");
+    let src = dir.file("badge.plu");
     // A symbol `Star` and a triangle off the whole-point grid.
     let mut d = Document::new(100.0, 100.0);
     let layer = d.layers[0].id;
@@ -1313,7 +1313,7 @@ fn saved_for_older_apps_placed_documents_in_brush_art_become_their_art() {
 #[test]
 fn break_link_gives_the_editable_copy_placing_without_link_gives() {
     let dir = Folder::new("placed-break");
-    let src = dir.file("badge.pluma");
+    let src = dir.file("badge.plu");
     star_source(&src, "break");
     let mut s = session();
     parent_star(&mut s);
@@ -1343,7 +1343,7 @@ fn break_link_gives_the_editable_copy_placing_without_link_gives() {
     assert!(s.doc().unwrap().doc.has_placed());
     // A file that can't be read stays linked.
     std::fs::remove_file(&src).unwrap();
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let r = s.execute("links.embed", &json!({"ids": [id.0]})).unwrap();
@@ -1353,7 +1353,7 @@ fn break_link_gives_the_editable_copy_placing_without_link_gives() {
 #[test]
 fn expand_turns_a_placed_document_into_editable_art_with_its_resources() {
     let dir = Folder::new("placed-expand");
-    let src = dir.file("badge.pluma");
+    let src = dir.file("badge.plu");
     star_source(&src, "star");
     let mut s = session();
     parent_star(&mut s);
@@ -1378,7 +1378,7 @@ fn expand_turns_a_placed_document_into_editable_art_with_its_resources() {
 #[test]
 fn expand_expands_a_placed_document_in_a_symbol_instances_art() {
     let dir = Folder::new("placed-expand-symbol");
-    let src = dir.file("badge.pluma");
+    let src = dir.file("badge.plu");
     star_source(&src, "star");
     let mut s = session();
     let id = place(&mut s, &src);
@@ -1394,7 +1394,7 @@ fn expand_expands_a_placed_document_in_a_symbol_instances_art() {
 #[test]
 fn saving_a_document_refreshes_the_open_documents_that_place_it() {
     let dir = Folder::new("placed-refresh");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -1418,7 +1418,7 @@ fn saving_a_document_refreshes_the_open_documents_that_place_it() {
 #[test]
 fn saving_a_document_refreshes_its_placed_copies_inside_symbols_and_patterns() {
     let dir = Folder::new("placed-refresh-nested");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -1448,7 +1448,7 @@ fn saving_a_document_refreshes_its_placed_copies_inside_symbols_and_patterns() {
 #[test]
 fn saving_a_document_refreshes_its_placed_copy_in_a_stored_brush() {
     let dir = Folder::new("placed-refresh-brush");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -1477,14 +1477,14 @@ fn saving_a_document_refreshes_its_placed_copy_in_a_stored_brush() {
 #[test]
 fn a_placed_document_in_a_stored_brush_without_its_file_is_output_as_its_preview() {
     let dir = Folder::new("placed-brush-preview");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     // Content of its own: files read are cached by content, and this one is removed.
     source(&src, 100.0, 50.0, RED, 3);
     let mut s = session();
     let id = place(&mut s, &src);
     s.execute("brush.new", &json!({"type": "scatter", "name": "Logos", "ids": [id.0]})).unwrap();
     // The copy in the layers has the save keep only the preview.
-    let doc_path = dir.file("poster.pluma");
+    let doc_path = dir.file("poster.plu");
     save(&mut s, &doc_path);
     std::fs::remove_file(&src).unwrap();
     let r = open(&mut s, &doc_path);
@@ -1497,7 +1497,7 @@ fn a_placed_document_in_a_stored_brush_without_its_file_is_output_as_its_preview
 #[test]
 fn link_info_gives_the_artboards_size_not_pixels() {
     let dir = Folder::new("placed-info");
-    let src = dir.file("logo.pluma");
+    let src = dir.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -1505,7 +1505,7 @@ fn link_info_gives_the_artboards_size_not_pixels() {
     let i = s.execute("links.info", &json!({"id": id.0})).unwrap();
     assert_eq!((i["pageWidth"].as_f64(), i["pageHeight"].as_f64(), i["document"].as_bool()), (Some(100.0), Some(50.0), Some(true)), "{i}");
     assert!(i.get("pixelWidth").is_none() && i.get("ppi").is_none(), "no pixels: {i}");
-    assert_eq!((i["status"].as_str(), i["fileName"].as_str(), i["scale"].clone()), (Some("ok"), Some("logo.pluma"), json!([200.0, 200.0])), "{i}");
+    assert_eq!((i["status"].as_str(), i["fileName"].as_str(), i["scale"].clone()), (Some("ok"), Some("logo.plu"), json!([200.0, 200.0])), "{i}");
 }
 
 /// A confined caller's Link Info of a placed document whose file is outside its read roots has no
@@ -1514,16 +1514,16 @@ fn link_info_gives_the_artboards_size_not_pixels() {
 fn link_info_leaves_out_a_placed_documents_path_outside_the_read_roots() {
     let away = Folder::new("placed-lrr-away");
     let home = Folder::new("placed-lrr-home");
-    let src = away.file("logo.pluma");
+    let src = away.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
     let roots = crate::file_access::AutomationRoots::new(&[&home.0], &[]).unwrap().unwrap();
     let i = crate::file_access::confine(Some(&roots), || s.execute("links.info", &json!({"id": id.0}))).unwrap();
     assert!(!i.to_string().contains("placed-lrr-away"), "{i}");
-    assert_eq!((i["fileName"].as_str(), i["document"].as_bool(), i["status"].as_str()), (Some("logo.pluma"), Some(true), Some("missing")), "{i}");
+    assert_eq!((i["fileName"].as_str(), i["document"].as_bool(), i["status"].as_str()), (Some("logo.plu"), Some(true), Some("missing")), "{i}");
     let l = crate::file_access::confine(Some(&roots), || s.execute("links.list", &json!({}))).unwrap();
-    assert!(!l.to_string().contains("placed-lrr-away") && l["links"][0]["name"] == "logo.pluma", "{l}");
+    assert!(!l.to_string().contains("placed-lrr-away") && l["links"][0]["name"] == "logo.plu", "{l}");
     let i = s.execute("links.info", &json!({"id": id.0})).unwrap();
     assert_eq!((&i["link"], &i["path"]), (&json!(src), &json!(src)), "unconfined: {i}");
 }
@@ -1535,7 +1535,7 @@ fn link_info_leaves_out_a_placed_documents_path_outside_the_read_roots() {
 fn document_replies_leave_out_paths_outside_the_read_roots() {
     let away = Folder::new("doc-lrr-away");
     let home = Folder::new("doc-lrr-home");
-    let src = away.file("logo.pluma");
+    let src = away.file("logo.plu");
     source(&src, 100.0, 50.0, RED, 0);
     let pic = away.file("photo.png");
     write(&pic, &crate::tests_links::png(60, 30, BLUE));
@@ -1553,7 +1553,7 @@ fn document_replies_leave_out_paths_outside_the_read_roots() {
     for file in [script.as_str(), url] {
         s.execute("svgInteractivity.addFile", &json!({"file": file})).unwrap();
     }
-    let poster = away.file("poster.pluma");
+    let poster = away.file("poster.plu");
     save(&mut s, &poster);
     // The folder Export for Screens wrote to, and a pattern of the linked image being edited: its
     // definition before editing is kept beside the tile art.
@@ -1571,7 +1571,7 @@ fn document_replies_leave_out_paths_outside_the_read_roots() {
     assert!(inspect["path"].is_null() && inspect["uid"].is_u64(), "{inspect}");
     let model = ask(&mut s, &home.0, "document.json").to_string();
     assert!(!model.contains("doc-lrr-away"), "{model}");
-    for name in ["logo.pluma", "photo.png"] {
+    for name in ["logo.plu", "photo.png"] {
         assert!(model.contains(&format!("\"path\":\"{name}\"")), "{name}: {model}");
     }
     assert!(model.contains("{\"image\":\"photo.png\"}"), "{model}");
@@ -1607,7 +1607,7 @@ fn document_json_checks_brush_art_and_relative_paths_against_the_read_roots() {
     let r = s.execute("file.place", &json!({"path": near_pic, "at": [150, 50]})).unwrap();
     assert_eq!(r["linked"], true, "{r}");
     s.execute("brush.new", &json!({"type": "art", "name": "Photo Band", "ids": [image]})).unwrap();
-    save(&mut s, &home.file("poster.pluma"));
+    save(&mut s, &home.file("poster.plu"));
     {
         let d = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
         let lib = d.unknown.get_mut(pluma_brush::DOC_KEY).and_then(Value::as_array_mut).unwrap();
@@ -1638,7 +1638,7 @@ fn document_json_checks_brush_art_and_relative_paths_against_the_read_roots() {
 fn native_save_catalog_defaults_keep_placed_documents_editable() {
     for missing in [false, true] {
         let dir = Folder::new(if missing { "native-default-missing" } else { "native-default-linked" });
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, if missing { "native-default-missing" } else { "native-default-linked" });
         let mut s = session();
         let id = place(&mut s, &src);
@@ -1647,14 +1647,14 @@ fn native_save_catalog_defaults_keep_placed_documents_editable() {
             std::fs::remove_file(&src).unwrap();
         }
         let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
-        let saved = dir.file("default-options.pluma");
+        let saved = dir.file("default-options.plu");
         s.execute("document.save", &json!({"path": saved, "version": options["options"]["version"]["value"]})).unwrap();
         let bytes = std::fs::read(&saved).unwrap();
         let native = pluma_format::load(&bytes).unwrap();
         let mut written = original.clone();
         // Native saves record a sibling link relative to the destination as well as its
         // absolute path. This is relocation metadata, not a change to the placed object.
-        written.link.relative = Some("logo.pluma".into());
+        written.link.relative = Some("logo.plu".into());
         assert!(matches!(&native.node(id).unwrap().kind, NodeKind::PlacedDocument(p) if **p == written), "source missing: {missing}");
         assert_eq!(file_json(&bytes)["version"], pluma_format::VERSION);
         assert_eq!(placed(&s, id), original, "saving does not rewrite the live link");
@@ -1670,7 +1670,7 @@ fn native_save_catalog_defaults_keep_placed_documents_editable() {
 fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("pdf-editable-links-{missing}"));
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, &format!("pdf-editable-links-{missing}"));
         let mut s = session();
         parent_star(&mut s);
@@ -1680,7 +1680,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.pluma", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.plu", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1710,7 +1710,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
             assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
             assert_eq!(s.execute("document.json", &json!({})).unwrap(), before);
             if missing {
-                let replacement = dir.file("replacement.pluma");
+                let replacement = dir.file("replacement.plu");
                 source(&replacement, 100.0, 50.0, BLUE, 1);
                 assert_eq!(restored.execute("links.relink", &json!({"ids":[id.0],"path":replacement})).unwrap()["relinked"], json!([id.0]));
             }
@@ -1735,7 +1735,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
 fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("eps-editable-links-{missing}"));
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, &format!("eps-editable-links-{missing}"));
         let source_bytes = std::fs::read(&src).unwrap();
         let mut s = session();
@@ -1745,7 +1745,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name":"parent.pluma","dataBase64":pluma_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name":"parent.plu","dataBase64":pluma_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1792,7 +1792,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
                 assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
                 assert_eq!(s.execute("document.json", &json!({})).unwrap(), before);
                 if missing {
-                    let replacement = dir.file("replacement.pluma");
+                    let replacement = dir.file("replacement.plu");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     assert_eq!(restored.execute("links.relink", &json!({"ids":[id.0],"path":replacement})).unwrap()["relinked"], json!([id.0]));
                 }
@@ -1811,7 +1811,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
 fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("svg-editable-links-{missing}"));
-        let src = dir.file("logo.pluma");
+        let src = dir.file("logo.plu");
         star_source(&src, &format!("svg-editable-links-{missing}"));
         let mut s = session();
         parent_star(&mut s);
@@ -1820,7 +1820,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.pluma", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.plu", "dataBase64": pluma_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1848,7 +1848,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
                 assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
                 assert_eq!(s.execute("document.json", &json!({})).unwrap(), before, "source unchanged");
                 if missing {
-                    let replacement = dir.file("replacement.pluma");
+                    let replacement = dir.file("replacement.plu");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     assert_eq!(restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap()["relinked"], json!([id.0]));
                     assert_eq!(placed(&restored, id).link.path, replacement);

@@ -25,7 +25,7 @@ fn three_boards(app: &mut crate::PlumaApp) {
 
 #[test]
 fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
-    let (mut app, written) = app("/tmp/doc.pluma");
+    let (mut app, written) = app("/tmp/doc.plu");
     three_boards(&mut app);
     let r = app.run("file.saveAs", Value::Null).unwrap();
     assert_eq!(r["pending"], "saveOptions");
@@ -47,9 +47,9 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
     app.ui.dialog.as_mut().unwrap().fields.insert("range".into(), json!("2-3"));
     let r = dialogs::confirm(&mut app).unwrap();
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["/tmp/doc.pluma", "/tmp/doc-B.pluma", "/tmp/doc-C.pluma"], "{r}");
+    assert_eq!(names, ["/tmp/doc.plu", "/tmp/doc-B.plu", "/tmp/doc-C.plu"], "{r}");
     let st = app.session.active().unwrap();
-    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.pluma"), false));
+    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.plu"), false));
     // Save writes them again with the same options, without asking.
     app.run("shape.ellipse", json!({"x": 50, "y": 40, "width": 10, "height": 10})).unwrap();
     app.run("file.save", Value::Null).unwrap();
@@ -74,9 +74,9 @@ fn names(written: &crate::tests_svg::Written) -> Vec<String> {
 /// writes every file, and Save to the document's own file then writes them again without asking.
 #[test]
 fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
-    let (mut app, written) = app("/tmp/doc.pluma");
+    let (mut app, written) = app("/tmp/doc.plu");
     three_boards(&mut app);
-    let there = ["/tmp/doc-B.pluma", "/tmp/doc-D.pluma", "/tmp/doc-E.pluma"];
+    let there = ["/tmp/doc-B.plu", "/tmp/doc-D.plu", "/tmp/doc-E.plu"];
     app.services.exists = Some(std::sync::Arc::new(move |p: &str| there.contains(&p)));
     let pick = |app: &mut crate::PlumaApp| {
         app.run("file.saveAs", Value::Null).unwrap();
@@ -88,16 +88,16 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
     let r = pick(&mut app);
     assert_eq!(r["pending"], dialogs::confirm::REPLACE_FILES, "{r}");
     let d = app.ui.dialog.as_ref().unwrap();
-    assert_eq!((d.kind.as_str(), d.str("message").as_str()), (dialogs::confirm::REPLACE_FILES, "“doc-B.pluma” already exists. Replace it?"));
-    assert_eq!(d.fields["files"], json!(["/tmp/doc-B.pluma"]));
+    assert_eq!((d.kind.as_str(), d.str("message").as_str()), (dialogs::confirm::REPLACE_FILES, "“doc-B.plu” already exists. Replace it?"));
+    assert_eq!(d.fields["files"], json!(["/tmp/doc-B.plu"]));
     assert!(written.borrow().is_empty(), "nothing is written while it asks");
     dialogs::cancel(&mut app);
     assert!(written.borrow().is_empty(), "Cancel writes nothing");
     assert!(app.session.active().unwrap().path.is_none());
     pick(&mut app);
     dialogs::confirm(&mut app).unwrap();
-    assert_eq!(names(&written), ["/tmp/doc.pluma", "/tmp/doc-Artboard-1.pluma", "/tmp/doc-B.pluma", "/tmp/doc-C.pluma"]);
-    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.pluma"));
+    assert_eq!(names(&written), ["/tmp/doc.plu", "/tmp/doc-Artboard-1.plu", "/tmp/doc-B.plu", "/tmp/doc-C.plu"]);
+    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.plu"));
     app.run("file.save", Value::Null).unwrap();
     assert!(app.ui.dialog.is_none());
     assert_eq!(written.borrow().len(), 8);
@@ -105,12 +105,12 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
     app.run("artboard.new", json!({"x": 600, "y": 0, "width": 100, "height": 80, "name": "D"})).unwrap();
     let r = app.run("file.save", Value::Null).unwrap();
     assert_eq!(r["pending"], dialogs::confirm::REPLACE_FILES, "{r}");
-    assert_eq!(app.ui.dialog.as_ref().unwrap().fields["files"], json!(["/tmp/doc-D.pluma"]));
+    assert_eq!(app.ui.dialog.as_ref().unwrap().fields["files"], json!(["/tmp/doc-D.plu"]));
     assert_eq!(written.borrow().len(), 8);
     // An artboard added while it asks writes a file the question did not name: OK asks about it.
     app.run("artboard.new", json!({"x": 800, "y": 0, "width": 100, "height": 80, "name": "E"})).unwrap();
     dialogs::confirm(&mut app).unwrap();
-    assert_eq!(app.ui.dialog.as_ref().unwrap().fields["files"], json!(["/tmp/doc-E.pluma"]));
+    assert_eq!(app.ui.dialog.as_ref().unwrap().fields["files"], json!(["/tmp/doc-E.plu"]));
     assert_eq!(written.borrow().len(), 8);
     dialogs::confirm(&mut app).unwrap();
     assert_eq!(written.borrow().len(), 14);
@@ -120,10 +120,10 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
 /// A question asked when a Background Save or Export ends waits for a dialog open then to close.
 #[test]
 fn the_question_waits_for_an_open_dialog() {
-    let (mut app, _) = app("/tmp/doc.pluma");
+    let (mut app, _) = app("/tmp/doc.plu");
     let uid = app.session.active().unwrap().uid;
     dialogs::confirm::tell(&mut app, "Open", "");
-    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.pluma".into()], &[], "file.save", json!({}));
+    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.plu".into()], &[], "file.save", json!({}));
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.str("message")), Some("Open".to_string()));
     dialogs::cancel(&mut app);
     frame(&mut app);
@@ -158,7 +158,7 @@ fn export_asks_before_replacing_artboard_files_that_are_there() {
 
 #[test]
 fn save_a_copy_and_save_dont_ask_and_options_reach_the_file() {
-    let (mut app, written) = app("/tmp/plain.pluma");
+    let (mut app, written) = app("/tmp/plain.plu");
     // Save of an untitled document goes straight to the file, as before.
     app.run("file.save", Value::Null).unwrap();
     assert!(app.ui.dialog.is_none());
@@ -194,5 +194,5 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     d.fields.insert("separateArtboards".into(), json!(true));
     dialogs::confirm(&mut app).unwrap();
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["Untitled-1.pluma", "Untitled-1-Artboard-1.pluma", "Untitled-1-B.pluma", "Untitled-1-C.pluma"]);
+    assert_eq!(names, ["Untitled-1.plu", "Untitled-1-Artboard-1.plu", "Untitled-1-B.plu", "Untitled-1-C.plu"]);
 }

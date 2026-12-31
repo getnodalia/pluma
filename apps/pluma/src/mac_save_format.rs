@@ -221,7 +221,7 @@ mod tests {
     use super::*;
 
     fn filters() -> Vec<Filter> {
-        FilePick::filters([("Pluma", &["pluma"][..]), ("SVG", &["svg"]), ("PDF", &["pdf"])])
+        FilePick::filters([("Pluma", &["plu"][..]), ("SVG", &["svg"]), ("PDF", &["pdf"])])
     }
 
     /// Save, Save As and Save a Copy list every save format with the default first; a panel with one
@@ -230,7 +230,7 @@ mod tests {
     fn save_panels_with_several_formats_get_the_menu() {
         let save = menu_formats(&FilePick::filters(fileio::save_filters("pluma")));
         assert!(save.len() >= 2, "{save:?}");
-        assert_eq!(save.first().map(|(_, e)| e.as_slice()), Some(&["pluma".to_owned()][..]));
+        assert_eq!(save.first().map(|(_, e)| e.as_slice()), Some(&["plu".to_owned()][..]));
         assert!(menu_formats(&FilePick::filters(fileio::save_filters("svg"))).first().is_some_and(|(_, e)| e.iter().any(|e| e == "svg")));
         assert!(menu_formats(&FilePick::filters(fileio::template_filters("template"))).len() >= 2);
         assert!(menu_formats(&FilePick::filters([("PDF", &["pdf"][..])])).is_empty());
@@ -248,7 +248,7 @@ mod tests {
     #[test]
     fn choosing_a_format_changes_the_extension_and_keeps_the_name() {
         for (name, expected) in [
-            ("図面 1.pluma", "図面 1.svg"),
+            ("図面 1.plu", "図面 1.svg"),
             ("a.PDF", "a.svg"),
             ("art", "art.svg"),
             ("art.v2", "art.v2.svg"),
@@ -265,10 +265,10 @@ mod tests {
     /// type. The others stay allowed.
     #[test]
     fn the_chosen_format_is_the_first_allowed_type() {
-        assert_eq!(allowed_types(&filters(), 0), ["pluma", "svg", "pdf"]);
-        assert_eq!(allowed_types(&filters(), 1), ["svg", "pluma", "pdf"]);
-        assert_eq!(allowed_types(&filters(), 2), ["pdf", "pluma", "svg"]);
-        assert_eq!(allowed_types(&filters(), 9), ["pluma", "svg", "pdf"]);
+        assert_eq!(allowed_types(&filters(), 0), ["plu", "svg", "pdf"]);
+        assert_eq!(allowed_types(&filters(), 1), ["svg", "plu", "pdf"]);
+        assert_eq!(allowed_types(&filters(), 2), ["pdf", "plu", "svg"]);
+        assert_eq!(allowed_types(&filters(), 9), ["plu", "svg", "pdf"]);
     }
 
     /// A nil AppKit panel must be `None`, not a panic. `NSSavePanel::savePanel` used to panic here
@@ -286,7 +286,7 @@ mod tests {
     fn each_menu_entry_names_a_file_the_save_command_writes_in_that_format() {
         let filters = menu_formats(&FilePick::filters(fileio::save_filters("pluma")));
         for (label, extensions) in &filters {
-            let name = filename("Untitled-1.pluma", &extensions[0], &filters);
+            let name = filename("Untitled-1.plu", &extensions[0], &filters);
             assert_eq!(fileio::format_for_name(&name).map(|f| f.label), Some(label.as_str()), "{name}");
         }
     }

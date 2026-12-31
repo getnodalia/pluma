@@ -12,6 +12,7 @@ workspace = true
 pluma-geom = { workspace = true }
 kurbo = { workspace = true }
 nodalia-image-codecs = { workspace = true }
+nodalia-raster = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 

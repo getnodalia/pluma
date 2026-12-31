@@ -654,7 +654,7 @@ mod tests {
     fn ids_that_are_not_command_ids_are_kept_as_other() {
         let b = Beacon::new();
         b.command("file.open");
-        b.command("/home/someone/private plan.pluma");
+        b.command("/home/someone/private plan.plu");
         b.command(&"y".repeat(MAX_COMMAND_ID));
         b.command(&"x".repeat(MAX_COMMAND_ID + 1));
         let commands = b.recent_commands().unwrap_or_default();

@@ -4439,7 +4439,7 @@ fn series_colours_survive_native_save_open_and_export() {
     s.execute("paint.setFill", &json!({"ids": [first.0], "color": "#f00"})).unwrap();
     s.execute("paint.setFill", &json!({"ids": [second.0], "color": "#008080"})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-palette");
-    let path = dir.join("palette.pluma");
+    let path = dir.join("palette.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     let paints = &s.doc().unwrap().doc.node(id).unwrap().extras().graph.as_ref().unwrap().series_paints;
@@ -4853,7 +4853,7 @@ fn series_types_survive_save_and_open_and_older_files_have_none() {
     let id = graph(&mut s, "column");
     s.execute("graph.setType", &json!({"seriesIndexes": [1], "type": "line"})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-kinds");
-    let path = dir.join("kinds.pluma");
+    let path = dir.join("kinds.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(spec(&s, id).series_kinds, [None, Some(GraphKind::Line)]);
@@ -5034,7 +5034,7 @@ fn value_axis_options_survive_save_and_open_and_are_left_out_when_unset() {
     s.execute("graph.setType", &json!({"valueAxis": "both", "separateScales": true, "rightAxisMin": 0, "rightAxisMax": 2000})).unwrap();
     s.execute("graph.setType", &json!({"seriesIndexes": [1], "valueAxis": "right"})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-axes");
-    let path = dir.join("axes.pluma");
+    let path = dir.join("axes.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     let g = spec(&s, id);
@@ -5234,7 +5234,7 @@ fn tick_and_label_options_survive_save_and_open_and_are_left_out_when_unset() {
     )
     .unwrap();
     let dir = pluma_testkit::TempDir::new("graph-ticks");
-    let path = dir.join("ticks.pluma");
+    let path = dir.join("ticks.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     let g = spec(&s, id);
@@ -5474,7 +5474,7 @@ fn designs_and_markers_survive_save_and_open() {
     let id = graph(&mut s, "line");
     s.execute("graph.marker", &json!({"seriesIndexes": [0], "design": "Pill"})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-designs");
-    let path = dir.join("designs.pluma");
+    let path = dir.join("designs.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(s.execute("graph.design", &json!({})).unwrap()["designs"], json!(["Pill"]));
@@ -5873,7 +5873,7 @@ fn column_designs_survive_save_and_open_and_follow_their_design() {
     let v = s.execute("graph.column", &json!({"id": id.0, "seriesIndexes": [0]})).unwrap();
     assert_eq!(v, json!({"designs": ["Coin"], "design": "Coin", "columnType": "repeating", "each": 2.5, "fractions": "scale"}));
     let dir = pluma_testkit::TempDir::new("graph-column-designs");
-    let path = dir.join("columns.pluma");
+    let path = dir.join("columns.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     let options = ColumnDesign { design: "Coin".into(), column_type: ColumnType::Repeating, each: 2.5, fractions: Fractions::Scale };
@@ -6396,7 +6396,7 @@ fn legends_in_wedges_put_the_series_labels_inside_the_pie() {
     assert!(!spec(&s, id).pie_legend_in_wedges);
     assert!(s.execute("graph.setType", &json!({"pieLegend": "inside"})).is_err());
     let dir = pluma_testkit::TempDir::new("graph-pie");
-    let path = dir.join("pie.pluma");
+    let path = dir.join("pie.plu");
     s.execute("graph.setType", &json!({"pieLegend": "wedges", "piePosition": "stacked", "pieSort": "all"})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
@@ -6538,7 +6538,7 @@ fn the_legend_across_top_runs_in_rows_above_the_plot() {
     let xs: Vec<f64> = (0..6).map(|i| swatch(&s, i).x1).collect();
     assert!(xs.iter().all(|x| *x <= 400.0), "{xs:?}");
     let dir = pluma_testkit::TempDir::new("graph-top");
-    let path = dir.join("top.pluma");
+    let path = dir.join("top.plu");
     s.execute("graph.setType", &json!({"dropShadow": true})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
@@ -6658,7 +6658,7 @@ fn filled_lines_are_bands_in_the_series_colour() {
     s.execute("graph.setData", &json!({"id": id.0, "rows": [[2], [3], [2]]})).unwrap();
     assert_eq!(series_parts(&s, id, 0)[0].appearance.fill_paint().color().unwrap().to_hex(), "#ff0000");
     let dir = pluma_testkit::TempDir::new("graph-filled");
-    let path = dir.join("filled.pluma");
+    let path = dir.join("filled.plu");
     s.execute("graph.setType", &json!({"firstRowInFront": true, "firstColumnInFront": true})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
@@ -6732,7 +6732,7 @@ fn filled_lines_take_a_line_width() {
     assert_eq!(spec(&s, id).line_width, Some(8.0));
     // Kept through save and open.
     let dir = pluma_testkit::TempDir::new("graph-line-width");
-    let path = dir.join("width.pluma");
+    let path = dir.join("width.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(spec(&s, id).line_width, Some(8.0));
@@ -6834,7 +6834,7 @@ fn a_graph_labels_anti_aliasing_method_survives_it_being_drawn_again() {
     assert_eq!(spec(&s, id).label_styles.categories_anti_alias, None);
     s.execute("edit.redo", &json!({})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-label-anti-alias");
-    let path = dir.join("labels.pluma");
+    let path = dir.join("labels.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(spec(&s, id).label_styles.categories_anti_alias, Some(TypeAntiAlias::Strong));
@@ -6878,7 +6878,7 @@ fn formatting_one_label_keeps_that_kind_of_label() {
     assert_eq!(look("0").1, 9.0);
     // Kept through save and open; nothing written when unset.
     let dir = pluma_testkit::TempDir::new("graph-labels");
-    let path = dir.join("labels.pluma");
+    let path = dir.join("labels.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(spec(&s, id).label_styles.categories.as_ref().unwrap().size, 14.0);
@@ -7223,7 +7223,7 @@ fn appearance_rows_on_one_label_are_kept_for_its_kind() {
     assert_ne!(kept.paint.stroke.and_then(|p| p.color()).map(|c| c.to_hex()), Some("#0000ff".into()));
     assert_eq!(kept.paint.stroke_width, Some(1.0));
     s.execute("edit.redo", &json!({})).unwrap();
-    let path = pluma_testkit::temp_dir("graph-label-rows").join("labels.pluma");
+    let path = pluma_testkit::temp_dir("graph-label-rows").join("labels.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     let g = spec(&s, id);
@@ -8863,7 +8863,7 @@ fn a_black_fill_set_on_a_wedge_legend_label_stays_black_on_dark_wedges() {
         s.execute("graph.setData", &json!({"id": id.0, "rows": [[1, 2]]})).unwrap();
         assert_eq!((legend_fill(&s, "a"), legend_fill(&s, "b")), ("#000000".into(), "#000000".into()), "{cmd}: black on both wedges");
         let dir = pluma_testkit::TempDir::new("graph-wedge-legend");
-        let path = dir.join("pie.pluma");
+        let path = dir.join("pie.plu");
         s.execute("document.save", &json!({"path": path})).unwrap();
         s.execute("document.open", &json!({"path": path})).unwrap();
         assert!(spec(&s, id).label_styles.legend_fill_set, "{cmd}: kept through save and open");
@@ -9058,7 +9058,7 @@ fn paragraph_formats_are_kept_when_the_graph_is_drawn_again() {
     s.execute("select.set", &json!({"ids": [v.0]})).unwrap();
     s.execute("text.setFormat", &json!({"composer": "singleLine"})).unwrap();
     let dir = pluma_testkit::TempDir::new("graph-label-paras");
-    let path = dir.join("labels.pluma");
+    let path = dir.join("labels.plu");
     s.execute("document.save", &json!({"path": path})).unwrap();
     s.execute("document.open", &json!({"path": path})).unwrap();
     s.execute("select.set", &json!({"ids": [col.0]})).unwrap();

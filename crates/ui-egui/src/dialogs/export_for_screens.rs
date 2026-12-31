@@ -66,7 +66,7 @@ const FORMATS: [(&str, &str, Option<u8>, bool); 14] = [
     ("PDF Print", "pdf", None, true),
     ("EPS", "eps", None, false),
     ("AI", "ai", None, false),
-    ("Pluma", "pluma", None, false),
+    ("Pluma", "plu", None, false),
 ];
 const FORMAT_LABELS: [&str; 14] =
     ["PNG", "PNG 8", "JPG 100", "JPG 80", "JPG 50", "WebP", "GIF", "TIFF", "SVG", "PDF", "PDF Print", "EPS", "AI", "Pluma"];

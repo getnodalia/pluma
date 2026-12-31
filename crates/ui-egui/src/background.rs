@@ -47,7 +47,7 @@ struct Task {
 /// A job in progress.
 pub struct Job {
     id: u64,
-    /// What the status bar and `ui.inspect` show ("Saving Poster.pluma"); empty for work they
+    /// What the status bar and `ui.inspect` show ("Saving Poster.plu"); empty for work they
     /// don't show.
     pub label: String,
     /// The document the job reads (`DocState::uid`), if any.

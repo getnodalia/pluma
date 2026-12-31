@@ -31,6 +31,7 @@ const ASSET_EXT: &[&str] = &[
     "ase",
     "aco",
     "abr",
+    "plu",
     "pluma",
     "vectorcraft",
     "drawcraft",

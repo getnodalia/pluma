@@ -848,7 +848,7 @@ fn a_document_a_run_opens_counts_toward_its_growth_allowance() {
     maker.execute("edit.clear", &json!({"ids": [instance]})).unwrap();
     assert_eq!(objects(&maker, 0), 0);
     let data = maker.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
-    let source = format!("vc.run('document.open', {{name: 'b.pluma', dataBase64: '{data}'}});");
+    let source = format!("vc.run('document.open', {{name: 'b.plu', dataBase64: '{data}'}});");
     let e = run(&mut s, &source).unwrap_err().to_string();
     TEST_GROWTH.with(|g| g.set(None));
     assert!(e.contains("objects and data"), "{e}");
@@ -881,7 +881,7 @@ fn graph_design_art_counts_toward_the_growth_allowance() {
     assert_eq!(objects(&maker, 0), 0);
     assert_eq!(maker.documents()[0].doc.graph_designs[0].art.count_with_masks(), 31);
     let data = maker.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
-    let source = format!("vc.run('document.open', {{name: 'g.pluma', dataBase64: '{data}'}});");
+    let source = format!("vc.run('document.open', {{name: 'g.plu', dataBase64: '{data}'}});");
     let e = run(&mut s, &source).unwrap_err().to_string();
     TEST_GROWTH.with(|g| g.set(None));
     assert!(e.contains("objects and data"), "{e}");

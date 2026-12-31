@@ -218,7 +218,7 @@ fn assigned_profiles_follow_the_front_document() {
     let dir = fresh_dir("front-profiles");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let tagged = dir.join("tagged.pluma");
+    let tagged = dir.join("tagged.plu");
     let mut s = session();
     let working = cms::working_settings();
     assert_ne!(working.cmyk, cms::DEVICE_CMYK);
@@ -246,7 +246,7 @@ fn undo_redo_and_revert_put_the_document_profiles_in_use() {
     let dir = fresh_dir("undo-profiles");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let untagged = dir.join("untagged.pluma");
+    let untagged = dir.join("untagged.plu");
     let mut s = session();
     let working = cms::working_settings();
     exec(&mut s, "file.saveAs", json!({"path": untagged.to_str().unwrap()}));
@@ -936,7 +936,7 @@ fn color_management_policies_keep_take_off_or_convert_a_tagged_profile() {
     let dir = fresh_dir("policies");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let tagged = dir.join("tagged.pluma");
+    let tagged = dir.join("tagged.plu");
     let mut s = session();
     let (blue, ink) = (rect(&mut s, 0.0, 0.0, 10.0, 10.0), rect(&mut s, 20.0, 0.0, 10.0, 10.0));
     exec(&mut s, "paint.setFill", json!({"ids": [blue.0], "color": "#3366cc"}));

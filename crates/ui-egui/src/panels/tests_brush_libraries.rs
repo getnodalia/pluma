@@ -171,7 +171,7 @@ fn built_in_library_brushes_are_listed_in_the_ui_language() {
     assert!(has(&app, "Tapered Ink"));
     assert_eq!(app.run("brush.list", json!({})).unwrap()["current"], "Tapered Ink");
     // The document's brushes, opened as a library, keep their names.
-    let doc = dir.join("Inks.pluma");
+    let doc = dir.join("Inks.plu");
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     std::fs::write(&doc, pluma_format::base64_decode(&b64).unwrap()).unwrap();
     app.run("window.brushLibrary.other", json!({"path": doc.to_string_lossy()})).unwrap();
@@ -266,8 +266,8 @@ fn save_brushes_writes_a_user_library_that_reopens_and_adds_to_another_document(
     // Reopened in a library panel, its brush goes into another document.
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("window.userBrushLibrary1", json!({})).unwrap();
-    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.pluma"));
-    let (name, lib) = BrushLibraries::get(&app, "user/Pens.pluma").unwrap();
+    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.plu"));
+    let (name, lib) = BrushLibraries::get(&app, "user/Pens.plu").unwrap();
     assert_eq!((name.as_str(), lib.len()), ("Pens", 1), "only the selected brush");
     let undo = undo_len(&app);
     click(&mut app, &ctx, "Quill", Modifiers::NONE, 1.0);
@@ -284,7 +284,7 @@ fn other_library_opens_a_documents_brushes_and_reports_unreadable_files() {
     let mut app = app();
     app.run("brush.new", json!({"type": "bristle", "name": "Mop"})).unwrap();
     let brushes = count(&app);
-    let doc = dir.join("Studio.pluma");
+    let doc = dir.join("Studio.plu");
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     std::fs::write(&doc, pluma_format::base64_decode(&b64).unwrap()).unwrap();
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
@@ -295,7 +295,7 @@ fn other_library_opens_a_documents_brushes_and_reports_unreadable_files() {
     let other = BrushLibraries::list(&app).into_iter().find(|l| l.id == open.id).unwrap();
     assert_eq!(other.submenu, Some("Other Libraries"));
     // A file that isn't a document is an error, and opens no panel.
-    let bad = dir.join("Broken.pluma");
+    let bad = dir.join("Broken.plu");
     std::fs::write(&bad, b"not a document").unwrap();
     app.run("window.brushLibrary", json!({"library": null})).unwrap();
     assert!(app.run("window.brushLibrary.other", json!({"path": bad.to_string_lossy()})).is_err());
@@ -330,7 +330,7 @@ fn library_panels_serialise_and_hash_their_brushes_once() {
             Ok(())
         })
         .unwrap();
-    let path = dir.join("Many.pluma");
+    let path = dir.join("Many.plu");
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     std::fs::write(&path, pluma_format::base64_decode(&b64).unwrap()).unwrap();
     let r = app.run("window.brushLibrary.other", json!({"path": path.to_string_lossy()})).unwrap();

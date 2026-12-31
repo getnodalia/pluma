@@ -379,7 +379,7 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
 
     let mut part = Session::new();
     part.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let placed = path_of(&away.join("part.pluma"));
+    let placed = path_of(&away.join("part.plu"));
     part.execute("file.saveAs", &json!({"path": placed})).unwrap();
     s.execute("file.place", &json!({"path": placed, "link": true})).unwrap();
     refused(&mut s, "a linked image file is outside the read roots", false);

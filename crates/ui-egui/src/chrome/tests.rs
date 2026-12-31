@@ -860,7 +860,7 @@ fn assert_clipped_text_shows_on_hover(app: &mut crate::PlumaApp, ctx: &egui::Con
 fn a_clipped_status_message_shows_in_full_on_hover() {
     let (mut app, ctx) = status_readout_app();
     ctx.enable_accesskit();
-    let long = format!("Saved recovery data for {}illustration.pluma", "a-long-folder-name/".repeat(12));
+    let long = format!("Saved recovery data for {}illustration.plu", "a-long-folder-name/".repeat(12));
     app.ui.status = long.clone();
     assert_clipped_text_shows_on_hover(&mut app, &ctx, &long, 700.0, 20000.0, super::status_bar);
     app.ui.status = "Saved recovery data for Untitled-1".to_owned();
@@ -1144,7 +1144,7 @@ fn background_activity_keeps_the_status_message_origin() {
     crate::background::run(
         &mut app,
         true,
-        "Saving test.pluma".to_owned(),
+        "Saving test.plu".to_owned(),
         None,
         move |_| {
             rx.recv().unwrap();
@@ -1157,11 +1157,11 @@ fn background_activity_keeps_the_status_message_origin() {
     )
     .unwrap();
     let busy = status_readout_frame(&mut app, &ctx, 1400.0);
-    let message = status_text(&busy, "Saving test.pluma");
+    let message = status_text(&busy, "Saving test.plu");
     assert_eq!((before.at, before.clip), (message.at, message.clip));
     crate::background::run(&mut app, true, "Exporting test.svg".to_owned(), None, |_| Ok(json!({})), |_, result| result).unwrap();
     let several = status_readout_frame(&mut app, &ctx, 1400.0);
-    let message = status_text(&several, "Saving test.pluma");
+    let message = status_text(&several, "Saving test.plu");
     assert!(message.text.ends_with("(+1)"));
     assert_eq!((before.at, before.clip), (message.at, message.clip));
     let tree = crate::widgets::accessibility_tests::tree(|ui| super::status_bar(&mut app, ui));

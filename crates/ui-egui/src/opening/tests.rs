@@ -7,7 +7,7 @@ use crate::Services;
 fn long_operation_busy_while_a_file_opens_or_a_background_save_runs() {
     let mut app = PlumaApp::new(Session::new(), Services::default());
     assert!(!long_operation_busy(&app));
-    start(&mut app, "/art/Wait.pluma", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)).unwrap();
+    start(&mut app, "/art/Wait.plu", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)).unwrap();
     assert!(long_operation_busy(&app));
     open_ready(&mut app);
     assert!(!long_operation_busy(&app));
@@ -17,7 +17,7 @@ fn long_operation_busy_while_a_file_opens_or_a_background_save_runs() {
     crate::background::run(
         &mut app,
         true,
-        "Saving test.pluma".into(),
+        "Saving test.plu".into(),
         None,
         move |_| {
             let _ = held.recv();
@@ -119,8 +119,8 @@ fn a_file_ready_while_a_dialog_is_open_waits_for_it_to_close() {
     let mut app = PlumaApp::new(Session::new(), Services::default());
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     let (first, before) = (app.session.doc().unwrap().uid, app.session.documents().len());
-    app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({"path": "/art/First.pluma"})));
-    start(&mut app, "/art/Second.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({"path": "/art/First.plu"})));
+    start(&mut app, "/art/Second.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     open_ready(&mut app);
     assert_eq!((app.session.documents().len(), app.session.doc().unwrap().uid), (before, first), "still the dialog's document");
     assert_eq!(app.opening.pending.len(), 1);
@@ -128,7 +128,7 @@ fn a_file_ready_while_a_dialog_is_open_waits_for_it_to_close() {
     poll(&mut app);
     assert!(app.opening.pending.is_empty());
     assert_eq!(app.session.documents().len(), before + 1);
-    assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/art/Second.pluma"));
+    assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/art/Second.plu"));
 }
 
 /// A file that finishes opening while an object is being dragged waits for the drag to end, so
@@ -144,7 +144,7 @@ fn a_file_ready_during_a_drag_waits_for_it_to_end() {
     for (kind, x) in [(PointerKind::Down, 20.0), (PointerKind::Drag, 40.0), (PointerKind::Drag, 60.0)] {
         app.session.pointer(&PointerEvent::new(kind, x, 20.0), view).unwrap();
     }
-    start(&mut app, "/art/Second.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    start(&mut app, "/art/Second.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     open_ready(&mut app);
     assert!(app.session.documents().len() == 1 && app.session.in_interaction(), "the file waits for the drag");
     app.session.pointer(&PointerEvent::new(PointerKind::Up, 60.0, 20.0), view).unwrap();
@@ -202,7 +202,7 @@ fn a_file_ready_during_a_place_cursor_drag_waits_for_it_to_end() {
     for (kind, x) in [(PointerKind::Down, 20.0), (PointerKind::Drag, 60.0)] {
         crate::canvas::dispatch(&mut app, &PointerEvent::new(kind, x, 20.0), view);
     }
-    start(&mut app, "/art/Second.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    start(&mut app, "/art/Second.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     open_ready(&mut app);
     assert!(app.session.documents().len() == 1 && app.session.tool_busy(), "the file waits for the drag");
     crate::canvas::dispatch(&mut app, &PointerEvent::new(PointerKind::Up, 60.0, 20.0), view);
@@ -240,7 +240,7 @@ fn a_file_ready_during_a_preview_waits_for_it_to_end() {
             app.session.begin_interaction("Preview").unwrap();
         }
         assert_eq!(app.session.tool_busy(), case != "slider", "{case}");
-        start(&mut app, "/art/Second.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+        start(&mut app, "/art/Second.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
         open_ready(&mut app);
         assert!(app.session.documents().len() == 1 && app.session.in_interaction(), "the file waits for the preview: {case}");
         if case == "line" {
@@ -271,14 +271,14 @@ fn a_file_ready_between_a_tools_clicks_opens() {
     };
     click(&mut app, 20.0);
     assert!(app.session.tool_busy() && !app.session.in_interaction(), "the first point waits for the second");
-    start(&mut app, "/art/Second.pluma", pluma_format::save(&pluma_doc::Document::new(400.0, 300.0), false)).unwrap();
+    start(&mut app, "/art/Second.plu", pluma_format::save(&pluma_doc::Document::new(400.0, 300.0), false)).unwrap();
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), 2, "the file opens after one click");
     assert!(!app.session.tool_busy(), "the tool starts afresh");
     click(&mut app, 20.0);
     click(&mut app, 80.0);
     assert!(app.session.tool_busy() && !app.session.in_interaction(), "the second point waits for the line's place");
-    start(&mut app, "/art/Third.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    start(&mut app, "/art/Third.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), 3, "the file opens after two clicks");
     assert!(!app.session.tool_busy() && !app.session.in_interaction(), "the tool starts afresh");
@@ -293,21 +293,21 @@ fn a_file_read_off_the_ui_thread_opens_as_one_read_at_once() {
     d.title = "Poster".into();
     let bytes = pluma_format::save(&d, false);
     let before = app.session.documents().len();
-    let r = start(&mut app, "/art/Poster.pluma", bytes).unwrap();
+    let r = start(&mut app, "/art/Poster.plu", bytes).unwrap();
     assert_eq!(r["background"], true);
-    assert_eq!(app.ui.status, "Opening Poster.pluma…");
+    assert_eq!(app.ui.status, "Opening Poster.plu…");
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), before + 1);
     assert!(!app.ui.status.starts_with("Opening"), "{}", app.ui.status);
     let st = app.session.doc().unwrap();
-    assert_eq!((st.path.as_deref(), st.doc.artboards[0].rect.width()), (Some("/art/Poster.pluma"), 120.0));
-    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/art/Poster.pluma"));
+    assert_eq!((st.path.as_deref(), st.doc.artboards[0].rect.width()), (Some("/art/Poster.plu"), 120.0));
+    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/art/Poster.plu"));
     // A file that can't be read: reported, nothing opened, not a recent file.
-    start(&mut app, "/art/Broken.pluma", b"{\"format\":\"vectorcraft\"".to_vec()).unwrap();
+    start(&mut app, "/art/Broken.plu", b"{\"format\":\"vectorcraft\"".to_vec()).unwrap();
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), before + 1);
-    assert!(app.ui.status.starts_with("Couldn't open Broken.pluma"), "{}", app.ui.status);
-    assert_ne!(app.ui.recent_files.first().map(String::as_str), Some("/art/Broken.pluma"));
+    assert!(app.ui.status.starts_with("Couldn't open Broken.plu"), "{}", app.ui.status);
+    assert_ne!(app.ui.recent_files.first().map(String::as_str), Some("/art/Broken.plu"));
 }
 
 /// A file read off the UI thread opens as the document read at once. Its linked TIFF, BMP and JPEG
@@ -370,7 +370,7 @@ fn a_file_read_off_the_ui_thread_has_its_links_and_type_as_one_read_at_once() {
     let area = json!({"width": 150, "height": 20, "fit": "autoHeight"});
     let t = app.session.execute("text.create", &json!({"x": 20, "y": 40, "text": "Type in two columns. ".repeat(12), "area": area})).unwrap();
     app.session.execute("text.areaOptions", &json!({"ids": [t["id"]], "columns": 2})).unwrap();
-    app.session.execute("document.save", &json!({"path": file(&before, "poster.pluma")})).unwrap();
+    app.session.execute("document.save", &json!({"path": file(&before, "poster.plu")})).unwrap();
     std::fs::remove_file(file(&before, "gone.png")).unwrap();
     let changed = file(&before, "changed.png");
     let stamp = std::fs::metadata(&changed).unwrap().modified().unwrap();
@@ -380,7 +380,7 @@ fn a_file_read_off_the_ui_thread_has_its_links_and_type_as_one_read_at_once() {
     std::fs::OpenOptions::new().write(true).open(&changed).unwrap().set_times(later).unwrap();
     // The folder moves: the linked files are found beside the document.
     std::fs::rename(&before, &after).unwrap();
-    let path = file(&after, "poster.pluma");
+    let path = file(&after, "poster.plu");
     let bytes = std::fs::read(&path).unwrap();
     let asked = |app: &PlumaApp| app.ui.dialog.as_ref().map(|d| (d.kind.clone(), d.fields.clone()));
     for update in ["askWhenModified", "automatically"] {
@@ -408,7 +408,7 @@ fn a_file_opened_under_automation_roots_finishes_under_them() {
     let dir = crate::tests_folder::Folder::new("opening-scope");
     let roots = file_access::AutomationRoots::new(&[dir.as_path()], &[]).unwrap();
     let mut app = PlumaApp::new(Session::new(), Services::default());
-    file_access::confine(roots.as_ref(), || start(&mut app, "/art/Scoped.pluma", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)))
+    file_access::confine(roots.as_ref(), || start(&mut app, "/art/Scoped.plu", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)))
         .unwrap();
     let scope = app.opening.pending[0].scope.clone();
     assert!(scope.run(file_access::current).is_some(), "the roots go with the open");
@@ -419,8 +419,8 @@ fn a_file_opened_under_automation_roots_finishes_under_them() {
 fn a_file_asked_for_again_while_it_is_read_opens_once() {
     let mut app = PlumaApp::new(Session::new(), Services::default());
     let bytes = pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false);
-    start(&mut app, "/art/Poster.pluma", bytes).unwrap();
-    assert_eq!(crate::io::open_file(&mut app, "/art/Poster.pluma", true).unwrap(), Value::Null);
+    start(&mut app, "/art/Poster.plu", bytes).unwrap();
+    assert_eq!(crate::io::open_file(&mut app, "/art/Poster.plu", true).unwrap(), Value::Null);
     assert_eq!(app.opening.pending.len(), 1);
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), 1);
@@ -434,7 +434,7 @@ fn a_queued_reopen_that_asks_holds_back_files_ready_to_open() {
     let dir = crate::tests_folder::Folder::new("opening-queued");
     let mut app = PlumaApp::new(Session::new(), Services::default());
     app.services.read = Some(Box::new(|p: &str| std::fs::read(p).map_err(|e| e.to_string())));
-    let (doc, other) = (dir.join("doc.pluma"), dir.join("other.pluma"));
+    let (doc, other) = (dir.join("doc.plu"), dir.join("other.plu"));
     let (doc, other) = (doc.to_string_lossy().into_owned(), other.to_string_lossy().into_owned());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("text.create", json!({"x": 10, "y": 40, "text": "Type", "font": "No Such Font Family"})).unwrap();
@@ -448,7 +448,7 @@ fn a_queued_reopen_that_asks_holds_back_files_ready_to_open() {
     assert_eq!(app.opening.activate.len(), 2);
     app.session.execute("file.close", &json!({"index": 1})).unwrap();
     app.session.execute("file.close", &json!({"index": 0})).unwrap();
-    start(&mut app, "/art/Other.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    start(&mut app, "/art/Other.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     // The other file is read; it waits for the dialog meanwhile.
     open_ready(&mut app);
     assert_eq!(app.opening.pending.len(), 1);
@@ -470,15 +470,15 @@ fn a_file_that_opens_and_asks_holds_back_the_next_one_ready() {
     let asks = pluma_format::save(&app.session.doc().unwrap().doc, false);
     app.session.execute("file.close", &json!({})).unwrap();
     app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({})));
-    start(&mut app, "/art/Asks.pluma", asks).unwrap();
-    start(&mut app, "/art/Plain.pluma", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
+    start(&mut app, "/art/Asks.plu", asks).unwrap();
+    start(&mut app, "/art/Plain.plu", pluma_format::save(&pluma_doc::Document::new(120.0, 80.0), false)).unwrap();
     // Both files are read; they wait for the dialog meanwhile.
     open_ready(&mut app);
     assert_eq!(app.opening.pending.len(), 2);
     app.ui.dialog = None;
     poll(&mut app);
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.kind.as_str()), Some(crate::dialogs::missing_fonts::KIND));
-    assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/art/Asks.pluma"), "the dialog's document stays active");
+    assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/art/Asks.plu"), "the dialog's document stays active");
     assert_eq!(app.opening.pending.len(), 1, "the next file waits");
 }
 
@@ -512,17 +512,17 @@ fn a_file_that_takes_a_while_to_open_shows_a_progress_window() {
     let ctx = egui::Context::default();
     crate::theme::install_fonts(&ctx);
     assert_eq!(progress(&mut app, &ctx, 0.0), "", "nothing opening");
-    start(&mut app, "/art/Big.pluma", bytes("Big")).unwrap();
+    start(&mut app, "/art/Big.plu", bytes("Big")).unwrap();
     assert_eq!(progress(&mut app, &ctx, 1.0), "", "not at once");
     progress(&mut app, &ctx, 1.0 + DELAY + 0.05); // a new window measures itself unseen first
     let texts = progress(&mut app, &ctx, 1.0 + DELAY + 0.1);
-    for want in ["Opening Big.pluma…", "Reading the file…", "Cancel", "Continue in Background"] {
+    for want in ["Opening Big.plu…", "Reading the file…", "Cancel", "Continue in Background"] {
         assert!(texts.contains(want), "{want} in {texts}");
     }
     assert!(!texts.contains("waiting"), "{texts}");
-    start(&mut app, "/art/Next.pluma", bytes("Next")).unwrap();
+    start(&mut app, "/art/Next.plu", bytes("Next")).unwrap();
     let texts = progress(&mut app, &ctx, 2.0);
-    assert!(texts.contains("Opening Big.pluma…") && texts.contains("1 more file waiting"), "{texts}");
+    assert!(texts.contains("Opening Big.plu…") && texts.contains("1 more file waiting"), "{texts}");
     app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({})));
     assert_eq!(progress(&mut app, &ctx, 3.0), "", "never two modals at once");
     app.ui.dialog = None;
@@ -544,7 +544,7 @@ fn cancelling_an_open_opens_nothing() {
     let mut app = PlumaApp::new(Session::new(), Services::default());
     assert!(!crate::menus::enabled(&app, "file.cancelOpen"));
     let before = app.session.documents().len();
-    start(&mut app, "/art/Big.pluma", bytes("Big")).unwrap();
+    start(&mut app, "/art/Big.plu", bytes("Big")).unwrap();
     assert!(crate::menus::enabled(&app, "file.cancelOpen"));
     assert_eq!(app.run("file.cancelOpen", json!({})).unwrap()["cancelled"], 1);
     assert!(app.opening.pending.is_empty() && !long_operation_busy(&app));
@@ -552,7 +552,7 @@ fn cancelling_an_open_opens_nothing() {
     std::thread::sleep(std::time::Duration::from_millis(50));
     poll(&mut app);
     assert_eq!(app.session.documents().len(), before);
-    assert_ne!(app.ui.recent_files.first().map(String::as_str), Some("/art/Big.pluma"));
+    assert_ne!(app.ui.recent_files.first().map(String::as_str), Some("/art/Big.plu"));
 }
 
 /// The moving bar's segment enters at the left, crosses the track and leaves at the right, and a

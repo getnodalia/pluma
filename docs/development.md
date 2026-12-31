@@ -364,7 +364,7 @@ other `sv-*` locale resolve to it), Georgian (`ka`, complete; `ka-GE` and `ka_GE
 ## Robustness: Pluma never crashes
 
 A crash takes the user's unsaved work with it, and much of what the app reads is untrusted: SVG,
-PDF, `.ai` and `.pluma` files, pasted data, MCP and control-channel messages, command
+PDF, `.ai` and `.plu` files, pasted data, MCP and control-channel messages, command
 parameters. Shipped code therefore never panics. Anything that can fail returns `Result` (or
 `Option`), the caller handles or propagates it, and the user sees an error message.
 
@@ -428,7 +428,7 @@ Untrusted input has property tests that must never panic:
   (`.vcswatches`, `.gpl`, `.ase`), graphic style (`.vcstyles`) and flattener preset (`.vcflattener`)
   libraries, loaded and used, then rendered and exported.
 - `crates/engine/tests/command_sweep.rs`: every command with junk parameters.
-- `crates/format/tests/prop_format.rs`: garbage and mutated `.pluma` files.
+- `crates/format/tests/prop_format.rs`: garbage and mutated `.plu` files.
 - `crates/mcp/tests/protocol_props.rs`: malformed MCP messages.
 
 CI runs a few dozen cases each. Before touching an importer, run a deeper search, e.g.

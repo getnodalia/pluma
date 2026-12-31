@@ -44,7 +44,7 @@ fn headless_opens_pdf_ai_and_templates() {
     std::fs::write(&ait, &pdf).unwrap();
     let r = text(&call_tool(&mut h, "open_file", &json!({"path": ait})));
     assert!(r["title"].as_str().unwrap().starts_with("Untitled-"), "{r}");
-    let saved = h.call("engine.execute", json!({"command": "file.saveAsTemplate", "params": {"path": tmp(&dir, "t.pluma")}})).unwrap();
+    let saved = h.call("engine.execute", json!({"command": "file.saveAsTemplate", "params": {"path": tmp(&dir, "t.plu")}})).unwrap();
     let tpl = tmp(&dir, "t.vctemplate");
     assert_eq!(saved["path"], tpl.as_str(), "saved with the template's extension: {saved}");
     let r = text(&call_tool(&mut h, "open_file", &json!({"path": tpl})));
@@ -131,9 +131,9 @@ fn the_raster_scale_leaves_other_formats_alone() {
 fn exporting_native_keeps_the_document_path() {
     let dir = TempFolder::new("fileio-keep-path");
     let mut h = two_boards();
-    let doc = tmp(&dir, "keep.pluma");
+    let doc = tmp(&dir, "keep.plu");
     h.call("app.save", json!({"path": doc})).unwrap();
-    let copy = tmp(&dir, "copy.pluma");
+    let copy = tmp(&dir, "copy.plu");
     let r = text(&call_tool(&mut h, "export", &json!({"path": copy})));
     assert_eq!(r["format"], "vectorcraft");
     assert_eq!(h.session.doc().unwrap().path.as_deref(), Some(doc.as_str()));
@@ -163,21 +163,21 @@ fn saved_with(h: &mut Headless, dir: &TempFolder, name: &str, mut args: Value) -
 fn save_file_takes_the_native_save_options() {
     let dir = TempFolder::new("fileio-save-options");
     let mut h = two_boards();
-    let gz = saved_with(&mut h, &dir, "gz.pluma", json!({"compress": true}));
+    let gz = saved_with(&mut h, &dir, "gz.plu", json!({"compress": true}));
     assert_eq!(gz[..2], [0x1f, 0x8b], "gzipped");
-    let plain = saved_with(&mut h, &dir, "plain.pluma", json!({"compress": false}));
+    let plain = saved_with(&mut h, &dir, "plain.plu", json!({"compress": false}));
     assert_eq!(plain[0], b'{', "plain JSON");
     let nodes = h.session.doc().unwrap().doc.node_count();
-    for name in ["gz.pluma", "plain.pluma"] {
+    for name in ["gz.plu", "plain.plu"] {
         let mut back = Headless::new();
         text(&call_tool(&mut back, "open_file", &json!({"path": tmp(&dir, name)})));
         assert_eq!(back.session.doc().unwrap().doc.node_count(), nodes, "{name} reopens");
     }
-    let opt = saved_with(&mut h, &dir, "opt.pluma", json!({"options": {"compress": true}}));
+    let opt = saved_with(&mut h, &dir, "opt.plu", json!({"options": {"compress": true}}));
     assert_eq!(opt[..2], [0x1f, 0x8b], "`options` carries them too");
-    let v3: Value = serde_json::from_slice(&saved_with(&mut h, &dir, "v3.pluma", json!({"version": 3, "preview": null}))).unwrap();
+    let v3: Value = serde_json::from_slice(&saved_with(&mut h, &dir, "v3.plu", json!({"version": 3, "preview": null}))).unwrap();
     assert_eq!(v3["version"], 3);
-    let shown = saved_with(&mut h, &dir, "preview.pluma", json!({"preview": true}));
+    let shown = saved_with(&mut h, &dir, "preview.plu", json!({"preview": true}));
     assert!(pluma_format::preview(&shown).is_some(), "a preview");
     assert!(pluma_format::preview(&plain).is_none(), "off by default");
     // `precision` rounds the path coordinates of that save only.
@@ -185,12 +185,12 @@ fn save_file_takes_the_native_save_options() {
     p.call("engine.execute", json!({"command": "file.new", "params": {"width": 100, "height": 100}})).unwrap();
     p.call("engine.execute", json!({"command": "path.create", "params": {"anchors": [{"x": 10.123456, "y": 20.654321}, {"x": 30.5, "y": 40.25}]}}))
         .unwrap();
-    let exact = String::from_utf8(saved_with(&mut p, &dir, "exact.pluma", json!({"compress": false}))).unwrap();
+    let exact = String::from_utf8(saved_with(&mut p, &dir, "exact.plu", json!({"compress": false}))).unwrap();
     assert!(exact.contains("10.123456") && exact.contains("20.654321"), "{exact}");
-    let rounded = String::from_utf8(saved_with(&mut p, &dir, "rounded.pluma", json!({"compress": false, "precision": 1}))).unwrap();
+    let rounded = String::from_utf8(saved_with(&mut p, &dir, "rounded.plu", json!({"compress": false, "precision": 1}))).unwrap();
     assert!(!rounded.contains("10.123456") && !rounded.contains("20.654321") && rounded.contains("20.7"), "{rounded}");
     // Version 2 files can't be compressed: the engine's error comes back.
-    let r = call_tool(&mut h, "save_file", &json!({"path": tmp(&dir, "v2.pluma"), "version": 2, "compress": true}));
+    let r = call_tool(&mut h, "save_file", &json!({"path": tmp(&dir, "v2.plu"), "version": 2, "compress": true}));
     assert!(r.is_error && r.content[0]["text"].as_str().unwrap().contains("can't be compressed"), "{r:?}");
 
     // The options are in the schema; a misspelled one is still refused.
@@ -198,9 +198,9 @@ fn save_file_takes_the_native_save_options() {
     let call = |s: &mut Server, args: Value| {
         s.handle(json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "save_file", "arguments": args}})).unwrap()
     };
-    let r = call(&mut s, json!({"path": tmp(&dir, "ok.pluma"), "compress": true}));
+    let r = call(&mut s, json!({"path": tmp(&dir, "ok.plu"), "compress": true}));
     assert_eq!(r["result"]["isError"], false, "{r}");
-    let r = call(&mut s, json!({"path": tmp(&dir, "typo.pluma"), "compresss": true}));
+    let r = call(&mut s, json!({"path": tmp(&dir, "typo.plu"), "compresss": true}));
     assert_eq!(r["error"]["code"], -32602, "{r}");
     assert!(r["error"]["message"].as_str().unwrap().contains("unknown argument `compresss`"), "{r}");
 }
@@ -232,7 +232,7 @@ fn save_file_warns_about_options_it_does_not_use() {
     assert!(ignored(&warnings(&r), "precision"), "{r}");
 
     // A top-level value that disagrees with `options` is refused, and nothing is written.
-    let path = tmp(&dir, "both.pluma");
+    let path = tmp(&dir, "both.plu");
     let r = call_tool(&mut h, "save_file", &json!({"path": path, "compress": true, "options": {"compress": false}}));
     let e = r.content[0]["text"].as_str().unwrap();
     assert!(r.is_error && e.contains("`compress: true` and `options.compress: false` disagree"), "{r:?}");
@@ -241,7 +241,7 @@ fn save_file_warns_about_options_it_does_not_use() {
     for mut args in
         [json!({"compress": true, "options": {"compress": true}}), json!({"compress": false, "version": 3, "preview": true, "precision": 4})]
     {
-        args["path"] = json!(tmp(&dir, "quiet.pluma"));
+        args["path"] = json!(tmp(&dir, "quiet.plu"));
         let r = text(&call_tool(&mut h, "save_file", &args));
         assert_eq!(r["warnings"], json!([]), "{args}: {r}");
     }
@@ -300,7 +300,7 @@ fn save_file_notes_name_the_ai_file_it_writes() {
 #[test]
 fn save_file_is_the_same_call_in_the_app_and_headless() {
     let dir = TempFolder::new("fileio-app-save");
-    let path = tmp(&dir, "app.pluma");
+    let path = tmp(&dir, "app.plu");
     let (addr, app) = recording_app();
     let mut remote = Remote::connect(&addr).unwrap();
     let args = json!({"path": path, "compress": true, "version": 3, "preview": null, "precision": 2, "options": {"preview": true}});
@@ -322,7 +322,7 @@ fn save_file_waits_for_the_file_in_the_app() {
     impl Backend for Recording {
         fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
             self.seen.push((method.to_string(), params));
-            if self.ui { Err("Saving a.pluma failed: disk full".into()) } else { Ok(json!({})) }
+            if self.ui { Err("Saving a.plu failed: disk full".into()) } else { Ok(json!({})) }
         }
         fn has_ui(&self) -> bool {
             self.ui
@@ -333,13 +333,13 @@ fn save_file_waits_for_the_file_in_the_app() {
     }
     for ui in [true, false] {
         let mut b = Recording { ui, seen: vec![] };
-        let r = call_tool(&mut b, "save_file", &json!({"path": "/out/a.pluma"}));
+        let r = call_tool(&mut b, "save_file", &json!({"path": "/out/a.plu"}));
         assert_eq!(r.is_error, ui, "the app's error is the call's: {r:?}");
         let [(method, params)] = &b.seen[..] else { panic!("one call: {:?}", b.seen) };
         assert_eq!(method, "app.save");
         // The tool sends the app the path made absolute (on Windows, against the current drive), and
         // a headless session the path as given.
-        let path = if ui { std::path::absolute("/out/a.pluma").unwrap().to_string_lossy().into_owned() } else { "/out/a.pluma".into() };
+        let path = if ui { std::path::absolute("/out/a.plu").unwrap().to_string_lossy().into_owned() } else { "/out/a.plu".into() };
         let mut want = json!({"path": path});
         if ui {
             want["wait"] = json!(true);

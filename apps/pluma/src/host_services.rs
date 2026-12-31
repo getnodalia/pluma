@@ -876,18 +876,18 @@ mod dialog_tests {
     #[cfg(windows)]
     #[test]
     fn save_dialog_with_several_formats_leaves_the_extension_to_windows() {
-        let filters = vec![FilePick::filter("Pluma", &["pluma"]), FilePick::filter("PDF-compatible .ai", &["ai"])];
-        let pick = FilePick { name: "Poster.pluma".into(), filters: filters.clone(), ..Default::default() };
+        let filters = vec![FilePick::filter("Pluma", &["plu"]), FilePick::filter("PDF-compatible .ai", &["ai"])];
+        let pick = FilePick { name: "Poster.plu".into(), filters: filters.clone(), ..Default::default() };
         assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick.clone())).1.as_deref(), Some("Poster"));
-        assert_eq!(dialog_for(Filters::default(), &PickRequest::Open(pick)).1.as_deref(), Some("Poster.pluma"));
+        assert_eq!(dialog_for(Filters::default(), &PickRequest::Open(pick)).1.as_deref(), Some("Poster.plu"));
 
         let pick = FilePick { name: "Poster.AI".into(), filters: filters.clone(), ..Default::default() };
         assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("Poster"));
         let pick = FilePick { name: "Poster.design".into(), filters: filters.clone(), ..Default::default() };
         assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("Poster.design"));
-        let pick = FilePick { name: "draft.v1.pluma".into(), filters: filters.clone(), ..Default::default() };
-        assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("draft.v1.pluma"));
-        let pick = FilePick { name: "Poster.pluma".into(), filters: vec![filters[0].clone()], ..Default::default() };
-        assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("Poster.pluma"));
+        let pick = FilePick { name: "draft.v1.plu".into(), filters: filters.clone(), ..Default::default() };
+        assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("draft.v1.plu"));
+        let pick = FilePick { name: "Poster.plu".into(), filters: vec![filters[0].clone()], ..Default::default() };
+        assert_eq!(dialog_for(Filters::default(), &PickRequest::Save(pick)).1.as_deref(), Some("Poster.plu"));
     }
 }

@@ -102,7 +102,7 @@ fn commands_prints_catalogue() {
 fn run_batch_exports() {
     let svg = tmp("batch.svg");
     let png = tmp("batch.png");
-    let dc = tmp("batch.pluma");
+    let dc = tmp("batch.plu");
     let out = Command::new(crate::bin())
         .args(["run", "--cmd", "file.new", "--params", r#"{"width":200,"height":100}"#])
         .args(["--cmd", "shape.ellipse", "--params", r#"{"x":10,"y":10,"width":80,"height":60}"#])
@@ -483,7 +483,7 @@ fn automation_roots(base: &std::path::Path) {
         call(2, "open_file", json!({"path": file("outside", "b.svg")})),
         call(3, "export", json!({"path": file("out", "a.png")})),
         call(4, "export", json!({"path": file("in", "a.png")})),
-        call(5, "save_file", json!({"path": file("outside", "a.pluma")})),
+        call(5, "save_file", json!({"path": file("outside", "a.plu")})),
         call(6, "open_file", json!({"path": file("in", "../outside/b.svg")})),
         call(7, "export", json!({"path": file("out", "../outside/traversal.png")})),
     ];
@@ -499,7 +499,7 @@ fn automation_roots(base: &std::path::Path) {
         expected_errors.extend([true; 4]);
     }
     // An access error is per request: the server continues and can still save inside its root.
-    calls.push(call(12, "save_file", json!({"path": file("out", "allowed.pluma")})));
+    calls.push(call(12, "save_file", json!({"path": file("out", "allowed.plu")})));
     expected_errors.push(false);
     {
         let mut stdin = child.stdin.take().unwrap();
@@ -513,8 +513,8 @@ fn automation_roots(base: &std::path::Path) {
     let errors: Vec<bool> = replies.iter().map(|r| r["result"]["isError"] == true).collect();
     assert_eq!(errors, expected_errors, "{replies:?}");
     assert!(replies[1]["result"]["content"][0]["text"].as_str().unwrap().contains("outside the read root"));
-    assert!(base.join("out/a.png").is_file() && !base.join("in/a.png").exists() && !base.join("outside/a.pluma").exists());
-    assert!(base.join("out/allowed.pluma").is_file());
+    assert!(base.join("out/a.png").is_file() && !base.join("in/a.png").exists() && !base.join("outside/a.plu").exists());
+    assert!(base.join("out/allowed.plu").is_file());
     for denied in ["traversal.png", "escaped.png", "missing.png"] {
         assert!(!base.join("outside").join(denied).exists(), "{denied}");
     }

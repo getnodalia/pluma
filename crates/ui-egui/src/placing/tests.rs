@@ -1542,7 +1542,7 @@ fn a_file_whose_document_closed_meanwhile_is_not_placed() {
 /// `test`'s own and then changed (a rectangle drawn since the save) → the app and the file.
 fn saved_and_changed(mut app: PlumaApp, test: &str) -> (PlumaApp, String) {
     app.services.write = Some(Box::new(|p: &str, b: &[u8]| std::fs::write(p, b).map_err(|e| e.to_string())));
-    let path = saved(test, "saved.pluma", b"");
+    let path = saved(test, "saved.plu", b"");
     std::fs::remove_file(&path).unwrap();
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
@@ -1751,7 +1751,7 @@ fn a_file_read_while_a_dialog_is_open_waits_for_it_to_close() {
     let path = saved("dialog", "photo.tif", &picture(Tiff, 60, 40));
     let mut app = app(true);
     start(&mut app, &json!({"path": path}), false).unwrap();
-    app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({"path": "/art/First.pluma"})));
+    app.ui.dialog = Some(crate::state::Dialog::new(crate::dialogs::save_options::KIND, json!({"path": "/art/First.plu"})));
     let t0 = std::time::Instant::now();
     while t0.elapsed().as_millis() < 400 {
         poll(&mut app);

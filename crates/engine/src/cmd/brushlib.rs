@@ -1,8 +1,8 @@
 //! Brush libraries (Window → Brush Libraries, the Brushes panel's library button): read-only sets
 //! of brushes the library panel shows. A library is a document holding the brushes with the
 //! resources their art uses (patterns, symbols, swatches, graphic styles, images); saved, it is a
-//! native `.pluma` file, which File › Open also opens. The built-in libraries are generated
-//! here ([`BUILTIN`]); User Defined ones are the `.pluma` files in the user library folder
+//! native `.plu` file, which File › Open also opens. The built-in libraries are generated
+//! here ([`BUILTIN`]); User Defined ones are the `.plu` files in the user library folder
 //! ([`Libraries`]), and Other Library… loads the brushes of any document Pluma opens.
 //! `brush.addFromLibrary` copies brushes into the document; `brush.saveLibrary` writes the
 //! document's.
@@ -36,7 +36,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Brush Libraries",
             [],
             None,
-            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .pluma files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
+            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .plu files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
             always,
             list
         ),
@@ -63,7 +63,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Save Brush Library…",
             ["Window", "Brushes"],
             None,
-            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .pluma document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
+            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .plu document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
             has_doc,
             save
         ),
@@ -135,7 +135,7 @@ impl BrushLibrary {
 }
 
 impl LibraryFile for BrushLibrary {
-    const EXTS: &'static [&'static str] = &[BRUSHES_EXT];
+    const EXTS: &'static [&'static str] = &[BRUSHES_EXT, pluma_format::NAME_EXTENSION];
     fn read(bytes: &[u8], stem: &str) -> std::result::Result<Self, String> {
         let doc = pluma_format::load(bytes).map_err(|e| e.to_string())?;
         BrushLibrary::from_document(&doc, &[], stem.to_string())

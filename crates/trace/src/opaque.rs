@@ -53,6 +53,9 @@ pub fn decode_alpha(bytes: &[u8]) -> Result<Option<(u32, u32, Vec<u8>)>, TraceEr
     } else if gif_first_frame_pixels(bytes).is_some_and(|p| p > MAX_PIXELS) {
         return Err(TraceError::TooLarge { width: 0, height: 0, max: MAX_PIXELS >> 20 });
     }
+    if let Some(mask) = crate::raster::png::alpha(bytes, MAX_PIXELS, ALPHA_MAX_DECODE_BYTES)? {
+        return Ok(Some(mask));
+    }
     let opts =
         DecodeOptions { keep_orientation: true, limits: Limits { max_pixels: MAX_PIXELS, max_alloc: ALPHA_MAX_DECODE_BYTES, ..Limits::default() } };
     let img = decode_with(bytes, &opts).map_err(decode_err)?;

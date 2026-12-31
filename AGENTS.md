@@ -14,7 +14,7 @@ Engineering rules for every Nodalia repository: [getnodalia/foundation](https://
 
 Pluma is a clean-room, open-source, Rust-native vector illustration app targeting Adobe Illustrator parity (and beyond). It runs natively on macOS, Windows and Linux, and on the web via WASM. Siblings: `../lienzo` (Photoshop-class) and `../papel` (Acrobat-class); same conventions.
 
-Documents are saved as `.pluma`; files saved as `.vectorcraft` or `.drawcraft` before Pluma had its own extension still open (`pluma_format::OLDER_EXTENSIONS`). The `"format": "vectorcraft"` header and the native format's id in the command API are file signatures. Everything else says Pluma. There is no upstream sync and no rename tooling.
+Documents are saved as `.plu`; files saved as `.pluma`, `.vectorcraft` or `.drawcraft` still open (`pluma_format::OLDER_EXTENSIONS`). The `"format": "vectorcraft"` header and the native format's id in the command API are file signatures. Everything else says Pluma. There is no upstream sync and no rename tooling.
 
 ## Start every session here
 1. Read [`ROADMAP.md`](ROADMAP.md) (stage, numbers by dimension, what's next) and the ranked work list in [`docs/gaps.md`](docs/gaps.md). Unless the user gives you a task, pick work from that list.
@@ -58,7 +58,7 @@ Documents are saved as `.pluma`; files saved as `.vectorcraft` or `.drawcraft` b
 - **Quality gates** before every commit: `cargo xtask ci` (fmt, clippy -D warnings including the no-panic lints, tests, layers, wasm). One task id per commit (`M2.1: pen tool`).
 
 ## Running and looking at the app
-- `cargo run --release -p pluma -- --control 7979 [file.svg|file.pluma]` (sibling apps' agents use the same default port: if the log says it failed to bind, pick another port — otherwise your requests reach a different app).
+- `cargo run --release -p pluma -- --control 7979 [file.svg|file.plu]` (sibling apps' agents use the same default port: if the log says it failed to bind, pick another port — otherwise your requests reach a different app).
 - Drive it: JSON lines on `127.0.0.1:7979`, e.g. `{"id":1,"method":"engine.execute","params":{"command":"shape.rectangle","params":{"x":10,"y":10,"width":100,"height":50}}}` then `{"id":2,"method":"ui.screenshot","params":{"path":"/tmp/shot.png"}}`. Methods: `crates/ui-egui/src/control.rs`.
 - **For UI work, look at the result** (take `ui.screenshot`, read the PNG) and compare with the public documentation (`plan/illustrator/02-ui-ux.md` notes). `ui.screenshot` needs a presented frame: if it errors (screen locked), check the art with `ui.render` / `pluma-cli run … --export x.png`, and cover panels with a headless egui frame test (see `panels/transparency.rs` tests).
 - **Performance:** `pluma-cli perf` checks the budgets (render/pan/zoom, hit test, save/open, SVG, Pathfinder) on a synthetic 50k-path document; `pluma-cli bench FILE` times one file. Run them before and after renderer, format or geometry changes, on an idle machine (the report warns when the load average makes timings noise).

@@ -837,7 +837,7 @@ fn a_linked_file_read_again_on_open_takes_the_mask_again() {
     let mut s = crate::tests_links::session();
     let id = crate::tests_links::place(&mut s, &pic);
     s.execute(COLOR_MASK, &hide_white()).unwrap();
-    let saved = dir.file("art.pluma");
+    let saved = dir.file("art.plu");
     crate::tests_links::save(&mut s, &saved);
     // New pixels in the file: blue where the block was red.
     let blue = png(DynamicImage::ImageRgba8(image::RgbaImage::from_fn(12, 10, |x, y| {
@@ -1173,7 +1173,7 @@ fn placing_a_document_brings_the_masked_pixels() {
     })
     .unwrap();
     super::super::DECODES.with(|c| c.set(0));
-    let r = s.execute("file.place", &json!({"name": "art.pluma", "dataBase64": pluma_format::base64_encode(&file), "link": false})).unwrap();
+    let r = s.execute("file.place", &json!({"name": "art.plu", "dataBase64": pluma_format::base64_encode(&file), "link": false})).unwrap();
     assert_eq!(super::super::DECODES.with(|c| c.get()), 0, "nothing is decoded to make the mask again: {r}");
     let d = doc(&s);
     let mut found = vec![];

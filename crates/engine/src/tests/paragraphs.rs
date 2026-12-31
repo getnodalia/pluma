@@ -85,7 +85,7 @@ fn a_file_with_paragraph_spacing_out_of_range_opens_with_it_in_range() {
     let attrs = json!({"left_indent": 1e9, "space_after": 2000, "tabs": [serde_json::to_value(tab(-5.0)).unwrap()]});
     d.para_styles.push(pluma_doc::TextStyleDef { name: "Wide".into(), attrs: attrs.as_object().unwrap().clone() });
     let data = pluma_format::base64_encode(&pluma_format::save_file(&d));
-    s.execute("document.open", &json!({"name": "spacing.pluma", "dataBase64": data})).unwrap();
+    s.execute("document.open", &json!({"name": "spacing.plu", "dataBase64": data})).unwrap();
     let max = pluma_doc::MAX_COORD;
     let t = text(&s, id);
     let (p0, p1) = (t.para_at(0), t.para_at(1));

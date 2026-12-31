@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::io::{self, Read};
 use std::sync::Arc;
 
-use flate2::read::GzDecoder;
+use nodalia_gzip::GzDecoder;
 use nodalia_pluma_format::{Entries, marker_at, split_tail};
 
 use crate::{BLOB_MAGIC, FormatError, MAX_BLOB, MAX_BLOBS, MAX_JSON, MAX_UNPACKED, is_compressed};
@@ -319,6 +319,20 @@ mod tests {
 
     /// #1699: reading a streamed file's entries unpacks a bounded number of bytes, whatever
     /// their offsets: a far offset and entries behind one another are refused past the budget.
+    #[test]
+    fn gzip_integrity_is_checked_after_the_last_requested_entry() {
+        let mut data = b"{}".to_vec();
+        data.extend(BLOB_MAGIC);
+        data.extend(std::iter::repeat_n(7, 160_000));
+        let mut encoded = gzip(&data);
+        let crc = encoded.len() - 8;
+        encoded[crc] ^= 1;
+        let document = Unpacked::new(&encoded).unwrap();
+        assert_eq!(document.json(), b"{}");
+        assert!(matches!(document.entries(&[[0, 3]]), Err(FormatError::NotPluma(_))));
+        assert!(Unpacked::new(&encoded[..8]).is_err());
+    }
+
     #[test]
     fn a_streamed_files_entries_are_found_within_a_work_budget() {
         let tail: Vec<u8> = (0..4096u32).map(|i| (i % 251) as u8).collect();

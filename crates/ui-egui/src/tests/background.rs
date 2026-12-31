@@ -66,21 +66,21 @@ fn a_50k_path_save_returns_at_once_and_the_file_appears_later() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.session.add_document(paths(50_000), None);
-    let r = app.run("file.save", json!({"path": "/docs/big.pluma"})).unwrap();
-    assert_eq!((r["background"].as_bool(), r["path"].as_str()), (Some(true), Some("/docs/big.pluma")));
+    let r = app.run("file.save", json!({"path": "/docs/big.plu"})).unwrap();
+    assert_eq!((r["background"].as_bool(), r["path"].as_str()), (Some(true), Some("/docs/big.plu")));
     assert!(written(&files).is_empty(), "nothing written yet");
     assert_eq!(app.background.jobs.len(), 1);
-    assert!(app.ui.status.starts_with("Saving big.pluma"));
+    assert!(app.ui.status.starts_with("Saving big.plu"));
     // The file is the document's once it is written (and its dates are stamped then, #1721: until
     // then this document, never edited, is as it was).
     assert!(!app.session.doc().unwrap().is_dirty() && app.session.doc().unwrap().path.is_none());
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/big.pluma"]);
+    assert_eq!(written(&files), ["/docs/big.plu"]);
     let st = app.session.doc().unwrap();
     assert!(!st.is_dirty());
-    assert_eq!(st.path.as_deref(), Some("/docs/big.pluma"));
-    assert_eq!(app.ui.status, "Saved /docs/big.pluma");
+    assert_eq!(st.path.as_deref(), Some("/docs/big.plu"));
+    assert_eq!(app.ui.status, "Saved /docs/big.plu");
     let bytes = files.lock().unwrap()[0].1.clone();
     assert_eq!(pluma_format::load(&bytes).unwrap().node_count(), 50_001);
 }
@@ -91,7 +91,7 @@ fn the_dirty_state_follows_the_snapshot() {
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    app.run("file.save", json!({"path": "/docs/a.pluma"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/a.plu"})).unwrap();
     // Edited while the file is written: still modified afterwards.
     app.run("shape.rectangle", json!({"x": 20, "y": 0, "width": 10, "height": 10})).unwrap();
     gate.open();
@@ -118,7 +118,7 @@ fn exports_run_in_the_background_and_the_preference_turns_both_off() {
     // Preferences off: at once, through the ordinary writer (which this app refuses).
     app.session.execute("prefs.set", &json!({"values": {"backgroundSave": false, "backgroundExport": false}})).unwrap();
     assert!(io::export(&mut app, Some("svg"), Some("/out/b.svg".into()), &json!({})).is_err());
-    assert!(app.run("file.save", json!({"path": "/docs/x.pluma"})).is_err());
+    assert!(app.run("file.save", json!({"path": "/docs/x.plu"})).is_err());
     assert!(app.background.jobs.is_empty());
 }
 
@@ -161,11 +161,11 @@ fn a_background_save_names_its_format_and_unused_options_at_once() {
     assert_eq!(warnings[1], "`compress` was not used: SVG files don't read it", "{r}");
     gate.open();
     background::wait_all(&mut app);
-    let r = app.run("file.save", json!({"path": "/out/b.pluma", "compress": true})).unwrap();
+    let r = app.run("file.save", json!({"path": "/out/b.plu", "compress": true})).unwrap();
     assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("vectorcraft")), "{r}");
     assert_eq!(r["warnings"], json!([]), "{r}");
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/out/a.svg", "/out/b.pluma"]);
+    assert_eq!(written(&files), ["/out/a.svg", "/out/b.plu"]);
 }
 
 #[test]
@@ -201,7 +201,7 @@ fn quitting_waits_for_background_saves() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/q.pluma"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/q.plu"})).unwrap();
     let opener = gate.clone();
     let release = std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_millis(50));
@@ -212,7 +212,7 @@ fn quitting_waits_for_background_saves() {
     release.join().unwrap();
     assert!(r.is_null(), "{r}");
     assert_eq!(app.ui.status, "quit");
-    assert_eq!(written(&files), ["/docs/q.pluma"]);
+    assert_eq!(written(&files), ["/docs/q.plu"]);
 }
 
 /// The status bar's texts in one headless frame.
@@ -238,10 +238,10 @@ fn the_status_bar_shows_progress() {
     let gate = Gate::default();
     let (mut app, _) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/p.pluma"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/p.plu"})).unwrap();
     io::export(&mut app, Some("svg"), Some("/out/p.svg".into()), &json!({})).unwrap();
     let busy = status_bar_texts(&mut app);
-    assert!(busy.iter().any(|t| t == "Saving p.pluma… (+1)"), "{busy:?}");
+    assert!(busy.iter().any(|t| t == "Saving p.plu… (+1)"), "{busy:?}");
     gate.open();
     background::wait_all(&mut app);
     let done = status_bar_texts(&mut app);
@@ -266,19 +266,19 @@ fn a_background_save_keeps_a_newer_status_on_success() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/n.pluma"})).unwrap();
-    assert_eq!(app.ui.status, "Saving n.pluma…");
+    app.run("file.save", json!({"path": "/docs/n.plu"})).unwrap();
+    assert_eq!(app.ui.status, "Saving n.plu…");
     io::show_with_notes(&mut app, "Newer".into(), vec!["a note".into()]);
     gate.open();
     background::wait_all(&mut app);
     assert_eq!(app.ui.status, "Newer");
     assert_eq!(app.ui.status_notes, Some(("Newer".to_string(), vec!["a note".to_string()])));
     // The save itself completes all the same.
-    assert_eq!(written(&files), ["/docs/n.pluma"]);
+    assert_eq!(written(&files), ["/docs/n.plu"]);
     let st = app.session.doc().unwrap();
     assert!(!st.is_dirty());
-    assert_eq!(st.path.as_deref(), Some("/docs/n.pluma"));
-    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/docs/n.pluma"));
+    assert_eq!(st.path.as_deref(), Some("/docs/n.plu"));
+    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/docs/n.plu"));
 }
 
 #[test]
@@ -287,7 +287,7 @@ fn a_background_save_keeps_a_newer_status_on_failure() {
     let mut app = failing(gate.clone(), "disk full");
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    app.run("file.save", json!({"path": "/docs/f.pluma"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/f.plu"})).unwrap();
     app.status("Newer");
     gate.open();
     background::wait_all(&mut app);
@@ -296,7 +296,7 @@ fn a_background_save_keeps_a_newer_status_on_failure() {
     let st = app.session.doc().unwrap();
     assert!(st.is_dirty() && st.path.is_none(), "not saved");
     let d = app.ui.dialog.as_ref().expect("the write error's dialog");
-    assert_eq!((d.kind.as_str(), d.str("message").as_str()), (crate::dialogs::confirm::MESSAGE, "Can't save “f.pluma”."));
+    assert_eq!((d.kind.as_str(), d.str("message").as_str()), (crate::dialogs::confirm::MESSAGE, "Can't save “f.plu”."));
     assert!(d.str("detail").contains("disk full"), "{}", d.str("detail"));
 }
 
@@ -306,28 +306,28 @@ fn a_background_save_reports_when_its_progress_line_is_current() {
     let gate = Gate::default();
     let (mut good, _) = app(gate.clone());
     good.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    good.run("file.save", json!({"path": "/docs/c.pluma"})).unwrap();
+    good.run("file.save", json!({"path": "/docs/c.plu"})).unwrap();
     gate.open();
     background::wait_all(&mut good);
-    assert_eq!(good.ui.status, "Saved /docs/c.pluma");
+    assert_eq!(good.ui.status, "Saved /docs/c.plu");
     let gate = Gate::default();
     let mut bad = failing(gate.clone(), "disk full");
     bad.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    bad.run("file.save", json!({"path": "/docs/f.pluma"})).unwrap();
+    bad.run("file.save", json!({"path": "/docs/f.plu"})).unwrap();
     gate.open();
     background::wait_all(&mut bad);
-    assert!(bad.ui.status.starts_with("Saving f.pluma failed: ") && bad.ui.status.contains("disk full"), "{}", bad.ui.status);
+    assert!(bad.ui.status.starts_with("Saving f.plu failed: ") && bad.ui.status.contains("disk full"), "{}", bad.ui.status);
     // Another line, then one with the same text as the save's: the later line is not the save's.
     for ok in [true, false] {
         let gate = Gate::default();
         let mut app = if ok { app(gate.clone()).0 } else { failing(gate.clone(), "disk full") };
         app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-        app.run("file.save", json!({"path": "/docs/s.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/s.plu"})).unwrap();
         app.status("Other");
-        app.status("Saving s.pluma…");
+        app.status("Saving s.plu…");
         gate.open();
         background::wait_all(&mut app);
-        assert_eq!(app.ui.status, "Saving s.pluma…", "ok: {ok}");
+        assert_eq!(app.ui.status, "Saving s.plu…", "ok: {ok}");
     }
 }
 
@@ -420,27 +420,27 @@ fn request(app: &mut PlumaApp, tx: &std::sync::mpsc::Sender<ControlRequest>, met
 fn control_saves_and_exports_with_wait_reply_once_written() {
     let gate = Gate::default();
     let (mut app, tx, files) = controlled(gate.clone(), None);
-    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/w.pluma", "wait": true}));
+    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/w.plu", "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
-    assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/docs/w.pluma", "{r}");
-    assert_eq!(written(&files), ["/docs/w.pluma"], "written before the reply");
+    assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/docs/w.plu", "{r}");
+    assert_eq!(written(&files), ["/docs/w.plu"], "written before the reply");
     let st = app.session.doc().unwrap();
-    assert!(!st.is_dirty() && st.path.as_deref() == Some("/docs/w.pluma"));
-    assert_eq!(app.ui.status, "Saved /docs/w.pluma");
+    assert!(!st.is_dirty() && st.path.as_deref() == Some("/docs/w.plu"));
+    assert_eq!(app.ui.status, "Saved /docs/w.plu");
     let r = request(&mut app, &tx, "app.export", json!({"path": "/out/w.svg", "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
     assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/out/w.svg", "{r}");
-    assert_eq!(written(&files), ["/docs/w.pluma", "/out/w.svg"]);
+    assert_eq!(written(&files), ["/docs/w.plu", "/out/w.svg"]);
     assert!(app.background.jobs.is_empty());
 
-    for (method, path) in [("app.save", "/docs/later.pluma"), ("app.export", "/out/later.svg")] {
+    for (method, path) in [("app.save", "/docs/later.plu"), ("app.export", "/out/later.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": path, "wait": false}));
         assert_eq!(r["result"]["background"], true, "{method}: {r}");
     }
     assert_eq!(written(&files).len(), 2, "the gate holds the worker");
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/w.pluma", "/out/w.svg", "/docs/later.pluma", "/out/later.svg"]);
+    assert_eq!(written(&files), ["/docs/w.plu", "/out/w.svg", "/docs/later.plu", "/out/later.svg"]);
 }
 
 /// An export with `wait: true` to the file a background export is still writing replies after both
@@ -482,11 +482,11 @@ fn a_panic_while_waiting_leaves_background_saves_on() {
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| background::in_foreground(&mut app, |_| panic!("an encoder bug"))));
     assert!(r.is_err());
-    let r = app.run("file.save", json!({"path": "/docs/after.pluma"})).unwrap();
+    let r = app.run("file.save", json!({"path": "/docs/after.plu"})).unwrap();
     assert_eq!(r["background"], true, "{r}");
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/after.pluma"]);
+    assert_eq!(written(&files), ["/docs/after.plu"]);
 }
 
 /// A save or export with `wait: true` that fails replies with the error.
@@ -495,14 +495,14 @@ fn control_saves_and_exports_with_wait_reply_with_the_error() {
     let gate = Gate::default();
     gate.open();
     let (mut app, tx, files) = controlled(gate, Some("disk full"));
-    for (method, path) in [("app.save", "/docs/f.pluma"), ("app.export", "/out/f.svg")] {
+    for (method, path) in [("app.save", "/docs/f.plu"), ("app.export", "/out/f.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": path, "wait": true}));
         assert_eq!(r["ok"], false, "{method}: {r}");
         assert!(r["error"].as_str().unwrap().contains("disk full"), "{method}: {r}");
     }
     assert!(app.session.doc().unwrap().path.is_none(), "the document keeps no file");
     // Without it the reply comes first, and the failure only reaches the status bar.
-    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/f.pluma"}));
+    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/f.plu"}));
     assert_eq!(r["result"]["background"], true, "{r}");
     background::wait_all(&mut app);
     assert!(written(&files).is_empty());
@@ -514,7 +514,7 @@ fn control_saves_and_exports_with_wait_reply_with_the_error() {
 fn control_saves_and_exports_refuse_a_wait_that_is_not_a_boolean() {
     let gate = Gate::default();
     let (mut app, tx, files) = controlled(gate.clone(), None);
-    for (method, path) in [("app.save", "/docs/y.pluma"), ("app.export", "/out/y.svg")] {
+    for (method, path) in [("app.save", "/docs/y.plu"), ("app.export", "/out/y.svg")] {
         for wait in [json!("yes"), json!(1), json!({})] {
             let r = request(&mut app, &tx, method, json!({"path": path, "wait": wait}));
             assert_eq!(r["ok"], false, "{method} {wait}: {r}");
@@ -523,20 +523,20 @@ fn control_saves_and_exports_refuse_a_wait_that_is_not_a_boolean() {
     }
     assert!(app.background.jobs.is_empty() && written(&files).is_empty(), "nothing saved or exported");
     assert!(app.session.doc().unwrap().path.is_none());
-    for (method, path) in [("app.save", "/docs/n.pluma"), ("app.export", "/out/n.svg")] {
+    for (method, path) in [("app.save", "/docs/n.plu"), ("app.export", "/out/n.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": path, "wait": null}));
         assert_eq!(r["result"]["background"], true, "{method}: {r}");
     }
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/n.pluma", "/out/n.svg"]);
+    assert_eq!(written(&files), ["/docs/n.plu", "/out/n.svg"]);
 }
 
 #[test]
 fn bad_options_fail_before_going_to_the_background() {
     let (mut app, files) = app(Gate::default());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    for bad in [json!({"path": "/docs/v.pluma", "version": 9}), json!({"path": "/docs/v.pluma", "version": 1, "compress": true})] {
+    for bad in [json!({"path": "/docs/v.plu", "version": 9}), json!({"path": "/docs/v.plu", "version": 1, "compress": true})] {
         assert!(app.run("file.save", bad.clone()).is_err(), "{bad}");
     }
     assert!(app.background.jobs.is_empty() && written(&files).is_empty());

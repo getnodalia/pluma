@@ -111,6 +111,17 @@ const SOURCES: &[Source] = &[
 
 const MANIFEST: &str = "xtask/affinity-corpus.sha256";
 
+// Both routes name the same immutable object. Only a transport error can trigger the
+// second route. The caller checks the manifest once, regardless of which one succeeded.
+fn download(repo: &str, commit: &str, path: &str, mut get: impl FnMut(&str) -> Result<(), String>) -> Result<(), String> {
+    let raw = format!("https://raw.githubusercontent.com/{repo}/{commit}/{path}");
+    if let Err(first) = get(&raw) {
+        let api = format!("https://api.github.com/repos/{repo}/contents/{path}?ref={commit}");
+        get(&api).map_err(|second| format!("{first}\n{second}"))?;
+    }
+    Ok(())
+}
+
 pub fn fetch() -> Result<(), String> {
     let root = root();
     let manifest = std::fs::read_to_string(root.join(MANIFEST)).map_err(|e| format!("{MANIFEST}: {e}"))?;
@@ -126,10 +137,16 @@ pub fn fetch() -> Result<(), String> {
             let sha = expected.iter().find(|(_, n)| n == name).map(|(s, _)| *s).ok_or_else(|| format!("{name} is missing from {MANIFEST}"))?;
             let out = dest.join(name);
             if !verified(&out, sha) {
-                let url = format!("https://raw.githubusercontent.com/{repo}/{commit}/{path}");
-                let mut curl = Command::new("curl");
-                curl.args(["-fsSL", "--retry", "3", "-A", "Pluma-dev", "-o"]).arg(&out).arg(&url);
-                run(curl, &format!("curl {url}"))?;
+                let result = download(repo, commit, path, |url| {
+                    let mut curl = Command::new("curl");
+                    curl.args(["-fsSL", "--retry", "3", "-A", "Pluma-dev", "-H", "Accept: application/vnd.github.raw+json"]);
+                    curl.arg("-o").arg(&out).arg(url);
+                    run(curl, &format!("curl {url}"))
+                });
+                if let Err(error) = result {
+                    let _ = std::fs::remove_file(&out);
+                    return Err(error);
+                }
                 if !verified(&out, sha) {
                     let _ = std::fs::remove_file(&out);
                     return Err(format!("{name}: sha256 does not match {MANIFEST}"));
@@ -148,4 +165,35 @@ pub fn fetch() -> Result<(), String> {
 
 fn verified(path: &Path, sha: &str) -> bool {
     std::fs::read(path).is_ok_and(|b| sha256::hex(&b) == sha)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::download;
+
+    #[test]
+    fn only_a_failed_transfer_uses_the_second_route() {
+        let mut urls = Vec::new();
+        let result = download("org/repo", "abc", "dir/file.af", |url| {
+            urls.push(url.to_owned());
+            if urls.len() == 1 { Err("503".into()) } else { Ok(()) }
+        });
+        assert_eq!(result, Ok(()));
+        let raw = "https://raw.githubusercontent.com/org/repo/abc/dir/file.af";
+        let api = "https://api.github.com/repos/org/repo/contents/dir/file.af?ref=abc";
+        assert_eq!(urls, [raw, api]);
+        let mut calls = 0;
+        let result = download("org/repo", "abc", "file.af", |_| {
+            calls += 1;
+            Ok(())
+        });
+        assert_eq!(result, Ok(()));
+        assert_eq!(calls, 1);
+    }
+
+    #[test]
+    fn both_failures_reach_the_caller() {
+        let result = download("org/repo", "abc", "file.af", |_| Err("offline".into()));
+        assert_eq!(result, Err("offline\noffline".into()));
+    }
 }

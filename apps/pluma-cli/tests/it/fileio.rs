@@ -105,7 +105,7 @@ fn images_open_at_their_pixel_size() {
 
 #[test]
 fn raster_exports_use_document_resolution_unless_overridden() {
-    let source = tmp("resolution.pluma");
+    let source = tmp("resolution.plu");
     ok(&["run", "--cmd", "file.new", "--params", r#"{"width":72,"height":36,"rasterEffectsPpi":300}"#, "--export", &source]);
     for (flags, width, height) in [(vec![], 300u32, 150u32), (vec!["--scale", "1"], 72, 36), (vec!["--ppi", "150", "--scale", "2"], 150, 75)] {
         for mode in ["run", "convert"] {
@@ -138,7 +138,7 @@ fn raster_export_rejects_invalid_ppi() {
 #[test]
 fn help_lists_readable_formats() {
     let out = ok(&["--help"]);
-    assert!(out.contains("Readable formats: .pluma") && out.contains(".ait") && out.contains(".webp"), "{out}");
+    assert!(out.contains("Readable formats: .plu") && out.contains(".ait") && out.contains(".webp"), "{out}");
 }
 
 #[test]
@@ -201,7 +201,7 @@ fn convert_warns_about_an_unused_option_only_when_one_was_given() {
 #[test]
 fn convert_writes_legacy_ai_with_its_options() {
     // Two artboards, a shown rectangle and a hidden one.
-    let src = tmp("legacy.pluma");
+    let src = tmp("legacy.plu");
     ok(&[
         "run",
         "--cmd",

@@ -547,7 +547,7 @@ impl ColorOut {
                     let stream = match shared {
                         Some(s) => s,
                         None => {
-                            let data = deflate(&icc).map_err(|e| PdfError::Write(format!("output intent profile: {e}")))?;
+                            let data = deflate(&icc);
                             let mut stream = format!("<</N {n}/Length {}/Filter/FlateDecode>>\nstream\n", data.len()).into_bytes();
                             stream.extend_from_slice(&data);
                             stream.extend_from_slice(b"\nendstream");
@@ -648,7 +648,6 @@ fn catalog(set: &PdfSettings, cmyk_profile: &str) -> Option<Catalog> {
 /// The object number of the stream of an ICC-based colour space of `pdf` that holds profile `icc`
 /// (its data as it is, or Flate-compressed); `None` when no colour space uses that profile.
 pub(crate) fn tagging_stream(pdf: &[u8], xref: &Xref, icc: &[u8]) -> Option<u32> {
-    use std::io::Read;
     const ICC: &[u8] = b"[/ICCBased ";
     let mut from = 0;
     while let Some(at) = crate::lab_spot::find(pdf, ICC, from) {
@@ -662,9 +661,7 @@ pub(crate) fn tagging_stream(pdf: &[u8], xref: &Xref, icc: &[u8]) -> Option<u32>
         let data = data + obj.get(data..).map_or(0, |r| r.iter().take(2).take_while(|b| matches!(b, b'\r' | b'\n')).count());
         let Some(raw) = data.checked_add(length.0).and_then(|e| obj.get(data..e)) else { continue };
         let same = if crate::lab_spot::find(obj.get(..data).unwrap_or_default(), b"/FlateDecode", 0).is_some() {
-            let mut out = vec![];
-            // One byte more than the profile is enough to tell a longer one apart.
-            flate2::read::ZlibDecoder::new(raw).take(icc.len() as u64 + 1).read_to_end(&mut out).is_ok() && out == icc
+            nodalia_inflate::read_zlib_member(raw, icc.len(), icc.len()).is_ok_and(|bytes| bytes == icc)
         } else {
             raw == icc
         };
@@ -699,11 +696,8 @@ pub(crate) fn text_string(s: &str) -> String {
     }
 }
 
-pub(crate) fn deflate(data: &[u8]) -> std::io::Result<Vec<u8>> {
-    use std::io::Write;
-    let mut e = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
-    e.write_all(data)?;
-    e.finish()
+pub(crate) fn deflate(data: &[u8]) -> Vec<u8> {
+    nodalia_zlib::compress(data, 6)
 }
 
 /// How colour images' pixels are converted to the destination.

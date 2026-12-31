@@ -378,7 +378,7 @@ fn clear_selection_perf() {
         }
         let mut s = Session::new();
         let data = pluma_format::base64_encode(&pluma_format::save(&doc, false));
-        s.execute("document.open", &json!({"name": "perf.pluma", "dataBase64": data})).unwrap();
+        s.execute("document.open", &json!({"name": "perf.plu", "dataBase64": data})).unwrap();
         s.execute("select.all", &json!({})).unwrap();
         let mut cut = Vec::new();
         for _ in 0..7 {

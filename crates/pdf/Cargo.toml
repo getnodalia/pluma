@@ -13,6 +13,7 @@ workspace = true
 read-count = []
 
 [dependencies]
+nodalia-inflate = { workspace = true }
 pluma-geom = { workspace = true }
 pluma-doc = { workspace = true }
 pluma-effects = { workspace = true }
@@ -22,7 +23,7 @@ pluma-text = { workspace = true }
 skrifa = { workspace = true }
 kurbo = { workspace = true }
 thiserror = { workspace = true }
-flate2 = { workspace = true, features = ["zlib-rs"] }
+nodalia-zlib = { workspace = true }
 image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
 # CMYK JPEGs (src/images.rs; the image crate writes RGB and grey ones only).
@@ -48,6 +49,7 @@ getrandom = "0.4"
 getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [dev-dependencies]
+flate2 = { workspace = true, features = ["zlib-rs"] }
 pluma-testkit = { workspace = true }
 # A variable font built in code (no font file is committed).
 pluma-text = { workspace = true, features = ["test-fonts"] }

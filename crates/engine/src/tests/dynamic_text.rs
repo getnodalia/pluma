@@ -197,13 +197,13 @@ fn dynamic_text_is_saved_only_when_on_and_reads_back() {
     let f = fit(&s, id);
     let on = data(&mut s);
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "on.pluma", "dataBase64": on})).unwrap();
+    o.execute("document.open", &json!({"name": "on.plu", "dataBase64": on})).unwrap();
     let t = first_text(&o);
     assert!(text(&o, t).dynamic_text);
     assert_eq!(text(&o, t).runs[0].style.size, 12.0);
     assert_eq!(fit(&o, t), f);
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "off.pluma", "dataBase64": off})).unwrap();
+    o.execute("document.open", &json!({"name": "off.plu", "dataBase64": off})).unwrap();
     let t = first_text(&o);
     assert!(!text(&o, t).dynamic_text);
     // The document summary reports the setting and the factor.

@@ -81,8 +81,7 @@ fn decode_png(png: &[u8]) -> Option<image::RgbaImage> {
 
 /// `img` as a PNG flavour.
 fn png_flavour(img: &image::RgbaImage) -> Option<Flavour> {
-    let mut data = vec![];
-    img.write_to(&mut Cursor::new(&mut data), image::ImageFormat::Png).ok()?;
+    let data = nodalia_raster::encode::rgba8(img.width(), img.height(), img.as_raw(), nodalia_raster::encode::Color::Untagged).ok()?;
     Some(Flavour { mime: PNG, data })
 }
 

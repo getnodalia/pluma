@@ -1768,7 +1768,7 @@ fn other_function_keys_and_keyboard_guards_keep_their_routes() {
     assert!(!showing(&h.app.ui, "layers"), "F7 toggles when the field releases focus");
 
     let dir = pluma_testkit::temp_dir("panel-shortcut-revert");
-    let path = dir.join(format!("panel-shortcut-revert-{}.pluma", std::process::id()));
+    let path = dir.join(format!("panel-shortcut-revert-{}.plu", std::process::id()));
     let services = crate::Services {
         read: Some(Box::new(|p| std::fs::read(p).map_err(|e| e.to_string()))),
         write: Some(Box::new(|p, data| std::fs::write(p, data).map_err(|e| e.to_string()))),

@@ -6,6 +6,7 @@
   <mime-type type="application/x-pluma">
     <comment>Pluma document</comment>
     <icon name="dev.danielmiguelt.Pluma"/>
+    <glob pattern="*.plu"/>
     <glob pattern="*.pluma"/>
     <glob pattern="*.vectorcraft"/>
     <glob pattern="*.drawcraft"/>

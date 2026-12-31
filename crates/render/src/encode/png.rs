@@ -1,13 +1,9 @@
 //! A PNG writer for raster exports: 8-bit RGBA (RGB when every pixel is opaque) or indexed
 //! (PNG-8: a palette of up to 256 colours, 1–8 bits per pixel), adaptive row filters, the
 //! resolution as a `pHYs` chunk and optional Adam7 interlacing (the image builds up progressively
-//! while it loads). Chunks are written here; flate2 compresses the image data.
+//! while it loads). Foundation filters rows and compresses them into a single zlib stream.
 
 use std::borrow::Cow;
-use std::io::Write as _;
-
-use flate2::Crc;
-use flate2::write::ZlibEncoder;
 
 use super::quantize::Indexed;
 
@@ -45,8 +41,7 @@ pub fn encode(rgba: &[u8], width: u32, height: u32, o: &PngOptions) -> Result<Ve
     let px = rgba.as_chunks::<4>().0;
     let opaque = px.iter().all(|p| p[3] == 255);
     let (channels, color_type) = if opaque { (3, 2) } else { (4, 6) };
-    let pixels: Cow<[u8]> = if opaque { Cow::Owned(px.iter().flat_map(|p| [p[0], p[1], p[2]]).collect()) } else { Cow::Borrowed(rgba) };
-    write(&pixels, width, height, Layout { channels, bits: 8, color_type }, &[], o)
+    write(rgba, width, height, Layout { channels, bits: 8, color_type }, &[], o)
 }
 
 /// Encode grey levels with alpha (two bytes a pixel, `width`×`height`, row-major) as a greyscale
@@ -57,11 +52,8 @@ pub fn encode_gray(gray_alpha: &[u8], width: u32, height: u32, o: &PngOptions) -
         return Err("PNG encoding failed: pixel buffer doesn't match the image size".into());
     }
     let px = gray_alpha.as_chunks::<2>().0;
-    if px.iter().all(|p| p[1] == 255) {
-        let levels: Vec<u8> = px.iter().map(|p| p[0]).collect();
-        return write(&levels, width, height, Layout { channels: 1, bits: 8, color_type: 0 }, &[], o);
-    }
-    write(gray_alpha, width, height, Layout { channels: 2, bits: 8, color_type: 4 }, &[], o)
+    let (channels, color_type) = if px.iter().all(|p| p[1] == 255) { (1, 0) } else { (2, 4) };
+    write(gray_alpha, width, height, Layout { channels, bits: 8, color_type }, &[], o)
 }
 
 /// Encode a palette image as an indexed PNG (colour type 3: `PLTE`, and `tRNS` for its
@@ -104,10 +96,10 @@ struct Layout {
 }
 
 /// Write the file: signature, `IHDR`, `pHYs`, the `extra` chunks, the filtered and compressed
-/// pixels (`layout.channels` bytes each, packed to `layout.bits` in the file) and `IEND`.
+/// pixels (including any source alpha, packed to the output layout) and `IEND`.
 fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8; 4], &[u8])], o: &PngOptions) -> Result<Vec<u8>, String> {
     let Layout { channels, bits, color_type } = layout;
-    let mut out = Vec::with_capacity(pixels.len() / 2 + 64);
+    let mut out = Vec::with_capacity((pixels.len() / 2).min(IDAT_MAX) + 64);
     out.extend_from_slice(SIGNATURE);
     let mut ihdr = Vec::with_capacity(13);
     ihdr.extend_from_slice(&width.to_be_bytes());
@@ -121,24 +113,53 @@ fn write(pixels: &[u8], width: u32, height: u32, layout: Layout, extra: &[(&[u8;
     for (ty, data) in extra {
         chunk(&mut out, ty, data);
     }
-    // Filters work on whole bytes: a sub-byte pixel counts as one.
-    let bpp = (channels * bits as usize / 8).max(1);
-    let mut raw = Vec::with_capacity(pixels.len() + height as usize * if o.interlaced { 2 } else { 1 });
-    let mut rows = |px: &[u8], w: u32, h: u32| {
-        let packed = pack(px, w, h, bits);
-        filter_rows(&packed, (w as usize * channels * bits as usize).div_ceil(8), h, bpp, &mut raw);
-    };
-    if o.interlaced {
-        for pass in ADAM7 {
-            if let Some((w, h, px)) = sub_image(pixels, width, height, channels, pass) {
-                rows(&px, w, h);
+    let mut encoder = nodalia_zlib::Encoder::new(6);
+    let mut data = Vec::new();
+    let mut emit = |filter, line: &[u8]| {
+        encoder.push(&mut data, &[filter]);
+        encoder.push(&mut data, line);
+        if data.len() >= IDAT_MAX {
+            for part in data.chunks(IDAT_MAX) {
+                chunk(&mut out, b"IDAT", part);
             }
+            data.clear();
         }
+    };
+    // Opaque inputs retain their original alpha until each row is produced.
+    let source = channels + usize::from(matches!(color_type, 0 | 2));
+    let result = if !o.interlaced && bits == 8 && source == channels {
+        nodalia_raster::filters::filter_rows(pixels, width as usize * channels, channels, &mut emit)
     } else {
-        rows(pixels, width, height);
-    }
-    let mut z = ZlibEncoder::new(Vec::with_capacity(raw.len() / 2), flate2::Compression::default());
-    let data = z.write_all(&raw).and_then(|()| z.finish()).map_err(|e| format!("PNG encoding failed: {e}"))?;
+        let passes = if o.interlaced { &ADAM7[..] } else { &[(0, 0, 1, 1)][..] };
+        passes.iter().try_for_each(|&(x0, y0, dx, dy)| {
+            let w = width.saturating_sub(x0).div_ceil(dx) as usize;
+            let h = height.saturating_sub(y0).div_ceil(dy) as usize;
+            if w == 0 || h == 0 {
+                return Ok(());
+            }
+            let stride = (w * channels).div_ceil(8 / bits as usize);
+            let input_stride = width as usize * source;
+            let fill = |i: usize, dest: &mut [u8]| {
+                let y = y0 as usize + i * dy as usize;
+                let row = &pixels[y * input_stride..][..input_stride];
+                let samples = row.chunks_exact(source).skip(x0 as usize).step_by(dx as usize);
+                if bits == 8 {
+                    for (dst, sample) in dest.chunks_exact_mut(channels).zip(samples) {
+                        dst.copy_from_slice(&sample[..channels]);
+                    }
+                } else {
+                    // Palette indices occupy the most significant bits first. Padding starts at zero.
+                    let per = 8 / bits as usize;
+                    for (x, sample) in samples.enumerate() {
+                        dest[x / per] |= (sample[0] & ((1 << bits) - 1)) << (8 - bits as usize * (x % per + 1));
+                    }
+                }
+            };
+            nodalia_raster::filters::filter_generated_rows(h, stride, channels, fill, &mut emit)
+        })
+    };
+    result.map_err(|error| format!("PNG row filtering failed: {error:?}"))?;
+    encoder.finish(&mut data);
     for part in data.chunks(IDAT_MAX) {
         chunk(&mut out, b"IDAT", part);
     }
@@ -222,71 +243,76 @@ fn chunk(out: &mut Vec<u8>, ty: &[u8; 4], data: &[u8]) {
     out.extend_from_slice(&(data.len() as u32).to_be_bytes());
     out.extend_from_slice(ty);
     out.extend_from_slice(data);
-    let mut crc = Crc::new();
-    crc.update(ty);
-    crc.update(data);
-    out.extend_from_slice(&crc.sum().to_be_bytes());
+    let crc = nodalia_inflate::extend_crc32(nodalia_inflate::crc32(ty), data);
+    out.extend_from_slice(&crc.to_be_bytes());
 }
 
-/// The pixels of one Adam7 pass as their own image (`None` when the pass is empty).
-fn sub_image(px: &[u8], width: u32, height: u32, channels: usize, (x0, y0, dx, dy): (u32, u32, u32, u32)) -> Option<(u32, u32, Vec<u8>)> {
-    let w = width.saturating_sub(x0).div_ceil(dx);
-    let h = height.saturating_sub(y0).div_ceil(dy);
-    if w == 0 || h == 0 {
-        return None;
-    }
-    let mut out = Vec::with_capacity(w as usize * h as usize * channels);
-    for y in (y0..height).step_by(dy as usize) {
-        let row = &px[y as usize * width as usize * channels..][..width as usize * channels];
-        for x in (x0..width).step_by(dx as usize) {
-            out.extend_from_slice(&row[x as usize * channels..][..channels]);
-        }
-    }
-    Some((w, h, out))
-}
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-/// Filter every row (`stride` bytes, `h` rows) into `out` (filter type byte + filtered bytes),
-/// picking per row the filter with the smallest sum of absolute values (the usual heuristic).
-fn filter_rows(px: &[u8], stride: usize, h: u32, bpp: usize, out: &mut Vec<u8>) {
-    let zero = vec![0u8; stride];
-    let mut cand: [Vec<u8>; 5] = std::array::from_fn(|_| vec![0u8; stride]);
-    for y in 0..h as usize {
-        let cur = &px[y * stride..][..stride];
-        let prev = if y == 0 { &zero[..] } else { &px[(y - 1) * stride..][..stride] };
-        // The first pixel has no left neighbour (a = c = 0).
-        let (head, tail) = (bpp.min(stride), stride.saturating_sub(bpp));
-        let [none, sub, up, avg, pae] = &mut cand;
-        none.copy_from_slice(cur);
-        sub[..head].copy_from_slice(&cur[..head]);
-        for i in 0..stride {
-            up[i] = cur[i].wrapping_sub(prev[i]);
+    #[test]
+    fn omitted_alpha_and_packed_passes_keep_odd_width_samples() {
+        let (width, height) = (17, 15);
+        for interlaced in [false, true] {
+            let options = PngOptions { ppi: None, interlaced };
+            let rgba: Vec<_> = (0..width * height).flat_map(|i| [i as u8, 41, 99, 255]).collect();
+            let png = encode(&rgba, width, height, &options).unwrap();
+            assert_eq!(png[25], 2);
+            let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(decoded.to_rgba8().as_raw(), &rgba);
+            let indices: Vec<_> = (0..width * height).map(|i| (i % 4) as u8).collect();
+            let palette = vec![[0, 0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3]];
+            let img = Indexed { width, height, palette, transparent: None, indices };
+            let png = encode_indexed(&img, &options).unwrap();
+            assert_eq!(png[24], 2);
+            let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(decoded.to_luma8().as_raw(), &img.indices);
         }
-        for i in 0..head {
-            avg[i] = cur[i].wrapping_sub(prev[i] / 2);
-            pae[i] = cur[i].wrapping_sub(paeth(0, prev[i], 0));
-        }
-        for j in 0..tail {
-            let i = j + bpp;
-            let (a, b, c) = (cur[j], prev[i], prev[j]);
-            sub[i] = cur[i].wrapping_sub(a);
-            avg[i] = cur[i].wrapping_sub(((a as u16 + b as u16) / 2) as u8);
-            pae[i] = cur[i].wrapping_sub(paeth(a, b, c));
-        }
-        let cost = |c: &[u8]| c.iter().map(|&v| (v as i8).unsigned_abs() as u64).sum::<u64>();
-        let best = (0..5).min_by_key(|&f| cost(&cand[f])).unwrap_or(0);
-        out.push(best as u8);
-        out.extend_from_slice(&cand[best]);
     }
-}
 
-fn paeth(a: u8, b: u8, c: u8) -> u8 {
-    let p = a as i16 + b as i16 - c as i16;
-    let (pa, pb, pc) = ((p - a as i16).abs(), (p - b as i16).abs(), (p - c as i16).abs());
-    if pa <= pb && pa <= pc {
-        a
-    } else if pb <= pc {
-        b
-    } else {
-        c
+    #[test]
+    fn narrow_gray_alpha_passes_preserve_every_sample() {
+        for width in [1, 2, 7, 9] {
+            let pixels: Vec<u8> = (0..width * 11).flat_map(|x| [x as u8, (255 - x) as u8]).collect();
+            for interlaced in [false, true] {
+                let png = encode_gray(&pixels, width, 11, &PngOptions { ppi: None, interlaced }).unwrap();
+                let decoded = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+                assert_eq!(decoded.to_luma_alpha8().as_raw(), &pixels);
+            }
+        }
+    }
+
+    #[test]
+    fn one_stream_spans_multiple_idat_chunks_with_and_without_interlacing() {
+        let mut state = 0xabcdef01u32;
+        let mut pixels = vec![0u8; 640 * 480 * 4];
+        for byte in &mut pixels {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            *byte = state as u8;
+        }
+        for interlaced in [false, true] {
+            let options = PngOptions { ppi: None, interlaced };
+            let png = encode(&pixels, 640, 480, &options).unwrap();
+            let mut at = SIGNATURE.len();
+            let mut count = 0;
+            while at < png.len() {
+                let len = u32::from_be_bytes(png[at..at + 4].try_into().unwrap()) as usize;
+                let end = at + 8 + len;
+                let mut crc = flate2::Crc::new();
+                crc.update(&png[at + 4..end]);
+                assert_eq!(&png[end..end + 4], &crc.sum().to_be_bytes());
+                if &png[at + 4..at + 8] == b"IDAT" {
+                    assert!(len <= IDAT_MAX);
+                    count += 1;
+                }
+                at = end + 4;
+            }
+            assert!(count > 1);
+            let image = image::load_from_memory_with_format(&png, image::ImageFormat::Png).unwrap();
+            assert_eq!(image.to_rgba8().as_raw(), &pixels);
+        }
     }
 }

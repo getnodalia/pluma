@@ -159,7 +159,7 @@ fn select_top(s: &mut Session, n: usize) {
 #[test]
 fn objects_that_draw_no_fill_or_stroke_of_their_own_refuse_one() {
     let folder = crate::tests_links::Folder::new("dynamic-symbol-kinds");
-    let source = folder.file("placed.pluma");
+    let source = folder.file("placed.plu");
     let mut doc = pluma_doc::Document::new(40.0, 40.0);
     let layer = doc.layers[0].id;
     let look = pluma_doc::Appearance::basic(Paint::solid(Color::rgb(0.0, 0.0, 1.0)), Paint::None, 0.0);

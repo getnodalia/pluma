@@ -385,7 +385,7 @@ fn a_save_keeps_the_ai_options_its_file_does_not_read_from_the_last_save() {
 fn a_first_ai_save_keeps_only_the_options_it_is_given() {
     let mut s = with_art();
     let dir = tmp_dir("ai-first");
-    let native = dir.join("first.pluma").to_string_lossy().to_string();
+    let native = dir.join("first.plu").to_string_lossy().to_string();
     let path = dir.join("first.ai").to_string_lossy().to_string();
     s.execute("file.saveAs", &json!({"path": native, "options": {"compress": false}})).unwrap();
     let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": path, "format": "ai", "options": {"aiVersion": "7"}})).unwrap();

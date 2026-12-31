@@ -237,7 +237,7 @@ mod tests {
         let mut app = PlumaApp::new(Session::new(), services);
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
-        app.run("file.save", json!({"path": "/docs/saved.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.plu"})).unwrap();
         assert!(!crate::unsaved::any_dirty(&app));
         app
     }
@@ -361,7 +361,7 @@ mod tests {
 
         app.run("shape.rectangle", json!({"x": 70, "y": 10, "width": 50, "height": 50})).unwrap();
         assert!(!safe_to_close(&app), "unsaved changes");
-        app.run("file.save", json!({"path": "/docs/saved.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.plu"})).unwrap();
         assert!(safe_to_close(&app));
 
         app.ui.dialog = Some(crate::state::Dialog::new("about", json!({})));
@@ -391,7 +391,7 @@ mod tests {
         crate::background::wait_all(&mut app);
         assert!(safe_to_close(&app));
 
-        crate::opening::start(&mut app, "/art/Wait.pluma", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)).unwrap();
+        crate::opening::start(&mut app, "/art/Wait.plu", pluma_format::save(&pluma_doc::Document::new(10.0, 10.0), false)).unwrap();
         assert!(!safe_to_close(&app), "a file opening");
         app.opening.pending.clear();
         assert!(safe_to_close(&app));
@@ -401,7 +401,7 @@ mod tests {
         app.ui.action_sets = vec![ActionSet::new("Test", vec![Action::new("Move", vec![step.clone(), step])])];
         app.ui.action_playback.speed = PlaybackSpeed::Step;
         assert_eq!(play(&mut app, 0, 0).unwrap()["pending"], json!(1));
-        app.run("file.save", json!({"path": "/docs/saved.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.plu"})).unwrap();
         crate::background::wait_all(&mut app);
         assert!(!safe_to_close(&app), "an action playing");
         app.ui.action_playing = None;
@@ -431,7 +431,7 @@ mod tests {
         for k in 0..40 {
             app.run("shape.rectangle", json!({"x": 10 * k, "y": 100, "width": 20, "height": 20})).unwrap();
         }
-        app.run("file.save", json!({"path": "/docs/saved.pluma"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.plu"})).unwrap();
         app.run("select.all", json!({})).unwrap();
         app.select_tool("shapeBuilder");
         app.session.pointer(&PointerEvent::new(PointerKind::Move, 15.0, 110.0), view).unwrap();

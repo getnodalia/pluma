@@ -148,7 +148,7 @@
     </dict>
   </array>
 
-  <!-- Pluma's own format (.vectorcraft and .drawcraft are its extensions from before .pluma). -->
+  <!-- Pluma's own format (.pluma, .vectorcraft and .drawcraft are its extensions from before .plu). -->
   <key>UTExportedTypeDeclarations</key>
   <array>
     <dict>
@@ -166,7 +166,7 @@
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
-        <array><string>pluma</string><string>vectorcraft</string><string>drawcraft</string></array>
+        <array><string>plu</string><string>pluma</string><string>vectorcraft</string><string>drawcraft</string></array>
         <key>public.mime-type</key>
         <array><string>application/x-pluma</string></array>
       </dict>

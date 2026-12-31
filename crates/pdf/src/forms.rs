@@ -151,7 +151,7 @@ impl Object<'_> {
         match self.dict.get(b"Filter") {
             None => out.extend_from_slice(data.get(..usize::try_from(limit).unwrap_or(usize::MAX).min(data.len()))?),
             Some(Obj::Name(b"FlateDecode")) => {
-                flate2::read::ZlibDecoder::new(data).take(limit).read_to_end(&mut out).ok()?;
+                nodalia_inflate::ZlibDecoder::new(data).take(limit).read_to_end(&mut out).ok()?;
             }
             Some(_) => return None,
         }
@@ -161,7 +161,7 @@ impl Object<'_> {
     /// Replace the stream's data with `content` (compressed as before).
     fn rewrite(&self, patch: &mut Patch, content: &[u8]) -> Result<(), PdfError> {
         let ((len_start, len_end), (start, end)) = self.stream.ok_or_else(|| bad("a content stream isn't a stream"))?;
-        let data = if self.dict.get(b"Filter").is_some() { deflate(content).map_err(|e| bad(&e.to_string()))? } else { content.to_vec() };
+        let data = if self.dict.get(b"Filter").is_some() { deflate(content) } else { content.to_vec() };
         patch.replace(len_start, len_end, data.len().to_string().into_bytes());
         patch.replace(start, end, data);
         Ok(())

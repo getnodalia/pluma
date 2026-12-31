@@ -808,17 +808,12 @@ const MAX_STRIP_THREADS: usize = 8;
 
 /// `data` in strips of `size` bytes, each deflated (zlib, the fast level) on its own, on every core.
 fn deflate_strips(data: &[u8], size: usize) -> Option<Vec<Vec<u8>>> {
-    use std::io::Write;
     use std::sync::Mutex;
-    let deflated = |strip: &[u8]| {
-        let mut z = flate2::write::ZlibEncoder::new(Vec::with_capacity(strip.len() / 2), flate2::Compression::fast());
-        z.write_all(strip).ok()?;
-        z.finish().ok()
-    };
+    let deflated = |strip: &[u8]| nodalia_zlib::compress(strip, 1);
     let strips = data.chunks(size.max(1));
     let threads = std::thread::available_parallelism().map_or(1, usize::from).min(MAX_STRIP_THREADS).min(strips.len());
     if threads < 2 {
-        return strips.map(deflated).collect();
+        return Some(strips.map(deflated).collect());
     }
     let mut done: Vec<Option<Vec<u8>>> = vec![None; strips.len()];
     // Each thread takes the next strip nobody has taken.
@@ -827,7 +822,7 @@ fn deflate_strips(data: &[u8], size: usize) -> Option<Vec<Vec<u8>>> {
         loop {
             let next = left.lock().unwrap_or_else(std::sync::PoisonError::into_inner).next();
             let Some((out, strip)) = next else { break };
-            *out = deflated(strip);
+            *out = Some(deflated(strip));
         }
     };
     std::thread::scope(|s| {

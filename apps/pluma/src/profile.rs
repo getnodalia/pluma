@@ -420,7 +420,7 @@ mod tests {
         let from = temp("copy-mode-from");
         let to = temp("copy-mode-to");
         std::fs::create_dir_all(from.join("recovery")).unwrap();
-        std::fs::write(from.join("recovery/copy.pluma"), b"unsaved").unwrap();
+        std::fs::write(from.join("recovery/copy.plu"), b"unsaved").unwrap();
         std::fs::set_permissions(from.join("recovery"), std::fs::Permissions::from_mode(0o700)).unwrap();
         copy_dir(&from, &to).unwrap();
         assert_eq!(std::fs::metadata(to.join("recovery")).unwrap().permissions().mode() & 0o777, 0o700);

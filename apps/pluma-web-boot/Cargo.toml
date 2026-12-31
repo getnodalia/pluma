@@ -15,6 +15,10 @@ path = "src/main.rs"
 
 [dependencies]
 # Inflates the parts in browsers without `DecompressionStream`.
+nodalia-inflate = { workspace = true }
+
+[dev-dependencies]
+# Independently create gzip fixtures.
 flate2 = { workspace = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]

@@ -9896,7 +9896,7 @@ breakText	Glyphs	字形
 	Opacity: 50% Multiply	不透明度: 50% 乗算
 	Opacity: Default	不透明度: 初期設定
 	Rectangle: Sunshine	長方形: サンシャイン
-	Saving Poster.pluma	Poster.pluma を保存中
+	Saving Poster.plu	Poster.plu を保存中
 	Source Sans 3	Source Sans 3
 	Version {version}	バージョン {version}
 	Open-source vector illustration in pure Rust.	純粋な Rust で作られたオープンソースのベクターイラストレーション。

@@ -603,7 +603,7 @@ objects). A live effect gets one object: its geometry (`type`, `path`, `fillRule
 draw as wide as a stroke or use a fill's colour to decide its shape, but it changes only the geometry, unless it
 declares `paintOutput` ([painted live effects](#painted-live-effects)).
 
-An **exporter** gets something else: the native `.pluma` document JSON without indentation, optional preview/PDF
+An **exporter** gets something else: the native `.plu` document JSON without indentation, optional preview/PDF
 renditions or save-preference metadata (the format is documented in
 [`crates/format/src/lib.rs`](../crates/format/src/lib.rs)). That is every layer, object, appearance and effect record,
 artboard, swatch and symbol, so an exporter reads whatever the document holds; it checks `version`, since a later host

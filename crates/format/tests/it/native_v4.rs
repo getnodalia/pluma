@@ -1,4 +1,4 @@
-//! `.pluma` v4: large data after the JSON (images, the PDF, profiles), small files still plain
+//! `.plu` v4: large data after the JSON (images, the PDF, profiles), small files still plain
 //! JSON, older versions inline, damaged offsets refused.
 
 use std::collections::BTreeMap;

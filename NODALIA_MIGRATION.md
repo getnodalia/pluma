@@ -5,6 +5,20 @@ Status: renamed to Pluma, NDL interface, as of 2026-11-13. Evidence: the pull re
 
 ## Current state
 
+2026-12-30 · `nodalia-raster` · Foundation reads standard Windows BMP and QOI into the final RGB or RGBA buffer. Tests cover palette expansion, transparent RGB, truncated data and separate sample and placement allowances. RLE and profiled BMP retain the compatibility reader.
+
+2026-12-30 · `nodalia-raster` · Foundation reduces RGBA8 pictures with a single intermediate row for triangle filtering. Tests compare opaque and alpha-weighted reductions with the reference filter, including asymmetric and one-pixel outputs.
+
+2026-12-30 · `nodalia-raster` · Image Trace reads static PNG samples in stored coordinates and encodes straight RGBA with Foundation. For non-interlaced sources the reduction and outline mask use one source line at a time. Tests cover clear colours, uneven block boundaries, deep alpha and a damaged final checksum.
+
+2026-12-30 · `nodalia-raster` · Foundation measures expanded PNG samples before the first IDAT payload and streams reduced previews with a checked final row. Tests cover a 16-bit transparency key, a one-byte budget shortfall and a damaged final checksum.
+
+2026-12-30 · `nodalia-raster` · Foundation reads static PNG samples, including Adam7, packed palettes, transparency and 16-bit channels. Foundation also reads bounded ICC profiles. APNG and nonstandard profiles retain the compatibility reader.
+
+2026-12-29 · `nodalia-raster` · Foundation encodes recoloured images, ink plates, linked previews and clipboard pixels. Grayscale conversion compacts the decoded buffer in place.
+
+2026-12-29 · `nodalia-raster` · Foundation reads PNG, JPEG, TIFF, WebP and BMP density. PNG edits keep the original pixel stream. JPEG keeps the JFIF preference with an EXIF fallback.
+
 Pure-Rust vector illustration app (egui), MIT OR Apache-2.0. Cargo git dependencies come from getnodalia/foundation and nodalia-design. The gate, FreeBSD,
 Nix, packaging lint, AGENTS.md and git-sources checks call getnodalia/foundation's reusable
 workflows pinned by commit. SonarCloud was removed; CodeQL and Scorecard remain.
@@ -27,6 +41,18 @@ Resolved: fonts, translations and the shared libraries come from getnodalia/foun
   before the rename are read by.
 
 ## Reusable Nodalia components
+
+PNG exports use the Foundation raster filters for both borrowed data and generated rows. Interlacing, opaque alpha removal and packing palette indices use four temporary scanlines regardless of image height. The compressor and output file have separate storage.
+
+Foundation 1.0 reads and writes native envelopes, inline assets and gzip streams. The editor and plug-ins share one format library. File and clipboard detection accept short compressed prefixes. Versions 1 to 4 and the existing read limits are preserved. The format crate uses `flate2` only in tests.
+
+The shared UI now depends directly on Foundation 1.0 for translations and font builds.
+SVG parsing and DXF text decoding use the same Foundation packages as the rest of the application.
+The [snapshot catalogue](https://github.com/getnodalia/foundation/blob/fe9cc98193667c786689be0b338d2c423c64c5fa/status/direct-libraries.json)
+records the source and dependency revisions. Keep the 0.x forwarding packages out of Cargo.lock when updating these libraries.
+
+SVG data URLs use the padded, single-line encoder in Foundation’s `nodalia-base64`.
+The `pluma-svg` tests cover the binary alphabet, line length and both padding cases.
 
 getnodalia/foundation (vendored crates, fonts, translations, reusable workflows);
 getnodalia/nodalia-design (theme, icons).

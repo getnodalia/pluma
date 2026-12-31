@@ -18,7 +18,7 @@ const LAYERS: usize = 4;
 const GROUPS_PER_LAYER: usize = 250;
 const RECTS_PER_GROUP: usize = 100;
 
-/// The `.pluma` file of the document: 100,000 rectangles in groups of 100 on four layers,
+/// The `.plu` file of the document: 100,000 rectangles in groups of 100 on four layers,
 /// and the ruler guides in its saved list, spread over the layers.
 fn file() -> Vec<u8> {
     let mut b = DocBuilder::new(2000.0, 2000.0);
@@ -77,7 +77,7 @@ fn ruler_guide_perf() {
     let mut s = Session::new();
     let data = pluma_format::base64_encode(&bytes);
     let start = Instant::now();
-    s.execute("document.open", &json!({"name": "perf.pluma", "dataBase64": data})).unwrap();
+    s.execute("document.open", &json!({"name": "perf.plu", "dataBase64": data})).unwrap();
     report("document.open", start.elapsed());
     let listed = s.execute("guide.list", &json!({})).unwrap().as_array().map_or(0, Vec::len);
     assert_eq!(listed, GUIDES);

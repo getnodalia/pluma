@@ -1117,7 +1117,7 @@ fn not_aligned_to_pixel_grid_leaves_out_meshes_placed_documents_and_guides_but_t
     s.execute("paint.setFill", &json!({"color": "#3366cc"})).unwrap();
     let mesh = s.execute("object.mesh.create", &json!({"ids": [filled], "rows": 2, "cols": 2})).unwrap()["ids"][0].as_u64().unwrap();
     let dir = crate::tests_links::Folder::new("pixelalign-placed");
-    let file = dir.file("placed.pluma");
+    let file = dir.file("placed.plu");
     let mut d = pluma_doc::Document::new(50.0, 50.0);
     let layer = d.layers[0].id;
     let id = d.alloc_id();

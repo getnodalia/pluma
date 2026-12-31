@@ -86,10 +86,10 @@ mod tests {
     #[test]
     fn a_file_that_is_not_a_document_has_no_thumbnail() {
         let dir = scratch("junk");
-        let junk = dir.join("junk.pluma");
+        let junk = dir.join("junk.plu");
         std::fs::write(&junk, b"\x00\xffnot a document").unwrap();
         assert!(render(junk.to_str().unwrap()).is_none());
-        assert!(render(dir.join("missing.pluma").to_str().unwrap()).is_none());
+        assert!(render(dir.join("missing.plu").to_str().unwrap()).is_none());
         let text = dir.join("notes.txt");
         std::fs::write(&text, b"hello").unwrap();
         assert!(render(text.to_str().unwrap()).is_none());
@@ -104,7 +104,7 @@ mod tests {
     #[test]
     fn a_document_is_drawn_within_the_shared_size() {
         let dir = scratch("doc");
-        let path = dir.join("a.pluma");
+        let path = dir.join("a.plu");
         let doc = pluma_doc::Document::new(400.0, 200.0);
         std::fs::write(&path, pluma_format::save_file(&doc)).unwrap();
         let t = render(path.to_str().unwrap()).expect("a thumbnail");
