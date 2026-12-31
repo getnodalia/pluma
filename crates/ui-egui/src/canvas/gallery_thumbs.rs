@@ -10,8 +10,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use pluma_engine::cmd::gallery::{Lang, Template};
 
-/// The longer side of a thumbnail, in pixels.
-const SIZE: f64 = 360.0;
+/// The longer side of a thumbnail, in pixels: enough for the Creator Home's tray on a
+/// high-density display, where a wide template (a business card) is drawn large.
+const SIZE: f64 = 720.0;
 
 /// A template in a language.
 type Key = (&'static str, &'static str);
@@ -86,10 +87,20 @@ pub(crate) fn get(ctx: &egui::Context, template: &'static Template, lang: Lang) 
     })
 }
 
-/// Draw a template: its artboards (or its art, without any) on white.
+/// The widest or tallest a thumbnail of several artboards may be before only the first is drawn:
+/// a card would trim both sides of a business card set side by side.
+const WIDEST: f64 = 1.9;
+
+/// Draw a template: its artboards (or its art, without any) on white; only the first artboard when
+/// together they make a strip.
 fn render(template: &Template, lang: Lang) -> Option<pluma_render::Rendered> {
     let doc = pluma_svg::import(&template.svg(lang)).ok()?;
-    let region = doc.artboards.iter().map(|a| a.rect).reduce(|a, b| a.union(b)).or_else(|| doc.art_bounds())?;
+    let all = doc.artboards.iter().map(|a| a.rect).reduce(|a, b| a.union(b)).or_else(|| doc.art_bounds())?;
+    let strip = all.width() > WIDEST * all.height() || all.height() > WIDEST * all.width();
+    let region = match doc.artboards.first() {
+        Some(first) if strip && doc.artboards.len() > 1 => first.rect,
+        _ => all,
+    };
     let longer = region.width().max(region.height());
     if !longer.is_finite() || longer <= 0.0 {
         return None;
@@ -101,6 +112,22 @@ fn render(template: &Template, lang: Lang) -> Option<pluma_render::Rendered> {
 mod tests {
     use super::*;
     use pluma_engine::cmd::gallery::TEMPLATES;
+
+    #[test]
+    fn a_two_sided_template_shows_its_front_rather_than_a_trimmed_strip() {
+        for t in TEMPLATES {
+            let img = render(t, Lang::En).unwrap_or_else(|| panic!("{}", t.id));
+            let ratio = f64::from(img.width) / f64::from(img.height);
+            // The template's own page shape, not two of them side by side.
+            assert!(
+                (ratio / (t.width / t.height) - 1.0).abs() < 0.05 || (1.0 / WIDEST..=WIDEST).contains(&ratio),
+                "{}: {}×{}",
+                t.id,
+                img.width,
+                img.height
+            );
+        }
+    }
 
     #[test]
     fn every_template_is_drawn_in_both_languages_at_the_thumbnail_size() {

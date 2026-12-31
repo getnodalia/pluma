@@ -156,6 +156,8 @@ pub struct PlumaApp {
     /// macOS: the room the app bar keeps at its left for the window buttons over it, in points
     /// (0 where the OS draws no buttons over the app bar).
     pub titlebar_inset: f32,
+    /// What the Creator Home keeps between frames: the shelf on show and whether it is all of it.
+    pub(crate) home_start: nodalia_theme::creator_start::State,
     /// Last applied effect (Effect → Apply Last Effect).
     pub last_effect: Option<(String, serde_json::Value)>,
     /// Last successful destructive Pathfinder operation, repeated on the current selection.

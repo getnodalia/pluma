@@ -550,3 +550,79 @@ fn home_hides_the_tools_bars_and_panels() {
         assert!(!home.iter().any(|t| t == gone), "Home hides {gone}: {home:?}");
     }
 }
+
+/// Draw Home frames in the Nodalia theme with `events`, one a frame; the last frame's texts.
+fn nodalia_home(app: &mut PlumaApp, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<(String, egui::Rect)> {
+    fn walk(s: &egui::Shape, out: &mut Vec<(String, egui::Rect)>) {
+        match s {
+            egui::Shape::Text(t) => out.push((t.galley.text().to_string(), t.visual_bounding_rect())),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| walk(s, out)),
+            _ => {}
+        }
+    }
+    let raw =
+        egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 844.0))), events, ..Default::default() };
+    let mut out = ctx.run_ui(raw, |ui| canvas::show(app, ui));
+    out.textures_delta.clear();
+    let mut texts = vec![];
+    out.shapes.iter().for_each(|c| walk(&c.shape, &mut texts));
+    texts
+}
+
+fn nodalia_context() -> egui::Context {
+    let ctx = egui::Context::default();
+    crate::theme::install_fonts(&ctx);
+    crate::theme::apply_with(&ctx, crate::theme::Brightness::MediumDark, crate::theme::Accent::Pluma, crate::theme::Scheme::Nodalia);
+    ctx
+}
+
+/// In the Nodalia themes Home is the Creator Home: a question, blank sheets from New Document's
+/// presets, and the recent files on a tray. A sheet starts a document of its preset.
+#[test]
+fn the_nodalia_home_starts_from_blank_sheets() {
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+    let mut app = PlumaApp::new(pluma_engine::Session::new(), crate::Services::default());
+    let ctx = nodalia_context();
+    app.ui.recent_files = vec![std::env::temp_dir().join("pluma-creator-home").join("Poster.svg").to_string_lossy().into_owned()];
+    nodalia_home(&mut app, &ctx, vec![]);
+    let texts = nodalia_home(&mut app, &ctx, vec![]);
+    let wanted = [
+        "What shall we draw today?",
+        "A4",
+        "595 × 842 pt",
+        "Letter",
+        "Web",
+        "Square",
+        "Mobile",
+        "Custom size",
+        "Your drawings",
+        "Templates",
+        "Poster.svg",
+    ];
+    for want in wanted {
+        assert!(texts.iter().any(|(t, _)| t == want), "{want}: {texts:?}");
+    }
+    assert!(!texts.iter().any(|(t, _)| t == "Quickly start a new file"), "the rail Home is gone");
+    let at = texts.iter().find(|(t, _)| t == "A4").map(|(_, r)| r.center()).unwrap();
+    let press = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    nodalia_home(&mut app, &ctx, vec![egui::Event::PointerMoved(at)]);
+    nodalia_home(&mut app, &ctx, vec![press(true)]);
+    nodalia_home(&mut app, &ctx, vec![press(false)]);
+    assert_eq!(app.session.documents().len(), 1, "the A4 sheet made a document");
+    let artboard = app.session.active().expect("a document").doc.artboards[0].rect;
+    assert!((artboard.width() - 595.0).abs() < 1.0 && (artboard.height() - 842.0).abs() < 1.0, "{artboard:?}");
+}
+
+/// The Creator Home has no rail row back to the documents: the app bar's Home button leads back.
+#[test]
+fn the_home_button_leads_back_from_the_nodalia_home() {
+    let mut app = app_with_doc();
+    crate::chrome::press_home(&mut app, true);
+    assert!(app.ui.home.is_some(), "Home shows");
+    crate::chrome::press_home(&mut app, true);
+    assert!(app.ui.home.is_none(), "back to the document");
+    // The other themes keep their rail, and the button only shows Home.
+    crate::chrome::press_home(&mut app, false);
+    crate::chrome::press_home(&mut app, false);
+    assert!(app.ui.home.is_some());
+}

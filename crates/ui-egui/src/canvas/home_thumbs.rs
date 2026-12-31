@@ -5,7 +5,7 @@
 
 use std::cell::RefCell;
 
-use nodalia_theme::thumbs::{self, Thumbnail, Thumbs};
+use nodalia_theme::thumbs::{Thumbnail, Thumbs};
 use pluma_engine::cmd::fileio;
 
 /// Files larger than this are not read for a thumbnail: most are read whole, while a PDF, an `.ai`
@@ -13,8 +13,12 @@ use pluma_engine::cmd::fileio;
 const MAX_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_INTERPRETED_BYTES: u64 = 32 * 1024 * 1024;
 
+/// The longer side of a thumbnail, in pixels: the Home shows them up to 240 points tall, on
+/// screens of two pixels to the point.
+const SIDE: u32 = 480;
+
 thread_local! {
-    static STORE: RefCell<Thumbs> = RefCell::new(Thumbs::new("pluma", std::sync::Arc::new(|path| render(path.to_str()?))));
+    static STORE: RefCell<Thumbs> = RefCell::new(Thumbs::sized("pluma", SIDE, std::sync::Arc::new(|path| render(path.to_str()?))));
 }
 
 /// The thumbnail of `path` (its texture and size) once it is drawn; the first call starts it.
@@ -67,10 +71,10 @@ fn draw(doc: &pluma_doc::Document) -> Option<Thumbnail> {
     }
     // The document's own profiles, so CMYK art keeps its colours.
     let img = pluma_color::cms::with_active(pluma_engine::cmd::colormgmt::doc_cms(doc), || {
-        pluma_render::Renderer::new().render_region(doc, region, f64::from(thumbs::SIZE) / longer, true)
+        pluma_render::Renderer::new().render_region(doc, region, f64::from(SIDE) / longer, true)
     });
-    // `Thumbnail::fit` keeps it within the shared size even when rounding added a pixel.
-    Thumbnail::fit(img.width, img.height, &img.to_straight())
+    // `Thumbnail::fit_to` keeps it within the size even when rounding added a pixel.
+    Thumbnail::fit_to(SIDE, img.width, img.height, &img.to_straight())
 }
 
 #[cfg(test)]
@@ -102,13 +106,13 @@ mod tests {
     }
 
     #[test]
-    fn a_document_is_drawn_within_the_shared_size() {
+    fn a_document_is_drawn_within_the_thumbnail_size() {
         let dir = scratch("doc");
         let path = dir.join("a.plu");
         let doc = pluma_doc::Document::new(400.0, 200.0);
         std::fs::write(&path, pluma_format::save_file(&doc)).unwrap();
         let t = render(path.to_str().unwrap()).expect("a thumbnail");
-        assert_eq!(t.width.max(t.height), thumbs::SIZE);
+        assert_eq!(t.width.max(t.height), SIDE);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
@@ -122,7 +126,7 @@ mod tests {
         )
         .unwrap();
         let t = render(path.to_str().unwrap()).expect("a thumbnail");
-        assert_eq!((t.width, t.height), (thumbs::SIZE, thumbs::SIZE / 2));
+        assert_eq!((t.width, t.height), (SIDE, SIDE / 2));
         let mid = ((t.height / 2 * t.width + t.width / 2) * 4) as usize;
         assert_eq!(&t.rgba[mid..mid + 3], &[0x33, 0x66, 0xcc]);
         std::fs::remove_dir_all(&dir).unwrap();
@@ -137,7 +141,7 @@ mod tests {
             let path = dir.join(name);
             std::fs::write(&path, eps).unwrap();
             let t = render(path.to_str().unwrap()).unwrap_or_else(|| panic!("a thumbnail of {name}"));
-            assert_eq!((t.width, t.height), (thumbs::SIZE, thumbs::SIZE / 2), "{name}");
+            assert_eq!((t.width, t.height), (SIDE, SIDE / 2), "{name}");
             let mid = ((t.height / 2 * t.width + t.width / 2) * 4) as usize;
             assert!(t.rgba[mid + 2] > t.rgba[mid] + 60, "the blue square of {name}");
         }
