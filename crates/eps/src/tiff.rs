@@ -46,15 +46,8 @@ pub(crate) fn encode(img: &Raster, bw: bool, alpha: bool) -> Result<Vec<u8>, Str
 
 /// `img` as a PNG.
 pub(crate) fn png(img: &Raster) -> Result<Vec<u8>, String> {
-    let raw = nodalia_image_codecs::Image::from_raw(
-        img.width,
-        img.height,
-        nodalia_image_codecs::ChannelLayout::Rgba,
-        nodalia_image_codecs::SampleType::U8,
-        img.rgba.clone(),
-    )
-    .map_err(|_| "the thumbnail image is malformed".to_string())?;
-    nodalia_image_codecs::encode(&raw, nodalia_image_codecs::Format::Png, &nodalia_image_codecs::EncodeOptions::default()).map_err(|e| e.to_string())
+    nodalia_raster::encode::rgba8(img.width, img.height, &img.rgba, nodalia_raster::encode::Color::Untagged)
+        .map_err(|_| "the thumbnail image is malformed".to_owned())
 }
 
 /// Most pixels a palette preview may have.

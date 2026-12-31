@@ -19,6 +19,7 @@ nodalia-metafile = { workspace = true }
 kurbo = { workspace = true }
 image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
+nodalia-raster = { workspace = true }
 
 [dev-dependencies]
 # The tests lay type out in the bundled fonts (the workspace leaves turning them on to the engine).

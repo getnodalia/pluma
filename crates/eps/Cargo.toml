@@ -33,6 +33,7 @@ pluma-render = { workspace = true }
 kurbo = { workspace = true }
 image = { workspace = true }
 nodalia-image-codecs = { workspace = true }
+nodalia-raster = { workspace = true }
 nodalia-zlib = { workspace = true }
 ruzstd = { workspace = true }
 # Images read through `CCITTFaxDecode`.
