@@ -65,6 +65,21 @@ pub(super) fn home(app: &mut PlumaApp, ui: &mut Ui, rect: egui::Rect) {
 const HOME_SHEETS: [(&str, &str); 5] =
     [("A4", "A4"), ("Letter", "Letter"), ("Web 1920×1080", "Web"), ("Social Square Post 1080×1080", "Square"), ("Phone 390×844", "Mobile")];
 
+/// A sheet's size (`width` and `height` are in points) in the unit its preset shows: pixels, or
+/// Preferences › Units › General. Points and pixels read as whole numbers (A4 is 595 × 842 pt,
+/// not 595.276), other units with up to two decimals (210 × 297 mm, 8.5 × 11 in).
+fn sheet_size(width: f64, height: f64, unit: pluma_doc::Unit) -> String {
+    use pluma_doc::Unit;
+    let side = |points: f64| {
+        let value = unit.from_pt(points);
+        if matches!(unit, Unit::Points | Unit::Pixels) {
+            return format!("{value:.0}");
+        }
+        format!("{value:.2}").trim_end_matches('0').trim_end_matches('.').to_owned()
+    };
+    format!("{} × {} {}", side(width), side(height), unit.suffix())
+}
+
 /// The shelves of the Creator Home's tray.
 const RECENT_SHELF: usize = 0;
 const TEMPLATE_SHELF: usize = 1;
@@ -75,7 +90,8 @@ fn creator_home(app: &mut PlumaApp, ui: &mut Ui, rect: egui::Rect, t: &Tokens) {
     use nodalia_theme::creator_start as start;
     use pluma_engine::cmd::{gallery, newdoc};
 
-    let paths: Vec<String> = crate::io::recent_files(app).iter().take(SHOWN).cloned().collect();
+    // All that Preferences keeps: the tray scrolls, and "See all" shows the whole list.
+    let paths: Vec<String> = crate::io::recent_files(app).to_vec();
     // The paths are text, so their names are too.
     let names: Vec<&str> = paths.iter().map(|p| std::path::Path::new(p).file_name().and_then(|n| n.to_str()).unwrap_or(p)).collect();
     let thumbnails = app.session.prefs.show_recent_thumbnails;
@@ -110,8 +126,7 @@ fn creator_home(app: &mut PlumaApp, ui: &mut Ui, rect: egui::Rect, t: &Tokens) {
         .collect();
 
     let presets: Vec<_> = HOME_SHEETS.iter().filter_map(|(name, short)| Some((newdoc::find(&app.session, name)?, *short))).collect();
-    // These presets are all in points or pixels: whole numbers read better than A4's 595.276.
-    let details: Vec<String> = presets.iter().map(|(p, _)| format!("{:.0} × {:.0} {}", p.width, p.height, p.units.suffix())).collect();
+    let details: Vec<String> = presets.iter().map(|(p, _)| sheet_size(p.width, p.height, p.units)).collect();
     let sheets: Vec<start::Sheet> = presets
         .iter()
         .zip(&details)
