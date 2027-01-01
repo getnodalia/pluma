@@ -76,7 +76,64 @@ fn text_of(flavours: &[Flavour]) -> Option<String> {
 const MAX_SIDE: u32 = 32_768;
 
 fn decode_png(png: &[u8]) -> Option<image::RgbaImage> {
-    Some(image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?.to_rgba8())
+    use nodalia_raster::png::decode::{Decoder, Error};
+
+    let limit = image::Limits::default().max_alloc?;
+    match Decoder::new(png, limit / 4, limit) {
+        Ok(reader) => {
+            let (w, h) = reader.dimensions();
+            image::RgbaImage::from_raw(w, h, reader.rgba8(limit).ok()?)
+        }
+        // APNG needs a frame-aware reader. Never retry a checksum or budget failure.
+        Err(Error::Unsupported) => {
+            let img = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?;
+            (u64::from(img.width()) * u64::from(img.height()) <= limit / 4).then(|| img.into_rgba8())
+        }
+        Err(_) => None,
+    }
+}
+
+/// Windows offers an opaque bitmap alongside the original PNG. Expand
+/// one straight RGBA row at a time, compositing it over white immediately.
+#[cfg(any(windows, test))]
+fn opaque_bmp(png: &[u8]) -> Option<Vec<u8>> {
+    use nodalia_raster::png::decode::{Error, Rows};
+
+    let over_white = |&[r, g, b, a]: &[u8; 4]| {
+        // Blend the distance from white. This is exact rounded division
+        // by 255 for all byte pairs. The largest sum is 65,407.
+        let over = |c: u8| {
+            let n = u16::from(255 - c) * u16::from(a) + 128;
+            255 - ((n + (n >> 8)) >> 8) as u8
+        };
+        [over(r), over(g), over(b)]
+    };
+    let limit = image::Limits::default().max_alloc?;
+    let mut rgb = Vec::new();
+    let (w, h) = match Rows::new(png, limit / 4, limit) {
+        Ok(mut rows) => {
+            let (w, h) = rows.dimensions();
+            rgb.try_reserve_exact((w as usize).checked_mul(h as usize)?).ok()?;
+            let stride = (w as usize).checked_mul(4)?;
+            let mut line = Vec::new();
+            line.try_reserve_exact(stride).ok()?;
+            line.resize(stride, 0);
+            while rows.read_rgba8(&mut line).ok()? {
+                rgb.extend(line.as_chunks::<4>().0.iter().map(over_white));
+            }
+            (w, h)
+        }
+        // Adam7 needs a full destination. APNG keeps the frame-aware reader.
+        Err(Error::Unsupported) => {
+            let img = decode_png(png)?;
+            let pixels = img.as_raw().as_chunks::<4>().0;
+            rgb.try_reserve_exact(pixels.len()).ok()?;
+            rgb.extend(pixels.iter().map(over_white));
+            img.dimensions()
+        }
+        Err(_) => return None,
+    };
+    nodalia_raster::bmp::samples8(w, h, nodalia_raster::encode::Layout::Rgb, rgb.as_flattened()).ok()
 }
 
 /// `img` as a PNG flavour.
@@ -133,11 +190,27 @@ fn dib_file(dib: &[u8]) -> Option<Vec<u8>> {
 /// at zero, even under an alpha mask.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn dib_image(dib: &[u8]) -> Option<image::RgbaImage> {
-    let mut reader = image::ImageReader::with_format(Cursor::new(dib_file(dib)?), image::ImageFormat::Bmp);
-    let mut limits = image::Limits::default();
-    (limits.max_image_width, limits.max_image_height) = (Some(MAX_SIDE), Some(MAX_SIDE));
-    reader.limits(limits);
-    let mut img = reader.decode().ok()?.into_rgba8();
+    use nodalia_raster::decode::{Decoder, Error};
+
+    let bmp = dib_file(dib)?;
+    let mut img = match Decoder::bmp(&bmp) {
+        Ok(reader) => {
+            let (w, h) = reader.dimensions();
+            if w > MAX_SIDE || h > MAX_SIDE {
+                return None;
+            }
+            let rgba = reader.rgba8(image::Limits::default().max_alloc?).ok()?;
+            image::RgbaImage::from_raw(w, h, rgba)?
+        }
+        Err(Error::Unsupported) => {
+            let mut reader = image::ImageReader::with_format(Cursor::new(bmp), image::ImageFormat::Bmp);
+            let mut limits = image::Limits::default();
+            (limits.max_image_width, limits.max_image_height) = (Some(MAX_SIDE), Some(MAX_SIDE));
+            reader.limits(limits);
+            reader.decode().ok()?.into_rgba8()
+        }
+        Err(_) => return None,
+    };
     if img.pixels().all(|p| p.0[3] == 0) {
         img.pixels_mut().for_each(|p| p.0[3] = u8::MAX);
     }
@@ -339,8 +412,8 @@ mod win {
     use clipboard_win::{formats, options::NoClear, raw};
 
     use super::{
-        BITMAP, ClipboardRead, Cursor, Flavour, MAX_BYTES, MAX_URIS, PNG, SVG, SystemClipboard, TEXT, copied_file, copy_within, decode_png,
-        dib_image, drop_files_within, png_flavour, utf8_most, windows_formats,
+        BITMAP, ClipboardRead, Flavour, MAX_BYTES, MAX_URIS, PNG, SVG, SystemClipboard, TEXT, copied_file, copy_within, dib_image, drop_files_within,
+        opaque_bmp, png_flavour, utf8_most, windows_formats,
     };
 
     /// The device-independent bitmaps, the one that carries alpha first. Each is there whenever the
@@ -353,21 +426,6 @@ mod win {
 
     fn err(e: impl std::fmt::Display) -> String {
         format!("{e}")
-    }
-
-    /// `png` over white, as a BMP file (what the bitmap format takes).
-    fn opaque_bmp(png: &[u8]) -> Option<Vec<u8>> {
-        let img = decode_png(png)?;
-        let over = |c: u8, a: u8| ((u32::from(c) * u32::from(a) + 255 * (255 - u32::from(a)) + 127) / 255) as u8;
-        let mut rgb = Vec::with_capacity(img.as_raw().len() / 4 * 3);
-        for p in img.pixels() {
-            let [r, g, b, a] = p.0;
-            rgb.extend([over(r, a), over(g, a), over(b, a)]);
-        }
-        let rgb = image::RgbImage::from_raw(img.width(), img.height(), rgb)?;
-        let mut bmp = vec![];
-        rgb.write_to(&mut Cursor::new(&mut bmp), image::ImageFormat::Bmp).ok()?;
-        Some(bmp)
     }
 
     #[derive(Default)]
@@ -3562,6 +3620,57 @@ mod tests {
 
     fn pixels(img: &image::RgbaImage) -> Vec<[u8; 4]> {
         img.pixels().map(|p| p.0).collect()
+    }
+
+    #[test]
+    fn clipboard_png_preserves_straight_samples_and_checks_the_last_chunk() {
+        let rgba = [[91, 23, 7, 0], [1, 21, 241, 128], RED];
+        let mut bytes = nodalia_raster::encode::rgba8(3, 1, &rgba.concat(), nodalia_raster::encode::Color::Untagged).unwrap();
+        assert_eq!(pixels(&decode_png(&bytes).unwrap()), rgba);
+        *bytes.last_mut().unwrap() ^= 1; // IEND checksum
+        assert!(decode_png(&bytes).is_none());
+        assert!(opaque_bmp(&bytes).is_none());
+
+        let deep = [0, 128, 129, 32768, 0xabcd, 65535];
+        let bytes =
+            nodalia_raster::encode::samples16(3, 1, nodalia_raster::encode::Layout::GrayAlpha, &deep, nodalia_raster::encode::Color::Untagged)
+                .unwrap();
+        assert_eq!(decode_png(&bytes).unwrap(), image::load_from_memory(&bytes).unwrap().to_rgba8());
+    }
+
+    #[test]
+    fn opaque_clipboard_bitmap_blends_over_white_in_row_order() {
+        let rgba = [RED, [2, 4, 6, 0], [0, 128, 255, 128], BLUE, [254, 0, 1, 254], [128, 128, 128, 1]];
+        let img = image::RgbaImage::from_raw(3, 2, rgba.concat()).unwrap();
+        let bytes = png_flavour(&img).unwrap().data;
+        let bmp = opaque_bmp(&bytes).unwrap();
+        let expected = [RED, [255; 4], [127, 191, 255, 255], BLUE, [254, 1, 2, 255], [255; 4]];
+        assert_eq!(pixels(&image::load_from_memory(&bmp).unwrap().to_rgba8()), expected);
+        assert_eq!(pixels(&dib_image(&bmp[14..]).unwrap()), expected);
+        assert_eq!(pixels(&decode_png(&bytes).unwrap()), rgba);
+    }
+
+    #[test]
+    fn clipboard_white_matte_rounds_every_channel_and_alpha_pair() {
+        let img = image::RgbaImage::from_fn(256, 256, |x, y| image::Rgba([x as u8, 0, 0, y as u8]));
+        let bmp = opaque_bmp(&png_flavour(&img).unwrap().data).unwrap();
+        let out = image::load_from_memory(&bmp).unwrap().into_rgb8();
+        assert_eq!(out.dimensions(), (256, 256));
+        for (x, y, p) in out.enumerate_pixels() {
+            assert_eq!(u32::from(p.0[0]), (x * y + 255 * (255 - y) + 127) / 255);
+        }
+    }
+
+    #[test]
+    fn clipboard_runs_check_palette_indices_and_row_bounds() {
+        let mut d = dib(40, 3, 2, 8, 1, &bgra(&[RED, BLUE]), &[3, 1, 0, 0, 3, 0, 0, 1]);
+        d[32..36].copy_from_slice(&2u32.to_le_bytes());
+        assert_eq!(pixels(&dib_image(&d).unwrap()), [RED, RED, RED, BLUE, BLUE, BLUE]);
+        d[49] = 2;
+        assert!(dib_image(&d).is_none());
+        d[49] = 1;
+        d[48] = 4;
+        assert!(dib_image(&d).is_none());
     }
 
     #[test]
