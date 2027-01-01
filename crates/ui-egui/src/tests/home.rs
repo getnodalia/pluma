@@ -551,24 +551,6 @@ fn home_hides_the_tools_bars_and_panels() {
     }
 }
 
-/// Draw Home frames in the Nodalia theme with `events`, one a frame; the last frame's texts.
-fn nodalia_home(app: &mut PlumaApp, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<(String, egui::Rect)> {
-    fn walk(s: &egui::Shape, out: &mut Vec<(String, egui::Rect)>) {
-        match s {
-            egui::Shape::Text(t) => out.push((t.galley.text().to_string(), t.visual_bounding_rect())),
-            egui::Shape::Vec(v) => v.iter().for_each(|s| walk(s, out)),
-            _ => {}
-        }
-    }
-    let raw =
-        egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 844.0))), events, ..Default::default() };
-    let mut out = ctx.run_ui(raw, |ui| canvas::show(app, ui));
-    out.textures_delta.clear();
-    let mut texts = vec![];
-    out.shapes.iter().for_each(|c| walk(&c.shape, &mut texts));
-    texts
-}
-
 fn nodalia_context() -> egui::Context {
     let ctx = egui::Context::default();
     crate::theme::install_fonts(&ctx);
@@ -584,8 +566,8 @@ fn the_nodalia_home_starts_from_blank_sheets() {
     let mut app = PlumaApp::new(pluma_engine::Session::new(), crate::Services::default());
     let ctx = nodalia_context();
     app.ui.recent_files = vec![std::env::temp_dir().join("pluma-creator-home").join("Poster.svg").to_string_lossy().into_owned()];
-    nodalia_home(&mut app, &ctx, vec![]);
-    let texts = nodalia_home(&mut app, &ctx, vec![]);
+    home_texts(&mut app, &ctx, vec![]);
+    let texts = home_texts(&mut app, &ctx, vec![]);
     let wanted = [
         "What shall we draw today?",
         "A4",
@@ -603,11 +585,11 @@ fn the_nodalia_home_starts_from_blank_sheets() {
         assert!(texts.iter().any(|(t, _)| t == want), "{want}: {texts:?}");
     }
     assert!(!texts.iter().any(|(t, _)| t == "Quickly start a new file"), "the rail Home is gone");
-    let at = texts.iter().find(|(t, _)| t == "A4").map(|(_, r)| r.center()).unwrap();
-    let press = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
-    nodalia_home(&mut app, &ctx, vec![egui::Event::PointerMoved(at)]);
-    nodalia_home(&mut app, &ctx, vec![press(true)]);
-    nodalia_home(&mut app, &ctx, vec![press(false)]);
+    let at = texts.iter().find_map(|(t, r)| (t == "A4").then_some(r.center())).expect("the A4 sheet");
+    for down in [true, false] {
+        let button = egui::Event::PointerButton { pressed: down, pos: at, button: egui::PointerButton::Primary, modifiers: egui::Modifiers::NONE };
+        home_texts(&mut app, &ctx, vec![egui::Event::PointerMoved(at), button]);
+    }
     assert_eq!(app.session.documents().len(), 1, "the A4 sheet made a document");
     let artboard = app.session.active().expect("a document").doc.artboards[0].rect;
     assert!((artboard.width() - 595.0).abs() < 1.0 && (artboard.height() - 842.0).abs() < 1.0, "{artboard:?}");

@@ -76,7 +76,8 @@ fn creator_home(app: &mut PlumaApp, ui: &mut Ui, rect: egui::Rect, t: &Tokens) {
     use pluma_engine::cmd::{gallery, newdoc};
 
     let paths: Vec<String> = crate::io::recent_files(app).iter().take(SHOWN).cloned().collect();
-    let names: Vec<String> = paths.iter().map(|p| file_name(p)).collect();
+    // The paths are text, so their names are too.
+    let names: Vec<&str> = paths.iter().map(|p| std::path::Path::new(p).file_name().and_then(|n| n.to_str()).unwrap_or(p)).collect();
     let thumbnails = app.session.prefs.show_recent_thumbnails;
     let remove = [tl!("Remove from Recent"), tl!("Clear Recent Files")];
     let recents: Vec<start::Work> = paths
@@ -172,11 +173,6 @@ fn home_style(t: &Tokens) -> nodalia_theme::shell::Style {
     nodalia_theme::shell::Style::new(colors).strong_family(semibold.clone()).medium_family(semibold)
 }
 
-/// A recent file's name, without its folder.
-fn file_name(path: &str) -> String {
-    std::path::Path::new(path).file_name().map_or_else(|| path.to_owned(), |n| n.to_string_lossy().into_owned())
-}
-
 /// Recent files shown on the Home screen (#663): the first of File › Open Recent Files.
 const SHOWN: usize = 11;
 
@@ -186,8 +182,9 @@ fn recent(app: &mut PlumaApp, ui: &mut Ui, look: &nodalia_theme::creator::Look) 
     let names: Vec<(String, String)> = files
         .iter()
         .map(|path| {
-            let folder = std::path::Path::new(path).parent().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default();
-            (file_name(path), folder)
+            let p = std::path::Path::new(path);
+            let name = p.file_name().map_or_else(|| path.clone(), |n| n.to_string_lossy().into_owned());
+            (name, p.parent().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default())
         })
         .collect();
     let thumbnails = app.session.prefs.show_recent_thumbnails;
