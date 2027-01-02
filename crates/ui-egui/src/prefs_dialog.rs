@@ -389,7 +389,8 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     let cat = categories.iter().find(|c| **c == cat).copied().unwrap_or(PREF_CATEGORIES[0]);
     crate::dialogs::modal::show(ctx, tl!("Preferences"), egui::Id::unique("dialog-preferences"), -20.0, 20, |ui| {
         let room = ctx.content_rect().size();
-        let width = (room.x - 72.0).clamp(460.0, 860.0);
+        // Preserve the 760 pt desktop layout across translations. Smaller displays use the field scroller.
+        let width = (room.x - 72.0).clamp(460.0, 760.0);
         let height = (room.y - 224.0).clamp(160.0, FIELDS_HEIGHT);
         ui.set_width(width);
         crate::dialogs::modal::heading(ui, tl!("Preferences"));
