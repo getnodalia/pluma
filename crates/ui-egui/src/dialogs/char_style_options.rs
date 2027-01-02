@@ -1052,7 +1052,7 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
             .max_height(room)
             .min_scrolled_height(room)
             .max_width(content_w)
-            .auto_shrink([false, true])
+            .auto_shrink([false, false])
             .show(ui, |ui| {
                 ui.vertical(|ui| {
                     if d.str("section") == "basic" {
@@ -1077,8 +1077,8 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
                     }
                 });
             });
-        // `inner_rect` is the height offered before a short section shrinks the area to its content.
-        shown.inner_rect.height().min(shown.content_size.y)
+        // Keep the footer in place even when a short section leaves some room unused.
+        shown.inner_rect.height()
     });
     let content_h = drawn.inner;
     let was = ui.ctx().data(|m| m.get_temp::<f32>(content_id(ui)));
@@ -1200,11 +1200,14 @@ mod tests {
             texts.iter().any(|(text, rect)| text.contains(':') && rect.bottom() > reset + 1.0),
             "the General list is taller than the scroll area and runs under the footer: {texts:?}"
         );
-        // A short section uses the same width.
+        let height = ctx.memory(|m| m.area_rect(dialog)).unwrap().height();
+        // A short section uses the same frame.
         app.ui.dialog.as_mut().unwrap().fields.insert("section".into(), json!("basic"));
         let _ = frame_texts_in(&ctx, &mut app, 900.0, 560.0);
         let basic = ctx.memory(|m| m.area_rect(dialog)).expect("the dialog is drawn").width();
         assert!((basic - width).abs() < 0.5, "the width does not change with the section: {width} -> {basic}");
+        let after = ctx.memory(|m| m.area_rect(dialog)).unwrap().height();
+        assert!((after - height).abs() < 1.0, "the height changed from {height} to {after}");
     }
 
     /// On a 1920 by 1080 screen the dialog opens with its content 420 points tall when the General
