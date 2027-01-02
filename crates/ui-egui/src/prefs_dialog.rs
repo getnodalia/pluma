@@ -191,12 +191,12 @@ fn search_results(ui: &mut egui::Ui, d: &mut Dialog, query: &str) {
         ui.label(egui::RichText::new(tl!("No settings found")).color(t.text_dim).size(12.0));
         return;
     }
-    egui::ScrollArea::vertical().id_salt("prefs-search-results").max_height(380.0).auto_shrink([false, true]).show(ui, |ui| {
+    egui::ScrollArea::vertical().id_salt("prefs-search-results").max_height(ui.available_height()).auto_shrink([false, true]).show(ui, |ui| {
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
         for s in &found {
             let text = egui::RichText::new(tl!(s.label)).size(12.5).color(t.text);
             let place = if s.section.is_empty() { tl!(s.category).to_string() } else { format!("{} › {}", tl!(s.category), tl!(s.section)) };
-            let b = egui::Button::selectable(false, text).min_size(egui::vec2(180.0, 22.0));
+            let b = egui::Button::selectable(false, text).min_size(egui::vec2(ui.available_width().min(180.0), 22.0));
             if ui.add(b).on_hover_text(&place).clicked() {
                 go_to(d, s);
             }
@@ -388,12 +388,18 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     let categories: Vec<&'static str> = shown_categories(app).collect();
     let cat = categories.iter().find(|c| **c == cat).copied().unwrap_or(PREF_CATEGORIES[0]);
     crate::dialogs::modal::show(ctx, tl!("Preferences"), egui::Id::unique("dialog-preferences"), -20.0, 20, |ui| {
-        ui.set_width(760.0);
+        let room = ctx.content_rect().size();
+        // Preserve the 760 pt desktop layout across translations. Smaller displays use the field scroller.
+        let width = (room.x - 72.0).clamp(460.0, 760.0);
+        // Share the available width with the fields. Only their contents scroll sideways.
+        let rail = (width * 0.30).round().clamp(144.0, 208.0);
+        let height = (room.y - 224.0).clamp(160.0, FIELDS_HEIGHT);
+        ui.set_width(width);
         crate::dialogs::modal::heading(ui, tl!("Preferences"));
         ui.add_space(12.0);
         ui.horizontal_top(|ui| {
             ui.vertical(|ui| {
-                ui.set_width(208.0);
+                ui.set_width(rail);
                 // Search, above the category list; while it has text, the settings it finds show
                 // in place of the list.
                 let query = search_box(ui, &mut d);
@@ -401,37 +407,45 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 // Category list.
                 let list = egui::Frame::NONE.fill(t.panel_darker).corner_radius(egui::CornerRadius::same(4)).inner_margin(egui::Margin::same(6));
                 list.show(ui, |ui| {
-                    ui.set_width(196.0);
-                    ui.set_min_height(396.0);
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing.y = 1.0;
-                        if !query.trim().is_empty() {
-                            search_results(ui, &mut d, &query);
-                            return;
-                        }
-                        for c in &categories {
-                            if category_row(ui, tl!(*c), *c == cat).clicked() {
-                                d.fields.insert("__category".into(), json!(c));
+                    ui.set_width(rail - 12.0);
+                    ui.set_height(height - 4.0);
+                    ui.spacing_mut().item_spacing.y = 1.0;
+                    if query.trim().is_empty() {
+                        egui::ScrollArea::vertical().id_salt("prefs-categories").auto_shrink([false, false]).show(ui, |ui| {
+                            for c in &categories {
+                                if category_row(ui, c, tl!(*c), *c == cat, rail - 24.0).clicked() {
+                                    d.fields.insert("__category".into(), json!(c));
+                                }
                             }
-                        }
-                    });
+                        });
+                    } else {
+                        search_results(ui, &mut d, &query);
+                    }
                 });
             });
-            ui.add_space(14.0);
+            ui.add_space(if rail < 208.0 { 8.0 } else { 14.0 });
             // Fields.
             ui.vertical(|ui| {
-                ui.set_width(530.0);
-                ui.label(egui::RichText::new(tl!(cat)).font(theme::semibold(14.0)).color(t.text_strong));
+                let fields_width = ui.available_width();
+                ui.set_width(fields_width);
+                let heading = egui::RichText::new(tl!(cat)).font(theme::semibold(16.0)).color(t.text_strong);
+                ui.add(egui::Label::new(heading).truncate()).on_hover_text(tl!(cat));
                 ui.add_space(8.0);
-                // The description line takes its height from the list, so the column stays FIELDS_HEIGHT tall.
-                let list_height = FIELDS_HEIGHT - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
-                let scroll = egui::ScrollArea::vertical().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
+                // The description line takes its height from the list, so changing category cannot move the buttons.
+                let list_height = height - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
+                let scroll = egui::ScrollArea::both().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
                 #[cfg(not(target_arch = "wasm32"))]
                 if cat == ASSISTANT {
-                    scroll.show(ui, |ui| app.assistant_preferences(ui));
+                    scroll.show(ui, |ui| {
+                        ui.set_width((fields_width - 16.0).max(514.0));
+                        app.assistant_preferences(ui);
+                    });
                     return;
                 }
-                let out = scroll.show(ui, |ui| category_fields(ui, app, &mut d, cat));
+                let out = scroll.show(ui, |ui| {
+                    ui.set_width((fields_width - 16.0).max(514.0));
+                    category_fields(ui, app, &mut d, cat)
+                });
                 ui.add_space(DESCRIPTION_GAP);
                 description_line(ui, cat, out.inner_rect, &out.inner);
             });
@@ -498,20 +512,42 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     }
 }
 
-/// One row of the category list: lit while it is the category shown, inverted in Nodalia as the
-/// Home screen's rail marks its row, an accent tint elsewhere.
-fn category_row(ui: &mut egui::Ui, label: &str, selected: bool) -> egui::Response {
-    let t = Tokens::get(ui.ctx());
-    if t.nodalia {
-        // The creator suite's Preferences navigation, as Lienzo's.
-        return ui
-            .scope(|ui| {
-                ui.set_max_width(184.0);
-                nodalia_theme::creator::nav_row(ui, &t.creator(), label, selected, false)
-            })
-            .inner;
+fn preference_icon(id: &str) -> &'static str {
+    match id {
+        "General" => "settings",
+        "Selection & Anchor Display" => "anchor-point",
+        "Type" => "text",
+        "Units" => "ruler",
+        "Guides & Grid" => "grid",
+        "Smart Guides" => "guides",
+        "Slices" => "slice",
+        "Hyphenation" => "hyphenation",
+        "Plug-ins & Scratch Disks" => "drive",
+        "User Interface" => "palette",
+        "Performance" => "speed",
+        "File Handling" => "folder",
+        "Clipboard Handling" => "paste",
+        "Appearance of Black" => "contrast",
+        "Devices" => "monitor",
+        "Assistant" => "sparkle",
+        _ => "properties",
     }
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(184.0, 26.0), egui::Sense::click());
+}
+
+#[cfg(test)]
+#[test]
+fn preference_pages_have_system_icons() {
+    for id in PREF_CATEGORIES.iter().copied().chain([ASSISTANT]) {
+        let name = preference_icon(id);
+        assert_ne!(name, "properties", "{id}");
+        assert!(nodalia_theme::icons::get(name).is_some(), "{name}");
+    }
+}
+
+/// One hit target per category, including its icon. Long translations keep the full tooltip.
+fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool, width: f32) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(width, 26.0), egui::Sense::click());
     let radius = egui::CornerRadius::same(if t.nodalia { t.radius } else { 3 });
     let ink = match (selected, t.nodalia) {
         // Nodalia: a quiet grey pill, as Lienzo's Preferences.
@@ -530,10 +566,18 @@ fn category_row(ui: &mut egui::Ui, label: &str, selected: bool) -> egui::Respons
             t.text
         }
     };
-    let font = if selected { theme::semibold(12.5) } else { egui::FontId::proportional(12.5) };
-    ui.painter().text(egui::pos2(rect.left() + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, label, font, ink);
+    let font = if selected { theme::semibold(13.0) } else { egui::FontId::proportional(13.0) };
+    if let Some(icon) = nodalia_theme::icons::get(preference_icon(category)) {
+        let tile = egui::Rect::from_center_size(rect.left_center() + egui::vec2(16.0, 0.0), egui::vec2(16.0, 16.0));
+        nodalia_theme::icons::suite::paint_tool(ui.painter(), tile, icon, ink, t.accent);
+    }
+    let mut job = egui::text::LayoutJob::simple_singleline(label.to_owned(), font, ink);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(rect.width() - 38.0);
+    let galley = ui.painter().layout_job(job);
+    let elided = galley.elided;
+    ui.painter().galley(rect.left_center() + egui::vec2(31.0, -galley.size().y / 2.0), galley, ink);
     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Tab, true, selected, label));
-    resp
+    if elided { resp.on_hover_text(label) } else { resp }
 }
 
 /// Reset Preferences, once its question is confirmed: every preference in the Preferences dialog
@@ -617,6 +661,43 @@ impl DescribedRows {
     }
 }
 
+fn system_frame_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str, t: &Tokens) {
+    if !APP_TITLE_BAR_SHOWN {
+        return;
+    }
+    let from_env = d.bool("__titlebarFromEnv");
+    ui.add_enabled_ui(!from_env, |ui| bool_row(ui, d, key, label));
+    if d.bool("__desktopKeepsFrame") && !from_env && !d.bool("appTitleBar") {
+        let note = tl!("This desktop draws the window's title bar with this option on or off while Pluma Title Bar on Every Desktop is off.");
+        ui.label(egui::RichText::new(note).color(t.text_dim).size(11.0));
+    }
+}
+
+/// Presets edit the same draft as the slider. Cancel still discards the change.
+fn scale_presets(ui: &mut egui::Ui, d: &mut Dialog, key: &str, range: std::ops::RangeInclusive<f64>) {
+    let current = d.f64(key, 1.0);
+    ui.horizontal_wrapped(|ui| {
+        for percent in [75, 100, 125, 150, 175, 200] {
+            let value = f64::from(percent) / 100.0;
+            if range.contains(&value) && ui.selectable_label((current - value).abs() < 0.001, format!("{percent}%")).clicked() {
+                d.fields.insert(key.into(), json!(value));
+            }
+        }
+    });
+    // Keep the sample frame fixed while the draft scale changes.
+    let zoom = (d.f64(key, 1.0) as f32).clamp(0.5, 3.0);
+    let (sample, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 64.0), egui::Sense::hover());
+    let pen = ui.painter_at(sample);
+    let ink = ui.visuals().text_color();
+    let accent = ui.visuals().selection.bg_fill;
+    pen.rect_filled(sample, 9.0, ui.visuals().faint_bg_color);
+    let origin = sample.center() - egui::vec2(24.0, 0.0) * zoom;
+    let button = egui::Rect::from_center_size(origin, egui::vec2(14.0, 14.0) * zoom);
+    pen.rect_filled(button, 3.0, accent);
+    let at = sample.center() + egui::vec2(10.0, 0.0) * zoom;
+    pen.text(at, egui::Align2::CENTER_CENTER, "Aa 12", egui::FontId::proportional(14.0 * zoom), ink);
+}
+
 /// The fields of the category `cat`. → The rows under the pointer and with the keyboard focus.
 fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &str) -> DescribedRows {
     let t = Tokens::get(ui.ctx());
@@ -676,27 +757,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
             PrefKind::Bool if sp.key == "fontSamplesOnWhite" => {
                 ui.add_enabled_ui(d.bool("fontPreview"), |ui| bool_row(ui, d, sp.key, sp.label));
             }
-            // Linux and the BSDs only: macOS always has the system's title bar, Windows always has
-            // Pluma's and the web has none.
-            PrefKind::Bool if sp.key == "systemTitleBar" => {
-                if APP_TITLE_BAR_SHOWN {
-                    // PLUMA_TITLEBAR chooses the frame while it is set: the checkbox is dimmed.
-                    ui.add_enabled_ui(!d.bool("__titlebarFromEnv"), |ui| bool_row(ui, d, sp.key, sp.label));
-                    // The window's decorations are chosen once, when the app starts. On Linux and the
-                    // BSDs the note goes under the next row, which also applies at the next start.
-                    if !APP_TITLE_BAR_SHOWN {
-                        ui.label(egui::RichText::new(tl!("Applies the next time Pluma starts.")).color(t.text_dim).size(11.0));
-                    }
-                    // Where the desktop draws the frame, the desktop's title bar stays with this
-                    // option on or off until Pluma Title Bar on Every Desktop is turned on.
-                    if APP_TITLE_BAR_SHOWN && d.bool("__desktopKeepsFrame") && !d.bool("__titlebarFromEnv") && !d.bool("appTitleBar") {
-                        let note = tl!(
-                            "This desktop draws the window's title bar with this option on or off while Pluma Title Bar on Every Desktop is off."
-                        );
-                        ui.label(egui::RichText::new(note).color(t.text_dim).size(11.0));
-                    }
-                }
-            }
+            PrefKind::Bool if sp.key == "systemTitleBar" => system_frame_row(ui, d, sp.key, sp.label, &t),
             // Linux and the BSDs only, where the desktop may draw the frame: dimmed while System
             // Title Bar is on or PLUMA_TITLEBAR is set to `app`, `system` or `desktop`, which
             // take precedence over it. A note
@@ -746,6 +807,9 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                         d.fields.insert(sp.key.into(), json!(x));
                     }
                 });
+                if sp.key == "uiScaling" {
+                    scale_presets(ui, d, sp.key, min..=max);
+                }
             }
             PrefKind::Length { min, max, measure } => {
                 // In the dialog's own Units choice, so a change there shows right away.
@@ -763,6 +827,10 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                     let new = if sp.key == "anchorSize" {
                         let response =
                             widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut x, min..=max).show_value(false)).labelled_by(label_id);
+                        let (r, _) = ui.allocate_exact_size(egui::vec2(56.0, 24.0), egui::Sense::hover());
+                        ui.painter().line_segment([r.left_center(), r.right_center()], egui::Stroke::new(1.0, t.accent));
+                        let anchor = egui::Rect::from_center_size(r.center(), egui::Vec2::splat((x as f32).clamp(2.0, 20.0)));
+                        ui.painter().rect_filled(anchor, 1.0, t.accent);
                         ui.add(egui::Label::new(tl!("Size")).wrap_mode(egui::TextWrapMode::Extend));
                         response.changed().then_some(x)
                     } else {

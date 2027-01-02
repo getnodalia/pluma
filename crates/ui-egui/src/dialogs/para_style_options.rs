@@ -997,12 +997,12 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
             .max_height(room)
             .min_scrolled_height(room)
             .max_width(content_w)
-            .auto_shrink([false, true])
+            .auto_shrink([false, false])
             .show(ui, |ui| {
                 ui.vertical(|ui| section_body(ui, d));
             });
-        // `inner_rect` is the height offered before a short section shrinks the area to its content.
-        shown.inner_rect.height().min(shown.content_size.y)
+        // Keep the footer in place even when a short section leaves some room unused.
+        shown.inner_rect.height()
     });
     let content_h = drawn.inner;
     let was = ui.ctx().data(|m| m.get_temp::<f32>(content_id(ui)));

@@ -828,14 +828,15 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     egui::Area::new(egui::Id::unique("palette")).order(egui::Order::Foreground).anchor(egui::Align2::CENTER_TOP, [0.0, TOP]).show(ctx, |ui| {
         let margin: i8 = 10;
         egui::Frame::popup(ui.style()).fill(t.panel).inner_margin(egui::Margin::same(margin)).show(ui, |ui| {
-            ui.set_width(520.0);
+            let width = (screen.width() - 48.0).clamp(220.0, 520.0);
+            ui.set_width(width);
             let r = ui
                 .horizontal(|ui| {
                     let r = ui.add(
                         egui::TextEdit::singleline(&mut app.ui.palette_query)
                             .align(egui::Align2::LEFT_CENTER)
                             .hint_text(tl!("Search commands, tools, panels and effects…"))
-                            .desired_width(470.0),
+                            .desired_width(width - 50.0),
                     );
                     // Recent Commands: the last picks, most recent first. A choice runs as a pick of
                     // the same result does. The first row takes the keyboard when the list opens, and
@@ -874,7 +875,8 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
             let rows = ((room / ROW_HEIGHT).floor().max(1.0) as usize).min(VISIBLE_ROWS);
             sel = moves.apply(sel, n, rows);
             drawn = sel;
-            view = rows.min(n) as f32 * ROW_HEIGHT;
+            // The footer must not jump to the pointer as the query narrows.
+            view = rows as f32 * ROW_HEIGHT;
             // When the list's height changes, as when the window is resized, the list scrolls to
             // keep the highlighted result in view.
             let resized = (view - last_view).abs() > 0.5;
@@ -892,7 +894,7 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 ui.scope(|ui| {
                     // `show_rows` adds the item spacing to each row, and rows touch.
                     ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
-                    let mut area = egui::ScrollArea::vertical().id_salt("palette-results").max_height(view).auto_shrink([false, true]);
+                    let mut area = egui::ScrollArea::vertical().id_salt("palette-results").max_height(view).auto_shrink([false, false]);
                     if new_query || moves.any() || resized || moved {
                         offset = offset_showing(sel, if new_query { 0.0 } else { offset }, view);
                         area = area.vertical_scroll_offset(offset);
@@ -947,6 +949,8 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                         sel = nearest_in_view(sel, offset, view, n);
                     }
                 });
+            } else {
+                ui.allocate_space(egui::vec2(ui.available_width(), view));
             }
             ui.add_space(6.0);
             ui.label(egui::RichText::new(footer(n, total)).color(t.text_dim));

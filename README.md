@@ -42,6 +42,8 @@ rounded islands on the window colour, bold icons, and the suite's own window con
 > [!IMPORTANT]
 > **Pluma is at an early stage.** Expect rough edges, and keep a copy of documents that matter.
 
+[**Pluma 0.14.0**](docs/release-notes/v0.14.0.md) · In Preferences, search or switch categories without resizing the window. Hover over a shortened category name to see its full text.
+
 ## Screenshots
 
 <table>
