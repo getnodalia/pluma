@@ -250,9 +250,25 @@ fn body(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
         ui.add_space(14.0);
         ui.vertical(|ui| {
             ui.set_width(500.0);
-            ui.label(egui::RichText::new(tl!(section)).font(theme::semibold(14.0)).color(t.text_strong));
+            ui.horizontal(|ui| {
+                let name = match section {
+                    "Marks and Bleed" => "ruler",
+                    "Output" => "print",
+                    "Graphics" => "image",
+                    "Color Management" => "palette",
+                    "Summary" => "file-text",
+                    _ => "settings",
+                };
+                if let Some(icon) = nodalia_theme::icons::get(name) {
+                    let (tile, _) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::hover());
+                    nodalia_theme::icons::suite::paint_tool(ui.painter(), tile, icon, t.text_strong, t.accent);
+                }
+                ui.label(egui::RichText::new(tl!(section)).font(theme::semibold(16.0)).color(t.text_strong));
+            });
+            ui.add_space(6.0);
             let list_h = super::modal::list_height(ui, 360.0);
-            egui::ScrollArea::vertical().id_salt(("print", section)).max_height(list_h).auto_shrink([false, false]).show(ui, |ui| match section {
+            let scroll = egui::ScrollArea::vertical().id_salt(("print", section)).min_scrolled_height(list_h).max_height(list_h);
+            scroll.auto_shrink([false, false]).show(ui, |ui| match section {
                 "Marks and Bleed" => super::save_pdf::marks_and_bleeds(app, ui, d),
                 "Output" => output(ui, d, &preview),
                 "Graphics" => graphics(ui, d),
@@ -408,7 +424,7 @@ fn current_sheet<'a>(d: &Dialog, pv: &'a Value) -> Option<(usize, usize, &'a Val
 fn page_preview(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog, pv: &Result<Value, String>) {
     let t = Tokens::get(ui.ctx());
     let (rect, resp) = ui.allocate_exact_size(PREVIEW, egui::Sense::drag());
-    ui.painter().rect_filled(rect, 3.0, t.pasteboard);
+    ui.painter().rect_filled(rect, 12.0, t.pasteboard);
     let sheet = pv.as_ref().ok().and_then(|v| current_sheet(d, v));
     let Some((index, count, sheet)) = sheet else {
         let text = match pv {
@@ -429,7 +445,9 @@ fn page_preview(app: &mut PlumaApp, ui: &mut egui::Ui, d: &mut Dialog, pv: &Resu
     let page = egui::Rect::from_center_size(rect.center(), size * fit);
     let to_screen = |x: f64, y: f64| page.min + egui::vec2(x as f32, y as f32) * fit;
     let painter = ui.painter();
-    painter.rect_filled(page.translate(egui::vec2(2.0, 2.0)), 0.0, egui::Color32::from_black_alpha(60));
+    for (offset, opacity) in [(4.0, 16), (2.0, 30)] {
+        painter.rect_filled(page.expand(offset).translate(egui::vec2(0.0, offset)), offset, egui::Color32::from_black_alpha(opacity));
+    }
     painter.rect_filled(page, 0.0, egui::Color32::WHITE);
     // Dragging moves the art (and its trim box) on the paper; the placement changes on release.
     let tiling = choice::<PrintScaling>(d, "scaling").is_some_and(PrintScaling::tiles);

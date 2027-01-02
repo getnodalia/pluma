@@ -787,6 +787,20 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                         d.fields.insert(sp.key.into(), json!(x));
                     }
                 });
+                if sp.key == "uiScaling" {
+                    // Keep the sample frame fixed while the draft scale changes.
+                    let zoom = (d.f64(sp.key, 1.0) as f32).clamp(0.5, 3.0);
+                    let (sample, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 64.0), egui::Sense::hover());
+                    let pen = ui.painter_at(sample);
+                    let ink = ui.visuals().text_color();
+                    let accent = ui.visuals().selection.bg_fill;
+                    pen.rect_filled(sample, 9.0, ui.visuals().faint_bg_color);
+                    let origin = sample.center() - egui::vec2(24.0, 0.0) * zoom;
+                    let button = egui::Rect::from_center_size(origin, egui::vec2(14.0, 14.0) * zoom);
+                    pen.rect_filled(button, 3.0, accent);
+                    let at = sample.center() + egui::vec2(10.0, 0.0) * zoom;
+                    pen.text(at, egui::Align2::CENTER_CENTER, "Aa 12", egui::FontId::proportional(14.0 * zoom), ink);
+                }
             }
             PrefKind::Length { min, max, measure } => {
                 // In the dialog's own Units choice, so a change there shows right away.
@@ -804,6 +818,10 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                     let new = if sp.key == "anchorSize" {
                         let response =
                             widgets::slider(ui, nodalia_theme::slider::Slider::new(&mut x, min..=max).show_value(false)).labelled_by(label_id);
+                        let (r, _) = ui.allocate_exact_size(egui::vec2(56.0, 24.0), egui::Sense::hover());
+                        ui.painter().line_segment([r.left_center(), r.right_center()], egui::Stroke::new(1.0, t.accent));
+                        let anchor = egui::Rect::from_center_size(r.center(), egui::Vec2::splat((x as f32).clamp(2.0, 20.0)));
+                        ui.painter().rect_filled(anchor, 1.0, t.accent);
                         ui.add(egui::Label::new(tl!("Size")).wrap_mode(egui::TextWrapMode::Extend));
                         response.changed().then_some(x)
                     } else {
