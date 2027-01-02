@@ -398,6 +398,24 @@ fn a_window_wider_than_the_screen_scrolls_sideways_to_its_right_edge() {
         let seen =
             |shown: &Shown| texts(shown).iter().any(|(s, r, clip)| *s == right && screen.contains_rect(*r) && clip.expand(1.0).contains_rect(*r));
         let sideways = bars(&shown, true, true).into_iter().any(|r| r.width() >= 0.5 * shown.window.width());
+        if name == "Preferences" {
+            // Only the fields scroll. Neither the dialog nor its actions may move out of reach.
+            assert!(screen.contains_rect(shown.window) && sideways);
+            assert!(!shown.whole[0] && !scrolled.whole[0]);
+            assert_eq!(shown.window, scrolled.window);
+            assert!(seen(&shown) && seen(&scrolled));
+            for action in ["Cancel", "OK"] {
+                let position = |view: &Shown| {
+                    texts(view)
+                        .into_iter()
+                        .find(|(s, r, clip)| s == action && screen.contains_rect(*r) && clip.expand(1.0).contains_rect(*r))
+                        .map(|(_, r, _)| r)
+                };
+                let before = position(&shown).expect("visible action before scrolling");
+                assert_eq!(position(&scrolled), Some(before), "{action} moved");
+            }
+            continue;
+        }
         if !screen.contains_rect(shown.window) || !shown.whole[0] || !sideways || seen(&shown) || !seen(&scrolled) {
             let at = |shown: &Shown| texts(shown).into_iter().filter(|(s, ..)| *s == right).collect::<Vec<_>>();
             wrong.push(format!(
