@@ -191,7 +191,7 @@ fn search_results(ui: &mut egui::Ui, d: &mut Dialog, query: &str) {
         ui.label(egui::RichText::new(tl!("No settings found")).color(t.text_dim).size(12.0));
         return;
     }
-    egui::ScrollArea::vertical().id_salt("prefs-search-results").max_height(380.0).auto_shrink([false, true]).show(ui, |ui| {
+    egui::ScrollArea::vertical().id_salt("prefs-search-results").max_height(ui.available_height()).auto_shrink([false, true]).show(ui, |ui| {
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
         for s in &found {
             let text = egui::RichText::new(tl!(s.label)).size(12.5).color(t.text);
@@ -388,7 +388,10 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     let categories: Vec<&'static str> = shown_categories(app).collect();
     let cat = categories.iter().find(|c| **c == cat).copied().unwrap_or(PREF_CATEGORIES[0]);
     crate::dialogs::modal::show(ctx, tl!("Preferences"), egui::Id::unique("dialog-preferences"), -20.0, 20, |ui| {
-        ui.set_width(760.0);
+        let room = ctx.content_rect().size();
+        let width = (room.x - 72.0).clamp(460.0, 860.0);
+        let height = (room.y - 224.0).clamp(160.0, FIELDS_HEIGHT);
+        ui.set_width(width);
         crate::dialogs::modal::heading(ui, tl!("Preferences"));
         ui.add_space(12.0);
         ui.horizontal_top(|ui| {
@@ -402,7 +405,7 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 let list = egui::Frame::NONE.fill(t.panel_darker).corner_radius(egui::CornerRadius::same(4)).inner_margin(egui::Margin::same(6));
                 list.show(ui, |ui| {
                     ui.set_width(196.0);
-                    ui.set_height(396.0);
+                    ui.set_height(height - 4.0);
                     ui.spacing_mut().item_spacing.y = 1.0;
                     if query.trim().is_empty() {
                         egui::ScrollArea::vertical().id_salt("prefs-categories").auto_shrink([false, false]).show(ui, |ui| {
@@ -420,22 +423,24 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
             ui.add_space(14.0);
             // Fields.
             ui.vertical(|ui| {
-                ui.set_width(530.0);
-                ui.label(egui::RichText::new(tl!(cat)).font(theme::semibold(14.0)).color(t.text_strong));
+                let fields_width = ui.available_width();
+                ui.set_width(fields_width);
+                let heading = egui::RichText::new(tl!(cat)).font(theme::semibold(16.0)).color(t.text_strong);
+                ui.add(egui::Label::new(heading).truncate()).on_hover_text(tl!(cat));
                 ui.add_space(8.0);
-                // The description line takes its height from the list, so the column stays FIELDS_HEIGHT tall.
-                let list_height = FIELDS_HEIGHT - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
+                // The description line takes its height from the list, so changing category cannot move the buttons.
+                let list_height = height - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
                 let scroll = egui::ScrollArea::both().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
                 #[cfg(not(target_arch = "wasm32"))]
                 if cat == ASSISTANT {
                     scroll.show(ui, |ui| {
-                        ui.set_width(514.0);
+                        ui.set_width((fields_width - 16.0).max(514.0));
                         app.assistant_preferences(ui);
                     });
                     return;
                 }
                 let out = scroll.show(ui, |ui| {
-                    ui.set_width(514.0);
+                    ui.set_width((fields_width - 16.0).max(514.0));
                     category_fields(ui, app, &mut d, cat)
                 });
                 ui.add_space(DESCRIPTION_GAP);
@@ -539,7 +544,7 @@ fn preference_pages_have_system_icons() {
 /// One hit target per category, including its icon. Long translations keep the full tooltip.
 fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool) -> egui::Response {
     let t = Tokens::get(ui.ctx());
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(184.0, 26.0), egui::Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(184.0, 30.0), egui::Sense::click());
     let radius = egui::CornerRadius::same(if t.nodalia { t.radius } else { 3 });
     let ink = match (selected, t.nodalia) {
         // Nodalia: a quiet grey pill, as Lienzo's Preferences.
@@ -558,10 +563,10 @@ fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool) 
             t.text
         }
     };
-    let font = if selected { theme::semibold(12.0) } else { egui::FontId::proportional(12.0) };
+    let font = if selected { theme::semibold(13.0) } else { egui::FontId::proportional(13.0) };
     if let Some(icon) = nodalia_theme::icons::get(preference_icon(category)) {
         let tile = egui::Rect::from_center_size(rect.left_center() + egui::vec2(16.0, 0.0), egui::vec2(16.0, 16.0));
-        nodalia_theme::icons::paint(ui.painter(), tile, icon, nodalia_theme::icons::Style::bold(ink));
+        nodalia_theme::icons::suite::paint_tool(ui.painter(), tile, icon, ink, t.accent);
     }
     let mut job = egui::text::LayoutJob::simple_singleline(label.to_owned(), font, ink);
     job.wrap = egui::text::TextWrapping::truncate_at_width(rect.width() - 38.0);
@@ -586,7 +591,7 @@ pub(crate) fn reset_fields(d: &mut Dialog) {
 
 /// The height of the fields column under the category's name: the field list, the gap and the
 /// description line.
-const FIELDS_HEIGHT: f32 = 400.0;
+const FIELDS_HEIGHT: f32 = 472.0;
 
 /// The gap above the description line.
 const DESCRIPTION_GAP: f32 = 6.0;
