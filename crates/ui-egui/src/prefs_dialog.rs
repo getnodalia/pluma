@@ -196,7 +196,7 @@ fn search_results(ui: &mut egui::Ui, d: &mut Dialog, query: &str) {
         for s in &found {
             let text = egui::RichText::new(tl!(s.label)).size(12.5).color(t.text);
             let place = if s.section.is_empty() { tl!(s.category).to_string() } else { format!("{} › {}", tl!(s.category), tl!(s.section)) };
-            let b = egui::Button::selectable(false, text).min_size(egui::vec2(180.0, 22.0));
+            let b = egui::Button::selectable(false, text).min_size(egui::vec2(ui.available_width().min(180.0), 22.0));
             if ui.add(b).on_hover_text(&place).clicked() {
                 go_to(d, s);
             }
@@ -391,13 +391,15 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
         let room = ctx.content_rect().size();
         // Preserve the 760 pt desktop layout across translations. Smaller displays use the field scroller.
         let width = (room.x - 72.0).clamp(460.0, 760.0);
+        // Share the available width with the fields. Only their contents scroll sideways.
+        let rail = (width * 0.30).round().clamp(144.0, 208.0);
         let height = (room.y - 224.0).clamp(160.0, FIELDS_HEIGHT);
         ui.set_width(width);
         crate::dialogs::modal::heading(ui, tl!("Preferences"));
         ui.add_space(12.0);
         ui.horizontal_top(|ui| {
             ui.vertical(|ui| {
-                ui.set_width(208.0);
+                ui.set_width(rail);
                 // Search, above the category list; while it has text, the settings it finds show
                 // in place of the list.
                 let query = search_box(ui, &mut d);
@@ -405,13 +407,13 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 // Category list.
                 let list = egui::Frame::NONE.fill(t.panel_darker).corner_radius(egui::CornerRadius::same(4)).inner_margin(egui::Margin::same(6));
                 list.show(ui, |ui| {
-                    ui.set_width(196.0);
+                    ui.set_width(rail - 12.0);
                     ui.set_height(height - 4.0);
                     ui.spacing_mut().item_spacing.y = 1.0;
                     if query.trim().is_empty() {
                         egui::ScrollArea::vertical().id_salt("prefs-categories").auto_shrink([false, false]).show(ui, |ui| {
                             for c in &categories {
-                                if category_row(ui, c, tl!(*c), *c == cat).clicked() {
+                                if category_row(ui, c, tl!(*c), *c == cat, rail - 24.0).clicked() {
                                     d.fields.insert("__category".into(), json!(c));
                                 }
                             }
@@ -421,7 +423,7 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                     }
                 });
             });
-            ui.add_space(14.0);
+            ui.add_space(if rail < 208.0 { 8.0 } else { 14.0 });
             // Fields.
             ui.vertical(|ui| {
                 let fields_width = ui.available_width();
@@ -543,9 +545,9 @@ fn preference_pages_have_system_icons() {
 }
 
 /// One hit target per category, including its icon. Long translations keep the full tooltip.
-fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool) -> egui::Response {
+fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool, width: f32) -> egui::Response {
     let t = Tokens::get(ui.ctx());
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(184.0, 30.0), egui::Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(width, 26.0), egui::Sense::click());
     let radius = egui::CornerRadius::same(if t.nodalia { t.radius } else { 3 });
     let ink = match (selected, t.nodalia) {
         // Nodalia: a quiet grey pill, as Lienzo's Preferences.
@@ -592,7 +594,7 @@ pub(crate) fn reset_fields(d: &mut Dialog) {
 
 /// The height of the fields column under the category's name: the field list, the gap and the
 /// description line.
-const FIELDS_HEIGHT: f32 = 472.0;
+const FIELDS_HEIGHT: f32 = 400.0;
 
 /// The gap above the description line.
 const DESCRIPTION_GAP: f32 = 6.0;
