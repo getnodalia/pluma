@@ -36,6 +36,16 @@ use tabs::{CLOSE_BEFORE_TITLE, first_tab_shown, tab_drop, tab_groups, tab_title}
 pub use tabs::{doc_tabs, isolation_bar, step_document};
 pub(crate) use tabs::{document_window_title, show_document, window_tab};
 
+/// The app bar's Home button: shows the Home screen. The Creator Home has no rail to go back from,
+/// so in the Nodalia themes the button also leads back to the open documents.
+pub(crate) fn press_home(app: &mut PlumaApp, nodalia: bool) {
+    if nodalia && app.ui.home.is_some() && !app.session.documents().is_empty() {
+        app.ui.home = None;
+    } else {
+        app.run("app.home", json!({})).ok();
+    }
+}
+
 /// The application bar's height, in points, in the Modern and Classic schemes.
 pub const APP_BAR_HEIGHT: f32 = 32.0;
 /// The application bar's height in the Nodalia scheme: room for its 28 pt round controls.
@@ -126,7 +136,7 @@ pub fn app_bar(app: &mut PlumaApp, ui: &mut Ui) {
             }
             let on_home = menus::home_showing(app);
             if widgets::icon_button(ui, "house", tl!("Home"), on_home, 20.0).clicked() {
-                app.run("app.home", json!({})).ok();
+                press_home(app, t.nodalia);
             }
             ui.add_space(2.0);
             // With the macOS menu bar the menus are at the top of the screen instead.

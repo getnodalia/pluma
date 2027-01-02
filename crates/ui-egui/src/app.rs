@@ -67,6 +67,7 @@ impl PlumaApp {
         Self {
             session,
             ui: UiState::default(),
+            home_start: Default::default(),
             views,
             view_uids,
             services,
