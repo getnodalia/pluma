@@ -550,3 +550,96 @@ fn home_hides_the_tools_bars_and_panels() {
         assert!(!home.iter().any(|t| t == gone), "Home hides {gone}: {home:?}");
     }
 }
+
+fn nodalia_context() -> egui::Context {
+    let ctx = egui::Context::default();
+    crate::theme::install_fonts(&ctx);
+    crate::theme::apply_with(&ctx, crate::theme::Brightness::MediumDark, crate::theme::Accent::Pluma, crate::theme::Scheme::Nodalia);
+    ctx
+}
+
+/// In the Nodalia themes Home is the Creator Home: a question, blank sheets from New Document's
+/// presets, and the recent files on a tray. A sheet starts a document of its preset.
+#[test]
+fn the_nodalia_home_starts_from_blank_sheets() {
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+    let mut app = PlumaApp::new(pluma_engine::Session::new(), crate::Services::default());
+    let ctx = nodalia_context();
+    app.ui.recent_files = vec![std::env::temp_dir().join("pluma-creator-home").join("Poster.svg").to_string_lossy().into_owned()];
+    home_texts(&mut app, &ctx, vec![]);
+    let texts = home_texts(&mut app, &ctx, vec![]);
+    let wanted = [
+        "What shall we draw today?",
+        "A4",
+        "595 × 842 pt",
+        "Letter",
+        "Web",
+        "Square",
+        "Mobile",
+        "Custom size",
+        "Your drawings",
+        "Templates",
+        "Poster.svg",
+    ];
+    for want in wanted {
+        assert!(texts.iter().any(|(t, _)| t == want), "{want}: {texts:?}");
+    }
+    assert!(!texts.iter().any(|(t, _)| t == "Quickly start a new file"), "the rail Home is gone");
+    let at = texts.iter().find_map(|(t, r)| (t == "A4").then_some(r.center())).expect("the A4 sheet");
+    for down in [true, false] {
+        let button = egui::Event::PointerButton { pressed: down, pos: at, button: egui::PointerButton::Primary, modifiers: egui::Modifiers::NONE };
+        home_texts(&mut app, &ctx, vec![egui::Event::PointerMoved(at), button]);
+    }
+    assert_eq!(app.session.documents().len(), 1, "the A4 sheet made a document");
+    let artboard = app.session.active().expect("a document").doc.artboards[0].rect;
+    assert!((artboard.width() - 595.0).abs() < 1.0 && (artboard.height() - 842.0).abs() < 1.0, "{artboard:?}");
+}
+
+/// The sheets' sizes are in the unit Preferences › Units › General chooses, converted from points.
+#[test]
+fn the_nodalia_home_converts_sheet_sizes_to_the_general_unit() {
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+    for (unit, a4, letter) in [("Millimeters", "210 × 297 mm", "215.9 × 279.4 mm"), ("Inches", "8.27 × 11.69 in", "8.5 × 11 in")] {
+        let mut app = PlumaApp::new(pluma_engine::Session::new(), crate::Services::default());
+        app.session.execute("prefs.set", &json!({"key": "unitsGeneral", "value": unit})).unwrap();
+        let ctx = nodalia_context();
+        home_texts(&mut app, &ctx, vec![]);
+        let texts = home_texts(&mut app, &ctx, vec![]);
+        for want in [a4, letter, "1920 × 1080 px"] {
+            assert!(texts.iter().any(|(t, _)| t == want), "{want}: {texts:?}");
+        }
+    }
+}
+
+/// The Creator Home's tray holds every recent file that Preferences keeps, not the first few.
+#[test]
+fn the_nodalia_home_shows_every_recent_file() {
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+    let mut app = PlumaApp::new(pluma_engine::Session::new(), crate::Services::default());
+    let ctx = nodalia_context();
+    let dir = std::env::temp_dir().join("pluma-creator-home-all");
+    app.ui.recent_files = (1..=12).map(|i| dir.join(format!("Drawing {i}.svg")).to_string_lossy().into_owned()).collect();
+    home_texts(&mut app, &ctx, vec![]);
+    let texts = home_texts(&mut app, &ctx, vec![]);
+    let at = texts.iter().find_map(|(t, r)| (t == "See all").then_some(r.center())).unwrap_or_else(|| panic!("See all: {texts:?}"));
+    for down in [true, false] {
+        let button = egui::Event::PointerButton { pressed: down, pos: at, button: egui::PointerButton::Primary, modifiers: egui::Modifiers::NONE };
+        home_texts(&mut app, &ctx, vec![egui::Event::PointerMoved(at), button]);
+    }
+    let texts = home_texts(&mut app, &ctx, vec![]);
+    assert!(texts.iter().any(|(t, _)| t == "Drawing 12.svg"), "{texts:?}");
+}
+
+/// The Creator Home has no rail row back to the documents: the app bar's Home button leads back.
+#[test]
+fn the_home_button_leads_back_from_the_nodalia_home() {
+    let mut app = app_with_doc();
+    crate::chrome::press_home(&mut app, true);
+    assert!(app.ui.home.is_some(), "Home shows");
+    crate::chrome::press_home(&mut app, true);
+    assert!(app.ui.home.is_none(), "back to the document");
+    // The other themes keep their rail, and the button only shows Home.
+    crate::chrome::press_home(&mut app, false);
+    crate::chrome::press_home(&mut app, false);
+    assert!(app.ui.home.is_some());
+}
