@@ -17,7 +17,7 @@ pluma-effects = { workspace = true }
 pluma-brush = { workspace = true }
 vello_cpu = { workspace = true }
 # Filter types (Gaussian blur, drop shadow) are not re-exported by vello_cpu 0.2.
-vello_common = { version = "0.2", default-features = false }
+vello_common = { version = "0.5", default-features = false }
 image = { workspace = true }
 nodalia-gif = { workspace = true }
 nodalia-image-codecs = { workspace = true }
@@ -36,7 +36,7 @@ vello_cpu = { workspace = true, features = ["multithreading"] }
 # The shared image store's budget (src/images.rs) follows the installed memory, which it reads with GlobalMemoryStatusEx
 # through winsafe's safe wrappers over Win32 (MIT), which pluma-cli's src/perf.rs also uses.
 [target.'cfg(windows)'.dependencies]
-winsafe = { version = "0.0.29", default-features = false, features = ["kernel"] }
+winsafe = { version = "0.1.0", default-features = false, features = ["kernel"] }
 
 [dev-dependencies]
 flate2 = { workspace = true }

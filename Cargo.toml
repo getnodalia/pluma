@@ -11,16 +11,16 @@ rust-version = "1.95"
 repository = "https://github.com/getnodalia/pluma"
 
 [workspace.dependencies]
-nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "52cb30424ba9668129deaf54a210c6ba4ea83802" }
-nodalia-pdf = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", default-features = false, features = ["interpret", "write"] }
-nodalia-print = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-region = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-pdf = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975", default-features = false, features = ["interpret", "write"] }
+nodalia-print = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 nodalia-docpath = { version = "=1.0.0", git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12" }
-nodalia-ui = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27", features = ["serde"] }
-nodalia-keymap = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-ui = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975", features = ["serde"] }
+nodalia-keymap = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-proof = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 # Decides who draws the window frame (desktop vs. app) so the suite shares one native titlebar per
 # desktop. The `egui` feature adds `nodalia_window::decorate`. (nodalia-libs#217.)
-nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", features = ["egui"] }
+nodalia-window = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975", features = ["egui"] }
 # The `.pluma` envelope: its members, version, embedded images and the data after the JSON.
 nodalia-pluma-format = { git = "https://github.com/getnodalia/foundation", rev = "6fe47a20f52f52c328a2e44bb7bf63c383d7b407", version = "=1.0.0" }
 nodalia-gzip = { git = "https://github.com/getnodalia/foundation", rev = "6fe47a20f52f52c328a2e44bb7bf63c383d7b407", version = "=1.0.0" }
@@ -29,36 +29,36 @@ nodalia-inflate = { git = "https://github.com/getnodalia/foundation", rev = "6fe
 nodalia-zlib = { git = "https://github.com/getnodalia/foundation", rev = "6fe47a20f52f52c328a2e44bb7bf63c383d7b407", version = "=1.0.0" }
 nodalia-raster = { git = "https://github.com/getnodalia/foundation", rev = "6fe47a20f52f52c328a2e44bb7bf63c383d7b407", version = "=1.0.0" }
 # Native Affinity documents (nodalia-libs#914).
-nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-affinity = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 # SVG parsing, limits, SVGZ and writer (nodalia-libs#778).
-nodalia-svg = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27", features = ["tree"] }
+nodalia-svg = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975", features = ["tree"] }
 nodalia-base64 = { git = "https://github.com/getnodalia/foundation", rev = "6fe47a20f52f52c328a2e44bb7bf63c383d7b407", version = "=1.0.0" }
 # EPS container, previews, ASCII85 and DSC comments (nodalia-libs#778).
-nodalia-eps = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-eps = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 # DXF tags, reader and writer (nodalia-libs#778, #926, #927).
-nodalia-plotter = { git = "https://github.com/getnodalia/foundation", rev = "803e422f91ad08ec2c3a58b932c1b94f061725a8" }
-nodalia-dxf = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27" }
+nodalia-plotter = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-dxf = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 # WMF, EMF and EMF+ reader (nodalia-libs#778).
-nodalia-metafile = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-metafile = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 nodalia-xml = { git = "https://github.com/getnodalia/foundation", rev = "98a42a44e8260daa522c950fb3f2a79a62761b12", version = "=1.0.0" }
-nodalia-image-codecs = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27" }
-nodalia-gif = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-tiff = { git = "https://github.com/getnodalia/foundation", rev = "b071d869faf5d74ab4a84d65a4f3f338a3bb6c27" }
-nodalia-ps = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7", default-features = false, features = ["write"] }
-nodalia-psd = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-stream-codecs = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
-nodalia-jxl = { git = "https://github.com/getnodalia/foundation", rev = "0fc1b198aa205e2a31c1c81f685eaab82bf2d7b7" }
+nodalia-image-codecs = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-gif = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-tiff = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-ps = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975", default-features = false, features = ["write"] }
+nodalia-psd = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-stream-codecs = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
+nodalia-jxl = { git = "https://github.com/getnodalia/foundation", rev = "e511df343e346e5fba29d2f6377e296996760975" }
 # In-app updates from this app's GitHub releases, with the update windows for egui.
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui"] }
 # The loading banner. Its own pin: nodalia-design#181.
-nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3", features = ["egui"] }
-nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "b015b4a21a26275705ae4d8d24bdbe20ecb3936d" }
-nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2", features = ["egui"] }
+nodalia-splash = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # Nodalia's own typefaces: the interface is drawn in Nodalia Arco.
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b" }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "971df10ef20e1161c16b194e5765f3e71b51b2c2" }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # The AI assistant: chat panel and MCP door, the same crate in every Nodalia app.
-nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "971df10ef20e1161c16b194e5765f3e71b51b2c2" }
+nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 # internal
 pluma-agent = { path = "crates/agent" }
 pluma-geom = { path = "crates/geom" }
@@ -116,19 +116,19 @@ wat = "1.228"
 # rendering / formats
 # Without `text` (glyph runs, through glifo and a second skrifa): the renderer draws the outlines
 # pluma-text gives it. The other default features stay.
-vello_cpu = { version = "0.2", default-features = false, features = ["std", "png", "u8_pipeline", "f32_pipeline"] }
+vello_cpu = { version = "0.5", default-features = false, features = ["std", "png", "u8_pipeline", "f32_pipeline"] }
 # The image crate still decodes and encodes for the readers not yet moved to nodalia-image-codecs
 # (File › Open's raster path, PDF and SVG images, the renderer's image paint, DIBs). Its format
 # features stay until the last of those moves, so no file that opens today stops opening.
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "tiff", "bmp", "tga"] }
 # Without `text` and the system fonts (fontdb, harfrust and skrifa, at other versions than ours):
 # SVG import reads `<text>` from the XML itself and never gives usvg a font.
-usvg = { version = "0.48", default-features = false, features = ["svgz"] }
+usvg = { version = "0.51", default-features = false, features = ["svgz"] }
 # Without `simple-text` (its text shaping, the only user of rustybuzz and ttf-parser, which are
 # unmaintained, #1730): the PDF writer places glyphs itself. A test of the PDF crate turns it on.
 krilla = { version = "0.8", default-features = false, features = ["raster-images"] }
-skrifa = "0.47"
-harfrust = "0.13"
+skrifa = "0.50"
+harfrust = "0.16"
 linesweeper = "0.5"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 rustix = { version = "1.1", default-features = false }
@@ -149,8 +149,8 @@ jxl-grid = "0.6.2"
 # Tests: a lossless JPEG XL encoder (pure Rust, MIT OR Apache-2.0 OR Zlib) for the `.jxl` test files.
 zune-jpegxl = { version = "0.5.2", default-features = false, features = ["std"] }
 zune-core = "0.5"
-hayro-ccitt = "0.3"
-jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+hayro-ccitt = "0.6"
+jpeg-encoder = { version = "0.7", default-features = false, features = ["std"] }
 # Substring search for the EPS reader's PostScript `search`.
 memchr = "2"
 # The WHATWG Encoding Standard's legacy encodings: names in legacy .ai files read in the code page
@@ -158,11 +158,11 @@ memchr = "2"
 encoding_rs = "0.8.42"
 
 # ui
-egui = "0.37"
-egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
-eframe = { version = "0.37", default-features = false }
-egui_kittest = "0.37"
-rfd = "0.17"
+egui = "0.38"
+egui_extras = { version = "0.38", default-features = false, features = ["svg"] }
+eframe = { version = "0.38", default-features = false }
+egui_kittest = "0.38"
+rfd = "0.18"
 arboard = { version = "3.6", default-features = false }
 clipboard-win = "5.4"
 webbrowser = "1"

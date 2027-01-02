@@ -56,7 +56,7 @@ clipboard-win = { workspace = true }
 # Which GPU drives which display (EnumDisplayDevices, src/gpu.rs), so the window is drawn on the
 # GPU that shows it: drawing on a GPU without a monitor reset the display driver. Safe wrappers over
 # Win32 (MIT); the `user` feature is User32.dll only. Only the wgpu renderer chooses an adapter.
-winsafe = { version = "0.0.29", default-features = false, features = ["user"], optional = true }
+winsafe = { version = "0.1.0", default-features = false, features = ["user"], optional = true }
 # Waits for Direct3D 12's adapter list before the window starts (src/gpu.rs, #4150). MIT OR
 # Apache-2.0, already in the build through eframe.
 pollster = "1"
@@ -72,14 +72,14 @@ pollster = "1"
 # Win32_Devices_Display has `QueryDisplayConfig`, Win32_UI_ColorSystem the display's ICC profile and
 # Win32_System_LibraryLoader `GetProcAddress`, which src/display_profile.rs uses to read the
 # display's color profile for the canvas.
-windows = { version = "0.62", features = ["Win32_Devices_Display", "Win32_Foundation", "Win32_Graphics_DirectWrite", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_ColorSystem", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_Pointer", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.101", features = ["Win32_Devices_Display", "Win32_Foundation", "Win32_Graphics_DirectWrite", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_ColorSystem", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_Pointer", "Win32_UI_WindowsAndMessaging"] }
 # The renderer's worker count follows those cores (src/windows_cores.rs).
 pluma-render = { workspace = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # The macOS menu bar (src/mac_menu.rs): Tauri's menu crate, AppKit menus behind a safe API (no GTK
 # with default features off). Pinned exactly: review the diff before bumping.
-muda = { version = "=0.21.2", default-features = false }
+muda = { version = "=0.22.3", default-features = false }
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "objc2-core-foundation", "objc2-quartz-core", "NSApplication", "NSCursor", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSButton", "NSColor", "NSColorSampler", "NSColorSpace", "NSControl", "NSMenu", "NSEvent", "NSPasteboard", "NSPopUpButton", "NSResponder", "NSSavePanel", "NSTextField", "NSTextInputContext", "NSView", "NSWindow"] }
 # Files opened from Finder and the Dock (src/open_documents.rs), pasted bitmaps (src/clipboard.rs) and the control channel's App Nap activity (src/control_server.rs); both already come with winit, muda and rfd.
@@ -106,9 +106,9 @@ pollster = "1"
 winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita-notitle"] }
 # x11rb's pure-Rust `RustConnection`, MIT OR Apache-2.0, already in the build through winit: XKB reads Caps Lock's locked modifier state (src/caps_lock.rs).
 # RandR reads a display's `_ICC_PROFILE` for the canvas (src/display_profile.rs).
-x11rb = { version = "0.13", default-features = false, features = ["randr", "xkb"] }
+x11rb = { version = "0.14", default-features = false, features = ["randr", "xkb"] }
 # The desktop's global menu (src/linux_menu.rs): the shared exporter from nodalia-design.
-nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "8a73124fb071dad5104d72cfd7806f88438901b2" }
 
 # Asks the Wayland compositor which GPU it draws with (linux-dmabuf feedback, src/compositor_gpu.rs),
 # so Automatic draws on that one, and copies and pastes text, SVG and PNG through the compositor's
@@ -130,7 +130,7 @@ rustix = { workspace = true, features = ["std", "event", "fs"] }
 # systems where rfd shows the portal's dialog. MIT, already in the build through accesskit. Pinned
 # exactly: review the diff before bumping.
 [target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
-zbus = "=5.19.2"
+zbus = "=5.19.3"
 # Waits for a portal answer (the save dialog's and the screen color sampler's) and for the portal
 # leaving the bus at the same time (src/portal_request.rs). Apache-2.0 OR MIT, already in the build
 # through zbus.
@@ -149,4 +149,4 @@ tempfile = "3"
 # Bound socket buffers in real loopback transport deadline regressions.
 socket2 = { workspace = true }
 # src/portal_save.rs's tests build and read the portal's D-Bus values on every system.
-zbus = "=5.19.2"
+zbus = "=5.19.3"
