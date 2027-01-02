@@ -658,6 +658,43 @@ impl DescribedRows {
     }
 }
 
+fn system_frame_row(ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: &str, t: &Tokens) {
+    if !APP_TITLE_BAR_SHOWN {
+        return;
+    }
+    let from_env = d.bool("__titlebarFromEnv");
+    ui.add_enabled_ui(!from_env, |ui| bool_row(ui, d, key, label));
+    if d.bool("__desktopKeepsFrame") && !from_env && !d.bool("appTitleBar") {
+        let note = tl!("This desktop draws the window's title bar with this option on or off while Pluma Title Bar on Every Desktop is off.");
+        ui.label(egui::RichText::new(note).color(t.text_dim).size(11.0));
+    }
+}
+
+/// Presets edit the same draft as the slider. Cancel still discards the change.
+fn scale_presets(ui: &mut egui::Ui, d: &mut Dialog, key: &str, range: std::ops::RangeInclusive<f64>) {
+    let current = d.f64(key, 1.0);
+    ui.horizontal_wrapped(|ui| {
+        for percent in [75, 100, 125, 150, 175, 200] {
+            let value = f64::from(percent) / 100.0;
+            if range.contains(&value) && ui.selectable_label((current - value).abs() < 0.001, format!("{percent}%")).clicked() {
+                d.fields.insert(key.into(), json!(value));
+            }
+        }
+    });
+    // Keep the sample frame fixed while the draft scale changes.
+    let zoom = (d.f64(key, 1.0) as f32).clamp(0.5, 3.0);
+    let (sample, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 64.0), egui::Sense::hover());
+    let pen = ui.painter_at(sample);
+    let ink = ui.visuals().text_color();
+    let accent = ui.visuals().selection.bg_fill;
+    pen.rect_filled(sample, 9.0, ui.visuals().faint_bg_color);
+    let origin = sample.center() - egui::vec2(24.0, 0.0) * zoom;
+    let button = egui::Rect::from_center_size(origin, egui::vec2(14.0, 14.0) * zoom);
+    pen.rect_filled(button, 3.0, accent);
+    let at = sample.center() + egui::vec2(10.0, 0.0) * zoom;
+    pen.text(at, egui::Align2::CENTER_CENTER, "Aa 12", egui::FontId::proportional(14.0 * zoom), ink);
+}
+
 /// The fields of the category `cat`. → The rows under the pointer and with the keyboard focus.
 fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &str) -> DescribedRows {
     let t = Tokens::get(ui.ctx());
@@ -717,27 +754,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
             PrefKind::Bool if sp.key == "fontSamplesOnWhite" => {
                 ui.add_enabled_ui(d.bool("fontPreview"), |ui| bool_row(ui, d, sp.key, sp.label));
             }
-            // Linux and the BSDs only: macOS always has the system's title bar, Windows always has
-            // Pluma's and the web has none.
-            PrefKind::Bool if sp.key == "systemTitleBar" => {
-                if APP_TITLE_BAR_SHOWN {
-                    // PLUMA_TITLEBAR chooses the frame while it is set: the checkbox is dimmed.
-                    ui.add_enabled_ui(!d.bool("__titlebarFromEnv"), |ui| bool_row(ui, d, sp.key, sp.label));
-                    // The window's decorations are chosen once, when the app starts. On Linux and the
-                    // BSDs the note goes under the next row, which also applies at the next start.
-                    if !APP_TITLE_BAR_SHOWN {
-                        ui.label(egui::RichText::new(tl!("Applies the next time Pluma starts.")).color(t.text_dim).size(11.0));
-                    }
-                    // Where the desktop draws the frame, the desktop's title bar stays with this
-                    // option on or off until Pluma Title Bar on Every Desktop is turned on.
-                    if APP_TITLE_BAR_SHOWN && d.bool("__desktopKeepsFrame") && !d.bool("__titlebarFromEnv") && !d.bool("appTitleBar") {
-                        let note = tl!(
-                            "This desktop draws the window's title bar with this option on or off while Pluma Title Bar on Every Desktop is off."
-                        );
-                        ui.label(egui::RichText::new(note).color(t.text_dim).size(11.0));
-                    }
-                }
-            }
+            PrefKind::Bool if sp.key == "systemTitleBar" => system_frame_row(ui, d, sp.key, sp.label, &t),
             // Linux and the BSDs only, where the desktop may draw the frame: dimmed while System
             // Title Bar is on or PLUMA_TITLEBAR is set to `app`, `system` or `desktop`, which
             // take precedence over it. A note
@@ -788,18 +805,7 @@ fn category_fields(ui: &mut egui::Ui, app: &mut PlumaApp, d: &mut Dialog, cat: &
                     }
                 });
                 if sp.key == "uiScaling" {
-                    // Keep the sample frame fixed while the draft scale changes.
-                    let zoom = (d.f64(sp.key, 1.0) as f32).clamp(0.5, 3.0);
-                    let (sample, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 64.0), egui::Sense::hover());
-                    let pen = ui.painter_at(sample);
-                    let ink = ui.visuals().text_color();
-                    let accent = ui.visuals().selection.bg_fill;
-                    pen.rect_filled(sample, 9.0, ui.visuals().faint_bg_color);
-                    let origin = sample.center() - egui::vec2(24.0, 0.0) * zoom;
-                    let button = egui::Rect::from_center_size(origin, egui::vec2(14.0, 14.0) * zoom);
-                    pen.rect_filled(button, 3.0, accent);
-                    let at = sample.center() + egui::vec2(10.0, 0.0) * zoom;
-                    pen.text(at, egui::Align2::CENTER_CENTER, "Aa 12", egui::FontId::proportional(14.0 * zoom), ink);
+                    scale_presets(ui, d, sp.key, min..=max);
                 }
             }
             PrefKind::Length { min, max, measure } => {
