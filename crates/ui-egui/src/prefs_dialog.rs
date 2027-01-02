@@ -402,19 +402,19 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 let list = egui::Frame::NONE.fill(t.panel_darker).corner_radius(egui::CornerRadius::same(4)).inner_margin(egui::Margin::same(6));
                 list.show(ui, |ui| {
                     ui.set_width(196.0);
-                    ui.set_min_height(396.0);
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing.y = 1.0;
-                        if !query.trim().is_empty() {
-                            search_results(ui, &mut d, &query);
-                            return;
-                        }
-                        for c in &categories {
-                            if category_row(ui, tl!(*c), *c == cat).clicked() {
-                                d.fields.insert("__category".into(), json!(c));
+                    ui.set_height(396.0);
+                    ui.spacing_mut().item_spacing.y = 1.0;
+                    if query.trim().is_empty() {
+                        egui::ScrollArea::vertical().id_salt("prefs-categories").auto_shrink([false, false]).show(ui, |ui| {
+                            for c in &categories {
+                                if category_row(ui, c, tl!(*c), *c == cat).clicked() {
+                                    d.fields.insert("__category".into(), json!(c));
+                                }
                             }
-                        }
-                    });
+                        });
+                    } else {
+                        search_results(ui, &mut d, &query);
+                    }
                 });
             });
             ui.add_space(14.0);
@@ -425,13 +425,19 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
                 ui.add_space(8.0);
                 // The description line takes its height from the list, so the column stays FIELDS_HEIGHT tall.
                 let list_height = FIELDS_HEIGHT - ui.spacing().item_spacing.y - DESCRIPTION_GAP - DESCRIPTION_HEIGHT;
-                let scroll = egui::ScrollArea::vertical().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
+                let scroll = egui::ScrollArea::both().id_salt(("prefs", cat)).max_height(list_height).auto_shrink([false, false]);
                 #[cfg(not(target_arch = "wasm32"))]
                 if cat == ASSISTANT {
-                    scroll.show(ui, |ui| app.assistant_preferences(ui));
+                    scroll.show(ui, |ui| {
+                        ui.set_width(514.0);
+                        app.assistant_preferences(ui);
+                    });
                     return;
                 }
-                let out = scroll.show(ui, |ui| category_fields(ui, app, &mut d, cat));
+                let out = scroll.show(ui, |ui| {
+                    ui.set_width(514.0);
+                    category_fields(ui, app, &mut d, cat)
+                });
                 ui.add_space(DESCRIPTION_GAP);
                 description_line(ui, cat, out.inner_rect, &out.inner);
             });
@@ -498,19 +504,41 @@ pub fn show(app: &mut PlumaApp, ctx: &egui::Context) {
     }
 }
 
-/// One row of the category list: lit while it is the category shown, inverted in Nodalia as the
-/// Home screen's rail marks its row, an accent tint elsewhere.
-fn category_row(ui: &mut egui::Ui, label: &str, selected: bool) -> egui::Response {
-    let t = Tokens::get(ui.ctx());
-    if t.nodalia {
-        // The creator suite's Preferences navigation, as Lienzo's.
-        return ui
-            .scope(|ui| {
-                ui.set_max_width(184.0);
-                nodalia_theme::creator::nav_row(ui, &t.creator(), label, selected, false)
-            })
-            .inner;
+fn preference_icon(id: &str) -> &'static str {
+    match id {
+        "General" => "settings",
+        "Selection & Anchor Display" => "anchor-point",
+        "Type" => "text",
+        "Units" => "ruler",
+        "Guides & Grid" => "grid",
+        "Smart Guides" => "guides",
+        "Slices" => "slice",
+        "Hyphenation" => "hyphenation",
+        "Plug-ins & Scratch Disks" => "drive",
+        "User Interface" => "palette",
+        "Performance" => "speed",
+        "File Handling" => "folder",
+        "Clipboard Handling" => "paste",
+        "Appearance of Black" => "contrast",
+        "Devices" => "monitor",
+        "Assistant" => "sparkle",
+        _ => "properties",
     }
+}
+
+#[cfg(test)]
+#[test]
+fn preference_pages_have_system_icons() {
+    for id in PREF_CATEGORIES.iter().copied().chain([ASSISTANT]) {
+        let name = preference_icon(id);
+        assert_ne!(name, "properties", "{id}");
+        assert!(nodalia_theme::icons::get(name).is_some(), "{name}");
+    }
+}
+
+/// One hit target per category, including its icon. Long translations keep the full tooltip.
+fn category_row(ui: &mut egui::Ui, category: &str, label: &str, selected: bool) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
     let (rect, resp) = ui.allocate_exact_size(egui::vec2(184.0, 26.0), egui::Sense::click());
     let radius = egui::CornerRadius::same(if t.nodalia { t.radius } else { 3 });
     let ink = match (selected, t.nodalia) {
@@ -530,10 +558,18 @@ fn category_row(ui: &mut egui::Ui, label: &str, selected: bool) -> egui::Respons
             t.text
         }
     };
-    let font = if selected { theme::semibold(12.5) } else { egui::FontId::proportional(12.5) };
-    ui.painter().text(egui::pos2(rect.left() + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, label, font, ink);
+    let font = if selected { theme::semibold(12.0) } else { egui::FontId::proportional(12.0) };
+    if let Some(icon) = nodalia_theme::icons::get(preference_icon(category)) {
+        let tile = egui::Rect::from_center_size(rect.left_center() + egui::vec2(16.0, 0.0), egui::vec2(16.0, 16.0));
+        nodalia_theme::icons::paint(ui.painter(), tile, icon, nodalia_theme::icons::Style::bold(ink));
+    }
+    let mut job = egui::text::LayoutJob::simple_singleline(label.to_owned(), font, ink);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(rect.width() - 38.0);
+    let galley = ui.painter().layout_job(job);
+    let elided = galley.elided;
+    ui.painter().galley(rect.left_center() + egui::vec2(31.0, -galley.size().y / 2.0), galley, ink);
     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Tab, true, selected, label));
-    resp
+    if elided { resp.on_hover_text(label) } else { resp }
 }
 
 /// Reset Preferences, once its question is confirmed: every preference in the Preferences dialog
